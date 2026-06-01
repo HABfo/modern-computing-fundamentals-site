@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Quantum Computing and Post-Quantum Resilience | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Quantum Computing and Post-Quantum Resilience"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A foundational chapter on quantum computing, qubits, measurement, error correction, Shor's algorithm, Grover's algorithm, post-quantum cryptography, quantum key distribution, crypto-agility, harvest-now-decrypt-later risk, and migration planning for critical systems."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A foundational chapter on quantum computing, qubits, measurement, error correction, Shor's algorithm, Grover's algorithm, post-quantum cryptography, quantum key distribution, crypto-agility, harvest-now-decrypt-later risk, and migration planning for critical systems."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VI — Cybersecurity and Information Security / Chapter 34</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-quantum-computing-matters-to-modern-computing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Quantum Computing Matters to Modern Computing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#qubits-superposition-and-entanglement" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Qubits, Superposition, and Entanglement</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-gates-measurement-and-error-correction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Gates, Measurement, and Error Correction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-advantage-limits-and-practical-readiness" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Advantage, Limits, and Practical Readiness</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#shors-algorithm-and-public-key-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Shor’s Algorithm and Public-Key Cryptography</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#grovers-algorithm-and-symmetric-key-security" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Grover’s Algorithm and Symmetric-Key Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#post-quantum-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Post-Quantum Cryptography</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-key-distribution-and-its-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Key Distribution and Its Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#crypto-agility-and-cryptographic-inventory" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Crypto-Agility and Cryptographic Inventory</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#harvest-now-decrypt-later" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Harvest Now, Decrypt Later</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#migration-planning-for-critical-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Migration Planning for Critical Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#standards-regulation-and-vendor-roadmaps" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Standards, Regulation, and Vendor Roadmaps</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#operational-risks-in-quantum-resilient-transition" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Operational Risks in Quantum-Resilient Transition</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-quantum-computing-matters-to-modern-computing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Quantum Computing Matters to Modern Computing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#qubits-superposition-and-entanglement" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Qubits, Superposition, and Entanglement</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-gates-measurement-and-error-correction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Gates, Measurement, and Error Correction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-advantage-limits-and-practical-readiness" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Advantage, Limits, and Practical Readiness</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#shors-algorithm-and-public-key-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Shor’s Algorithm and Public-Key Cryptography</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#grovers-algorithm-and-symmetric-key-security" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Grover’s Algorithm and Symmetric-Key Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#post-quantum-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Post-Quantum Cryptography</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-key-distribution-and-its-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Key Distribution and Its Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#crypto-agility-and-cryptographic-inventory" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Crypto-Agility and Cryptographic Inventory</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#harvest-now-decrypt-later" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Harvest Now, Decrypt Later</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#migration-planning-for-critical-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Migration Planning for Critical Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#standards-regulation-and-vendor-roadmaps" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Standards, Regulation, and Vendor Roadmaps</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#operational-risks-in-quantum-resilient-transition" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Operational Risks in Quantum-Resilient Transition</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-34--quantum-computing-and-post-quantum-resilience">Chapter 34 — Quantum Computing and Post-Quantum Resilience</h1><a class="sl-anchor-link" href="#chapter-34--quantum-computing-and-post-quantum-resilience"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 34 — Quantum Computing and Post-Quantum Resilience”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Quantum computing is a model of computation that uses quantum-mechanical behavior to process information in ways that are different from classical digital computers. A classical computer represents information using bits, memory cells, registers, instructions, and logic gates. A quantum computer represents information using quantum bits, or qubits, and applies quantum operations that can exploit superposition, interference, and entanglement.</p>
+<p>Quantum computing is not a faster version of ordinary computing for every task. It is a different computational model. For many everyday workloads, such as running office applications, serving web pages, managing databases, rendering user interfaces, or executing normal business logic, classical computers remain the practical foundation. Quantum computers become important where a problem can be expressed in a way that benefits from quantum algorithms and where the hardware is large, stable, and accurate enough to run those algorithms.</p>
+<p>The most urgent security concern is not that quantum computers will replace current servers. It is that sufficiently capable future quantum computers could break widely used classical public-key cryptography. Public-key cryptography is used for TLS, virtual private networks, software signing, certificate authorities, secure email, identity systems, device enrollment, and many other trust relationships. Algorithms based on integer factorization or discrete logarithms, including RSA, finite-field Diffie-Hellman, elliptic-curve Diffie-Hellman, ECDSA, and related constructions, are vulnerable to Shor’s algorithm if a cryptographically relevant quantum computer becomes available.</p>
+<p>This creates a planning problem before such machines exist at scale. Some data must remain confidential for years or decades. Some devices, certificates, protocols, and embedded systems are slow to update. Some infrastructure has hidden dependencies on algorithms that are difficult to inventory. Attackers may also store encrypted traffic now and decrypt it later if future capabilities permit. This is often called <strong>harvest now, decrypt later</strong> risk.</p>
+<p>Post-quantum resilience is the discipline of preparing systems, data, protocols, products, and operations for that transition. It includes understanding quantum risk, adopting post-quantum cryptographic algorithms where appropriate, maintaining cryptographic inventories, designing crypto-agile systems, testing interoperability, managing certificates and keys, and coordinating vendor roadmaps. The goal is not panic. The goal is orderly migration before long-lived systems and sensitive data become exposed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-quantum-computing-matters-to-modern-computing">Why Quantum Computing Matters to Modern Computing</h2><a class="sl-anchor-link" href="#why-quantum-computing-matters-to-modern-computing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Quantum Computing Matters to Modern Computing”</span></a></div>
+<p>Modern computing relies on assumptions about what is computationally feasible. A password hash is useful because testing every possible password can be made expensive. A digital signature is useful because forging a signature without the private key is believed to be infeasible. A TLS handshake is useful because an eavesdropper cannot efficiently compute the session secret from public values. Many of these assumptions depend on the best known algorithms for classical computers.</p>
+<p>Quantum computing matters because it changes the algorithmic landscape for some problems. A quantum algorithm can sometimes solve a problem with far fewer operations than the best known classical approach. This does not mean every hard problem becomes easy. It means some specific mathematical problems, including those underlying much of today’s public-key cryptography, require different security assumptions.</p>
+<p>The impact reaches beyond cryptography. Quantum computers may eventually improve simulation of quantum systems, which could affect materials science, chemistry, drug discovery, and physics. They may also support specialized optimization or sampling tasks. These applications remain technically challenging and depend on both algorithmic progress and hardware maturity. For this chapter, the security implication is the central focus because public-key cryptography is deeply embedded in digital infrastructure.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Area</th><th>Why quantum computing matters</th><th>Security relevance</th></tr></thead><tbody><tr><td>Public-key cryptography</td><td>Some hard mathematical problems become tractable with a sufficiently large fault-tolerant quantum computer</td><td>RSA, Diffie-Hellman, and elliptic-curve systems need migration paths</td></tr><tr><td>Symmetric cryptography</td><td>Grover’s algorithm can reduce the effective search space for brute-force key search</td><td>Larger symmetric keys and hash output sizes can maintain security margins</td></tr><tr><td>Scientific simulation</td><td>Quantum systems may be modeled more naturally on quantum computers</td><td>Less immediate cybersecurity impact, but important for future computing</td></tr><tr><td>Long-lived data protection</td><td>Encrypted data collected today may be vulnerable later</td><td>Sensitive data with long confidentiality lifetimes needs early planning</td></tr><tr><td>Product and infrastructure lifecycle</td><td>Devices and protocols can remain deployed for many years</td><td>Slow-moving systems may need migration well before a crisis</td></tr></tbody></table>
+<p>A useful security question is not “When will quantum computers arrive?” The better question is: “Which of our systems use quantum-vulnerable cryptography, how long must the protected data remain secure, and how long will migration take?” A system that protects data for one day has a different risk profile from a medical, government, legal, industrial, or infrastructure system that protects data for decades.</p>
+<p>Quantum computing also matters because cryptography is not isolated. A certificate authority, a VPN gateway, a code-signing service, a payment terminal, a smart meter, or a satellite system may depend on public-key algorithms that are built into firmware, protocols, procurement contracts, hardware security modules, libraries, or regulatory approvals. Replacing algorithms can require far more than changing a configuration setting.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Quantum risk is partly a lifecycle risk. Systems that are hard to update, have long field lifetimes, protect long-lived secrets, or depend on third-party products require earlier planning than systems that can be patched quickly.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="qubits-superposition-and-entanglement">Qubits, Superposition, and Entanglement</h2><a class="sl-anchor-link" href="#qubits-superposition-and-entanglement"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Qubits, Superposition, and Entanglement”</span></a></div>
+<p>A classical bit has one of two values when read: <code dir="auto">0</code> or <code dir="auto">1</code>. A qubit is a quantum system whose state is described by amplitudes associated with possible measurement outcomes. When measured in a chosen basis, the qubit produces a classical result, such as <code dir="auto">0</code> or <code dir="auto">1</code>, with probabilities determined by its quantum state.</p>
+<p>It is common to hear that a qubit is “both 0 and 1 at the same time.” That phrase can be a rough intuition, but it is technically incomplete. A qubit in superposition is not simply a hidden ordinary bit with an unknown value. Its state can exhibit interference effects that have no direct classical equivalent. Quantum algorithms use carefully designed operations so that amplitudes associated with wrong answers tend to cancel and amplitudes associated with useful answers become more likely to appear when measured.</p>
+<p><strong>Superposition</strong> means a qubit can exist in a state that is not limited to one classical basis value before measurement. Measurement converts the quantum state into a classical outcome according to probabilities. After measurement, the system is no longer in the same unmeasured state. This is why quantum algorithms must be designed carefully: reading intermediate values carelessly can destroy the computation.</p>
+<p><strong>Entanglement</strong> is a relationship between quantum systems where the state of the combined system cannot be fully described by treating each part independently. Entangled qubits can show correlations stronger than classical shared randomness. Entanglement is not faster-than-light communication, and it does not allow arbitrary information to be transmitted instantly. It is a resource that quantum algorithms and quantum communication protocols can use.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Plain explanation</th><th>Common mistake</th></tr></thead><tbody><tr><td>Qubit</td><td>A quantum information unit that produces classical outcomes when measured</td><td>Treating it as an ordinary bit that is merely unknown</td></tr><tr><td>Superposition</td><td>A quantum state whose measurement outcomes have amplitudes and probabilities</td><td>Saying it simply stores all answers at once</td></tr><tr><td>Measurement</td><td>The process that produces a classical result from a quantum state</td><td>Assuming measurement can be repeated without changing the state</td></tr><tr><td>Entanglement</td><td>A non-classical relationship between quantum systems</td><td>Treating it as instant communication</td></tr><tr><td>Interference</td><td>Amplitudes can reinforce or cancel</td><td>Ignoring that algorithms must arrange interference deliberately</td></tr></tbody></table>
+<p>Quantum computation is powerful only when the problem structure and algorithm make useful interference possible. A quantum computer does not automatically try all possible answers and reveal the correct one. Most possible measurement outcomes may still be unhelpful unless the algorithm shapes the probability distribution before measurement.</p>
+<p>The no-cloning principle is another important distinction. An unknown quantum state cannot be copied perfectly in the way a classical bit string can be copied. This affects quantum communication, error correction, and protocol design. It also makes quantum information fragile and difficult to operate at scale.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Superposition does not mean a quantum computer can read every possible answer at once. Quantum algorithms must use operations that make useful outcomes more likely when the system is finally measured.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="quantum-gates-measurement-and-error-correction">Quantum Gates, Measurement, and Error Correction</h2><a class="sl-anchor-link" href="#quantum-gates-measurement-and-error-correction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Quantum Gates, Measurement, and Error Correction”</span></a></div>
+<p>Quantum gates are operations applied to qubits. In a classical circuit, logic gates such as AND, OR, and NOT transform bits. In a quantum circuit, quantum gates transform quantum states. Many quantum gates are reversible operations represented mathematically by unitary transformations, although measurement itself is not reversible in the same way.</p>
+<p>A quantum circuit consists of qubits, gates, and measurements arranged to implement an algorithm. Gates change amplitudes and entanglement relationships. Measurement converts quantum information into classical output. Because measurement changes the state, quantum algorithms often postpone measurement until the end or use carefully controlled intermediate measurements.</p>
+<p>A simple conceptual circuit can be described like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Initialize qubits</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Apply quantum gates</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Create interference and entanglement</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Measure selected qubits</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Interpret classical results</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Initialize qubits  ↓Apply quantum gates  ↓Create interference and entanglement  ↓Measure selected qubits  ↓Interpret classical results"><div></div></button></div></figure></div>
+<p>Quantum hardware is noisy. Qubits can lose their state through decoherence, interference from the environment, imperfect gates, measurement errors, and control-system limitations. This is one of the central engineering challenges in quantum computing. A theoretical algorithm may require an ideal quantum computer, while real hardware introduces errors at every step.</p>
+<p><strong>Quantum error correction</strong> addresses this by encoding one logical qubit across many physical qubits. The goal is to detect and correct errors without directly copying or measuring the unknown quantum state in a destructive way. This is possible using carefully designed codes and syndrome measurements, but it has significant overhead. A useful fault-tolerant quantum computer may require many physical qubits for each reliable logical qubit, depending on hardware quality, error rates, and the computation being performed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>Physical qubit</td><td>The actual hardware quantum system</td><td>Noise, decoherence, gate fidelity, control stability</td></tr><tr><td>Logical qubit</td><td>An error-corrected qubit encoded across physical qubits</td><td>Requires many physical qubits and error-correction operations</td></tr><tr><td>Quantum gate</td><td>Operation that transforms quantum state</td><td>Gate errors accumulate in long computations</td></tr><tr><td>Measurement</td><td>Produces classical output from quantum state</td><td>Measurement can be probabilistic and state-changing</td></tr><tr><td>Fault tolerance</td><td>Ability to compute reliably despite errors</td><td>Requires error correction, thresholds, and substantial overhead</td></tr></tbody></table>
+<p>This distinction explains why headline qubit counts are not enough to evaluate cryptographic risk. A device with many noisy physical qubits is not the same as a fault-tolerant machine with enough logical qubits to run a large attack against RSA or elliptic-curve cryptography. Cryptographically relevant quantum computing requires scale, error correction, sustained computation, and specialized algorithms implemented with enough reliability.</p>
+<p>Noise also affects near-term quantum computing claims. Current and near-term devices may be valuable for research, education, and specialized experiments, but many practical applications require better error rates and larger systems. The phrase <strong>Noisy Intermediate-Scale Quantum (NISQ)</strong> is often used for systems that are larger than early prototypes but not yet fully fault-tolerant.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Quantum error correction makes useful large-scale quantum computing more plausible, but it also increases hardware requirements dramatically. The number of physical qubits alone does not tell whether a machine can break real-world cryptography.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="quantum-advantage-limits-and-practical-readiness">Quantum Advantage, Limits, and Practical Readiness</h2><a class="sl-anchor-link" href="#quantum-advantage-limits-and-practical-readiness"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Quantum Advantage, Limits, and Practical Readiness”</span></a></div>
+<p>Quantum advantage means that a quantum computer performs a specific task better than a classical computer according to a defined measure, such as runtime, energy, cost, or feasibility. The term is task-specific. A quantum computer may show advantage for one artificial sampling problem while still being useless for ordinary business workloads or cryptographic attacks.</p>
+<p>Practical readiness depends on several factors: algorithms, hardware, error correction, software tooling, integration, cost, and repeatability. It is not enough for a quantum algorithm to exist in theory. The algorithm must be mapped to hardware, executed with enough fidelity, and produce useful results at a cost that makes sense compared with classical alternatives.</p>
+<p>Quantum computers also do not remove the need for classical computers. In practice, quantum systems are controlled by classical hardware and software. Classical systems prepare jobs, calibrate devices, send control pulses, collect measurement results, perform error correction support, and interpret outputs. A future quantum-enabled workflow will likely be hybrid, with classical systems and quantum processors working together.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Readiness factor</th><th>Question to ask</th></tr></thead><tbody><tr><td>Algorithm</td><td>Is there a quantum algorithm that offers a meaningful advantage for this problem?</td></tr><tr><td>Hardware</td><td>Are there enough high-quality qubits and gates to run the algorithm?</td></tr><tr><td>Error correction</td><td>Can the computation survive noise for long enough?</td></tr><tr><td>Data preparation</td><td>Can input data be encoded efficiently into the quantum system?</td></tr><tr><td>Output usefulness</td><td>Does measurement produce results that can be interpreted reliably?</td></tr><tr><td>Cost and operations</td><td>Is the quantum approach better than classical alternatives in practice?</td></tr></tbody></table>
+<p>For cybersecurity planning, it is dangerous to rely on either extreme. One extreme assumes quantum computers will immediately break everything. The other assumes useful quantum computers are so far away that planning can wait. A mature position recognizes uncertainty but accounts for data lifetime and migration time. If migration may take ten years and the data must remain confidential for twenty years, planning should begin long before a cryptographically relevant quantum computer exists.</p>
+<p>Quantum readiness is also uneven across industries. Research organizations, cloud providers, standards bodies, cryptographic library maintainers, hardware vendors, certificate authorities, government agencies, and regulated infrastructure operators may move at different speeds. Organizations that depend on these ecosystems must monitor vendor roadmaps and test interoperability as standards and implementations mature.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="shors-algorithm-and-public-key-cryptography">Shor’s Algorithm and Public-Key Cryptography</h2><a class="sl-anchor-link" href="#shors-algorithm-and-public-key-cryptography"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Shor’s Algorithm and Public-Key Cryptography”</span></a></div>
+<p>Shor’s algorithm is the main reason quantum computing is a cybersecurity concern. It provides efficient quantum algorithms for integer factorization and discrete logarithms. These are the mathematical problems behind many widely used public-key systems. If a sufficiently large, fault-tolerant quantum computer can run Shor’s algorithm at the necessary scale, it could break public-key schemes that are secure against known classical attacks.</p>
+<p>RSA depends on the difficulty of factoring large integers. Diffie-Hellman and Digital Signature Algorithm variants depend on discrete logarithms in finite fields or elliptic-curve groups. Elliptic-curve Diffie-Hellman and ECDSA are widely used because they provide strong classical security with smaller keys than RSA. Shor’s algorithm changes the assumption for all of these families.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Classical public-key use</th><th>Common algorithms</th><th>Quantum concern</th></tr></thead><tbody><tr><td>Key exchange</td><td>Finite-field Diffie-Hellman, elliptic-curve Diffie-Hellman</td><td>Shor’s algorithm can solve the relevant discrete logarithm problems at sufficient scale</td></tr><tr><td>Digital signatures</td><td>RSA, DSA, ECDSA, EdDSA</td><td>Private keys can be derived or signatures forged if the underlying problem is broken</td></tr><tr><td>Certificate infrastructure</td><td>RSA and ECDSA certificates</td><td>Trust chains and identity binding may require new signature algorithms</td></tr><tr><td>Secure remote access</td><td>VPN and TLS handshakes using classical public-key algorithms</td><td>Session establishment may need post-quantum or hybrid designs</td></tr><tr><td>Software signing</td><td>RSA or ECDSA code-signing keys</td><td>Long-lived trust in signed artifacts may require migration planning</td></tr></tbody></table>
+<p>The most immediate confidentiality risk is historical capture of encrypted sessions that use vulnerable key establishment. If an attacker records traffic today, and if that traffic remains valuable later, future quantum capabilities may allow decryption if the session keys can be recovered from quantum-vulnerable public-key exchanges. Proper forward secrecy helps against some classical key-compromise scenarios, but it does not protect recorded sessions if the original public-key exchange itself becomes solvable through a future quantum attack.</p>
+<p>Digital signatures have a different timeline. A future attacker who can break a signing algorithm may forge signatures from that point forward, but the impact also depends on timestamping, archival validation, certificate expiration, revocation, and trust policies. Signed software, legal records, firmware, and long-lived documents may require careful archival strategies.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Public-key migration is broader than web encryption. It includes certificates, device identities, firmware signing, package repositories, identity tokens, VPNs, secure email, document signing, and internal trust anchors.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="grovers-algorithm-and-symmetric-key-security">Grover’s Algorithm and Symmetric-Key Security</h2><a class="sl-anchor-link" href="#grovers-algorithm-and-symmetric-key-security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Grover’s Algorithm and Symmetric-Key Security”</span></a></div>
+<p>Grover’s algorithm provides a quantum speedup for unstructured search. In cryptographic terms, it can reduce the work needed for brute-force key search from roughly <code dir="auto">N</code> trials to roughly the square root of <code dir="auto">N</code> trials under idealized conditions. This affects symmetric encryption and hash preimage search differently from Shor’s algorithm’s impact on public-key cryptography.</p>
+<p>For symmetric encryption, Grover’s algorithm effectively reduces the security margin of a key length. A 128-bit symmetric key would offer a lower effective margin against an ideal quantum brute-force search than it does against classical brute force. However, this does not mean symmetric cryptography is broken in the same way as RSA or elliptic-curve cryptography. Larger keys, such as 256-bit keys, provide a straightforward way to preserve a strong security margin.</p>
+<p>Hash functions are also affected in specific ways. Grover’s algorithm can reduce the cost of preimage search, but collision resistance has different considerations. In practice, using hash functions with sufficiently large output sizes and modern constructions remains a viable strategy. The details depend on the security property needed: preimage resistance, second-preimage resistance, collision resistance, message authentication, or password hashing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Cryptographic area</th><th>Quantum effect</th><th>Common planning response</th></tr></thead><tbody><tr><td>Symmetric encryption</td><td>Grover’s algorithm reduces brute-force search cost</td><td>Prefer strong modern algorithms and adequate key sizes, often 256-bit keys for high assurance</td></tr><tr><td>Hash preimage search</td><td>Search can be accelerated</td><td>Use hash output sizes with sufficient security margin</td></tr><tr><td>Hash collisions</td><td>Not affected in the same way as simple preimage search</td><td>Continue using modern hash functions with appropriate output length</td></tr><tr><td>Password guessing</td><td>Quantum search does not remove the need for strong password hashing</td><td>Use MFA, password managers, salts, work factors, and passwordless options</td></tr></tbody></table>
+<p>Grover’s algorithm also has practical limits. It requires coherent quantum computation across many sequential operations. It does not make weak operational practices safe, and it does not instantly guess passwords or keys. The main conclusion for foundational security planning is that symmetric cryptography has a clearer path to quantum-resistant security than classical public-key cryptography: use well-reviewed algorithms, adequate key sizes, sound modes, and correct key management.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Quantum computing does not make all encryption obsolete. The most disruptive impact is on many classical public-key algorithms. Symmetric encryption and hashing can often maintain strong security margins with appropriate parameters and implementations.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="post-quantum-cryptography">Post-Quantum Cryptography</h2><a class="sl-anchor-link" href="#post-quantum-cryptography"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Post-Quantum Cryptography”</span></a></div>
+<p>Post-quantum cryptography (PQC) refers to cryptographic algorithms intended to run on classical computers while resisting attacks from both classical and quantum computers. These algorithms do not require a quantum computer to use. They are ordinary software or hardware cryptographic mechanisms designed around mathematical problems believed to remain hard for quantum attackers.</p>
+<p>Post-quantum cryptography is different from quantum cryptography. PQC is about new classical algorithms. Quantum cryptography uses quantum communication mechanisms, such as certain forms of quantum key distribution. Most organizations preparing for quantum risk will focus primarily on PQC because it fits more naturally into existing software, protocols, products, and key management systems.</p>
+<p>The first major PQC deployment areas are key establishment and digital signatures. Key establishment is needed for secure sessions such as TLS, VPNs, and other protocols that create shared secrets. Digital signatures are needed for certificates, software signing, document signing, identity tokens, firmware updates, and transaction authorization.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>PQC category</th><th>Purpose</th><th>Example algorithm family</th></tr></thead><tbody><tr><td>Key encapsulation mechanism</td><td>Establish shared secrets over public channels</td><td>ML-KEM and future alternatives such as HQC when standardized</td></tr><tr><td>Digital signature</td><td>Sign and verify data, certificates, software, or messages</td><td>ML-DSA and SLH-DSA</td></tr><tr><td>Hybrid protocol design</td><td>Combine classical and post-quantum mechanisms during transition</td><td>Classical ECDH plus a PQC key encapsulation in one handshake</td></tr><tr><td>Crypto-agile library support</td><td>Allow algorithm changes without redesigning applications</td><td>Configurable cryptographic providers and protocol negotiation</td></tr></tbody></table>
+<p>NIST’s first three finalized post-quantum standards are FIPS 203 for ML-KEM, FIPS 204 for ML-DSA, and FIPS 205 for SLH-DSA. ML-KEM is a key-encapsulation mechanism. ML-DSA and SLH-DSA are digital signature standards. NIST has also selected additional algorithms for ongoing standardization work, including HQC as a backup key-encapsulation mechanism.</p>
+<p>PQC migration is not just algorithm substitution. Post-quantum keys, signatures, and ciphertexts may be larger than classical equivalents. Protocols may need larger handshake messages. Hardware security modules may need updates. Certificate chains may become larger. Embedded devices may have limited memory, bandwidth, or firmware update capability. Monitoring systems, packet inspection tools, load balancers, identity providers, and compliance tooling may all need changes.</p>
+<p>Hybrid cryptography is an important transition pattern. In a hybrid key exchange, a protocol combines a classical mechanism and a post-quantum mechanism so that the resulting secret depends on both. This can reduce risk during early adoption by preserving classical security assumptions while adding post-quantum protection. Hybrid designs must be standardized and implemented carefully; simply concatenating values without a sound construction is not enough.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Early PQC adoption reduces long-term exposure but may introduce interoperability, performance, certificate-size, and implementation risks. Transition plans should include testing, fallback rules, monitoring, and rollback paths that do not silently downgrade security.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="quantum-key-distribution-and-its-limits">Quantum Key Distribution and Its Limits</h2><a class="sl-anchor-link" href="#quantum-key-distribution-and-its-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Quantum Key Distribution and Its Limits”</span></a></div>
+<p>Quantum key distribution (QKD) uses quantum communication techniques to help two parties establish shared secret material while detecting certain forms of eavesdropping on the quantum channel. QKD is sometimes presented as a solution to quantum-era security, but its role is narrower than that claim suggests.</p>
+<p>QKD is not a general replacement for cryptography. It addresses key distribution under specific physical and protocol conditions. It still requires authentication to prevent man-in-the-middle attacks. It does not protect endpoints. It does not encrypt stored data by itself. It does not solve access control, software vulnerabilities, certificate management, identity governance, or application security. It also requires specialized infrastructure, such as fiber links or free-space optical channels, and has distance, cost, availability, and integration constraints.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Topic</th><th>QKD implication</th></tr></thead><tbody><tr><td>Key distribution</td><td>Can help establish shared keys across specialized quantum channels</td></tr><tr><td>Authentication</td><td>Still needed to prevent impersonation and man-in-the-middle attacks</td></tr><tr><td>Endpoint security</td><td>Not solved by QKD; compromised endpoints can still expose plaintext</td></tr><tr><td>Network reach</td><td>Requires specialized links or trusted-node architectures</td></tr><tr><td>Stored data</td><td>Does not protect historical data unless combined with encryption and key management</td></tr><tr><td>Enterprise adoption</td><td>Often limited to specialized high-assurance or research environments</td></tr></tbody></table>
+<p>QKD can be relevant in some high-assurance environments where specialized infrastructure is acceptable and operational controls are strong. However, most ordinary internet, cloud, enterprise, and software supply chain migration plans will depend on post-quantum cryptography rather than QKD. PQC can be integrated into standard protocols and products more broadly because it runs on classical systems.</p>
+<p>A useful comparison is that QKD tries to change how keys are distributed between endpoints, while PQC changes the mathematical algorithms used by ordinary cryptographic protocols. These are different approaches and may coexist in some environments. They should not be confused.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> QKD is not “unbreakable security.” It is a specialized key distribution approach with authentication, endpoint, implementation, infrastructure, and operational limitations.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="crypto-agility-and-cryptographic-inventory">Crypto-Agility and Cryptographic Inventory</h2><a class="sl-anchor-link" href="#crypto-agility-and-cryptographic-inventory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Crypto-Agility and Cryptographic Inventory”</span></a></div>
+<p><strong>Crypto-agility</strong> is the ability to change cryptographic algorithms, parameters, libraries, keys, protocols, and policies without redesigning the entire system. A crypto-agile system avoids hardcoding one algorithm forever. It supports versioning, negotiation, configuration, testing, and controlled deprecation.</p>
+<p>Crypto-agility begins with inventory. Organizations cannot migrate what they cannot find. A cryptographic inventory records where algorithms, keys, certificates, libraries, protocols, hardware modules, embedded devices, and trust stores are used. The inventory should include both obvious and hidden uses: TLS certificates, VPNs, SSH keys, S/MIME, code signing, package signing, device certificates, application tokens, database encryption, backup encryption, identity providers, API gateways, and third-party products.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Inventory item</th><th>Why it matters</th></tr></thead><tbody><tr><td>Algorithm and key size</td><td>Identifies quantum-vulnerable and deprecated mechanisms</td></tr><tr><td>Use case</td><td>Separates confidentiality, signature, authentication, and storage uses</td></tr><tr><td>Data sensitivity and lifetime</td><td>Determines urgency for harvest-now-decrypt-later risk</td></tr><tr><td>Owner</td><td>Identifies who can approve and implement changes</td></tr><tr><td>Product or library</td><td>Shows where vendor updates or application changes are required</td></tr><tr><td>Certificate and key lifecycle</td><td>Supports renewal, revocation, rollover, and expiration planning</td></tr><tr><td>Protocol and endpoint</td><td>Helps test interoperability and monitor deployment</td></tr><tr><td>Hardware dependency</td><td>Identifies HSMs, smart cards, TPMs, embedded devices, and appliances</td></tr></tbody></table>
+<p>Crypto-agility is also an architectural practice. Applications should use standard cryptographic libraries rather than custom implementations. Protocols should support version negotiation without insecure downgrade behavior. Configuration should be managed centrally where practical. Certificates and keys should have defined rotation processes. Test environments should include new algorithms before production migration.</p>
+<p>Bad crypto-agility can be dangerous. If a system allows insecure fallback to obsolete algorithms, attackers may force a downgrade. If algorithm negotiation is unauthenticated, it may be manipulated. If configuration is too flexible without policy controls, administrators may choose weak settings. Good crypto-agility means controlled flexibility, not arbitrary user choice.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Inventory[Cryptographic inventory] --> Classify[Classify by use and risk]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Classify --> Plan[Migration plan]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Plan --> Test[Test interoperability]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Test --> Deploy[Controlled deployment]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Deploy --> Monitor[Monitor and review]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Monitor --> Inventory</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  Inventory[Cryptographic inventory] --> Classify[Classify by use and risk]  Classify --> Plan[Migration plan]  Plan --> Test[Test interoperability]  Test --> Deploy[Controlled deployment]  Deploy --> Monitor[Monitor and review]  Monitor --> Inventory"><div></div></button></div></figure></div>
+<p>This process is cyclical because cryptographic environments change. New services are deployed, certificates are renewed, vendors update products, algorithms are deprecated, and business requirements change. Inventory must be maintained, not created once and forgotten.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="harvest-now-decrypt-later">Harvest Now, Decrypt Later</h2><a class="sl-anchor-link" href="#harvest-now-decrypt-later"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Harvest Now, Decrypt Later”</span></a></div>
+<p>Harvest now, decrypt later describes an attack strategy in which an adversary records encrypted data today and keeps it until future capabilities allow decryption. The attacker does not need to break the encryption immediately. The risk matters when the protected information will still be sensitive when decryption becomes feasible.</p>
+<p>This risk is most relevant to confidentiality. A recorded TLS session containing short-lived public information may have little long-term value. A recorded diplomatic message, medical record, trade secret, source code archive, identity credential, financial transaction dataset, or industrial design may remain sensitive for many years. The longer the required confidentiality lifetime, the earlier quantum migration should be considered.</p>
+<p>A simple planning relationship is sometimes expressed as:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Confidentiality lifetime + migration time > time until capable quantum threat</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Confidentiality lifetime + migration time > time until capable quantum threat"><div></div></button></div></figure></div>
+<p>This is not an exact formula because the date of a capable threat is uncertain. It is a decision aid. If data must remain confidential for twenty years and migration may take eight years, waiting until a quantum computer is publicly demonstrated may be too late.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data type</th><th>Possible confidentiality lifetime</th><th>Planning implication</th></tr></thead><tbody><tr><td>Public website content</td><td>Short or none</td><td>Low harvest-now-decrypt-later concern</td></tr><tr><td>Routine business email</td><td>Months to years</td><td>Depends on sensitivity and legal context</td></tr><tr><td>Medical records</td><td>Years to decades</td><td>Higher priority for long-term confidentiality planning</td></tr><tr><td>Government secrets</td><td>Often decades</td><td>Early migration and strict inventory needed</td></tr><tr><td>Industrial research</td><td>Years or decades</td><td>Consider data classification and adversary interest</td></tr><tr><td>Root keys and trust anchors</td><td>Long-lived impact if compromised</td><td>Strong lifecycle and migration planning needed</td></tr></tbody></table>
+<p>Harvest-now risk is not limited to internet traffic. It can include stored backups, captured VPN sessions, archived encrypted email, intercepted satellite links, retained network packets, or copied encrypted databases. The question is whether an attacker can obtain ciphertext now and whether the cryptographic protection depends on quantum-vulnerable public-key mechanisms or long-lived keys.</p>
+<p>Mitigation requires prioritization. Not every system must migrate first. Systems protecting long-lived sensitive data, high-value communications, critical infrastructure, national security information, regulated personal data, or long-lived device ecosystems should be assessed earlier than low-sensitivity systems with short data lifetimes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="migration-planning-for-critical-infrastructure">Migration Planning for Critical Infrastructure</h2><a class="sl-anchor-link" href="#migration-planning-for-critical-infrastructure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Migration Planning for Critical Infrastructure”</span></a></div>
+<p>Critical infrastructure systems often have long lifecycles, strict availability requirements, safety constraints, regulated change processes, and complex vendor dependencies. Examples include energy systems, telecommunications, transportation, water systems, healthcare infrastructure, financial networks, emergency services, manufacturing plants, and government services. These environments cannot migrate cryptography casually.</p>
+<p>A practical migration plan begins with scoping. The organization identifies systems, data, protocols, devices, trust relationships, vendors, and operational constraints. It then classifies systems by quantum risk, business criticality, data lifetime, and change difficulty. The output should be a sequenced plan rather than a vague intention to “become quantum safe.”</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Migration step</th><th>Practical activities</th></tr></thead><tbody><tr><td>Establish ownership</td><td>Assign accountable teams for cryptographic inventory and migration planning</td></tr><tr><td>Build inventory</td><td>Identify algorithms, keys, certificates, protocols, libraries, HSMs, and products</td></tr><tr><td>Classify risk</td><td>Consider data lifetime, exposure, criticality, update difficulty, and dependency chains</td></tr><tr><td>Engage vendors</td><td>Request PQC roadmaps, product support dates, interoperability guidance, and lifecycle plans</td></tr><tr><td>Test in labs</td><td>Validate performance, message sizes, certificates, logging, monitoring, and failure behavior</td></tr><tr><td>Plan rollout</td><td>Sequence by risk, maintenance windows, rollback options, and operational readiness</td></tr><tr><td>Update governance</td><td>Adjust standards, procurement requirements, exception handling, and audit evidence</td></tr><tr><td>Monitor transition</td><td>Track coverage, failures, downgraded connections, and residual quantum-vulnerable uses</td></tr></tbody></table>
+<p>Critical infrastructure migration must account for safety and availability. A cryptographic change that breaks remote access, device enrollment, firmware updates, certificate validation, or telemetry may create operational risk. Test environments should represent real constraints: bandwidth, latency, memory, processor speed, certificate chain sizes, key storage, and recovery procedures.</p>
+<p>Embedded and operational technology systems deserve special care. Some devices cannot be patched easily. Some use proprietary protocols. Some rely on certificates burned into manufacturing processes. Some have limited memory that may not handle larger PQC signatures or keys. Some products may be near end of support. Migration planning may require replacement, gateways, compensating controls, or vendor commitments.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> For critical infrastructure, post-quantum migration is a change-management and resilience program, not only a cryptographic library upgrade.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="standards-regulation-and-vendor-roadmaps">Standards, Regulation, and Vendor Roadmaps</h2><a class="sl-anchor-link" href="#standards-regulation-and-vendor-roadmaps"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Standards, Regulation, and Vendor Roadmaps”</span></a></div>
+<p>Standards make broad migration possible. Without interoperable standards, organizations risk deploying incompatible or immature algorithms. Standardization also supports procurement, certification, compliance, testing, and long-term maintenance.</p>
+<p>NIST’s post-quantum standards provide a major foundation for migration. FIPS 203 defines ML-KEM for key encapsulation. FIPS 204 defines ML-DSA for digital signatures. FIPS 205 defines SLH-DSA for stateless hash-based signatures. Other standardization work continues, including additional key-encapsulation and signature algorithms intended to provide diversity and backup options.</p>
+<p>Regulatory expectations are likely to focus on planning, inventory, risk management, and timely migration rather than immediate replacement in every system. Organizations should watch sector-specific requirements, government guidance, procurement rules, cryptographic module validation programs, cloud provider roadmaps, certificate authority ecosystem changes, and protocol standards from bodies such as the IETF.</p>
+<p>Vendor roadmaps are essential because many organizations do not implement cryptography directly. They depend on operating systems, browsers, TLS libraries, VPN appliances, identity platforms, certificate authorities, hardware security modules, mobile devices, endpoint agents, network devices, databases, cloud services, and embedded products. Each dependency has its own release timeline and support constraints.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Roadmap question</th><th>Why it matters</th></tr></thead><tbody><tr><td>Which PQC algorithms will the product support?</td><td>Determines interoperability and compliance alignment</td></tr><tr><td>When will support be generally available?</td><td>Affects migration scheduling</td></tr><tr><td>Is hybrid mode supported?</td><td>Helps transition safely while standards mature</td></tr><tr><td>Are certificates, keys, and HSMs supported?</td><td>Determines whether trust infrastructure can migrate</td></tr><tr><td>What are performance and size impacts?</td><td>Affects bandwidth, latency, storage, and embedded systems</td></tr><tr><td>How will downgrade protection work?</td><td>Prevents attackers from forcing weaker classical algorithms</td></tr><tr><td>What evidence is available?</td><td>Supports audit, procurement, and risk acceptance decisions</td></tr></tbody></table>
+<p>Organizations should avoid vendor claims that are too vague. “Quantum safe” can mean many things. It may refer to one product feature, a future roadmap, proprietary algorithms, hybrid TLS support, QKD integration, or simply symmetric encryption with large keys. Procurement language should ask for specific standards, supported protocols, validation status, migration guidance, and operational limitations.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="operational-risks-in-quantum-resilient-transition">Operational Risks in Quantum-Resilient Transition</h2><a class="sl-anchor-link" href="#operational-risks-in-quantum-resilient-transition"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Operational Risks in Quantum-Resilient Transition”</span></a></div>
+<p>The transition to quantum-resistant cryptography can introduce new risks even as it reduces future quantum risk. Larger keys and signatures may increase packet sizes, handshake times, certificate chain sizes, memory use, CPU cost, and log volume. Some middleboxes may mishandle larger or unfamiliar protocol messages. Some monitoring tools may fail to parse new handshakes. Some legacy systems may not support new algorithms at all.</p>
+<p>Interoperability is a major risk. Clients and servers must agree on algorithms. Certificate authorities must issue compatible certificates. Hardware security modules must support key generation and signing. Libraries must implement algorithms correctly. Load balancers, proxies, VPN gateways, identity providers, and application stacks must all handle the change. A single unsupported component can block migration.</p>
+<p>Operational security must also avoid insecure fallbacks. During transition, systems may support both classical and post-quantum options. Attackers may try to force a connection to use weaker algorithms if downgrade protection is poor. Monitoring should detect unexpected classical-only connections where post-quantum protection is expected.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Transition risk</th><th>Example</th><th>Mitigation</th></tr></thead><tbody><tr><td>Interoperability failure</td><td>Older client cannot connect after algorithm change</td><td>Test compatibility and stage rollouts</td></tr><tr><td>Performance impact</td><td>Larger handshakes increase latency</td><td>Measure under real workload conditions</td></tr><tr><td>Middlebox breakage</td><td>Security appliance drops unfamiliar TLS extension</td><td>Test network path and update appliances</td></tr><tr><td>Incomplete inventory</td><td>Hidden code-signing process remains quantum-vulnerable</td><td>Maintain cryptographic inventory and ownership</td></tr><tr><td>Insecure fallback</td><td>System silently downgrades to obsolete algorithms</td><td>Enforce policy and monitor negotiated algorithms</td></tr><tr><td>Vendor delay</td><td>Critical appliance lacks PQC support</td><td>Build roadmap, replacement, or compensating control plan</td></tr><tr><td>Operational confusion</td><td>Teams do not know which algorithms are approved</td><td>Publish standards and provide implementation guidance</td></tr></tbody></table>
+<p>Migration should be evidence-driven. Teams should record what was changed, which algorithms were enabled, which systems were tested, what failures occurred, which exceptions remain, and when exceptions expire. This evidence supports governance, audit, incident response, and future algorithm lifecycle decisions.</p>
+<p>Quantum-resilient transition is also an opportunity to improve general cryptographic hygiene. Many organizations will discover obsolete protocols, weak keys, unmanaged certificates, expired trust anchors, hardcoded algorithms, and ownerless systems during inventory work. Fixing those issues improves security even before quantum threats become practical.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that quantum computers will make all encryption useless. The most serious impact is on many classical public-key algorithms. Symmetric encryption and hash functions can often maintain strong security margins with appropriate algorithms and key sizes.</p>
+<p>Another misunderstanding is that post-quantum cryptography requires quantum hardware. PQC algorithms run on ordinary classical systems. They are designed to resist attackers who may have quantum computers.</p>
+<p>A third misunderstanding is that quantum key distribution solves post-quantum migration. QKD has specialized uses, but it does not replace authentication, endpoint security, software security, stored-data encryption, certificate management, or broad internet protocol migration.</p>
+<p>It is also misleading to evaluate quantum risk by qubit count alone. Cryptographic attacks require not just many physical qubits but sufficiently reliable logical qubits, error correction, sustained computation, and practical implementations of the relevant algorithms.</p>
+<p>Finally, some teams assume migration can wait until a quantum computer is publicly demonstrated. That may be too late for long-lived data, critical infrastructure, embedded devices, and complex trust ecosystems that require years to update.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Post-quantum resilience should be handled as a risk management program. The first security task is to identify where quantum-vulnerable algorithms are used and which data or trust relationships they protect. Without this inventory, decisions are guesswork.</p>
+<p>Organizations should prioritize systems based on data lifetime, exposure, criticality, and migration difficulty. A public brochure website and a long-lived device identity infrastructure should not receive the same priority. Systems that protect sensitive long-term information or form roots of trust deserve earlier attention.</p>
+<p>Operational teams should test new algorithms in representative environments. Larger certificates, signatures, or handshake messages can affect network paths, proxies, logging systems, appliances, embedded memory, and latency. Testing should include failure modes and fallback behavior.</p>
+<p>Procurement and vendor management should include specific cryptographic requirements. Vendors should be asked which standards they support, which versions are available, how migration is performed, whether hybrid modes are supported, how keys are stored, and what limitations exist.</p>
+<p>Security teams should also update policies and standards. Approved algorithm lists, certificate profiles, TLS baselines, code-signing requirements, key management procedures, and exception processes must evolve. Crypto-agility should become a design requirement for new systems, not a retrofit after algorithms change.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Quantum computing</td><td>A model of computation that uses quantum states and operations to process information.</td></tr><tr><td>Qubit</td><td>A quantum bit that produces classical outcomes when measured but can exist in quantum states before measurement.</td></tr><tr><td>Superposition</td><td>A quantum state involving amplitudes for possible measurement outcomes.</td></tr><tr><td>Entanglement</td><td>A relationship between quantum systems where the combined state cannot be fully described by independent parts.</td></tr><tr><td>Quantum gate</td><td>An operation that transforms one or more qubits in a quantum circuit.</td></tr><tr><td>Measurement</td><td>The process that produces a classical result from a quantum state.</td></tr><tr><td>Quantum error correction</td><td>Techniques for encoding logical qubits across physical qubits to detect and correct errors.</td></tr><tr><td>Logical qubit</td><td>An error-corrected qubit represented by multiple physical qubits.</td></tr><tr><td>Shor’s algorithm</td><td>A quantum algorithm that can efficiently solve integer factorization and discrete logarithm problems at sufficient scale.</td></tr><tr><td>Grover’s algorithm</td><td>A quantum algorithm that provides a square-root speedup for unstructured search.</td></tr><tr><td>Post-quantum cryptography</td><td>Classical cryptographic algorithms designed to resist both classical and quantum attacks.</td></tr><tr><td>ML-KEM</td><td>Module-Lattice-Based Key-Encapsulation Mechanism, standardized in FIPS 203.</td></tr><tr><td>ML-DSA</td><td>Module-Lattice-Based Digital Signature Algorithm, standardized in FIPS 204.</td></tr><tr><td>SLH-DSA</td><td>Stateless Hash-Based Digital Signature Algorithm, standardized in FIPS 205.</td></tr><tr><td>Quantum key distribution</td><td>A specialized quantum communication approach for key distribution under certain conditions.</td></tr><tr><td>Crypto-agility</td><td>The ability to change cryptographic algorithms, parameters, keys, and protocols in a controlled way.</td></tr><tr><td>Harvest now, decrypt later</td><td>Recording encrypted data now with the intention of decrypting it when future capabilities become available.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the difference between a classical bit and a qubit measurement. The diagram should avoid saying that a qubit simply stores both values; it should show a quantum state, measurement, and classical output.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a post-quantum migration flow: cryptographic inventory, risk classification, vendor readiness, lab testing, staged deployment, monitoring, and exception review. The purpose is to frame migration as an operational program.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show harvest-now-decrypt-later risk as a timeline: encrypted data captured today, data remains sensitive, quantum capability becomes available, and old ciphertext becomes exposed if migration was too late.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why is quantum computing not simply a faster version of ordinary computing?</li>
+<li>What is a qubit, and why is the phrase “both 0 and 1” incomplete?</li>
+<li>Why does measurement matter in quantum algorithms?</li>
+<li>What is the difference between a physical qubit and a logical qubit?</li>
+<li>Why does Shor’s algorithm affect RSA and elliptic-curve cryptography?</li>
+<li>How does Grover’s algorithm affect symmetric-key planning differently from Shor’s algorithm?</li>
+<li>What is post-quantum cryptography, and how is it different from quantum key distribution?</li>
+<li>Why is crypto-agility important for long-lived systems?</li>
+<li>What is harvest-now-decrypt-later risk?</li>
+<li>Why should critical infrastructure plan post-quantum migration carefully rather than simply enabling new algorithms immediately?</li>
+<li>What kinds of vendor roadmap questions should an organization ask during PQC planning?</li>
+<li>Name three operational risks that can appear during a post-quantum cryptography transition.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Create a basic post-quantum readiness inventory for a small organization or lab environment without changing production systems.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a realistic environment, such as a small business network, school system, internal web application, or cloud-hosted service.</li>
+<li>Identify at least eight places where cryptography is used, such as HTTPS, VPN, SSH, code signing, backups, disk encryption, identity tokens, certificates, or package repositories.</li>
+<li>For each item, record the likely algorithm family if known, the system owner, the data or trust relationship protected, and whether the data has short-term or long-term sensitivity.</li>
+<li>Mark which items depend on third-party vendors or managed services.</li>
+<li>Identify which items would be hardest to migrate and explain why.</li>
+<li>Write three questions the organization should ask vendors about post-quantum support.</li>
+<li>Propose an initial migration priority order based on data lifetime, business criticality, and update difficulty.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to distinguish quantum computing concepts from post-quantum migration work, identify common cryptographic dependencies, and explain why inventory and crypto-agility are foundational to quantum-resilient planning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Quantum computing uses quantum states and operations rather than ordinary classical bits alone. Its security importance comes from specific quantum algorithms, especially Shor’s algorithm for factorization and discrete logarithms and Grover’s algorithm for search. These algorithms affect cryptography differently. Many classical public-key systems require migration, while symmetric cryptography and hashing can often maintain strong security margins with appropriate parameters.</p>
+<p>Post-quantum cryptography provides algorithms that run on classical computers while resisting known quantum attacks. Current migration planning focuses on post-quantum key establishment and digital signatures, including standards such as ML-KEM, ML-DSA, and SLH-DSA. Quantum key distribution is a separate specialized technology and does not replace broad cryptographic migration.</p>
+<p>Post-quantum resilience is operational as much as mathematical. Organizations need cryptographic inventories, data-lifetime analysis, vendor roadmaps, testing, staged deployment, monitoring, and governance. The most urgent systems are those that protect long-lived sensitive data, form roots of trust, or are difficult to update.</p>
+<p>The main lesson is disciplined preparation. Quantum risk is uncertain in timing, but migration complexity is real today. Crypto-agility, inventory, and lifecycle planning improve security now and prepare systems for future algorithm transitions.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Cryptography and Secure Communication</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Vulnerability and Exposure Management</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

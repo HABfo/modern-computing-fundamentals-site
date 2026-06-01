@@ -1,0 +1,723 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Wireless Networking | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-14-wireless-networking/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Wireless Networking"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-14-wireless-networking/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part III — Networking and Internet Technologies / Chapter 14</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#radio-communication-basics" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Radio Communication Basics</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wi-fi-standards-and-frequencies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wi-Fi Standards and Frequencies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wireless-authentication-and-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wireless Authentication and Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#roaming-and-coverage-planning" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Roaming and Coverage Planning</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#enterprise-guest-and-isolated-wireless-networks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Enterprise, Guest, and Isolated Wireless Networks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wireless-threats-and-detection" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wireless Threats and Detection</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#radio-communication-basics" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Radio Communication Basics</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wi-fi-standards-and-frequencies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wi-Fi Standards and Frequencies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wireless-authentication-and-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wireless Authentication and Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#roaming-and-coverage-planning" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Roaming and Coverage Planning</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#enterprise-guest-and-isolated-wireless-networks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Enterprise, Guest, and Isolated Wireless Networks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wireless-threats-and-detection" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wireless Threats and Detection</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-14--wireless-networking">Chapter 14 — Wireless Networking</h1><a class="sl-anchor-link" href="#chapter-14--wireless-networking"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 14 — Wireless Networking”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Wireless networking allows devices to communicate without a physical cable attached to each endpoint. In homes, it connects laptops, phones, tablets, printers, media devices, and smart appliances. In organizations, it supports mobile work, warehouse scanners, medical devices, classrooms, conference rooms, guest access, point-of-sale terminals, industrial sensors, and many other use cases. Wireless networks often feel simple to users because connecting may require only selecting a network name and entering a password. Underneath that simplicity is a system of radio communication, shared spectrum, access points, authentication, encryption, roaming decisions, channel planning, interference management, and network segmentation.</p>
+<p>Wireless networking builds on the same network concepts introduced in earlier chapters. A wireless client still needs addressing, name resolution, routing, transport protocols, and application protocols. A web request over Wi-Fi still becomes packets and frames. The important difference is the first part of the communication path. Instead of traveling through a copper or fiber cable, frames travel through radio waves between a client device and an access point.</p>
+<p>This difference changes the operational model. A wired port is usually a controlled physical connection. A wireless signal spreads beyond the exact device using it. Walls, floors, people, shelves, machinery, neighboring networks, and other radio sources can affect communication. Wireless capacity is shared by devices using the same channel. Security must assume that an attacker may be within radio range without being inside the building. Performance depends not only on network bandwidth, but also on signal quality, airtime contention, client behavior, and the physical environment.</p>
+<p>This chapter introduces wireless networking at a foundational level. It explains radio communication basics, Wi-Fi standards and frequency bands, authentication and encryption, roaming and coverage planning, and the design of enterprise, guest, and isolated wireless networks. The goal is not to turn the reader into a radio engineer. The goal is to make wireless behavior understandable enough to support realistic design, troubleshooting, and security decisions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="radio-communication-basics">Radio Communication Basics</h2><a class="sl-anchor-link" href="#radio-communication-basics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Radio Communication Basics”</span></a></div>
+<p>Wireless networks communicate using electromagnetic waves. In Wi-Fi, these waves operate in radio frequency ranges allocated for unlicensed wireless communication. A transmitting device changes, or modulates, a radio signal so that it carries information. A receiving device listens for that signal and attempts to recover the original data. If the signal is strong enough, clean enough, and compatible with the receiver, communication can occur.</p>
+<p>A useful starting point is that radio communication is not a private wire in the air. Wireless devices share a physical medium. When one device transmits on a channel, other devices using that same channel must coordinate around that transmission. The medium is also affected by other sources of radio energy, including nearby Wi-Fi networks, Bluetooth devices, cordless equipment, microwave ovens, industrial systems, and radar systems in some frequency ranges.</p>
+<p>Frequency describes how many wave cycles occur per second. Higher frequencies have shorter wavelengths. In practical Wi-Fi design, the most common bands are around 2.4 GHz, 5 GHz, and 6 GHz. These names are simplified labels for ranges of frequencies, not one exact frequency. Each band is divided into channels, and wireless devices communicate on selected channels within those bands.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Meaning</th><th>Practical effect</th></tr></thead><tbody><tr><td>Frequency</td><td>How often a radio wave cycles per second</td><td>Determines which band and channels a device uses</td></tr><tr><td>Wavelength</td><td>Physical distance between wave peaks</td><td>Affects propagation and antenna behavior</td></tr><tr><td>Channel</td><td>A defined slice of radio spectrum used for communication</td><td>Nearby networks on the same or overlapping channels compete for airtime</td></tr><tr><td>Signal strength</td><td>How much usable signal reaches the receiver</td><td>Weak signal can reduce data rates and increase retries</td></tr><tr><td>Noise</td><td>Unwanted radio energy or interference</td><td>Higher noise lowers usable signal quality</td></tr><tr><td>Signal-to-noise ratio</td><td>Difference between useful signal and background noise</td><td>Better ratio usually supports more reliable and faster communication</td></tr><tr><td>Modulation</td><td>How information is encoded onto a radio signal</td><td>More complex modulation can carry more data but requires cleaner signal</td></tr><tr><td>Airtime</td><td>Time spent transmitting over the shared wireless medium</td><td>Devices using low data rates can consume disproportionate airtime</td></tr></tbody></table>
+<p>Signal strength is commonly discussed using dBm, a logarithmic unit that expresses power relative to one milliwatt. Wi-Fi signal values are often negative numbers. For example, <code dir="auto">-50 dBm</code> is stronger than <code dir="auto">-75 dBm</code>. A beginner does not need to memorize every threshold, but the direction matters: values closer to zero represent stronger received signal. Signal strength alone is not enough, because a strong signal in a noisy environment may still perform poorly.</p>
+<p>Noise and interference reduce the receiver’s ability to distinguish the intended signal. Interference can come from other Wi-Fi devices, non-Wi-Fi radio sources, neighboring organizations, consumer electronics, faulty equipment, or unusual environmental conditions. Some interference is constant. Other interference appears only at certain times, such as when equipment powers on, a meeting room fills with devices, or a nearby industrial process begins.</p>
+<p>Wireless communication is affected by physical materials. Drywall, glass, wood, metal, concrete, brick, water, shelving, elevators, and machinery all affect signals differently. Metal tends to reflect radio waves. Concrete and brick can attenuate signals significantly. Water absorbs energy in relevant frequency ranges, which is why a room full of people can change wireless behavior. A floor plan that looks open may not be open to radio signals.</p>
+<p>Radio waves can also reflect and take multiple paths to the receiver. This is called multipath. In older wireless designs, multipath was mainly a source of distortion. Modern Wi-Fi can use some multipath behavior constructively through multiple-input, multiple-output (MIMO) techniques, where multiple antennas help transmit or receive multiple spatial streams. Still, the physical environment remains important. A wireless deployment that works in an empty office may behave differently after furniture, walls, equipment, and people are added.</p>
+<p>Wi-Fi is usually half-duplex on a given channel, meaning a device does not transmit and receive at the same time on that same channel in the same way a switched Ethernet link can. Devices must coordinate access to the medium. Wi-Fi uses carrier sense and contention mechanisms so clients attempt to avoid transmitting over one another. Collisions and retries can still happen, especially in busy or poorly designed environments.</p>
+<p>This shared-medium behavior creates a major operational lesson: wireless performance is not only about signal bars. A device may show strong signal but still perform poorly if the channel is congested. Another device may show moderate signal and work well if the channel is clean and the access point is nearby enough for efficient data rates. A wireless design must consider both coverage and capacity.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A stronger access point does not automatically create a better wireless network. If the access point transmits too powerfully, clients may hear it from far away even though their weaker return transmissions cannot reach it reliably. Good wireless design balances access point power, client capabilities, channel reuse, and physical placement.</p>
+</blockquote>
+<p>Antennas also matter. An antenna does not create power from nothing; it shapes how radio energy is transmitted or received. Omnidirectional antennas spread signal broadly around the access point. Directional antennas focus signal in a particular direction. Directional antennas can be useful in warehouses, outdoor links, lecture halls, or long corridors, but incorrect antenna choice can create unexpected coverage gaps.</p>
+<p>A simplified wireless communication path looks like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client device</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ radio transmission</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Access point</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ Ethernet or uplink network</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Switching and routing infrastructure</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Servers, cloud services, or internet destinations</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client device  ↓ radio transmissionAccess point  ↓ Ethernet or uplink networkSwitching and routing infrastructure  ↓Servers, cloud services, or internet destinations"><div></div></button></div></figure></div>
+<p>This model shows that wireless is usually the access portion of a larger network. Once traffic reaches the access point and wired infrastructure, it follows the same broad networking principles as wired traffic.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="wi-fi-standards-and-frequencies">Wi-Fi Standards and Frequencies</h2><a class="sl-anchor-link" href="#wi-fi-standards-and-frequencies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Wi-Fi Standards and Frequencies”</span></a></div>
+<p>Wi-Fi is the common name for wireless local area networking based on the IEEE 802.11 family of standards. The IEEE defines the technical standards. The Wi-Fi Alliance certifies interoperability and markets generations using names such as Wi-Fi 4, Wi-Fi 5, Wi-Fi 6, Wi-Fi 6E, and Wi-Fi 7. These generation names are easier for users than amendment names such as <code dir="auto">802.11n</code>, <code dir="auto">802.11ac</code>, <code dir="auto">802.11ax</code>, and <code dir="auto">802.11be</code>.</p>
+<p>A Wi-Fi standard describes capabilities such as supported frequency bands, channel widths, modulation methods, multi-antenna techniques, power-saving behavior, efficiency improvements, and maximum theoretical data rates. Theoretical maximum rates are useful for comparing generations but should not be mistaken for real application throughput. Actual performance depends on client capability, access point capability, channel width, signal quality, interference, distance, number of devices, protocol overhead, and upstream network capacity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Wi-Fi generation</th><th>Technical basis</th><th>Common bands</th><th>Important idea</th></tr></thead><tbody><tr><td>Legacy Wi-Fi</td><td><code dir="auto">802.11a</code>, <code dir="auto">802.11b</code>, <code dir="auto">802.11g</code></td><td>2.4 GHz or 5 GHz, depending on standard</td><td>Early Wi-Fi generations; still relevant mainly for compatibility history</td></tr><tr><td>Wi-Fi 4</td><td><code dir="auto">802.11n</code></td><td>2.4 GHz and 5 GHz</td><td>Introduced wider use of MIMO and improved throughput</td></tr><tr><td>Wi-Fi 5</td><td><code dir="auto">802.11ac</code></td><td>5 GHz</td><td>Improved 5 GHz performance, wider channels, and multi-user features in later waves</td></tr><tr><td>Wi-Fi 6</td><td><code dir="auto">802.11ax</code></td><td>2.4 GHz and 5 GHz</td><td>Emphasizes efficiency and dense environments with features such as OFDMA</td></tr><tr><td>Wi-Fi 6E</td><td><code dir="auto">802.11ax</code> extended into 6 GHz</td><td>6 GHz, alongside device support for other bands</td><td>Adds access to 6 GHz spectrum where regulations allow</td></tr><tr><td>Wi-Fi 7</td><td><code dir="auto">802.11be</code></td><td>2.4 GHz, 5 GHz, and 6 GHz</td><td>Adds features such as multi-link operation and higher-efficiency high-throughput operation</td></tr></tbody></table>
+<p>The 2.4 GHz band has long range compared with higher Wi-Fi bands and is widely supported by older devices. It penetrates some obstacles better than 5 GHz or 6 GHz, but it has limited channel space and is often crowded. In many regulatory domains, only a few non-overlapping 20 MHz channels are practical. In the United States and many other places, channels 1, 6, and 11 are commonly used for 2.4 GHz planning because they avoid overlap when using 20 MHz channels. Channel availability differs by country.</p>
+<p>The 5 GHz band provides more channel capacity than 2.4 GHz and is widely used for modern Wi-Fi. It generally supports wider channels and less congestion than 2.4 GHz, though it may not travel as far through walls or other obstacles. Some 5 GHz channels are subject to Dynamic Frequency Selection (DFS), which requires Wi-Fi equipment to detect and avoid radar systems. DFS channels can provide useful additional spectrum, but an access point may need to change channel if radar is detected.</p>
+<p>The 6 GHz band provides additional spectrum for newer devices in regions where regulators permit it. This can reduce congestion and enable wider channels, but 6 GHz signals generally have shorter effective range through obstacles than lower-frequency signals. Devices must support 6 GHz operation to use it. Older Wi-Fi devices cannot use the 6 GHz band through a software update alone if the required radio hardware is absent.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Band</th><th>Typical strengths</th><th>Typical limitations</th><th>Common design use</th></tr></thead><tbody><tr><td>2.4 GHz</td><td>Longer reach, broad device compatibility, useful for simple IoT devices</td><td>Crowded, limited non-overlapping channels, lower practical capacity</td><td>Low-bandwidth devices, legacy support, difficult coverage areas</td></tr><tr><td>5 GHz</td><td>More channels, higher practical capacity, widely supported by modern devices</td><td>Shorter range than 2.4 GHz, DFS considerations on some channels</td><td>Primary business and campus Wi-Fi band in many deployments</td></tr><tr><td>6 GHz</td><td>Large additional spectrum, cleaner channels, supports newer high-capacity designs</td><td>Requires newer clients, shorter obstacle penetration, regulatory variation</td><td>High-density, high-capacity, modern client environments</td></tr></tbody></table>
+<p>Channel width affects performance and channel reuse. A wider channel can carry more data under good conditions, but it also consumes more spectrum. For example, using 80 MHz or 160 MHz channels may improve performance for a small number of nearby capable clients, but it can reduce the number of separate channels available for reuse in a building. In dense environments, narrower channels may provide better total capacity because more access points can operate without interfering with one another.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Channel width</th><th>Potential benefit</th><th>Design caution</th></tr></thead><tbody><tr><td>20 MHz</td><td>Efficient channel reuse; common in dense environments</td><td>Lower peak rate per client</td></tr><tr><td>40 MHz</td><td>Higher peak rate than 20 MHz</td><td>Can create overlap problems in 2.4 GHz and dense deployments</td></tr><tr><td>80 MHz</td><td>Higher throughput for capable clients</td><td>Reduces number of reusable channels</td></tr><tr><td>160 MHz and wider</td><td>Very high potential rates with compatible devices</td><td>Requires clean spectrum and careful planning; may be impractical in many buildings</td></tr></tbody></table>
+<p>Modern Wi-Fi also includes features that improve efficiency rather than only increasing peak speed. Orthogonal Frequency-Division Multiple Access (OFDMA), used in Wi-Fi 6 and later, allows a channel to be divided into smaller resource units so multiple clients can be served more efficiently. Multi-user MIMO allows an access point to communicate with multiple clients in a coordinated way under suitable conditions. Target Wake Time can help battery-powered devices schedule communication more efficiently.</p>
+<p>Wi-Fi 7 introduces additional high-throughput and efficiency features, including multi-link operation. Multi-link operation allows capable devices to use multiple bands or links in a coordinated way. The practical benefits depend on device support, access point support, regulatory domain, driver maturity, and environment. As with earlier generations, the existence of a standard does not mean every certified device supports every optional feature at the same level.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Wider channels and newer standards can improve peak speeds, but enterprise wireless design often cares more about consistent service for many clients than maximum speed for one nearby client. A design that looks fast in a product datasheet can perform poorly if it wastes spectrum or creates excessive co-channel contention.</p>
+</blockquote>
+<p>Backward compatibility is useful but not free. Supporting old devices may require slower rates, older security modes, or additional SSIDs. Very old clients can consume excessive airtime because they transmit at low data rates. Organizations often phase out legacy wireless support when operationally possible, especially when security requirements or performance goals demand it.</p>
+<p>Regulatory rules matter. Wi-Fi equipment must follow local rules for allowed channels, maximum power, indoor/outdoor use, DFS behavior, and 6 GHz operation. A configuration that is legal and effective in one country may not be legal or available in another. Professional wireless design therefore uses equipment configured for the correct regulatory domain and avoids assuming that all channels are globally available.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="wireless-authentication-and-encryption">Wireless Authentication and Encryption</h2><a class="sl-anchor-link" href="#wireless-authentication-and-encryption"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Wireless Authentication and Encryption”</span></a></div>
+<p>Wireless security must answer two different questions. First, who or what is allowed to join the network? This is authentication. Second, how is traffic protected over the radio link? This is encryption. The two are related, but they are not the same.</p>
+<p>An open wireless network may allow devices to associate without a password. That does not mean the network is safe. Anyone in range may be able to join, and traffic may not be protected at the Wi-Fi link layer. Application-level encryption, such as HTTPS, can still protect specific application sessions, but the wireless network itself is not providing strong access control. A captive portal that asks users to accept terms or enter a room number is not the same as wireless encryption.</p>
+<p>Wi-Fi Protected Access (WPA) security modes were developed to improve wireless security after older Wired Equivalent Privacy (WEP) proved insecure. In modern networks, WEP should be considered obsolete and unsafe. WPA also has legacy limitations. WPA2 and WPA3 are the relevant security families for most contemporary Wi-Fi discussions, though exact support depends on devices and access points.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Security approach</th><th>Typical use</th><th>Strengths</th><th>Limitations</th></tr></thead><tbody><tr><td>Open network</td><td>Public hotspots, temporary access, some onboarding networks</td><td>Simple connection process</td><td>No strong link-layer access control; should not be trusted for sensitive access</td></tr><tr><td>Captive portal</td><td>Guest networks requiring terms, vouchers, or identity capture</td><td>Useful for guest workflow and acceptable-use acknowledgement</td><td>Does not itself provide Wi-Fi encryption or strong device authentication</td></tr><tr><td>WPA2-Personal</td><td>Homes and small offices using one shared passphrase</td><td>Easy to deploy; widely supported</td><td>Shared secret is hard to control; weak passphrases can be attacked</td></tr><tr><td>WPA3-Personal</td><td>Homes and small offices with modern clients</td><td>Stronger password-based authentication than WPA2-Personal</td><td>Client compatibility must be checked</td></tr><tr><td>WPA2-Enterprise</td><td>Organizations using per-user or per-device authentication</td><td>Centralized identity, better accountability, easier revocation</td><td>Requires identity infrastructure and correct certificate handling</td></tr><tr><td>WPA3-Enterprise</td><td>Higher-security enterprise environments</td><td>Stronger modern security options</td><td>Requires compatible infrastructure and clients</td></tr><tr><td>Enhanced Open or OWE</td><td>Open networks that encrypt each user’s wireless session without a shared password</td><td>Reduces passive eavesdropping on open Wi-Fi</td><td>Does not authenticate the network user as an authorized employee</td></tr></tbody></table>
+<p>In personal mode, users connect with a shared passphrase. This is common at home and in very small offices. The weakness is operational control. If every user, contractor, printer, and device knows the same password, it is difficult to revoke access for one person without changing the password for everyone. Shared passwords also tend to spread through notes, messages, screenshots, and old devices.</p>
+<p>WPA3-Personal replaces the older pre-shared key exchange with Simultaneous Authentication of Equals (SAE). SAE improves resistance to offline password-guessing attacks compared with WPA2-Personal. This does not mean weak passwords are acceptable. A short or obvious wireless password remains poor practice, and compatibility with older devices may complicate deployment.</p>
+<p>Enterprise mode uses IEEE 802.1X authentication with an Extensible Authentication Protocol (EAP) method and usually a Remote Authentication Dial-In User Service (RADIUS) server. In this model, a user or device authenticates individually rather than using one shared network password. The wireless controller or access point acts as an authenticator. The RADIUS server checks credentials or certificates and returns an authorization decision.</p>
+<p>A simplified enterprise authentication flow is:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Wireless client</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ association request</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Access point or controller</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ 802.1X/EAP exchange</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">RADIUS server and identity system</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ accept, reject, and policy attributes</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Network access granted or denied</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Wireless client  ↓ association requestAccess point or controller  ↓ 802.1X/EAP exchangeRADIUS server and identity system  ↓ accept, reject, and policy attributesNetwork access granted or denied"><div></div></button></div></figure></div>
+<p>Enterprise authentication can use usernames and passwords, client certificates, device certificates, smart cards, or other EAP methods. Certificate-based authentication is often stronger than password-based authentication because it can identify managed devices and reduce exposure to password theft. However, certificates require lifecycle management: issuance, renewal, revocation, trust configuration, and secure storage.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Authentication model</th><th>Identity granularity</th><th>Operational implication</th></tr></thead><tbody><tr><td>Shared passphrase</td><td>Network-level secret shared by many users</td><td>Easy to start but difficult to revoke selectively</td></tr><tr><td>Per-user enterprise login</td><td>Individual user identity</td><td>Better accountability; depends on identity availability and credential security</td></tr><tr><td>Device certificate</td><td>Managed device identity</td><td>Strong device control; requires certificate lifecycle management</td></tr><tr><td>User and device conditions</td><td>User identity plus device state or policy</td><td>Supports stronger access decisions; requires integration with identity and endpoint systems</td></tr><tr><td>Per-device or private pre-shared key</td><td>Different passphrase per user or device</td><td>Easier revocation than one shared password; implementation varies by vendor</td></tr></tbody></table>
+<p>Protected Management Frames (PMF) help protect certain Wi-Fi management frames from spoofing or tampering. Management frames are used for operations such as association, disassociation, and network coordination. Without protection, attackers may abuse some management frame behavior to disrupt clients or force reconnection. PMF is especially important in modern secure Wi-Fi deployments and is required in some newer security modes.</p>
+<p>Wireless security also depends on users verifying the right network. Attackers can create rogue access points or evil twin networks with names that resemble legitimate networks. If clients are not configured to validate server certificates correctly in enterprise authentication, they may send credentials to an attacker-controlled system. This is one reason certificate validation and managed wireless profiles are important in enterprise environments.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> In enterprise Wi-Fi, the most secure encryption setting can still fail if client devices do not validate the authentication server certificate. Users should not be asked to manually accept unknown certificates for corporate wireless networks.</p>
+</blockquote>
+<p>Wi-Fi Protected Setup (WPS) was designed to simplify device onboarding, especially in homes. Some implementations, particularly PIN-based WPS, have had serious security weaknesses. In business environments, WPS should generally be disabled unless there is a specific, justified, and controlled reason to use it.</p>
+<p>MAC address filtering is sometimes presented as a wireless security control, but it is weak by itself. MAC addresses are visible in normal wireless operation and can often be spoofed. MAC filtering may have limited administrative uses, but it should not be treated as strong authentication.</p>
+<p>Wireless encryption protects the radio link between the client and access point. It does not replace end-to-end application security. A user connected to WPA3-Enterprise Wi-Fi should still use HTTPS, secure mail protocols, VPNs where appropriate, and application-level access controls. Wireless security is one layer in a larger security model.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="roaming-and-coverage-planning">Roaming and Coverage Planning</h2><a class="sl-anchor-link" href="#roaming-and-coverage-planning"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Roaming and Coverage Planning”</span></a></div>
+<p>A single access point can cover only a limited area. Larger homes, offices, schools, hospitals, warehouses, hotels, and campuses use multiple access points. When a client moves, it may need to leave one access point and connect to another. This process is called roaming.</p>
+<p>A key detail is that roaming is largely client-driven. The network can provide information and encouragement, but the client device usually decides when to roam and which access point to use. Different devices make different decisions. A laptop, phone, scanner, medical device, and voice handset may behave differently in the same building. This is one reason wireless troubleshooting often depends on both infrastructure data and client behavior.</p>
+<p>Coverage planning asks whether usable signal exists where devices need to operate. Capacity planning asks whether the wireless network can support the number of devices and the amount of traffic expected in that area. A network can have coverage but insufficient capacity. For example, a lecture hall may show strong signal everywhere but perform poorly when two hundred students join the same access point or channel.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Planning concern</th><th>Main question</th><th>Example</th></tr></thead><tbody><tr><td>Coverage</td><td>Can clients receive usable signal in required locations?</td><td>A handheld scanner works at the far end of a warehouse aisle</td></tr><tr><td>Capacity</td><td>Can the network support the expected number of clients and traffic?</td><td>A conference room supports many laptops during video calls</td></tr><tr><td>Roaming</td><td>Can mobile clients move without unacceptable interruption?</td><td>A voice handset maintains a call while moving through a hospital corridor</td></tr><tr><td>Interference</td><td>Are channels clean enough for reliable operation?</td><td>Neighboring networks do not overwhelm office access points</td></tr><tr><td>Segmentation</td><td>Are clients placed into the right network zone?</td><td>Guest phones are separated from corporate devices</td></tr><tr><td>Manageability</td><td>Can the network be monitored, updated, and troubleshot?</td><td>Operations staff can identify client, AP, channel, and authentication failures</td></tr></tbody></table>
+<p>Access point placement is a design task, not a decoration task. Placing access points wherever cabling is easiest may create coverage holes, excessive overlap, or poor roaming boundaries. Placing access points too close together on the same channels can create contention. Placing them too far apart can create weak coverage and sticky client behavior. Mounting orientation also matters because access point antennas are designed for particular coverage patterns.</p>
+<p>A wireless cell is the coverage area served by an access point on a particular radio. Cells should overlap enough to allow roaming but not so much that every client hears too many access points loudly on the same channel. Excessive overlap can cause co-channel interference, where devices on the same channel must share airtime even if they are connected to different access points.</p>
+<p>Channel planning attempts to reuse channels without causing excessive contention. In 2.4 GHz, limited channel space makes this difficult. In 5 GHz and 6 GHz, more channels are available, but channel width choices affect reuse. A high-density office may use narrower channels to allow more access points to operate without interfering. A small home or isolated lab may use wider channels for higher peak throughput.</p>
+<p>Transmit power planning is closely related. If access points transmit too strongly, clients may remain connected to a distant access point even when a closer one is available. This is often called a sticky client problem. If access points transmit too weakly, coverage gaps appear. Good designs often reduce access point transmit power to more closely match client transmit capabilities and encourage better roaming.</p>
+<p>Fast roaming mechanisms can reduce disruption when clients move. Standards such as <code dir="auto">802.11k</code>, <code dir="auto">802.11v</code>, and <code dir="auto">802.11r</code> are often discussed in this context. <code dir="auto">802.11k</code> helps clients learn about neighboring access points. <code dir="auto">802.11v</code> supports network-assisted client steering and management. <code dir="auto">802.11r</code> supports faster transition between access points by reducing authentication delay. These features can help, especially for voice or real-time applications, but they require compatible clients and careful testing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Roaming feature</th><th>General purpose</th><th>Practical caution</th></tr></thead><tbody><tr><td><code dir="auto">802.11k</code></td><td>Provides neighbor information to help clients choose roaming targets</td><td>Client support varies</td></tr><tr><td><code dir="auto">802.11v</code></td><td>Allows network-assisted steering and management suggestions</td><td>The client may still make the final decision</td></tr><tr><td><code dir="auto">802.11r</code></td><td>Speeds reassociation by optimizing authentication during roaming</td><td>Some older clients may have compatibility issues</td></tr><tr><td>Band steering</td><td>Encourages capable clients toward preferred bands</td><td>Can help balance use but may cause problems with some devices</td></tr><tr><td>Minimum data rates</td><td>Prevents very slow clients from consuming excessive airtime</td><td>If set too aggressively, distant or legacy clients may fail to connect</td></tr></tbody></table>
+<p>Site surveys are used to evaluate wireless environments. A predictive survey uses building plans, wall materials, access point models, and expected usage to model coverage before installation. An active or passive survey measures real signals in the physical environment. A post-installation validation survey checks whether the installed network meets requirements. For critical environments, validation matters because building materials and real device behavior often differ from assumptions.</p>
+<p>Wireless design also depends on device type. A laptop with modern Wi-Fi hardware may perform well in conditions where a small barcode scanner struggles. A medical device may support only older security modes. An industrial tablet may roam differently from a smartphone. Voice over Wi-Fi requires lower latency and smoother roaming than ordinary web browsing. Inventorying client capabilities is therefore part of wireless planning.</p>
+<p>A practical example is a warehouse. The building may have tall metal racks, moving forklifts, handheld scanners, inventory tablets, and sometimes cold storage areas. Access points may need directional antennas aimed down aisles. Coverage must be tested with shelves full, not only in an empty building. Roaming must be validated while workers move through actual paths. A design that works in an open office cannot simply be copied into a warehouse.</p>
+<p>Another example is a school. Classrooms may have many devices concentrated in small areas. Hallways may need coverage for roaming, but classroom capacity is the main challenge. If access points are placed only in hallways, students in classrooms may connect through walls to the same radios, causing contention and weaker performance. A classroom-based design may provide better capacity, but it requires careful channel planning and cabling.</p>
+<p>Operational monitoring should include wireless-specific data: client count, channel utilization, retries, signal quality, authentication failures, roaming events, access point health, firmware versions, and upstream switch status. A complaint such as “Wi-Fi is slow” can be caused by weak signal, overloaded channels, DHCP failure, DNS failure, firewall policy, internet congestion, device driver issues, authentication errors, or application problems. Wireless troubleshooting still requires layered thinking.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="enterprise-guest-and-isolated-wireless-networks">Enterprise, Guest, and Isolated Wireless Networks</h2><a class="sl-anchor-link" href="#enterprise-guest-and-isolated-wireless-networks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Enterprise, Guest, and Isolated Wireless Networks”</span></a></div>
+<p>Enterprise wireless networks usually support more than one type of access. A corporate laptop, employee phone, guest device, printer, warehouse scanner, building sensor, and contractor tablet should not automatically receive the same network access. Wireless design therefore combines radio coverage with identity, segmentation, policy enforcement, monitoring, and operational ownership.</p>
+<p>A common design uses multiple service set identifiers (SSIDs), which are the network names users see. Each SSID maps to a security policy and often to a virtual local area network (VLAN) or other network segment. For example, an organization may have one SSID for managed corporate devices, one for guests, one for dedicated IoT devices, and one temporary onboarding SSID. Too many SSIDs can create overhead because each network name must be advertised and managed, so SSID design should be deliberate.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Wireless network type</th><th>Typical users or devices</th><th>Common access model</th><th>Main risk if poorly designed</th></tr></thead><tbody><tr><td>Corporate wireless</td><td>Managed employee devices</td><td>WPA2/WPA3-Enterprise with user or device authentication</td><td>Unauthorized access to internal resources</td></tr><tr><td>Bring-your-own-device wireless</td><td>Personal employee devices</td><td>Separate identity and limited access policy</td><td>Mixing unmanaged devices with trusted systems</td></tr><tr><td>Guest wireless</td><td>Visitors, contractors, public users</td><td>Captive portal, vouchers, open with isolation, or sponsored access</td><td>Guests reaching internal networks or abusing internet access</td></tr><tr><td>IoT wireless</td><td>Sensors, cameras, printers, displays, facilities devices</td><td>Dedicated SSID, private keys, certificates, or vendor-supported method</td><td>Weak devices becoming entry points into sensitive networks</td></tr><tr><td>Voice wireless</td><td>Wi-Fi calling devices, handsets, collaboration devices</td><td>Secure enterprise access with roaming and quality requirements</td><td>Call drops, latency, or emergency communication problems</td></tr><tr><td>Onboarding wireless</td><td>Devices enrolling into management or certificate systems</td><td>Temporary restricted access</td><td>Onboarding network becoming a permanent weak path</td></tr></tbody></table>
+<p>Corporate wireless should normally use enterprise authentication rather than one shared password. This allows access to be tied to a person, device, group, certificate, or policy decision. If an employee leaves, their account or certificate can be disabled without changing a shared password for the whole organization. If a laptop is lost, the device certificate can be revoked or the device can be marked noncompliant.</p>
+<p>Guest wireless should be separated from internal resources. A guest usually needs internet access, not access to file shares, administrative interfaces, printers, production systems, or management networks. Separation may be implemented with VLANs, firewalls, access control lists, controller policy, network access control, or cloud-managed policy enforcement. Guest traffic may also be rate-limited or filtered according to organizational policy.</p>
+<p>Client isolation is often useful on guest networks. It prevents guest devices from directly communicating with one another at the local network level. Without isolation, one guest device may be able to scan or attack another guest device on the same wireless network. Client isolation does not solve every security problem, but it reduces unnecessary lateral exposure among untrusted clients.</p>
+<p>IoT wireless networks require special care. Many IoT devices have limited security features, weak update processes, poor certificate support, or vendor-specific onboarding requirements. Some support only older Wi-Fi standards or personal-mode security. Placing them on the same network as employee laptops or servers increases risk. A better design segments IoT devices, restricts outbound and inbound communication, monitors behavior, and documents ownership.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> An isolated IoT SSID is only useful if firewall rules and routing policies actually restrict the devices after they connect. Naming a network <code dir="auto">IoT</code> does not create isolation by itself.</p>
+</blockquote>
+<p>Enterprise networks may use dynamic VLAN assignment or role-based access. In this model, the same SSID can place different users or devices into different network segments based on RADIUS attributes, group membership, certificate identity, device posture, or policy. This can reduce SSID sprawl while still enforcing different access levels. The tradeoff is that troubleshooting becomes more dependent on identity systems, policy engines, and logs.</p>
+<p>A simplified enterprise wireless policy flow is:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client joins enterprise SSID</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">802.1X authentication</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">RADIUS policy decision</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">VLAN, role, or access policy assigned</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Firewall and network controls enforce permitted access</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client joins enterprise SSID  ↓802.1X authentication  ↓RADIUS policy decision  ↓VLAN, role, or access policy assigned  ↓Firewall and network controls enforce permitted access"><div></div></button></div></figure></div>
+<p>Wireless controllers and cloud-managed wireless platforms often centralize access point configuration, firmware management, radio optimization, monitoring, and policy. Controller-based designs can provide consistent management across many access points. Cloud-managed designs simplify operations for distributed sites but require attention to licensing, internet dependency, logging, data residency, and management account security. Standalone access points may be acceptable in small environments but become difficult to manage consistently at scale.</p>
+<p>Guest access has legal, privacy, and operational considerations. Some organizations display acceptable-use terms. Some require sponsor approval. Some log connection metadata for investigation. Some provide anonymous internet access with minimal data collection. Requirements depend on jurisdiction, business policy, and risk tolerance. The technical design should match the policy rather than collecting data casually or promising privacy that the system does not provide.</p>
+<p>Wireless networks should avoid direct exposure of management interfaces. Access point administration, controller access, switch management, RADIUS servers, certificate authorities, and monitoring systems should be reachable only from trusted management networks. If an attacker joins a guest SSID and can reach access point management pages, the network is poorly segmented.</p>
+<p>A practical enterprise design might use:</p>
+<ul>
+<li>a corporate SSID using WPA3-Enterprise or WPA2-Enterprise with certificate validation;</li>
+<li>a guest SSID isolated from internal networks and routed only to the internet;</li>
+<li>an IoT SSID mapped to a restricted VLAN with explicit firewall rules;</li>
+<li>device certificates or managed profiles for corporate laptops and phones;</li>
+<li>monitoring for authentication failures, rogue access points, channel utilization, and client roaming problems;</li>
+<li>documented ownership for each SSID, VLAN, firewall policy, and authentication dependency.</li>
+</ul>
+<p>The design should remain understandable. Wireless networks can become difficult to operate when old SSIDs, temporary exceptions, undocumented VLANs, and forgotten device groups accumulate over time. Regular review is part of good wireless operations.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="wireless-threats-and-detection">Wireless Threats and Detection</h2><a class="sl-anchor-link" href="#wireless-threats-and-detection"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Wireless Threats and Detection”</span></a></div>
+<p>Wireless networks expose communication through radio signals, which changes the threat model. An attacker does not need physical access to a wall port to interact with wireless signals. They may be in a nearby office, hallway, parking area, or adjacent building. Strong authentication, encryption, monitoring, and segmentation are therefore especially important.</p>
+<p>Common wireless risks include weak pre-shared keys, rogue access points, evil twin networks, misconfigured guest access, insecure legacy protocols, and denial-of-service attacks such as deauthentication flooding. Some attacks attempt to capture authentication handshakes for offline password guessing. Others try to trick users into connecting to a lookalike network.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Threat</th><th>Description</th><th>Defensive concern</th></tr></thead><tbody><tr><td>Rogue access point</td><td>Unauthorized AP connected to or near the organization</td><td>Detect and remove unauthorized infrastructure</td></tr><tr><td>Evil twin</td><td>Lookalike network intended to attract users</td><td>Use strong authentication and user education</td></tr><tr><td>Weak passphrase</td><td>Guessable shared secret</td><td>Prefer enterprise authentication for managed environments</td></tr><tr><td>Deauthentication attack</td><td>Disrupts client connections</td><td>Monitor patterns; recognize that encryption alone does not prevent jamming</td></tr><tr><td>Guest network bridge</td><td>Guest traffic reaches internal resources</td><td>Enforce segmentation and firewall policy</td></tr></tbody></table>
+<p>Wireless intrusion detection and prevention systems can monitor for suspicious access points, unusual authentication failures, spoofed network names, and abnormal radio behavior. These tools are useful, but they are not perfect. Physical surveys, configuration reviews, certificate-based authentication, and clear network naming conventions remain important.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> A strong wireless design separates authentication from authorization. Successfully connecting to Wi-Fi should not automatically imply broad access to internal systems.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that Wi-Fi speed is determined mainly by the number printed on the access point box. In practice, real performance depends on the access point, client device, channel width, number of clients, signal quality, interference, retries, upstream network, authentication state, and application behavior. The slowest part of the path may be outside the wireless link entirely.</p>
+<p>Another misunderstanding is that more access points always improve coverage. Adding access points without channel and power planning can make performance worse by increasing co-channel contention and roaming confusion. Better placement, power tuning, channel planning, or removing unnecessary radios may improve performance more than adding hardware.</p>
+<p>It is also common to confuse SSID with security. An SSID is a network name. Hiding an SSID does not provide strong protection because network information can still be discovered through wireless management traffic. Real security depends on authentication, encryption, segmentation, client configuration, monitoring, and access control.</p>
+<p>Some users believe that a captive portal makes a public network secure. A portal may identify a guest, present terms, or control access to the internet, but it does not necessarily encrypt wireless traffic. Application-layer security such as HTTPS still matters, and open networks should be treated as untrusted.</p>
+<p>Another misunderstanding is that poor wireless performance is always caused by weak signal. Strong signal can still perform poorly if the channel is overloaded, the client is using an old data rate, interference is high, DNS is failing, authentication is slow, or the upstream internet connection is saturated. Wireless troubleshooting should consider the full path.</p>
+<p>A final misunderstanding is that wireless and wired networks are entirely separate disciplines. Wireless has radio-specific concerns, but it still depends on switching, VLANs, DHCP, DNS, routing, firewalls, identity systems, certificates, monitoring, and operational documentation. Wireless problems often cross these boundaries.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Wireless security begins with the assumption that the radio signal can be observed outside the exact physical area where authorized users sit. Walls may reduce signal, but they are not access-control boundaries. A parking lot, neighboring office, hallway, apartment, or public area may be close enough for wireless discovery or attack attempts. Wireless security must therefore rely on cryptographic authentication and encryption, not on the hope that outsiders cannot hear the signal.</p>
+<p>Strong wireless authentication is especially important for corporate networks. Enterprise authentication with managed profiles and certificate validation reduces the risk of shared passwords and evil twin attacks. Shared passphrases should be limited to environments where enterprise authentication is not practical, and even then they should be strong, rotated when needed, and not reused across unrelated networks.</p>
+<p>Guest and IoT segmentation should be tested, not only configured. A simple validation step is to connect a test device to each SSID and confirm what it can and cannot reach. For example, a guest client should not reach internal file shares, switch management interfaces, access point management pages, printer administration pages, or server networks. An IoT device should reach only required services where practical.</p>
+<p>Rogue access points are an operational and security concern. A rogue access point may be installed by an employee trying to improve coverage, by a contractor, or by an attacker. Even well-intentioned rogue devices can bypass segmentation, use weak security, or create interference. Wireless monitoring should detect unauthorized access points and networks using similar names.</p>
+<p>Firmware and configuration management matter. Access points and controllers are network infrastructure and should be patched, backed up, monitored, and included in asset inventory. Default credentials must be changed. Administrative access should use strong authentication and be restricted to management networks. Logs should be retained long enough to support troubleshooting and security investigations.</p>
+<p>Capacity planning should account for user behavior. A meeting that once required email and web browsing may now involve video conferencing, screen sharing, cloud storage synchronization, and real-time collaboration. A building that works well on an ordinary day may struggle during an all-hands meeting, exam period, conference, or incident response event. Wireless capacity requirements change with work patterns.</p>
+<p>Operational documentation should include SSIDs, authentication methods, VLAN mappings, IP ranges, firewall policies, RADIUS dependencies, certificate dependencies, controller locations, management addresses, access point locations, mounting details, channel plans, and support ownership. Without documentation, wireless troubleshooting becomes guesswork.</p>
+<p>A wireless change can affect many users at once. Changing an SSID name, security mode, certificate authority, RADIUS policy, VLAN mapping, or minimum data rate may disconnect clients or prevent older devices from reconnecting. Changes should be planned, communicated, tested with representative devices, and rolled back if necessary.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a wireless client connecting by radio to an access point, then passing through a switch, firewall, router, DNS service, and application server. The diagram should emphasize that Wi-Fi is one access segment within a larger network path.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show three overlapping wireless cells on different channels, with one example of good channel reuse and one example of excessive same-channel overlap. The diagram should help readers understand co-channel contention.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an enterprise wireless authentication flow: client, access point or controller, RADIUS server, identity provider, VLAN or role assignment, and firewall enforcement.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Access point</td><td>A wireless infrastructure device that allows Wi-Fi clients to connect to a wired or upstream network.</td></tr><tr><td>Airtime</td><td>The time used by wireless devices to transmit on a shared channel.</td></tr><tr><td>Band</td><td>A range of radio frequencies used for communication, such as 2.4 GHz, 5 GHz, or 6 GHz.</td></tr><tr><td>Channel</td><td>A defined slice of a radio band used by wireless devices for communication.</td></tr><tr><td>Co-channel contention</td><td>Competition for airtime among nearby devices or access points using the same channel.</td></tr><tr><td>Dynamic Frequency Selection</td><td>A mechanism that requires some 5 GHz Wi-Fi channels to detect and avoid radar systems.</td></tr><tr><td>Enhanced Open</td><td>A Wi-Fi certification based on Opportunistic Wireless Encryption that encrypts traffic on some open networks without requiring a shared password.</td></tr><tr><td>MIMO</td><td>Multiple-input, multiple-output; a technique using multiple antennas to improve wireless communication.</td></tr><tr><td>Protected Management Frames</td><td>Wi-Fi protection for selected management frames to reduce spoofing and disruption risks.</td></tr><tr><td>RADIUS</td><td>A protocol commonly used by enterprise networks to centralize authentication, authorization, and accounting decisions.</td></tr><tr><td>Roaming</td><td>The process of a wireless client moving from one access point to another while staying connected to the network.</td></tr><tr><td>SSID</td><td>Service Set Identifier; the visible or configured name of a Wi-Fi network.</td></tr><tr><td>WPA2</td><td>A widely deployed Wi-Fi security family that replaced earlier insecure mechanisms such as WEP.</td></tr><tr><td>WPA3</td><td>A newer Wi-Fi security family that improves authentication and security capabilities compared with WPA2.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why is wireless networking considered a shared-medium technology?</li>
+<li>How does the 2.4 GHz band differ from the 5 GHz and 6 GHz bands in practical wireless design?</li>
+<li>Why does strong signal not always mean good wireless performance?</li>
+<li>What is the difference between wireless authentication and wireless encryption?</li>
+<li>Why is a captive portal not the same as secure Wi-Fi encryption?</li>
+<li>What are the main differences between WPA-Personal and WPA-Enterprise modes?</li>
+<li>Why should corporate wireless clients validate the authentication server certificate?</li>
+<li>What is roaming, and why is it often controlled primarily by the client device?</li>
+<li>How can adding more access points make wireless performance worse?</li>
+<li>Why are guest and IoT wireless networks usually segmented from corporate networks?</li>
+<li>What types of information should be documented for an enterprise wireless deployment?</li>
+<li>Describe a realistic cause of poor Wi-Fi performance that is not weak signal.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Map and evaluate a small wireless network from the perspective of coverage, security, segmentation, and operational support.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Identify at least two wireless networks available in a home, lab, office, or simulated environment.</li>
+<li>Record the SSID names, supported frequency bands if visible, and security mode if the client operating system reports it.</li>
+<li>Determine which network is intended for trusted users, guests, IoT devices, or administrative use.</li>
+<li>Walk through several locations and note where signal appears strong, moderate, or weak.</li>
+<li>Test whether a guest or isolated network can reach internal resources that it should not reach, using only systems you own or are authorized to test.</li>
+<li>Identify at least three possible sources of interference or poor performance in the environment.</li>
+<li>Write a short improvement plan covering one security improvement, one coverage or capacity improvement, and one documentation improvement.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain that wireless networking depends on radio conditions, authentication, encryption, segmentation, and operational design. The exercise should also reinforce that wireless troubleshooting requires both physical-layer observation and ordinary network-layer reasoning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Wireless networking extends local networks through radio communication instead of dedicated physical cables to every client. This makes mobility possible, but it also introduces shared-medium behavior, signal attenuation, interference, channel planning, roaming decisions, and security risks that differ from wired Ethernet.</p>
+<p>Wi-Fi is based on the IEEE 802.11 family of standards, with consumer-friendly generation names such as Wi-Fi 4, Wi-Fi 5, Wi-Fi 6, Wi-Fi 6E, and Wi-Fi 7. Newer generations can improve throughput, efficiency, and use of spectrum, but real performance depends on client capability, channel conditions, access point placement, channel width, interference, and upstream network design.</p>
+<p>Wireless security requires both authentication and encryption. WPA2 and WPA3 personal modes are common in homes and small offices, while enterprise environments often use 802.1X, EAP, RADIUS, certificates, and centralized identity systems. Guest and IoT networks should be segmented so that untrusted or limited-purpose devices do not receive unnecessary access to internal resources.</p>
+<p>Roaming and coverage planning require understanding how clients move, how access points overlap, how channels are reused, and how many devices need service in each area. A good wireless network is not simply one with high signal everywhere. It is one that provides reliable, secure, manageable connectivity for the intended devices and workloads.</p>
+<p>Wireless networks are part of the broader infrastructure. They depend on switching, VLANs, DHCP, DNS, routing, firewalls, identity systems, monitoring, documentation, and operational procedures. Treating wireless as an integrated network service helps avoid many common performance and security failures.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Network Infrastructure and Design</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">The Internet and Global Connectivity</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

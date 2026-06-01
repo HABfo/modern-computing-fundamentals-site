@@ -1,0 +1,803 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Human-Centered Computing, UX, and Accessibility | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Human-Centered Computing, UX, and Accessibility"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IX — Architecture, User-Centered Engineering, and Professional Practice / Chapter 57</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-human-centered-computing-covers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Human-Centered Computing Covers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#users-tasks-and-workflows" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Users, Tasks, and Workflows</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#usability-and-learnability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Usability and Learnability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#interaction-design-basics" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Interaction Design Basics</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#accessibility-principles" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Accessibility Principles</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#inclusive-design-and-assistive-technologies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Inclusive Design and Assistive Technologies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#user-research-and-usability-testing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">User Research and Usability Testing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#design-systems-and-interface-consistency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Design Systems and Interface Consistency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#error-prevention-and-recovery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Error Prevention and Recovery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#measuring-user-experience-quality" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Measuring User Experience Quality</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-human-centered-computing-covers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Human-Centered Computing Covers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#users-tasks-and-workflows" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Users, Tasks, and Workflows</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#usability-and-learnability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Usability and Learnability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#interaction-design-basics" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Interaction Design Basics</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#accessibility-principles" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Accessibility Principles</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#inclusive-design-and-assistive-technologies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Inclusive Design and Assistive Technologies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#user-research-and-usability-testing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">User Research and Usability Testing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#design-systems-and-interface-consistency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Design Systems and Interface Consistency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#error-prevention-and-recovery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Error Prevention and Recovery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#measuring-user-experience-quality" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Measuring User Experience Quality</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-57--human-centered-computing-ux-and-accessibility">Chapter 57 — Human-Centered Computing, UX, and Accessibility</h1><a class="sl-anchor-link" href="#chapter-57--human-centered-computing-ux-and-accessibility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 57 — Human-Centered Computing, UX, and Accessibility”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Computing systems are built for people, even when the immediate user is another system. A payroll platform exists so employees can be paid correctly. A monitoring dashboard exists so operators can understand service health. A mobile banking application exists so customers can manage money safely. A command-line tool exists so administrators can automate work with precision. When software ignores the people who use, configure, maintain, or are affected by it, technical correctness alone is not enough.</p>
+<p>Human-centered computing studies the relationship between people and computing systems. It asks how users understand systems, how interfaces support or frustrate tasks, how design affects behavior, and how technology fits into social, organizational, and physical contexts. User experience, often shortened to UX, focuses on the quality of a person’s interaction with a product or service. Accessibility focuses on whether people with disabilities can perceive, operate, understand, and use a system effectively.</p>
+<p>These disciplines are sometimes treated as cosmetic work performed near the end of a project. That view is too narrow. Human-centered design affects requirements, workflows, architecture, data quality, security, support, training, adoption, error rates, and operational cost. A poorly designed identity workflow can cause users to bypass security controls. A confusing deployment screen can lead to production mistakes. A report that cannot be interpreted by its audience can fail even if the database query is correct. An inaccessible application may exclude employees, customers, students, or citizens who need to use it.</p>
+<p>This chapter introduces human-centered computing, users and workflows, usability, learnability, interaction design, accessibility principles, inclusive design, assistive technologies, user research, usability testing, design systems, error prevention, recovery, and measurement. The goal is not to turn every reader into a professional UX researcher or accessibility specialist. The goal is to give computing professionals a practical foundation for building systems that people can actually use safely, effectively, and with dignity.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-human-centered-computing-covers">What Human-Centered Computing Covers</h2><a class="sl-anchor-link" href="#what-human-centered-computing-covers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What Human-Centered Computing Covers”</span></a></div>
+<p>Human-centered computing is the study and practice of designing computing systems around human needs, abilities, limitations, contexts, and consequences. It includes user experience design, interaction design, usability engineering, accessibility, human-computer interaction, information architecture, service design, user research, content design, and parts of ethics and social computing.</p>
+<p>A useful starting point is that users are not abstract inputs to a system. They have goals, habits, constraints, levels of expertise, devices, languages, environments, disabilities, expectations, and pressures. A nurse using a medication system during a busy shift interacts with software differently from a student exploring a tutorial, a system administrator responding to an outage, or a customer using a phone in bright sunlight. A system that works in a quiet design review may fail in the actual environment where it is used.</p>
+<p>Human-centered computing covers both immediate interaction and wider impact. Immediate interaction includes screens, forms, buttons, messages, workflows, navigation, keyboard behavior, voice interactions, and feedback. Wider impact includes privacy, fairness, organizational process, accessibility, training, workarounds, safety, and the consequences of errors. A system can be visually polished and still be harmful if it misleads users, makes recovery difficult, excludes assistive technology, or encourages unsafe behavior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Area</th><th>Main concern</th><th>Example question</th></tr></thead><tbody><tr><td>User research</td><td>Understanding people, goals, and contexts</td><td>Who uses this system and what are they trying to accomplish?</td></tr><tr><td>Interaction design</td><td>Designing how users act and receive feedback</td><td>What happens when a user submits this form or changes this setting?</td></tr><tr><td>Information architecture</td><td>Organizing content, navigation, and labels</td><td>Can users find the right information without already knowing internal terminology?</td></tr><tr><td>Usability</td><td>Making tasks effective, efficient, and understandable</td><td>Can a first-time user complete the task without avoidable errors?</td></tr><tr><td>Accessibility</td><td>Supporting use by people with disabilities</td><td>Can the system be used with a keyboard, screen reader, captions, magnification, or alternative input?</td></tr><tr><td>Content design</td><td>Making language clear and task-oriented</td><td>Does the error message explain the problem and next step?</td></tr><tr><td>Service design</td><td>Coordinating digital and human service touchpoints</td><td>What happens when the user must switch from app to support desk?</td></tr><tr><td>Ethics and impact</td><td>Understanding consequences beyond task completion</td><td>Could the system create unfair, unsafe, or coercive outcomes?</td></tr></tbody></table>
+<p>Human-centered work is especially important in internal enterprise systems. Consumer products often receive more design attention because customers can leave. Internal users may be required to use a system even when it is confusing. That does not make usability less important. Poor internal design increases training cost, support tickets, data-entry errors, workaround spreadsheets, shadow IT, and operational risk.</p>
+<p>A human-centered approach does not mean users decide every technical detail. Users may not know the best database design, network topology, security model, or integration architecture. It means technical decisions are informed by real human needs and validated against real use. Designers, engineers, product managers, support staff, security teams, and business owners all contribute to that understanding.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Human-centered design is not the same as asking users what color they prefer. It involves understanding goals, tasks, constraints, behaviors, errors, accessibility needs, and consequences, then designing and validating systems around that evidence.</p>
+</blockquote>
+<p>Human-centered computing also recognizes that “the user” is rarely one person. A business system may affect employees who enter data, managers who approve work, auditors who review evidence, customers whose data is stored, support teams who resolve problems, and administrators who configure access. Different groups may have different needs and risks. A design that optimizes one group’s convenience can create harm or workload for another.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="users-tasks-and-workflows">Users, Tasks, and Workflows</h2><a class="sl-anchor-link" href="#users-tasks-and-workflows"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Users, Tasks, and Workflows”</span></a></div>
+<p>A user is a person who interacts with a system directly or is affected by its output. A task is something the user is trying to accomplish. A workflow is a sequence of actions, decisions, handoffs, tools, and conditions that supports a broader goal. Good design begins by understanding all three.</p>
+<p>For example, “submit an expense report” sounds like a single task, but the workflow may include capturing receipts, selecting a cost center, checking policy rules, adding attendees, converting currency, submitting for approval, handling rejection, correcting entries, exporting to finance, and retaining evidence for audit. The user may perform the work on a phone while traveling, on a laptop at the end of a month, or with help from an assistant. A narrow screen design that ignores the workflow will miss important requirements.</p>
+<p>Workflows often cross system boundaries. A customer support agent may use a ticketing system, knowledge base, identity lookup tool, billing portal, chat application, and internal escalation process. If each tool is designed in isolation, the overall experience may still be poor. Human-centered computing pays attention to the end-to-end path, not just one screen.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Meaning</th><th>Practical design implication</th></tr></thead><tbody><tr><td>User group</td><td>A category of people with similar roles or needs</td><td>Different groups may need different views, permissions, or language</td></tr><tr><td>Goal</td><td>The outcome the user wants</td><td>Design should support the outcome, not merely expose system features</td></tr><tr><td>Task</td><td>A specific action or activity</td><td>Task steps should be clear, efficient, and recoverable</td></tr><tr><td>Workflow</td><td>A larger sequence of tasks and handoffs</td><td>Design should account for timing, dependencies, interruptions, and approvals</td></tr><tr><td>Context</td><td>The environment and conditions of use</td><td>Device, location, stress, connectivity, language, and ability affect design</td></tr><tr><td>Constraint</td><td>A limitation or requirement</td><td>Legal rules, security controls, policies, and legacy systems shape workflows</td></tr></tbody></table>
+<p>Understanding tasks requires more than listing features. A feature describes what the system can do. A task describes what the user is trying to accomplish. “Export CSV” is a feature. “Prepare monthly reconciliation for finance” is a task. “Role management” is a feature area. “Grant temporary access to a contractor without overprivileging them” is a task.</p>
+<p>Personas and journey maps are common tools for summarizing users and workflows. A persona is a research-based description of a user type. A journey map shows the user’s path through a service or workflow over time. These tools are useful when they reflect real evidence. They become weak when they are invented without research or treated as decoration.</p>
+<p>Operational workflows need special attention because they often happen under pressure. An on-call engineer responding to an outage needs clear alerts, useful dashboards, safe controls, and fast access to runbooks. A confusing interface during an incident can increase downtime. A destructive action, such as deleting a production database or disabling an account, should be designed with safeguards that reflect the risk.</p>
+<p>A good workflow analysis asks practical questions:</p>
+<ul>
+<li>What triggers the workflow?</li>
+<li>Who starts it and who finishes it?</li>
+<li>What information does the user need at each step?</li>
+<li>What decisions are made, and based on what evidence?</li>
+<li>What tools or systems are involved?</li>
+<li>What errors are common?</li>
+<li>What happens when the workflow is interrupted?</li>
+<li>What must be recorded for audit, support, or recovery?</li>
+</ul>
+<p>These questions often reveal hidden work. Users may copy data between systems, maintain personal spreadsheets, ask colleagues for interpretation, search old emails for examples, or avoid certain features because they do not trust them. Hidden work is a signal that the official system does not match the real workflow.</p>
+<blockquote>
+<p><strong>Example:</strong> A help desk password reset workflow is not only a button labeled “Reset password.” It may include verifying identity, checking whether the account is privileged, choosing a temporary credential method, preventing social engineering, recording the action, notifying the user, and escalating unusual requests.</p>
+</blockquote>
+<p>Designing for workflows also means deciding what not to automate. Some decisions need human judgment, review, or exception handling. Automation can reduce repetitive effort, but it can also hide risk, create confusing failures, or make it difficult to intervene. Human-centered design considers where automation helps and where human oversight remains necessary.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="usability-and-learnability">Usability and Learnability</h2><a class="sl-anchor-link" href="#usability-and-learnability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Usability and Learnability”</span></a></div>
+<p>Usability is the degree to which people can use a system to achieve goals effectively, efficiently, and satisfactorily in a particular context. A usable system helps users complete real tasks without unnecessary confusion, error, or effort. It is not merely attractive. A visually clean interface can still be unusable if users cannot understand labels, recover from mistakes, find important actions, or predict system behavior.</p>
+<p>Learnability is the ease with which users can become competent with a system. A learnable system provides clear structure, familiar patterns, helpful feedback, meaningful defaults, and guidance at the point of need. Learnability matters because most systems are not used by experts only. New employees, occasional users, customers, contractors, and support staff may all need to complete tasks correctly.</p>
+<p>Usability depends on the match between the system and the user’s mental model. A mental model is the user’s internal understanding of how something works. If a cloud console labels a storage permission “public,” users may understand it as internet-accessible. If the system uses internal policy names that do not match user expectations, users may make mistakes. Good design helps the user form an accurate enough model for safe action.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Usability quality</th><th>What it means</th><th>Example</th></tr></thead><tbody><tr><td>Effectiveness</td><td>Users can complete the task correctly</td><td>A user can submit an application with all required information</td></tr><tr><td>Efficiency</td><td>Users can complete the task with reasonable effort</td><td>Frequently used actions do not require excessive navigation</td></tr><tr><td>Learnability</td><td>New users can become competent</td><td>Labels, examples, defaults, and guidance make the path understandable</td></tr><tr><td>Memorability</td><td>Returning users can resume use after time away</td><td>Navigation and concepts remain recognizable after a month</td></tr><tr><td>Error tolerance</td><td>Mistakes are prevented or recoverable</td><td>A destructive action requires confirmation and can be undone where possible</td></tr><tr><td>Satisfaction</td><td>The experience feels acceptable and trustworthy</td><td>Users do not feel trapped, misled, or forced through unnecessary friction</td></tr></tbody></table>
+<p>Usability should be judged in context. A tool used daily by specialists may support keyboard shortcuts, dense data tables, and advanced filters. A public benefits application may need plain language, mobile support, multilingual content, save-and-return behavior, and clear instructions. A medical device interface may prioritize safety, confirmation, and visibility under stress. The same design pattern may be excellent in one context and inappropriate in another.</p>
+<p>Beginners often associate usability with reducing clicks. Fewer clicks can help, but the number of clicks is not the main goal. A two-click path that causes uncertainty may be worse than a four-step wizard that makes a high-risk task clear. The better question is whether each step is meaningful, understandable, necessary, and recoverable.</p>
+<p>Learnability is supported by progressive disclosure. Progressive disclosure means showing the information or controls users need now while making advanced options available when appropriate. It prevents interfaces from overwhelming beginners without hiding capabilities from experienced users. However, progressive disclosure should not hide critical information needed for safe decisions.</p>
+<p>Feedback is also central. Users need to know what happened after an action. Did the file upload? Was the access request approved or still pending? Did the payment process? Did the system save the draft? Ambiguous feedback causes repeated submissions, support calls, and loss of trust.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Expert efficiency and beginner learnability can pull in different directions. A mature product often supports both through sensible defaults, shortcuts, templates, search, documentation, and consistent patterns.</p>
+</blockquote>
+<p>Usability problems are not always visible to the team building the system. Teams become familiar with their own terminology and workflows. They know where features are hidden. They understand why error messages appear. Users do not share that internal context. This is why observation and testing are necessary. A design that seems obvious to the team may be confusing in the first five minutes of real use.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="interaction-design-basics">Interaction Design Basics</h2><a class="sl-anchor-link" href="#interaction-design-basics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Interaction Design Basics”</span></a></div>
+<p>Interaction design focuses on how users act within a system and how the system responds. It covers controls, navigation, feedback, input methods, state changes, timing, language, layout, and the relationship between user intent and system behavior. Good interaction design makes actions discoverable, outcomes predictable, and recovery possible.</p>
+<p>A basic interaction has several parts. The user forms an intention, finds a possible action, performs it, observes the system response, interprets the result, and decides what to do next. Breakdowns can happen at any step. The user may not know which control to use. The control may be hard to operate. The system may respond slowly. The result may be unclear. The user may not know whether the task is complete.</p>
+<p>Affordances and signifiers are important concepts. An affordance is what an object or interface element allows a user to do. A signifier is a cue that communicates how to use it. A button affords pressing. Its shape, label, position, and visual treatment signpost that it can be pressed. In software, affordances are often artificial, so signifiers matter. If clickable text does not look clickable, users may not discover it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Affordance</td><td>What an element allows the user to do</td><td>A text field allows text entry</td></tr><tr><td>Signifier</td><td>A cue that indicates possible action</td><td>A visible label and border show where to type</td></tr><tr><td>Feedback</td><td>Information returned after an action</td><td>A save confirmation appears after changes are stored</td></tr><tr><td>Mapping</td><td>Relationship between control and effect</td><td>Volume slider movement corresponds to louder or quieter audio</td></tr><tr><td>Constraint</td><td>A limit that prevents invalid action</td><td>Date picker prevents selecting an impossible date</td></tr><tr><td>State</td><td>Current condition of the system or object</td><td>A request is draft, submitted, approved, or rejected</td></tr><tr><td>Mode</td><td>A distinct operating condition</td><td>An editor changes behavior between view mode and edit mode</td></tr></tbody></table>
+<p>Consistency reduces cognitive load. If primary actions appear in predictable places, labels follow the same pattern, and navigation behaves consistently, users spend less effort relearning the interface. Consistency does not mean every screen must look identical. It means similar concepts behave similarly unless there is a clear reason to differ.</p>
+<p>Input design affects both usability and data quality. Forms should ask for information in an order users understand, explain why sensitive information is needed, use appropriate controls, validate input at the right time, and avoid unnecessary fields. A form that asks for a phone number should accept reasonable real-world formats, not reject valid numbers because of a narrow internal assumption.</p>
+<p>Navigation should reflect user goals and information structure. In small applications, a simple menu may be enough. In complex systems, users may need search, filters, breadcrumbs, saved views, task dashboards, or role-specific navigation. Navigation labels should use language users understand, not only internal department names or database table names.</p>
+<p>System status should be visible. Long-running actions need progress or status indicators. Background processes need clear outcomes. A user who starts a report export should know whether it is queued, processing, complete, failed, or expired. Lack of status causes repeated actions and support requests.</p>
+<p>Interaction design also covers timing. Instant validation can help with simple fields, but it can become distracting if it displays errors before users finish typing. Automatic saving can prevent data loss, but users need to understand when changes are saved and whether they can be undone. Session timeouts protect security, but warning and recovery behavior must account for real user work.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Intent[User intent] --> Discover[Find possible action]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Discover --> Act[Perform action]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Act --> Response[System response]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Response --> Interpret[Interpret result]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Interpret --> Next[Choose next step]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  Intent[User intent] --> Discover[Find possible action]  Discover --> Act[Perform action]  Act --> Response[System response]  Response --> Interpret[Interpret result]  Interpret --> Next[Choose next step]"><div></div></button></div></figure></div>
+<p>This simple loop explains why interface details matter. A failure at any point can prevent task completion even when the underlying system is technically functioning.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When users repeatedly make the same mistake, do not assume they are careless. Examine labels, defaults, workflow order, feedback, timing, permissions, and whether the interface matches the user’s mental model.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="accessibility-principles">Accessibility Principles</h2><a class="sl-anchor-link" href="#accessibility-principles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Accessibility Principles”</span></a></div>
+<p>Accessibility means designing systems so people with disabilities can use them. Disabilities may affect vision, hearing, mobility, speech, cognition, memory, attention, learning, mental health, or combinations of these. Disabilities may be permanent, temporary, episodic, or situational. A person with a broken arm, a user in a noisy environment, an older adult with low vision, and a blind screen reader user may all benefit from accessible design.</p>
+<p>The Web Content Accessibility Guidelines (WCAG) organize accessibility around four principles: content and interfaces should be perceivable, operable, understandable, and robust. These principles are often abbreviated as POUR. They are useful beyond websites because they express broad design goals for digital systems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Principle</th><th>Meaning</th><th>Example design implication</th></tr></thead><tbody><tr><td>Perceivable</td><td>Users can perceive the information presented</td><td>Provide text alternatives, captions, sufficient contrast, and adaptable layouts</td></tr><tr><td>Operable</td><td>Users can operate controls and navigation</td><td>Support keyboard access, visible focus, adequate target size, and no keyboard traps</td></tr><tr><td>Understandable</td><td>Users can understand content and behavior</td><td>Use clear language, predictable navigation, helpful errors, and consistent patterns</td></tr><tr><td>Robust</td><td>Content works with current and future user agents and assistive technologies</td><td>Use semantic markup, valid structure, and accessible component patterns</td></tr></tbody></table>
+<p>Accessibility is not only a legal or compliance issue. It is a design and engineering quality. Accessible systems are often more usable for everyone. Captions help deaf users and also help people in quiet offices or noisy environments. Keyboard support helps users with mobility impairments and also helps power users. Clear labels help screen reader users and also help new users. Good contrast helps low-vision users and also helps people using devices outdoors.</p>
+<p>Common accessibility requirements include text alternatives for meaningful images, captions for video, transcripts for audio, keyboard operability, visible focus indicators, sufficient color contrast, clear headings, meaningful link text, labels for form fields, error identification, resizable text, logical reading order, and compatibility with assistive technologies. These are not decorative extras. They are part of whether the system can be used.</p>
+<p>Semantic structure is one of the most important accessibility foundations. In web interfaces, headings, lists, tables, buttons, links, labels, and landmarks should be represented with appropriate semantic elements. A custom clickable <code dir="auto">div</code> that behaves visually like a button may be inaccessible unless it also supports keyboard behavior, focus management, role semantics, name, and state. Native controls are often more accessible because browsers and assistive technologies already understand them.</p>
+<p>Color must not be the only way to communicate meaning. A chart that distinguishes status only by red and green excludes users with color vision deficiencies and can be unclear in grayscale or poor lighting. Pair color with text, icons, patterns, labels, or position. Contrast also matters because low-contrast text may be unreadable for many users.</p>
+<p>Keyboard access is essential. Many users rely on keyboards, switches, voice control, or other input methods that emulate keyboard behavior. A user should be able to reach controls, understand focus position, activate functions, dismiss dialogs, and avoid being trapped inside components. Visible focus indicators should not be removed merely for visual preference.</p>
+<p>Accessible authentication deserves special care. Login and verification workflows should not require only one ability, one device, one biometric method, or one inaccessible puzzle. Captchas, time-limited codes, biometric checks, device prompts, and identity proofing processes can all create barriers. Security and accessibility must be designed together.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Accessibility and security are not opposing goals. A secure login flow that excludes users or forces risky workarounds can reduce real security. Accessible authentication should provide strong protection while supporting different abilities, devices, and contexts.</p>
+</blockquote>
+<p>Accessibility should be included from the beginning of design and development. Retrofitting accessibility after a product is built is more expensive and less reliable. Early design reviews, component standards, automated checks, manual testing, assistive technology testing, and user feedback all help. Automated accessibility tools are useful, but they cannot detect every issue, especially meaning, reading order, keyboard logic, and real task usability.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="inclusive-design-and-assistive-technologies">Inclusive Design and Assistive Technologies</h2><a class="sl-anchor-link" href="#inclusive-design-and-assistive-technologies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Inclusive Design and Assistive Technologies”</span></a></div>
+<p>Inclusive design is an approach that considers human diversity from the start. It asks who might be excluded by a design and how the design can support a wider range of abilities, contexts, languages, devices, and experiences. Inclusive design overlaps with accessibility, but it is broader. Accessibility often focuses on disability access and standards. Inclusive design also considers age, literacy, culture, language, income, connectivity, device quality, environmental conditions, and power relationships.</p>
+<p>Inclusive design does not mean one interface must serve every person in exactly the same way. It often means offering flexible paths. Users may need different input methods, display sizes, language levels, notification channels, authentication options, or support mechanisms. The goal is equitable access to the task or service, not identical interaction for everyone.</p>
+<p>Assistive technologies help people interact with digital systems. They may be hardware, software, or combinations of both. Many assistive technologies rely on the accessibility information exposed by operating systems, browsers, applications, and interface components. When software uses semantic structure correctly, assistive technologies can present information and actions to users. When software relies only on visual layout or custom controls without accessibility support, assistive technologies may not work properly.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Assistive technology</th><th>Who it may support</th><th>Design considerations</th></tr></thead><tbody><tr><td>Screen reader</td><td>Blind users, low-vision users, some users with reading disabilities</td><td>Semantic structure, meaningful labels, correct reading order, accessible names</td></tr><tr><td>Screen magnifier</td><td>Low-vision users</td><td>Responsive layout, reflow, contrast, no loss of content when zoomed</td></tr><tr><td>Voice control</td><td>Users with mobility impairments or hands-busy contexts</td><td>Clear control names, keyboard-accessible actions, predictable focus</td></tr><tr><td>Switch device</td><td>Users with limited movement</td><td>Logical focus order, no time pressure, keyboard operability</td></tr><tr><td>Captions and transcripts</td><td>Deaf and hard-of-hearing users, users in noisy or quiet environments</td><td>Accurate captions, speaker identification, synchronized media where appropriate</td></tr><tr><td>Braille display</td><td>Deafblind users and some blind users</td><td>Semantic text, proper focus, meaningful control labels</td></tr><tr><td>Reading support tools</td><td>Users with dyslexia, cognitive disabilities, or language needs</td><td>Clear language, adjustable spacing, structured headings, no text embedded in images</td></tr></tbody></table>
+<p>Inclusive design also considers situational limitations. A mobile user in bright sunlight may need high contrast. A person holding a child may need one-handed operation. A field technician wearing gloves may need larger touch targets. A person under stress may need simple language and error recovery. A commuter with unreliable connectivity may need offline support or save-and-resume behavior.</p>
+<p>Language is part of inclusive design. Many systems use organization-specific jargon, legal terminology, or technical labels that users do not understand. Plain language does not mean oversimplifying important concepts. It means using words, structure, and examples that help the intended audience act correctly. For high-risk tasks, clear language is a safety feature.</p>
+<p>Inclusive design should avoid treating disabled users as edge cases. Disability is a normal part of human variation. Many people will experience disability temporarily or permanently during their lives. Designing for disability often improves the system for everyone because it clarifies structure, reduces unnecessary complexity, and supports flexible interaction.</p>
+<blockquote>
+<p><strong>Example:</strong> A video training module with captions, transcript, keyboard controls, adjustable playback speed, and downloadable text notes supports deaf users, non-native speakers, people in shared offices, users reviewing material quickly, and learners who prefer reading.</p>
+</blockquote>
+<p>Testing with assistive technologies requires skill. It is not enough to turn on a screen reader once and listen casually. Teams should learn basic testing patterns, include accessibility specialists when possible, and involve users with disabilities in research and testing. Automated checkers can find missing alternative text or low contrast, but they cannot fully judge whether a workflow is understandable or efficient with assistive technology.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="user-research-and-usability-testing">User Research and Usability Testing</h2><a class="sl-anchor-link" href="#user-research-and-usability-testing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “User Research and Usability Testing”</span></a></div>
+<p>User research helps teams understand users, contexts, needs, behaviors, and problems. Usability testing evaluates whether people can use a design to complete tasks. Both are evidence-generating activities. They reduce the risk of building systems based only on assumptions, internal opinions, or the loudest stakeholder.</p>
+<p>Research can be generative or evaluative. Generative research explores needs and opportunities before a solution is defined. Evaluative research tests whether a proposed or existing solution works. Interviews, contextual inquiry, diary studies, surveys, analytics review, support-ticket analysis, and field observation can all contribute, but they answer different kinds of questions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Method</th><th>Useful for</th><th>Limitation</th></tr></thead><tbody><tr><td>User interview</td><td>Understanding goals, frustrations, mental models, and decision factors</td><td>What people say may differ from what they do</td></tr><tr><td>Contextual inquiry</td><td>Observing work in the real environment</td><td>Requires access, time, and careful handling of sensitive work</td></tr><tr><td>Survey</td><td>Gathering broad feedback from many people</td><td>Poorly written questions can produce misleading results</td></tr><tr><td>Analytics review</td><td>Finding behavioral patterns at scale</td><td>Shows what happened, not necessarily why</td></tr><tr><td>Support-ticket analysis</td><td>Identifying recurring pain points</td><td>Reflects reported problems, not all problems</td></tr><tr><td>Usability test</td><td>Seeing whether users can complete tasks with a design</td><td>Small samples reveal issues but do not measure full population behavior</td></tr><tr><td>Accessibility review</td><td>Finding barriers for disabled users and assistive technologies</td><td>Requires manual expertise in addition to automated checks</td></tr></tbody></table>
+<p>A usability test usually gives participants realistic tasks and observes what happens. The facilitator should avoid teaching the interface during the test. The goal is not to prove that the design is good. The goal is to discover where the design fails or causes confusion. A small number of well-run tests can reveal serious problems quickly.</p>
+<p>A simple usability test plan includes participant criteria, tasks, prototype or system version, success criteria, observation notes, consent language, privacy handling, and a method for prioritizing findings. For example, a test of a self-service access request workflow might ask users to request access for a new team member, check approval status, and correct a rejected request. Observers would record task success, hesitations, errors, confusion, comments, and questions.</p>
+<p>Research ethics matter. Participants should understand what is being studied, how information will be used, what data is recorded, and whether participation is optional. Sensitive contexts, such as healthcare, finance, employment, education, and government services, require extra care. Research should not expose personal data unnecessarily, pressure participants, or treat vulnerable users as test materials.</p>
+<p>Representativeness also matters. Testing only with internal experts, designers, or highly technical colleagues produces biased results. For accessibility, testing only with automated tools misses lived experience. For enterprise systems, testing only with managers may miss frontline workflows. Research should include the people most affected by the design, especially those likely to face barriers.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Usability testing does not need a fully built product. Paper sketches, clickable prototypes, mock data, and staged workflows can reveal problems before expensive implementation work begins.</p>
+</blockquote>
+<p>Research findings should be specific and actionable. “Users were confused” is less useful than “Four of six participants could not distinguish between ‘Save draft’ and ‘Submit for approval,’ and two submitted incomplete requests by mistake.” The second statement points toward a design issue that can be addressed.</p>
+<p>Research should be continuous rather than a one-time phase. Systems change, users change, policies change, and contexts change. Support tickets, analytics, accessibility audits, incident reports, and customer feedback can all become ongoing signals. Teams should treat user evidence as part of product and operational learning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="design-systems-and-interface-consistency">Design Systems and Interface Consistency</h2><a class="sl-anchor-link" href="#design-systems-and-interface-consistency"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Design Systems and Interface Consistency”</span></a></div>
+<p>A design system is a set of reusable design decisions, components, patterns, tokens, documentation, and governance that helps teams build consistent interfaces. It may include typography, spacing, color palettes, buttons, forms, navigation, dialogs, data tables, error messages, accessibility guidance, code components, and content standards. A mature design system connects visual design, interaction behavior, accessibility, and implementation.</p>
+<p>Design systems are especially valuable in large organizations. Without shared patterns, each team may design its own forms, buttons, validation rules, dashboards, icons, and accessibility behavior. Users then have to relearn basic interactions from one product to another. Engineers duplicate effort. Accessibility defects repeat across products. Support and training become harder.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design system element</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Design tokens</td><td>Store reusable design values</td><td>Spacing, font sizes, color roles, border radius</td></tr><tr><td>Components</td><td>Provide reusable interface building blocks</td><td>Buttons, checkboxes, tabs, dialogs, data tables</td></tr><tr><td>Patterns</td><td>Describe solutions to recurring design problems</td><td>Empty states, multi-step forms, destructive actions, search and filtering</td></tr><tr><td>Content guidance</td><td>Standardize language and tone</td><td>Error-message structure, button labels, terminology</td></tr><tr><td>Accessibility guidance</td><td>Encode accessible behavior and requirements</td><td>Keyboard behavior, focus order, labels, contrast, ARIA usage</td></tr><tr><td>Governance</td><td>Manage contribution and change</td><td>Review process, versioning, deprecation, ownership</td></tr></tbody></table>
+<p>Consistency should serve users, not merely enforce brand uniformity. A consistent button style helps users recognize actions. A consistent form pattern helps users predict validation. A consistent error message structure helps users recover. A consistent navigation model reduces orientation effort. Visual consistency without behavioral consistency is not enough.</p>
+<p>Design systems also reduce accessibility risk when components are built and tested carefully. A well-designed modal dialog can manage focus, provide accessible names, support keyboard dismissal, prevent background interaction, and restore focus after closing. If every team implements its own modal, the same problems may appear repeatedly.</p>
+<p>However, design systems can also create problems. A component that is inaccessible will spread defects across every product that uses it. A system that is too rigid may force poor fits for specialized workflows. A system that is not maintained may lag behind platform changes. Design systems require ownership, documentation, versioning, contribution processes, and feedback loops.</p>
+<p>Design tokens deserve careful treatment. A token such as <code dir="auto">color-danger-background</code> communicates purpose better than a token named <code dir="auto">red-500</code>. Purpose-based tokens allow themes, dark mode, high-contrast modes, and brand changes without requiring teams to reinterpret every color. However, color roles must still meet contrast and meaning requirements in actual use.</p>
+<p>Interface consistency should include content. A product that alternates between “client,” “customer,” “account,” and “entity” may confuse users even if the visual design is consistent. Terminology should match user understanding and organizational definitions. Content guidelines help teams choose labels, headings, error messages, and confirmation text consistently.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> A design system should provide a strong default path, not freeze all interface decisions. Teams need a way to propose new patterns when real user needs are not covered by existing components.</p>
+</blockquote>
+<p>For engineering teams, design systems work best when design and code stay aligned. A visual component in a design tool should correspond to a maintained implementation component when possible. If design files and production components drift apart, teams lose confidence in the system. Documentation should show not only how a component looks, but when to use it, when not to use it, how it behaves, and what accessibility requirements apply.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="error-prevention-and-recovery">Error Prevention and Recovery</h2><a class="sl-anchor-link" href="#error-prevention-and-recovery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Error Prevention and Recovery”</span></a></div>
+<p>Errors are inevitable in human-computer interaction. Users mistype, misunderstand, forget, get interrupted, choose the wrong item, work under pressure, or act on incomplete information. Systems also fail through timeouts, validation bugs, network problems, permission issues, conflicting updates, expired sessions, and unavailable dependencies. Good design prevents avoidable errors and helps users recover from errors that still occur.</p>
+<p>Error prevention begins with clear choices, safe defaults, constraints, validation, and confirmation for high-risk actions. A date field can prevent impossible dates. A permission editor can warn when a role grants broad administrative access. A deployment tool can show the target environment clearly before release. A data-entry system can preserve drafts automatically so a browser crash does not erase work.</p>
+<p>Not all confirmations are helpful. If every action shows a confirmation dialog, users learn to click through without reading. Confirmation should be reserved for risky, destructive, unusual, or hard-to-recover actions. The confirmation should explain the consequence in specific terms. “Are you sure?” is weaker than “Delete the production backup policy? Future backups for this database will stop until a new policy is assigned.”</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Error type</th><th>Example</th><th>Design response</th></tr></thead><tbody><tr><td>Slip</td><td>User selects the wrong adjacent item</td><td>Clear spacing, undo, review step, meaningful labels</td></tr><tr><td>Mistake</td><td>User misunderstands what an action does</td><td>Better terminology, explanation, examples, preview</td></tr><tr><td>Validation error</td><td>Input does not meet requirements</td><td>Inline guidance, specific error message, preserve entered data</td></tr><tr><td>Permission error</td><td>User cannot complete an action</td><td>Explain why, show request path or owner, avoid dead ends</td></tr><tr><td>System failure</td><td>Network or service error interrupts work</td><td>Retry, save draft, status page, clear recovery instruction</td></tr><tr><td>Destructive action</td><td>User deletes or overwrites important data</td><td>Soft delete, backup, confirmation, role restriction, audit trail</td></tr><tr><td>Security timeout</td><td>Session expires during work</td><td>Warning, save progress, reauthenticate without losing state</td></tr></tbody></table>
+<p>Error messages should be plain, specific, and actionable. They should identify what happened, where it happened, and what the user can do next. They should avoid blaming the user or exposing sensitive system details. “Invalid input” is vague. “Enter the invoice date in day-month-year format, such as 14-03-2026” is more helpful. “SQL exception in billing service” may be useful to developers but inappropriate for ordinary users and potentially risky.</p>
+<p>Recovery is especially important for long workflows. If a user spends twenty minutes completing a form and then loses the work because of a timeout or validation error, the system has failed the user. Save-and-resume, draft states, autosave, clear progress indicators, and reauthentication flows that preserve state can prevent serious frustration and data loss.</p>
+<p>Undo is one of the strongest recovery mechanisms when technically feasible. It allows users to act confidently because mistakes are reversible. Where undo is not possible, systems may offer soft deletion, version history, restore points, change review, or delayed execution. For enterprise and security-sensitive systems, recovery mechanisms must also respect audit, authorization, retention, and compliance requirements.</p>
+<p>Errors should be logged in ways that help support and engineering teams diagnose problems. A user-facing error can include a reference code that support can use without exposing internal stack traces. Operational logs should capture enough context to investigate while avoiding unnecessary personal data or secrets.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Error messages should not reveal sensitive implementation details, account existence, internal paths, stack traces, access tokens, or database structure. Useful recovery guidance and information disclosure control must be balanced.</p>
+</blockquote>
+<p>Designing for error also means designing for interruption. Real users receive phone calls, switch devices, lose connectivity, respond to emergencies, or come back later. Systems that assume uninterrupted attention are fragile. Drafts, clear status, resumable workflows, and understandable history support real human work.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="measuring-user-experience-quality">Measuring User Experience Quality</h2><a class="sl-anchor-link" href="#measuring-user-experience-quality"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Measuring User Experience Quality”</span></a></div>
+<p>User experience quality can and should be measured, but measurement must be chosen carefully. A metric should help the team understand whether users can complete meaningful tasks and whether the system supports organizational goals without causing unnecessary harm. Counting page views or clicks is not enough.</p>
+<p>UX measurement can include behavioral metrics, attitudinal metrics, accessibility metrics, support metrics, operational metrics, and qualitative evidence. Behavioral metrics show what users do. Attitudinal metrics show what users report. Qualitative evidence explains why problems occur. A mature measurement approach combines these sources rather than relying on one number.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Metric type</th><th>Example</th><th>What it helps answer</th></tr></thead><tbody><tr><td>Task success</td><td>Percentage of users who complete a task correctly</td><td>Can users accomplish the intended goal?</td></tr><tr><td>Time on task</td><td>Time required to complete a task</td><td>Is the workflow efficient enough for context?</td></tr><tr><td>Error rate</td><td>Number or severity of mistakes</td><td>Where do users fail or require correction?</td></tr><tr><td>Abandonment rate</td><td>Percentage who start but do not finish</td><td>Where does the workflow lose users?</td></tr><tr><td>Support contacts</td><td>Tickets or calls related to a feature</td><td>What creates confusion or operational burden?</td></tr><tr><td>Satisfaction score</td><td>Survey response after interaction</td><td>How do users perceive the experience?</td></tr><tr><td>Accessibility defects</td><td>Number and severity of accessibility issues</td><td>Are barriers being identified and resolved?</td></tr><tr><td>Adoption and retention</td><td>Use over time by intended users</td><td>Is the system becoming part of real work?</td></tr></tbody></table>
+<p>Some common survey instruments and metrics can be useful, including the System Usability Scale (SUS), Customer Satisfaction (CSAT), Customer Effort Score (CES), and Net Promoter Score (NPS). These are not interchangeable. A high satisfaction score does not prove a workflow is accessible. A high NPS does not identify which form field causes errors. A usability score from a small test does not represent all users. Metrics should match the question being asked.</p>
+<p>Task-based metrics are often more useful than general opinion metrics. For example, instead of asking whether users “like” an access request portal, measure whether they can request the correct access, understand approval status, correct a rejected request, and avoid selecting excessive privileges. This connects measurement to actual outcomes.</p>
+<p>Accessibility measurement should include both automated and manual methods. Automated tools can detect some issues, such as missing labels, low contrast, or invalid markup. Manual review is needed for keyboard flow, screen reader experience, meaningful alternative text, focus management, error recovery, reading order, and cognitive accessibility. User testing with disabled participants provides evidence that tools and checklists cannot fully replace.</p>
+<p>Operational metrics can reveal UX problems indirectly. High password reset volume may signal confusing authentication. Repeated support tickets about a report may indicate unclear labels or hidden filters. Frequent manual corrections in a business process may indicate validation problems. A spike in failed submissions after a release may indicate a regression. UX quality and operational quality are often connected.</p>
+<p>Measurement must also respect privacy. Analytics can become surveillance if collected without care. Teams should avoid unnecessary personal tracking, sensitive data capture, session replay of confidential information, and opaque profiling. Data collection should have a clear purpose, appropriate retention, access control, and user or organizational approval where required.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A UX metric is useful only if the team is willing and able to act on it. Measuring task failure without improving the workflow creates reporting overhead without user benefit.</p>
+</blockquote>
+<p>Qualitative evidence remains necessary. Numbers can show that users abandon a form at step three, but observation and interviews may explain that the field label uses internal terminology, the required document is unavailable, or the timeout is too short. Measurement should guide investigation, not replace it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that UX means visual styling. Visual design matters, but UX includes tasks, workflows, language, accessibility, feedback, error recovery, performance, trust, and support. A system can look modern and still provide a poor user experience.</p>
+<p>Another misunderstanding is that accessibility is only for a small group of users. Accessibility supports people with permanent, temporary, situational, and age-related disabilities. It also improves general usability by clarifying structure, supporting multiple input methods, and reducing unnecessary barriers.</p>
+<p>A third misunderstanding is that user research simply asks users what they want. Users can describe goals, pain points, workarounds, and expectations, but they may not know the best solution. Research helps teams understand the problem space; design and engineering still require judgment.</p>
+<p>It is also common to assume that internal systems do not need good usability because employees are paid to use them. Poor internal usability creates training cost, support burden, data-quality problems, security workarounds, and operational risk. Required use is not the same as successful design.</p>
+<p>Some teams believe accessibility can be added at the end. Retrofitting may fix some issues, but many accessibility problems come from early decisions about components, navigation, content structure, workflows, media, authentication, and platform architecture. Accessibility is more effective when included from the beginning.</p>
+<p>Finally, many teams overtrust analytics. Analytics can show patterns, but they often cannot explain intent, confusion, accessibility barriers, or emotional impact. User evidence should combine metrics, observation, qualitative feedback, support data, and expert review.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Human-centered design has direct security implications. Security controls that are confusing, inaccessible, or overly burdensome invite workarounds. Users may reuse passwords, approve prompts without reading them, store data outside approved systems, share accounts, or delay reporting mistakes if secure behavior is too difficult. Good security design makes the safe path understandable and practical.</p>
+<p>Authentication and authorization workflows are common sources of usability risk. Multi-factor authentication prompts should provide context, avoid excessive frequency, and support accessible methods. Access requests should help users choose appropriate permissions rather than broad roles. Administrative interfaces should clearly distinguish test and production environments. Destructive actions should show consequences before execution.</p>
+<p>Operational systems need interfaces designed for stress. Incident responders, support agents, system administrators, and security analysts often work with incomplete information and time pressure. Dashboards should show status and uncertainty clearly. Alerts should be actionable. Runbooks should be easy to follow. Interfaces should avoid ambiguous environment names, hidden filters, and dangerous defaults.</p>
+<p>Accessibility is also an operational responsibility. If an organization deploys an inaccessible internal tool, employees with disabilities may be blocked from doing their work or forced to disclose private information to ask for accommodations. If a customer-facing system is inaccessible, customers may be unable to access essential services. Accessibility defects should be tracked, prioritized, and remediated like other quality defects.</p>
+<p>Design systems and shared components can improve operational quality by reducing repeated defects. However, a broken shared component can spread a problem widely. Component libraries should be versioned, tested, reviewed for accessibility, and documented. Teams should know how to upgrade components and how to respond when a component defect affects multiple products.</p>
+<p>Privacy must be considered in UX research and product analytics. Recording sessions, collecting behavioral data, storing survey responses, and analyzing support interactions can expose personal or sensitive information. Research and analytics data should be minimized, protected, retained only as needed, and shared only with appropriate audiences.</p>
+<p>Operational feedback loops help maintain usability over time. Support tickets, incident reports, accessibility audits, user complaints, training questions, and workflow metrics should inform product improvements. Usability is not a launch-only concern. Systems evolve, users change, policies change, and previously acceptable designs can become barriers.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Accessibility</td><td>The degree to which people with disabilities can perceive, operate, understand, and use a system effectively.</td></tr><tr><td>Affordance</td><td>A possible action that an object or interface element allows.</td></tr><tr><td>Assistive technology</td><td>Hardware or software that helps people interact with digital systems, such as screen readers, magnifiers, switch devices, and voice control.</td></tr><tr><td>Design system</td><td>A maintained set of reusable components, patterns, tokens, documentation, and governance for consistent interface design.</td></tr><tr><td>Human-centered computing</td><td>The study and practice of designing computing systems around human needs, abilities, contexts, and consequences.</td></tr><tr><td>Inclusive design</td><td>A design approach that considers human diversity and seeks to reduce exclusion from the beginning.</td></tr><tr><td>Interaction design</td><td>The design of how users act within a system and how the system responds.</td></tr><tr><td>Journey map</td><td>A representation of a user’s path through a workflow or service over time.</td></tr><tr><td>Learnability</td><td>The ease with which users can become competent with a system.</td></tr><tr><td>Mental model</td><td>A user’s internal understanding of how a system or process works.</td></tr><tr><td>Persona</td><td>A research-based description of a user type, used to summarize needs and context.</td></tr><tr><td>Progressive disclosure</td><td>A design approach that shows necessary information first while making advanced options available when needed.</td></tr><tr><td>Signifier</td><td>A cue that communicates how an interface element can be used.</td></tr><tr><td>Task success</td><td>A measure of whether users can complete a task correctly.</td></tr><tr><td>Usability</td><td>The degree to which users can achieve goals effectively, efficiently, and satisfactorily in a context.</td></tr><tr><td>User experience</td><td>The overall quality of a person’s interaction with a product, system, or service.</td></tr><tr><td>Usability testing</td><td>Observing users as they attempt realistic tasks in order to find design problems and improvement opportunities.</td></tr><tr><td>WCAG</td><td>Web Content Accessibility Guidelines, a widely used set of recommendations for making web content accessible.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show a human-centered design loop with research, define, design, prototype, test, build, measure, and improve. The purpose is to show that user evidence informs the system throughout its lifecycle, not only at the beginning.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show the relationship between user goals, tasks, workflows, interface screens, system services, and operational support. The purpose is to show that UX includes more than visible screens.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show the WCAG POUR principles as four connected areas: perceivable, operable, understandable, and robust. Add brief examples around each principle, such as captions, keyboard access, clear language, and semantic structure.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show an error recovery path for a long form: draft saved, validation error displayed, user correction, resubmission, confirmation, and support reference if failure continues. The purpose is to show recovery as part of workflow design.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What does human-centered computing cover beyond visual interface design?</li>
+<li>Why is it important to distinguish between a feature, a task, and a workflow?</li>
+<li>How does a user’s mental model affect usability?</li>
+<li>Why is learnability especially important for systems used by new or occasional users?</li>
+<li>What are affordances, signifiers, feedback, and constraints in interaction design?</li>
+<li>What do the WCAG principles perceivable, operable, understandable, and robust mean?</li>
+<li>Why is keyboard access important even for users who do not use a physical keyboard?</li>
+<li>How does inclusive design differ from treating accessibility as a checklist at the end of a project?</li>
+<li>What are the strengths and limitations of automated accessibility testing?</li>
+<li>Why can design systems reduce repeated usability and accessibility defects?</li>
+<li>What makes an error message actionable and safe?</li>
+<li>Why should UX measurement combine task metrics, qualitative evidence, accessibility review, and operational signals?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Evaluate a familiar digital workflow for usability, accessibility, error recovery, and human-centered design quality.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a workflow, such as creating an account, submitting a form, requesting access, booking an appointment, exporting a report, or changing notification settings.</li>
+<li>Identify the primary user group, the user’s goal, and the main task steps.</li>
+<li>Map the workflow from start to finish, including decisions, confirmations, errors, and support paths.</li>
+<li>Evaluate whether the interface provides clear affordances, signifiers, feedback, and status.</li>
+<li>Check at least five accessibility considerations, including keyboard access, visible focus, labels, contrast, heading structure, captions, or error identification.</li>
+<li>Identify two possible user errors and explain how the system prevents or helps recover from them.</li>
+<li>Propose three improvements that would reduce confusion, exclusion, or operational support burden.</li>
+<li>Define two metrics that could be used to measure whether the improved workflow performs better.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to analyze a real workflow from a human-centered perspective, identify usability and accessibility risks, propose practical improvements, and connect user experience quality to operational and security outcomes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Human-centered computing focuses on the relationship between people and computing systems. It includes user experience, interaction design, accessibility, inclusive design, research, content, workflows, service design, and the broader consequences of technology. Its purpose is to help systems support real people in real contexts, not only satisfy technical specifications.</p>
+<p>Usability and learnability determine whether users can complete tasks effectively, efficiently, and with reasonable confidence. Good interaction design provides clear affordances, signifiers, feedback, constraints, and predictable behavior. It supports both beginner understanding and expert efficiency where appropriate.</p>
+<p>Accessibility ensures that people with disabilities can use digital systems. The WCAG principles of perceivable, operable, understandable, and robust provide a useful foundation for accessible design. Inclusive design extends this thinking by considering a wider range of human diversity, contexts, and barriers from the beginning.</p>
+<p>User research and usability testing provide evidence about real needs and real failures. Design systems help organizations scale consistent, accessible, and maintainable interface patterns. Error prevention and recovery reduce frustration, data loss, security mistakes, and operational burden.</p>
+<p>Measuring UX quality requires more than counting clicks or collecting opinions. Teams should use task success, error rates, support signals, accessibility reviews, qualitative feedback, and privacy-conscious analytics. Human-centered design is not separate from engineering quality; it is part of building systems that are useful, safe, inclusive, and sustainable.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Mobile and Cross-Platform Applications</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Technical Documentation and Knowledge Management</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

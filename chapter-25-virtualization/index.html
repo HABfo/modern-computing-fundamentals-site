@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Virtualization | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-25-virtualization/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Virtualization"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-25-virtualization/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part V — Cloud, Virtualization, and Modern Platforms / Chapter 25</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-virtualization-changed-it" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Virtualization Changed IT</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-machines-and-hypervisors" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Machines and Hypervisors</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#resource-allocation-and-overcommitment" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Resource Allocation and Overcommitment</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#snapshots-templates-and-clones" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Snapshots, Templates, and Clones</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-networking-and-storage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Networking and Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#enterprise-use-cases-and-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Enterprise Use Cases and Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#desktop-virtualization-and-virtual-desktop-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Desktop Virtualization and Virtual Desktop Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-virtualization-changed-it" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Virtualization Changed IT</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-machines-and-hypervisors" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Machines and Hypervisors</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#resource-allocation-and-overcommitment" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Resource Allocation and Overcommitment</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#snapshots-templates-and-clones" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Snapshots, Templates, and Clones</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-networking-and-storage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Networking and Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#enterprise-use-cases-and-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Enterprise Use Cases and Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#desktop-virtualization-and-virtual-desktop-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Desktop Virtualization and Virtual Desktop Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-25--virtualization">Chapter 25 — Virtualization</h1><a class="sl-anchor-link" href="#chapter-25--virtualization"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 25 — Virtualization”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Virtualization is the practice of presenting computing resources in a logical form that is separated from the exact physical hardware underneath. A virtual machine can appear to have its own processor, memory, disk, network adapter, firmware, and operating system even though those resources are provided by a shared physical host. This separation changed how organizations buy, operate, recover, and scale infrastructure.</p>
+<p>Earlier chapters described the physical layers that support computing: processors, memory, storage, servers, data centers, operating systems, networks, and applications. Virtualization sits across these layers. It uses hardware support, operating system concepts, storage systems, and network design to allow multiple isolated systems to run on the same physical equipment.</p>
+<p>Before virtualization became common in enterprise environments, many business applications ran on dedicated physical servers. One server might run a database, another might run an internal web application, another might run a file service, and another might run a monitoring tool. This made systems easier to isolate physically, but it often wasted capacity. Many servers used only a small percentage of their CPU or memory while still consuming rack space, power, cooling, support contracts, and administrative effort.</p>
+<p>Virtualization allowed organizations to consolidate many workloads onto fewer physical hosts while preserving logical separation between operating systems. It also made infrastructure more flexible. A virtual machine can be created from a template, moved between hosts, backed up at the image level, replicated to another site, or recovered after hardware failure without treating the operating system as tightly bound to one physical server.</p>
+<p>The goal of this chapter is not to teach a specific virtualization product. The goal is to explain the concepts behind virtual machines, hypervisors, resource allocation, overcommitment, snapshots, templates, virtual networking, virtual storage, and enterprise use cases. These concepts prepare the reader for later chapters on cloud computing, containers, Kubernetes, platform engineering, monitoring, disaster recovery, and enterprise operations.</p>
+<p>A useful starting point is this: virtualization does not remove physical infrastructure. It creates a managed abstraction above it. The physical CPU, memory, storage, network adapters, power, cooling, and data center operations still matter. Virtualization changes how those resources are divided, controlled, and operated.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Physical server hardware</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Hypervisor</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Virtual machines</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Guest operating systems</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Applications and services</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Physical server hardware  ↓Hypervisor  ↓Virtual machines  ↓Guest operating systems  ↓Applications and services"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-virtualization-changed-it">Why Virtualization Changed IT</h2><a class="sl-anchor-link" href="#why-virtualization-changed-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Virtualization Changed IT”</span></a></div>
+<p>Virtualization changed IT because it separated many software workloads from the physical servers that hosted them. This separation improved hardware utilization, deployment speed, recovery options, testing workflows, and operational flexibility. It also introduced new forms of complexity: shared-resource contention, virtual network design, virtual storage dependencies, licensing questions, and the need to manage virtualization platforms as critical infrastructure.</p>
+<p>A common pre-virtualization pattern was one workload per physical server. This approach had advantages. A hardware failure affected only the workloads on that server. Resource usage was physically separated. Troubleshooting sometimes had fewer shared dependencies. However, the model was inefficient when workloads were small or uneven. A server sized for peak load might sit mostly idle most of the day. Another server might need a hardware upgrade even though nearby servers had unused capacity.</p>
+<p>Virtualization made server consolidation practical. Instead of running ten lightly used applications on ten physical servers, an organization could run ten virtual machines on a smaller number of more capable hosts. Each virtual machine kept its own operating system and application environment, while the hypervisor scheduled them onto shared hardware.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pre-Virtualization Pattern</th><th>Virtualized Pattern</th><th>Operational Effect</th></tr></thead><tbody><tr><td>One operating system per physical server</td><td>Many virtual machines per physical host</td><td>Better hardware utilization</td></tr><tr><td>Application tied closely to server hardware</td><td>Workload represented as virtual machine files and configuration</td><td>Easier migration and recovery</td></tr><tr><td>Provisioning requires physical installation</td><td>Provisioning can start from templates</td><td>Faster deployment</td></tr><tr><td>Hardware failure usually requires server-specific recovery</td><td>Workload may restart on another host if storage and clustering support it</td><td>Improved availability options</td></tr><tr><td>Test environments require more physical hardware</td><td>Test environments can be cloned or isolated virtually</td><td>Lower friction for testing</td></tr><tr><td>Capacity planning occurs server by server</td><td>Capacity planning occurs across clusters and pools</td><td>More flexible resource management</td></tr></tbody></table>
+<p>Virtualization also changed the meaning of a server. In enterprise conversation, the word server may refer to a physical host, a virtual machine, an application role, or a software process. A database server might be a virtual machine. That virtual machine might run on a hypervisor host. The host might use shared storage. The storage might be connected through a storage area network. The application may not know any of this, but administrators must understand the layers when designing, securing, and troubleshooting the system.</p>
+<p>The ability to move workloads is one of virtualization’s major operational advantages. A virtual machine is defined by configuration, virtual disks, and state. If the virtualization platform and storage design support it, that virtual machine may be migrated from one host to another. Migration can support maintenance, load balancing, hardware replacement, and recovery after failure. The exact capabilities depend on the platform, storage design, network configuration, processor compatibility, and licensing.</p>
+<p>Virtualization also enabled more consistent infrastructure standards. Instead of installing every server manually, administrators can create base templates with standard operating system settings, security configuration, monitoring agents, and patch levels. New virtual machines can be deployed from those templates and customized for their role. This reduces variation, although it does not eliminate the need for configuration management and lifecycle control.</p>
+<p>Development and testing workflows benefited as well. A team can clone a virtual machine, test a patch, reproduce an application issue, or build a temporary lab without acquiring new physical hardware. Security teams can analyze suspicious systems in isolated environments. Trainers can provide learners with consistent practice environments. Infrastructure engineers can test changes before applying them to production.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Virtualization does not make hardware unlimited. It allows physical resources to be pooled and shared more flexibly, but every virtual machine still consumes real CPU time, memory, storage capacity, network bandwidth, and administrative attention.</p>
+</blockquote>
+<p>Virtualization also created new operational risks. A single physical host may now support many virtual machines, so host failure can affect many services. Shared storage can become a large dependency. A misconfigured virtual switch can affect many workloads at once. Overcommitted resources can create performance problems that are harder to diagnose than a single overloaded physical server. Virtualization improves flexibility, but it does not remove the need for careful design.</p>
+<p>The rise of cloud computing built heavily on virtualization concepts. Infrastructure as a Service offerings provide virtual machines, virtual networks, virtual disks, images, snapshots, and identity-controlled management interfaces. Even where cloud platforms use additional abstraction layers, the mental model of pooled, software-defined infrastructure comes directly from virtualization.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="virtual-machines-and-hypervisors">Virtual Machines and Hypervisors</h2><a class="sl-anchor-link" href="#virtual-machines-and-hypervisors"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Virtual Machines and Hypervisors”</span></a></div>
+<p>A virtual machine, often shortened to VM, is a software-defined computer. It has virtual hardware such as virtual CPUs, memory, disks, network adapters, firmware, and sometimes virtual graphics or peripheral devices. A guest operating system runs inside the VM as if it were installed on a physical machine. The guest operating system may be Windows, Linux, a specialized appliance operating system, or another supported system.</p>
+<p>The physical server that runs virtual machines is commonly called a host. The operating system inside a VM is called a guest. The software layer that creates and manages virtual machines is called a hypervisor. The hypervisor controls access to physical hardware and presents virtual hardware to each VM.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Host</td><td>Physical system that provides resources for virtual machines</td><td>A rack server running a hypervisor</td></tr><tr><td>Guest</td><td>Operating system running inside a virtual machine</td><td>A Linux server VM or Windows Server VM</td></tr><tr><td>Virtual machine</td><td>Software-defined computer with virtual hardware</td><td>A VM running an internal application</td></tr><tr><td>Hypervisor</td><td>Layer that creates, schedules, and isolates virtual machines</td><td>Enterprise virtualization platform or desktop hypervisor</td></tr><tr><td>Virtual disk</td><td>File or logical object that appears as a disk to a VM</td><td>A virtual hard disk containing an operating system</td></tr><tr><td>Virtual NIC</td><td>Virtual network adapter presented to a VM</td><td>An adapter connected to a virtual switch</td></tr></tbody></table>
+<p>Hypervisors are often described as Type 1 or Type 2. A Type 1 hypervisor runs directly on the physical hardware or as the primary control layer of the host. It is common in enterprise data centers because it is designed to run many production VMs with strong isolation and resource control. A Type 2 hypervisor runs on top of a conventional host operating system, such as a desktop operating system. It is common for developer workstations, training labs, testing, and personal use.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hypervisor Type</th><th>Where It Runs</th><th>Common Use</th><th>Main Tradeoff</th></tr></thead><tbody><tr><td>Type 1 hypervisor</td><td>Directly on server hardware or as the primary host layer</td><td>Enterprise virtualization, private cloud, production clusters</td><td>Strong control and efficiency, but requires dedicated platform management</td></tr><tr><td>Type 2 hypervisor</td><td>As an application on a general-purpose operating system</td><td>Developer laptops, labs, training, compatibility testing</td><td>Convenient, but depends on the host operating system and is usually not ideal for large production environments</td></tr></tbody></table>
+<p>The distinction is useful but not always perfectly clean in modern implementations. Real platforms include management agents, drivers, control services, host operating environments, and hardware integration. The important idea is that enterprise virtualization usually gives the hypervisor direct control over CPU scheduling, memory management, virtual storage, virtual networking, and VM isolation.</p>
+<p>Virtual machines depend on hardware-assisted virtualization features in modern processors. These features help the hypervisor run guest operating systems efficiently and safely. Without hardware support, the hypervisor must use more complex translation or emulation techniques. With hardware support, the processor provides modes and controls that help separate the hypervisor from guest systems and manage privileged operations.</p>
+<p>A guest operating system expects to control hardware. It expects to manage memory, schedule processes, configure devices, and handle privileged instructions. In a VM, those operations must be mediated. The hypervisor allows the guest to behave as though it has its own machine while preventing it from controlling the entire physical host. This mediation is central to virtualization.</p>
+<p>Virtual hardware may be emulated or paravirtualized. Emulated hardware imitates a real device that the guest operating system already knows how to use. This can improve compatibility, especially for installation. Paravirtualized devices are designed specifically for virtual environments and require guest drivers or integration tools. They usually perform better because they avoid unnecessary imitation of physical device behavior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Virtual Device Model</th><th>How It Works</th><th>Benefit</th><th>Limitation</th></tr></thead><tbody><tr><td>Emulated device</td><td>Hypervisor imitates a known physical device</td><td>Broad compatibility with many guest operating systems</td><td>May be slower or less efficient</td></tr><tr><td>Paravirtualized device</td><td>Guest uses drivers designed for virtualization</td><td>Better performance and lower overhead</td><td>Requires compatible drivers or integration tools</td></tr><tr><td>Hardware passthrough</td><td>A physical device is assigned directly to a VM</td><td>Near-native access for specialized workloads</td><td>Reduces mobility and complicates host sharing</td></tr></tbody></table>
+<p>Hardware passthrough is used when a VM needs direct access to a physical device such as a GPU, storage controller, network adapter, or accelerator. This can improve performance or enable special hardware features, but it weakens some of virtualization’s flexibility. A VM using a passed-through device may be harder to migrate to another host because the same hardware must be available and configured there.</p>
+<p>Virtual machine isolation is one of virtualization’s major benefits. A crash inside one guest operating system should not crash another guest. A normal user inside one VM should not be able to read memory from another VM. The hypervisor enforces these boundaries. However, isolation depends on correct hypervisor design, current patches, secure management configuration, and careful handling of shared features such as clipboard integration, shared folders, virtual networking, and management APIs.</p>
+<p>VMs are also represented by files and metadata. A VM may include a configuration file, one or more virtual disks, snapshots, firmware state, logs, and sometimes saved memory state. This file-based or object-based nature makes copying, backing up, templating, and replicating VMs easier than physical servers. It also means that storage permissions and backup procedures become security-critical. Whoever can copy a VM’s virtual disk may be able to copy the data inside it.</p>
+<p>A practical example is a virtualized development environment. A developer may run a Linux VM on a Windows or macOS laptop to test server-side software. The VM has virtual CPUs, memory, a virtual disk, and a virtual network adapter. The host laptop still supplies the real CPU cycles, RAM, storage, and networking. The developer benefits from isolation and repeatability, but the VM still competes with the host operating system for resources.</p>
+<p>In enterprise environments, virtual machines are usually managed through centralized platforms. These platforms provide host inventory, cluster management, VM provisioning, storage attachment, network configuration, monitoring, templates, access control, migration, and automation interfaces. The hypervisor is therefore not only a local software layer. It becomes part of a management ecosystem.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="resource-allocation-and-overcommitment">Resource Allocation and Overcommitment</h2><a class="sl-anchor-link" href="#resource-allocation-and-overcommitment"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Resource Allocation and Overcommitment”</span></a></div>
+<p>Virtualization works by dividing physical resources among virtual machines. The main resources are CPU, memory, storage, and network capacity. Administrators assign each VM a logical amount of these resources, but the hypervisor must schedule actual work on finite hardware. Resource allocation is therefore both a configuration task and a runtime scheduling problem.</p>
+<p>A virtual CPU, commonly called a vCPU, is a schedulable processor presented to a VM. It is not the same thing as a dedicated physical core unless the platform is explicitly configured that way. The hypervisor maps vCPU execution onto physical CPU cores over time. If a host has many VMs, their vCPUs share physical CPU time.</p>
+<p>For example, a host might have 32 physical CPU cores and run 40 virtual machines. Some VMs may have 2 vCPUs, others 4, and a few 8. The total configured vCPU count may exceed the physical core count. This can be acceptable if not all VMs are busy at the same time. It becomes a problem when too many VMs demand CPU at once.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Resource</th><th>VM Configuration Example</th><th>Physical Constraint</th><th>Common Risk</th></tr></thead><tbody><tr><td>CPU</td><td>4 vCPUs assigned to a VM</td><td>Actual CPU cores and scheduler time</td><td>CPU ready time or contention under load</td></tr><tr><td>Memory</td><td>16 GB assigned to a VM</td><td>Physical RAM, memory pressure, NUMA layout</td><td>Swapping, ballooning, or host memory exhaustion</td></tr><tr><td>Storage capacity</td><td>200 GB virtual disk</td><td>Datastore capacity and growth rate</td><td>Thin-provisioning exhaustion</td></tr><tr><td>Storage performance</td><td>Virtual disk on shared datastore</td><td>IOPS, latency, queue depth, controller and network paths</td><td>Noisy-neighbor storage contention</td></tr><tr><td>Network</td><td>Virtual NIC connected to virtual switch</td><td>Physical NICs, uplinks, switch capacity, VLAN design</td><td>Bottlenecks or misconfigured segmentation</td></tr></tbody></table>
+<p>Overcommitment means assigning more virtual resources than physically exist, based on the expectation that not all workloads will use their full allocation at the same time. CPU overcommitment is common and often safe when workloads are bursty. Memory overcommitment is more sensitive because active memory pressure can severely affect performance. Storage capacity overcommitment is common with thin provisioning, but it requires disciplined monitoring.</p>
+<p>Overcommitment is not inherently bad. It is one of the reasons virtualization improves utilization. The risk is unmanaged overcommitment. If every VM is configured generously “just in case,” the platform may appear healthy until several workloads become active together. Then performance can degrade across many systems at once.</p>
+<p>CPU scheduling introduces several practical concepts. If a VM has vCPUs ready to run but the host cannot schedule them promptly, the VM may experience delays. Users may see slow application response even though the VM’s guest operating system does not show high CPU utilization. The delay exists below the guest, at the hypervisor scheduling layer. Virtualization administrators therefore monitor host-level metrics as well as guest-level metrics.</p>
+<p>Memory allocation is more difficult because memory must preserve state. If a VM is assigned 16 GB of memory and actively uses most of it, the host must provide real memory or use memory reclamation techniques. Hypervisors may support techniques such as memory ballooning, page sharing, compression, or swapping. These techniques can help manage pressure, but they are not substitutes for adequate capacity.</p>
+<p>Memory ballooning uses a driver inside the guest operating system to encourage the guest to release memory back to the hypervisor. Hypervisor swapping moves VM memory pages to storage when the host is under pressure. Swapping is usually much slower than RAM and can produce severe performance problems. If a virtualized environment depends heavily on swapping during normal operation, it is usually under-provisioned or poorly balanced.</p>
+<p>NUMA, or non-uniform memory access, is another important concept in larger servers. In multi-socket or large-core-count systems, some memory is physically closer to certain CPU cores. If a large VM spans multiple NUMA regions, memory access patterns can affect performance. Administrators do not need to tune NUMA for every beginner scenario, but they should understand that VM sizing interacts with host hardware topology. A VM that is too large for its host may perform worse than a smaller, better-aligned VM.</p>
+<p>Resource controls vary by platform, but common ideas include reservations, limits, and shares. A reservation guarantees a minimum amount of a resource for a VM. A limit caps how much a VM can use. Shares influence priority when resources are contested. Misusing these controls can create confusing behavior. A VM with an unnecessary CPU limit may perform poorly even when the host has idle capacity. A critical VM without reservation or priority may compete equally with less important workloads during contention.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control</th><th>Purpose</th><th>Useful When</th><th>Common Mistake</th></tr></thead><tbody><tr><td>Reservation</td><td>Guarantees minimum resources</td><td>Critical workloads need predictable access</td><td>Reserving too much reduces cluster flexibility</td></tr><tr><td>Limit</td><td>Caps maximum resource use</td><td>A workload must be prevented from consuming too much</td><td>Accidental limits cause unexplained performance problems</td></tr><tr><td>Shares or priority</td><td>Determines relative importance during contention</td><td>Some workloads should win when resources are scarce</td><td>Assuming shares matter when there is no contention</td></tr><tr><td>Affinity rule</td><td>Places or avoids workloads on specific hosts</td><td>Licensing, performance, or availability design requires placement</td><td>Overly strict rules reduce failover flexibility</td></tr></tbody></table>
+<p>Noisy-neighbor problems occur when one workload affects another by consuming shared resources. A VM performing heavy disk writes may increase storage latency for other VMs on the same datastore. A backup job may saturate host networking. A large batch process may consume CPU cache and memory bandwidth. Virtualization makes sharing efficient, but shared infrastructure requires monitoring and workload placement discipline.</p>
+<p>Capacity planning in virtualized environments must consider both average and peak usage. Average CPU utilization may be low, but peak periods can overlap. Storage capacity may look sufficient, but snapshots, thin disks, logs, and backups can grow quickly. Memory may be available until patching causes many VMs to reboot and consume startup resources at the same time. Good virtualization operations require trend analysis, alerting, and periodic right-sizing.</p>
+<p>Right-sizing means adjusting VM resources to match actual workload needs. Over-sized VMs waste capacity and can reduce scheduling efficiency. Under-sized VMs perform poorly. The best size is not always the largest size. For example, assigning 16 vCPUs to a lightly used application server may make scheduling harder without improving performance. A 4-vCPU VM with enough memory and fast storage might run better and leave more cluster capacity for other workloads.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Resource allocation decisions should be based on measured workload behavior, not only vendor minimums or administrator guesses. Monitor CPU demand, memory pressure, storage latency, network throughput, and application response before deciding that a VM needs more resources.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="snapshots-templates-and-clones">Snapshots, Templates, and Clones</h2><a class="sl-anchor-link" href="#snapshots-templates-and-clones"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Snapshots, Templates, and Clones”</span></a></div>
+<p>Snapshots, templates, and clones are powerful virtualization features because they use the file-based nature of virtual machines. They help administrators preserve point-in-time states, standardize deployments, create test copies, and accelerate recovery workflows. They also create risks when misunderstood, especially when snapshots are treated as backups or left in place indefinitely.</p>
+<p>A snapshot captures the state of a VM at a point in time. Depending on the platform and settings, a snapshot may include the VM’s disk state, configuration state, and sometimes memory state. After the snapshot is created, changes are usually written to separate files or differencing disks while the snapshot preserves the earlier state. This allows the VM to be reverted to the snapshot state if needed.</p>
+<p>Snapshots are useful before changes such as patch installation, application upgrades, configuration changes, or testing. If the change fails, the VM can often be rolled back quickly. This makes snapshots attractive, but they must be used carefully. A snapshot stored on the same platform as the VM is not an independent recovery copy. If the datastore fails, the VM and its snapshots may be lost together. If ransomware or an attacker gains control of the virtualization platform, snapshots may be deleted or corrupted.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Main Purpose</th><th>Typical Use</th><th>Key Risk</th></tr></thead><tbody><tr><td>Snapshot</td><td>Preserve point-in-time VM state</td><td>Short-term rollback before changes</td><td>Not a backup; can grow and affect performance</td></tr><tr><td>Template</td><td>Standardized source image for new VMs</td><td>Fast, consistent provisioning</td><td>Template drift or outdated baseline</td></tr><tr><td>Full clone</td><td>Independent copy of a VM</td><td>Testing, migration, isolated copy</td><td>Consumes full storage capacity</td></tr><tr><td>Linked clone</td><td>Copy that depends on a parent disk or snapshot</td><td>Lab environments, rapid deployment</td><td>Parent dependency can break many clones</td></tr></tbody></table>
+<p>Snapshots can grow as the VM changes. A busy database server, file server, or logging system may generate large snapshot files quickly. Long-lived snapshots can increase storage usage, complicate backups, and affect performance. Snapshot chains can also make recovery and consolidation more complex. In production, snapshots should usually be short-lived and governed by policy.</p>
+<p>Memory snapshots deserve special care. Capturing VM memory can allow a running VM to resume from a precise state, but memory may contain secrets such as passwords, encryption keys, session tokens, and sensitive application data. Snapshot files therefore require the same level of protection as the VM itself, and sometimes more.</p>
+<p>Application consistency matters. A crash-consistent snapshot captures a VM as if power were suddenly lost at that instant. The file system may recover when restarted, but applications such as databases may require additional recovery. An application-consistent snapshot coordinates with the guest operating system or application so that data is flushed to disk and the resulting state is safer to restore. The exact mechanism depends on the virtualization platform, guest tools, applications, and storage integration.</p>
+<p>A template is a standardized VM image used as a source for new VMs. A well-managed template may include a base operating system, patch level, security settings, monitoring agent, logging configuration, time synchronization settings, and approved drivers or guest tools. Templates reduce manual installation work and improve consistency across environments.</p>
+<p>Templates need lifecycle management. If a template is not patched, every VM deployed from it may begin life with old vulnerabilities. If a template includes hard-coded credentials, duplicate machine identifiers, stale certificates, or environment-specific settings, those errors can spread widely. A template should be treated as managed infrastructure, not as a forgotten convenience file.</p>
+<p>A clone is a copy of a VM. A full clone is independent and contains its own copy of the virtual disks. A linked clone depends on a parent disk or snapshot and stores only differences. Linked clones are efficient for labs or pools of similar machines, but they introduce dependency risk. If the parent is changed or deleted incorrectly, many linked clones may fail.</p>
+<p>Cloning also creates identity issues. A copied VM may have the same hostname, security identifier, machine account, SSH host keys, application instance identifiers, certificates, or monitoring agent identity as the source. If both systems run on the same network, duplicate identities can cause authentication failures, logging confusion, security alerts, or application conflicts. Proper cloning workflows include customization steps.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Template VM</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Clone operation</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Guest customization</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Unique hostname, network settings, identifiers, and credentials</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Production-ready VM</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Template VM  ↓Clone operation  ↓Guest customization  ↓Unique hostname, network settings, identifiers, and credentials  ↓Production-ready VM"><div></div></button></div></figure></div>
+<p>Snapshots, templates, and clones also affect backup and disaster recovery. Backup tools may use snapshots temporarily to capture a consistent image of a running VM. This is normal when managed correctly. The snapshot should be removed or consolidated after the backup completes. A failed backup process that leaves snapshots behind can create hidden storage growth and performance problems.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A VM snapshot is not the same as a backup. A snapshot is usually a short-term rollback mechanism on or near the primary platform. A backup should be a managed, recoverable copy with retention, access control, monitoring, and tested restoration procedures.</p>
+</blockquote>
+<p>A practical example is a patching workflow. Before applying a major application update, an administrator takes a short-lived snapshot of the application VM and verifies that a current backup exists. The update is applied and tested. If the update succeeds, the snapshot is removed after a defined period. If the update fails, the snapshot may provide a fast rollback, while the backup remains the fallback if the VM or datastore is damaged. The snapshot and backup solve different problems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="virtual-networking-and-storage">Virtual Networking and Storage</h2><a class="sl-anchor-link" href="#virtual-networking-and-storage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Virtual Networking and Storage”</span></a></div>
+<p>Virtualization requires virtual networking and virtual storage because VMs need to communicate and persist data just as physical machines do. The difference is that much of the network and storage path may exist as software-defined objects inside the host or virtualization platform before reaching physical switches, routers, storage arrays, or disks.</p>
+<p>A virtual network adapter, or virtual NIC, is presented to the guest operating system as if it were a physical network card. The guest uses drivers to send and receive frames through this virtual adapter. The adapter connects to a virtual switch or similar switching layer managed by the hypervisor. The virtual switch connects VMs to each other, to physical network adapters, and to external networks.</p>
+<p>A virtual switch performs some of the same conceptual functions as a physical switch: it connects interfaces, forwards traffic, enforces certain policies, and may associate traffic with VLANs or port groups. However, it exists in software and is managed through the virtualization platform. Some environments use standard virtual switches on each host. Larger environments may use distributed virtual switches or software-defined networking systems that provide centralized policy across many hosts.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Virtual Networking Component</th><th>Purpose</th><th>Physical Network Relationship</th></tr></thead><tbody><tr><td>Virtual NIC</td><td>Network adapter presented to a VM</td><td>Sends traffic through a virtual switch</td></tr><tr><td>Virtual switch</td><td>Software switching layer inside a host or platform</td><td>Connects VM traffic to physical uplinks or other VMs</td></tr><tr><td>Port group or network segment</td><td>Logical attachment point with policy and VLAN settings</td><td>Maps to VLANs, overlays, or isolated virtual networks</td></tr><tr><td>Physical uplink</td><td>Host network adapter connected to a physical switch</td><td>Carries VM traffic outside the host</td></tr><tr><td>VLAN tag</td><td>Identifies logical network separation</td><td>Must match physical switch configuration when used</td></tr><tr><td>Overlay network</td><td>Encapsulates virtual network traffic over an underlying network</td><td>Adds flexibility but increases operational complexity</td></tr></tbody></table>
+<p>Virtual networking must align with physical networking. If a VM is connected to a port group expecting VLAN 40, the host uplink and physical switch must carry VLAN 40 correctly. If a physical switch port is misconfigured, many VMs may lose connectivity. If two virtual networks are intended to be isolated but are mapped incorrectly, traffic may cross a boundary that security teams expected to enforce.</p>
+<p>Some VM-to-VM traffic may never leave the host. If two VMs on the same physical host and same virtual network communicate, the hypervisor may switch the traffic internally. This can be efficient, but it can also affect monitoring. A physical network tap or external firewall may not see traffic that remains inside the host. Security architecture must account for east-west traffic within virtualized environments.</p>
+<p>Virtual networking also supports specialized designs such as management networks, storage networks, migration networks, backup networks, production networks, and isolated test networks. Separating these networks can improve performance, security, and troubleshooting. However, too many poorly documented networks can create confusion and misconfiguration risk.</p>
+<p>Storage virtualization presents storage to VMs in logical forms. The guest operating system usually sees a virtual disk. That virtual disk may be stored as a file on a datastore, a logical unit on a storage array, a network file share, a local disk pool, or an object managed by a hyperconverged platform. The VM does not need to know the full physical path, but administrators do.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Concept</th><th>Meaning</th><th>Operational Concern</th></tr></thead><tbody><tr><td>Virtual disk</td><td>Disk-like object presented to a VM</td><td>Capacity, performance, backup, encryption, growth</td></tr><tr><td>Datastore</td><td>Storage container used by the virtualization platform</td><td>Free space, latency, redundancy, access control</td></tr><tr><td>Thin provisioning</td><td>Allocates physical storage as data is written</td><td>Risk of datastore exhaustion</td></tr><tr><td>Thick provisioning</td><td>Reserves physical storage when the disk is created</td><td>Uses capacity upfront but reduces some growth surprises</td></tr><tr><td>Multipathing</td><td>Provides multiple paths to storage</td><td>Requires correct configuration and monitoring</td></tr><tr><td>Storage policy</td><td>Defines placement, redundancy, performance, or protection rules</td><td>Policies must match workload requirements</td></tr></tbody></table>
+<p>Thin provisioning is common because it avoids reserving all storage capacity immediately. A 500 GB virtual disk may initially consume far less physical storage if the guest has written only 80 GB of data. This improves utilization but creates risk if many thin disks grow at the same time. If the underlying datastore runs out of space, VMs may pause, crash, corrupt data, or fail to write. Thin provisioning requires alerting and capacity management.</p>
+<p>Thick provisioning allocates the full amount of storage at creation time. This can make capacity consumption more predictable, but it may waste unused space. Some platforms offer eager or lazy forms of thick provisioning, with different initialization and performance characteristics. The right choice depends on workload, storage platform, operational policy, and recovery requirements.</p>
+<p>Storage performance in virtualized environments is path-based. A VM may issue a disk write. The guest operating system sends it through a virtual storage controller. The hypervisor handles the virtual disk. The datastore stores it on local drives, shared storage, or a distributed storage platform. The request may travel through host bus adapters, network adapters, switches, storage controllers, caches, disks, or SSDs. A bottleneck at any layer can affect the VM.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application write</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Guest operating system file system</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Virtual disk controller</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Hypervisor storage layer</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Datastore or storage protocol</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Physical storage system</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Application write  ↓Guest operating system file system  ↓Virtual disk controller  ↓Hypervisor storage layer  ↓Datastore or storage protocol  ↓Physical storage system"><div></div></button></div></figure></div>
+<p>Shared storage enables important virtualization features. If multiple hosts can access the same VM files or disks, a VM can be migrated or restarted on another host more easily. Shared storage can be provided by storage area networks, network-attached storage, distributed storage, or hyperconverged infrastructure. Each design has tradeoffs in performance, failure domains, management complexity, and cost.</p>
+<p>Hyperconverged infrastructure combines compute and storage within the same cluster of servers. Instead of relying on a separate storage array, local disks in multiple hosts are pooled and managed by software. This can simplify some deployments and improve scaling patterns, but it makes cluster design, network performance, disk placement, failure handling, and licensing especially important.</p>
+<p>Security applies to both virtual networks and virtual storage. Virtual switch policies, VLAN mappings, management permissions, storage access controls, encryption, backup isolation, and logging all matter. A virtualization administrator often has broad power: they may be able to connect a VM to sensitive networks, copy virtual disks, mount images, take snapshots, or access console sessions. Role-based access control and audit logging are therefore essential.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="enterprise-use-cases-and-limits">Enterprise Use Cases and Limits</h2><a class="sl-anchor-link" href="#enterprise-use-cases-and-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Enterprise Use Cases and Limits”</span></a></div>
+<p>Virtualization is widely used because it supports many enterprise infrastructure patterns. It can consolidate servers, improve recovery options, simplify deployment, support test environments, extend the life of legacy applications, and provide a foundation for private cloud and cloud migration. It is not the correct answer for every workload, and it must be operated as a critical platform rather than a background convenience.</p>
+<p>Server consolidation is the most visible use case. Organizations can run many virtual machines on a cluster of physical hosts. This reduces hardware count, rack space, power consumption, cooling demand, and procurement complexity. It also makes capacity easier to pool. Instead of sizing every application around its own physical server, administrators can allocate resources from shared clusters.</p>
+<p>High availability is another common use case. If a physical host fails, virtualization platforms can often restart affected VMs on surviving hosts, assuming shared storage or replicated storage is available and there is enough spare capacity. Some platforms support live migration, allowing running VMs to move between hosts for maintenance or load balancing. These features improve availability, but they do not make applications failure-proof. A restart still takes time, and application-level clustering may be required for near-continuous service.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Use Case</th><th>How Virtualization Helps</th><th>Limitation</th></tr></thead><tbody><tr><td>Server consolidation</td><td>Runs many workloads on fewer physical hosts</td><td>Host or cluster failure can affect many systems</td></tr><tr><td>Hardware maintenance</td><td>Moves or restarts VMs on other hosts</td><td>Requires compatible hosts and enough spare capacity</td></tr><tr><td>Disaster recovery</td><td>Replicates VM images or restarts workloads elsewhere</td><td>Recovery still depends on data consistency, networks, identity, and testing</td></tr><tr><td>Development and testing</td><td>Creates isolated copies and repeatable environments</td><td>Clones can drift from production or expose sensitive data</td></tr><tr><td>Legacy application support</td><td>Keeps older operating systems isolated from modern hardware changes</td><td>Old systems may remain insecure or unsupported</td></tr><tr><td>Training labs</td><td>Provides consistent hands-on environments</td><td>Requires automation and cleanup to prevent sprawl</td></tr><tr><td>Private cloud foundation</td><td>Pools compute, storage, and network resources</td><td>Needs governance, automation, cost tracking, and platform operations</td></tr></tbody></table>
+<p>Disaster recovery often uses virtualization because VMs are easier to replicate than physical servers. A VM’s disks and configuration can be copied to another site or platform. During a disaster, the VM may be powered on elsewhere. However, a successful recovery requires more than booting a VM. The application may need databases, DNS records, IP addressing, certificates, identity services, firewall rules, storage dependencies, and external integrations. Recovery plans must be tested end to end.</p>
+<p>Virtualization supports legacy workloads, but this can become a trap. An old operating system that no longer supports modern hardware may still run inside a VM. This can buy time for migration. It can also allow unsupported systems to remain in production too long. A VM does not make an insecure operating system secure. Legacy VMs need network isolation, monitoring, compensating controls, and a retirement plan.</p>
+<p>Virtual desktop infrastructure, often shortened to VDI, uses virtualization concepts to deliver desktop environments from centralized infrastructure. Users connect remotely to virtual desktops instead of running everything locally. VDI can support controlled environments, remote work, contractor access, or specialized applications. It also requires careful attention to user experience, graphics performance, profile management, storage latency, licensing, and support processes.</p>
+<p>Virtual appliances are another use case. A vendor may distribute a firewall, load balancer, monitoring system, backup server, or security tool as a prebuilt VM. This can simplify deployment, but administrators should still treat it as a server: patch it, back it up, secure management access, monitor it, and understand its network placement.</p>
+<p>Virtualization has limits. Some workloads require extremely low latency, specialized hardware, predictable performance, or licensing models that do not fit well with shared hosts. High-performance databases, real-time industrial systems, certain telecommunications workloads, graphics-heavy applications, or hardware-attached systems may require special design or physical deployment. Virtualization can support many demanding workloads, but assumptions must be tested.</p>
+<p>Licensing can be a major constraint. Some software is licensed by physical core, virtual CPU, host, cluster, user, or mobility right. Moving a VM between hosts may have licensing consequences. Over-allocating vCPUs can increase licensing cost even if the VM does not need them. Licensing should be considered during architecture, not discovered during an audit.</p>
+<p>VM sprawl is the uncontrolled growth of virtual machines. Because VMs are easier to create than physical servers, organizations may accumulate unused test systems, abandoned project servers, duplicate appliances, and forgotten snapshots. Sprawl consumes storage, backup capacity, IP addresses, licenses, monitoring effort, and security attention. Good virtualization governance includes ownership, expiration, tagging, naming standards, cost allocation, and periodic cleanup.</p>
+<p>Management plane security is critical. The virtualization platform controls many systems at once. A compromised administrator account or management server can affect large parts of the environment. Attackers who gain virtualization-level access may copy disks, take snapshots, disable backups, change networks, power off systems, or create hidden VMs. Protecting the management plane requires strong identity controls, multi-factor authentication where supported, administrative separation, patching, network isolation, logging, and tested recovery.</p>
+<p>Operational maturity matters. A virtualized environment should have monitoring, capacity planning, patch management, backup integration, host lifecycle management, configuration standards, documented networks, tested failover, role-based access, and change control. Without these practices, virtualization can hide complexity until a failure exposes it.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Virtualization improves flexibility by decoupling workloads from physical hardware. That same flexibility can make it easier to create undocumented systems, overcommit resources, bypass network controls, or keep obsolete platforms alive. The technology must be paired with governance.</p>
+</blockquote>
+<p>A practical example is a small enterprise virtualization cluster with three hosts. Each host has dual power supplies, redundant network paths, local boot media, and access to shared storage. The cluster runs file services, internal applications, monitoring tools, and development VMs. The design allows one host to be patched while VMs run on the others. However, if the shared storage fails, many VMs may be affected. If capacity planning assumes all three hosts are always available, a single host failure may overload the remaining two. Good design therefore includes spare capacity, storage protection, backups, monitoring, and documented recovery procedures.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="desktop-virtualization-and-virtual-desktop-infrastructure">Desktop Virtualization and Virtual Desktop Infrastructure</h2><a class="sl-anchor-link" href="#desktop-virtualization-and-virtual-desktop-infrastructure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Desktop Virtualization and Virtual Desktop Infrastructure”</span></a></div>
+<p>Virtualization is not limited to servers. <strong>Desktop virtualization</strong> provides users with desktop environments that run in a data center, cloud platform, or managed virtualization environment rather than directly on the user’s physical endpoint. <strong>Virtual Desktop Infrastructure (VDI)</strong> is a common enterprise model where users connect remotely to managed virtual desktops.</p>
+<p>VDI can centralize management, improve control over sensitive data, support remote access, and simplify standardized desktop deployment. It is often used for contractors, regulated environments, call centers, shared workstations, legacy applications, or users who need controlled access from unmanaged devices.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>VDI concern</th><th>Practical implication</th></tr></thead><tbody><tr><td>User experience</td><td>Latency, display quality, audio, peripherals, and printing affect usability</td></tr><tr><td>Capacity</td><td>CPU, memory, storage I/O, and graphics resources must be sized for peak use</td></tr><tr><td>Identity</td><td>Access depends on authentication, authorization, and session controls</td></tr><tr><td>Data protection</td><td>Data may remain in the managed environment instead of the endpoint</td></tr><tr><td>Resilience</td><td>Users may be unable to work if the VDI platform or network path fails</td></tr></tbody></table>
+<p>Desktop virtualization does not remove endpoint concerns entirely. The device used to connect still needs security controls appropriate to its risk, especially if it can capture keystrokes, screenshots, or credentials. Network reliability also becomes critical because the desktop experience depends on the connection.</p>
+<p>VDI is a design tradeoff. It can improve manageability and control, but it may add cost, operational complexity, and user experience challenges. It should be chosen because it fits the workload and risk model, not because virtualization is assumed to be universally better.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that virtualization means each VM has dedicated physical hardware. In most environments, a VM’s virtual CPU, memory, network, and storage access are scheduled or mapped onto shared physical resources. A VM may feel like a separate computer to the guest operating system, but it is not usually a physically separate machine.</p>
+<p>Another misunderstanding is that a hypervisor is the same thing as an operating system. A hypervisor performs some operating-system-like functions, such as scheduling and hardware control, but its purpose is specifically to run and isolate virtual machines. Some virtualization platforms include a management operating environment, drivers, and services, so the boundary can appear blurred. The key point is that the hypervisor controls virtualized access to physical resources.</p>
+<p>Many beginners also assume that snapshots are safe long-term recovery points. Snapshots are usually short-term rollback tools. They can grow large, affect performance, and depend on the original datastore. Backups, replication, and tested restore procedures are still required.</p>
+<p>A fourth misunderstanding is that virtualization automatically improves availability. Virtualization enables features such as restart on another host or live migration, but those features depend on cluster design, storage, networking, spare capacity, monitoring, and correct configuration. A VM on a single host with local storage may be no more available than a physical server if that host fails.</p>
+<p>It is also easy to assume that virtual networks are less real than physical networks. Virtual network configuration can expose or isolate systems just as physical switching and routing can. A misconfigured port group, VLAN, virtual firewall, or management network can create serious outages or security failures.</p>
+<p>Finally, virtualization is sometimes seen as an older technology replaced by cloud or containers. In practice, virtualization remains foundational. Many cloud services use virtualization concepts underneath. Containers often run on virtual machines in production. Understanding virtualization makes cloud platforms and container orchestration easier to reason about.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Virtualized environments concentrate control. A small group of administrators may manage hosts, networks, storage, templates, snapshots, backups, and many guest systems through one platform. This concentration makes operations more efficient, but it also creates a high-value management layer that must be protected carefully.</p>
+<p>Access to the virtualization management plane should follow least privilege. Not every administrator needs permission to create networks, copy disks, delete snapshots, change host settings, or access VM consoles. Role-based access control should distinguish platform administrators, backup operators, network administrators, storage administrators, security auditors, and application owners where practical.</p>
+<p>Management interfaces should be isolated from ordinary user networks. A management console exposed broadly across the organization increases risk. Administrative access should use strong authentication, named accounts, logging, and controlled remote access paths. Shared administrator accounts make investigations difficult and should be avoided where possible.</p>
+<p>Patching applies at multiple layers. Hosts need hypervisor updates, firmware updates, driver updates, and sometimes management server updates. Guest operating systems still need their own patches. Updating a host may require migrating VMs, entering maintenance mode, validating cluster capacity, and checking compatibility with storage, backup tools, and management agents. Virtualization simplifies some operations, but it does not remove lifecycle management.</p>
+<p>Backups must protect both VM data and platform configuration. A backup of a VM may not help if the team cannot rebuild the virtualization platform, reconnect storage, restore networks, or identify which VMs belong to which services. Platform documentation, configuration exports, infrastructure-as-code practices, and recovery runbooks are valuable.</p>
+<p>Monitoring should include both guest and host perspectives. A VM may show low CPU usage while the host reports CPU contention. A guest may see disk latency without knowing whether the cause is a datastore, storage network, array, snapshot chain, backup job, or another VM. Effective monitoring includes host CPU, memory, storage latency, datastore capacity, network uplinks, snapshot age, backup status, cluster health, hardware alerts, and guest metrics.</p>
+<p>Time synchronization is often overlooked. Hosts and guests need accurate time for authentication, logs, certificates, databases, and distributed systems. Time drift across VMs can cause login failures, broken tokens, misleading incident timelines, and application errors. Virtualization platforms usually provide guidance for host and guest time synchronization, and it should be applied consistently.</p>
+<p>Data exposure risk is significant. Virtual disks, snapshots, templates, memory dumps, and cloned VMs may contain sensitive data. A test clone of a production system may expose personal data to a development environment. A template may contain credentials. A snapshot may contain memory-resident secrets. Security teams should define how VM artifacts are stored, encrypted, retained, copied, and destroyed.</p>
+<p>Virtualization also affects incident response. If malware compromises a VM, responders may snapshot the VM for analysis, isolate its virtual network connection, preserve memory state, or clone it into a lab. These capabilities are useful, but they require procedures. Snapshotting a compromised VM without understanding the platform may preserve evidence, but it may also allow malware to continue running or consume large storage capacity.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Virtualization</td><td>The practice of presenting logical computing resources separately from the exact physical hardware that provides them.</td></tr><tr><td>Virtual machine</td><td>A software-defined computer with virtual hardware, usually running its own guest operating system.</td></tr><tr><td>Host</td><td>The physical machine that provides resources for virtual machines.</td></tr><tr><td>Guest</td><td>The operating system or system environment running inside a virtual machine.</td></tr><tr><td>Hypervisor</td><td>The software layer that creates, schedules, isolates, and manages virtual machines.</td></tr><tr><td>Type 1 hypervisor</td><td>A hypervisor designed to run directly on server hardware or as the primary host control layer.</td></tr><tr><td>Type 2 hypervisor</td><td>A hypervisor that runs as an application on top of a conventional host operating system.</td></tr><tr><td>vCPU</td><td>A virtual CPU presented to a virtual machine and scheduled onto physical CPU resources by the hypervisor.</td></tr><tr><td>Overcommitment</td><td>Assigning more virtual resources than physically exist, based on the expectation that workloads will not all peak at once.</td></tr><tr><td>Snapshot</td><td>A point-in-time state of a virtual machine used mainly for short-term rollback or operational workflows.</td></tr><tr><td>Template</td><td>A standardized VM image used as a source for deploying new virtual machines.</td></tr><tr><td>Clone</td><td>A copy of a virtual machine, either independent or dependent on a parent image or snapshot.</td></tr><tr><td>Virtual switch</td><td>A software switching layer that connects virtual network adapters to other VMs or physical networks.</td></tr><tr><td>Virtual disk</td><td>A disk-like object presented to a VM and stored on physical or shared storage by the virtualization platform.</td></tr><tr><td>Thin provisioning</td><td>Allocating physical storage as data is written rather than reserving all configured capacity upfront.</td></tr><tr><td>VM sprawl</td><td>Uncontrolled growth of virtual machines, snapshots, templates, or related artifacts.</td></tr><tr><td>Management plane</td><td>The administrative layer used to control hosts, VMs, networks, storage, templates, and platform settings.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a physical server at the bottom, a hypervisor layer above it, and several virtual machines above the hypervisor. Each VM should include virtual CPU, memory, disk, network adapter, guest operating system, and application labels.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show VM network traffic passing from a guest operating system through a virtual NIC, virtual switch, host physical NIC, physical switch, router or firewall, and external network. Include a note that some VM-to-VM traffic may remain inside the host.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a virtual storage path from application write to guest file system, virtual disk controller, hypervisor storage layer, datastore, storage network, and physical storage system. Highlight where latency or failure can occur.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the relationship between template, clone, snapshot, backup, and replica. The diagram should make clear that snapshots and backups serve different recovery purposes.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What problem did virtualization solve for organizations that previously ran one workload per physical server?</li>
+<li>What is the difference between a host and a guest in virtualization?</li>
+<li>How does a hypervisor differ from an ordinary application?</li>
+<li>What is the difference between a Type 1 hypervisor and a Type 2 hypervisor?</li>
+<li>Why is a vCPU not always the same as a dedicated physical CPU core?</li>
+<li>What does overcommitment mean, and why can it be both useful and risky?</li>
+<li>Why can memory overcommitment create more severe performance problems than CPU overcommitment?</li>
+<li>Why should snapshots usually be treated as short-term rollback tools rather than backups?</li>
+<li>What problems can occur if cloned VMs are not customized before being placed on the same network?</li>
+<li>How does a virtual switch relate to a physical switch?</li>
+<li>Why can thin-provisioned virtual disks create storage capacity risk?</li>
+<li>What is VM sprawl, and why does it matter operationally?</li>
+<li>Why is virtualization management plane security especially important?</li>
+<li>Give one example of a workload that may require special consideration before being virtualized.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a small virtualized environment and explain how compute, memory, storage, networking, availability, and security decisions interact.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Define a fictional organization that needs to run six internal services, such as a file server, application server, database server, monitoring server, backup server, and test server.</li>
+<li>Propose a two-host or three-host virtualization cluster for those services.</li>
+<li>Assign a preliminary vCPU, memory, and virtual disk size to each VM.</li>
+<li>Identify which VMs are production, test, or infrastructure systems.</li>
+<li>Design at least three virtual networks, such as management, production, storage or migration, and isolated test.</li>
+<li>Decide which VMs should be backed up and how often.</li>
+<li>Define a snapshot policy that explains when snapshots may be used and when they must be removed.</li>
+<li>Identify at least five risks, such as host failure, datastore exhaustion, VM sprawl, misconfigured virtual networking, or compromised management credentials.</li>
+<li>For each risk, propose one preventive control and one response action.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain why virtualization is more than simply placing many servers on one physical host. A good answer should connect VM sizing, overcommitment, storage capacity, virtual networking, backup, security, and operational procedures.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Virtualization separates logical computing environments from the exact physical hardware that runs them. A virtual machine behaves like a computer with its own virtual hardware and guest operating system, while the hypervisor schedules and isolates those virtual resources on shared physical hosts.</p>
+<p>Virtualization changed IT by improving hardware utilization, simplifying provisioning, supporting migration and recovery workflows, enabling templates and clones, and providing a foundation for private cloud and public cloud models. It also introduced new operational dependencies because many workloads may now share the same hosts, storage systems, networks, and management plane.</p>
+<p>Hypervisors provide the control layer for virtual machines. They present virtual CPUs, memory, disks, and network adapters while protecting the physical host and other VMs. Modern virtualization relies on hardware support, guest drivers, management tools, storage integration, and network design.</p>
+<p>Resource allocation is central to virtualization. CPU, memory, storage, and network capacity must be assigned, scheduled, monitored, and adjusted. Overcommitment can improve efficiency, but unmanaged overcommitment can cause contention, degraded performance, and outages.</p>
+<p>Snapshots, templates, and clones are useful operational tools, but they must be governed. Snapshots are not backups. Templates must be patched and sanitized. Clones must be customized to avoid duplicate identities and security exposure.</p>
+<p>Virtual networking and storage allow VMs to communicate and persist data, but they create software-defined paths that must align with physical infrastructure. Virtual switches, port groups, VLANs, datastores, thin provisioning, storage policies, and multipathing all require documentation and monitoring.</p>
+<p>In enterprise environments, virtualization supports consolidation, maintenance, recovery, test labs, virtual appliances, and private cloud foundations. Its limits include performance-sensitive workloads, hardware dependencies, licensing constraints, VM sprawl, and management-plane risk. Understanding virtualization prepares the reader for cloud computing, containers, platform engineering, monitoring, security operations, and disaster recovery.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Web Technologies</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Cloud Computing</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

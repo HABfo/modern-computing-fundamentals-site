@@ -1,0 +1,1056 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Algorithms and Data Structures | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Algorithms and Data Structures"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IV — Software Development and Applications / Chapter 17</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-an-algorithm-is" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What an Algorithm Is</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#correctness-and-efficiency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Correctness and Efficiency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#big-o-notation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Big O Notation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#arrays-and-lists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Arrays and Lists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#stacks-and-queues" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Stacks and Queues</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hash-tables" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hash Tables</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#trees-and-graphs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Trees and Graphs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#searching-and-sorting" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Searching and Sorting</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#recursion-and-iterative-alternatives" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Recursion and Iterative Alternatives</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#memory-speed-and-complexity-tradeoffs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Memory, Speed, and Complexity Tradeoffs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-algorithms-matter-in-real-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Algorithms Matter in Real Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-an-algorithm-is" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What an Algorithm Is</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#correctness-and-efficiency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Correctness and Efficiency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#big-o-notation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Big O Notation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#arrays-and-lists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Arrays and Lists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#stacks-and-queues" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Stacks and Queues</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hash-tables" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hash Tables</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#trees-and-graphs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Trees and Graphs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#searching-and-sorting" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Searching and Sorting</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#recursion-and-iterative-alternatives" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Recursion and Iterative Alternatives</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#memory-speed-and-complexity-tradeoffs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Memory, Speed, and Complexity Tradeoffs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-algorithms-matter-in-real-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Algorithms Matter in Real Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-17--algorithms-and-data-structures">Chapter 17 — Algorithms and Data Structures</h1><a class="sl-anchor-link" href="#chapter-17--algorithms-and-data-structures"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 17 — Algorithms and Data Structures”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Programming is not only the act of writing instructions. It is also the act of choosing how a problem should be represented and how work should be performed. Two programs can produce the same result while behaving very differently in speed, memory use, reliability, and maintainability. The difference often comes from the algorithms and data structures used inside the program.</p>
+<p>An algorithm is a defined method for solving a problem or performing a task. A data structure is a way to organize data so that it can be used effectively. These two ideas belong together. An algorithm usually depends on how data is represented, and a data structure is useful because it supports certain operations well. Searching a sorted list, storing users by username, finding a route through a network, and processing requests in arrival order all require choices about both procedure and organization.</p>
+<p>This chapter introduces the foundations of algorithmic thinking without turning the subject into advanced mathematics. The goal is to help the reader understand why some solutions scale better than others, why data organization matters, and why performance should be reasoned about rather than guessed. Later chapters on software design, databases, APIs, cloud systems, cybersecurity, analytics, artificial intelligence, and troubleshooting all build on these ideas.</p>
+<p>A beginner does not need to memorize every algorithm. It is more important to recognize common patterns: scanning through items, looking up values by key, sorting records, placing work in a queue, following links between objects, and choosing between memory use and execution time. These patterns appear in small scripts and large distributed systems alike.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-an-algorithm-is">What an Algorithm Is</h2><a class="sl-anchor-link" href="#what-an-algorithm-is"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What an Algorithm Is”</span></a></div>
+<p>An algorithm is a finite, well-defined sequence of steps that transforms input into output or reaches a decision. The steps do not need to be written in a programming language. A recipe, a troubleshooting procedure, a password reset workflow, and a backup rotation process can all be described algorithmically if the steps are clear enough to follow.</p>
+<p>In software, an algorithm is usually expressed through code, but the idea comes before the code. A programmer first decides what the program must accomplish, what information is available, what result is required, and what rules must be followed. The code is one implementation of that method.</p>
+<p>A simple algorithm for finding the largest number in a list might be described like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Start with the first number as the largest seen so far.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">For each remaining number:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">Compare it with the largest seen so far.</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">If it is larger, remember it as the new largest.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Return the largest remembered number.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Start with the first number as the largest seen so far.For each remaining number:  Compare it with the largest seen so far.  If it is larger, remember it as the new largest.Return the largest remembered number."><div></div></button></div></figure></div>
+<p>The same idea can be written in Python:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">largest</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#7FDBCA;--1:#096E72">numbers</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">not</span><span style="--0:#D6DEEB;--1:#403F53"> numbers:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">raise</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">ValueError</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">numbers must not be empty</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">largest_seen </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> numbers[</span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> number </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> numbers[</span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">:]:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> number </span><span style="--0:#C792EA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53"> largest_seen:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">            </span></span><span style="--0:#D6DEEB;--1:#403F53">largest_seen </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> number</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> largest_seen</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="def largest(numbers):    if not numbers:        raise ValueError(&#x22;numbers must not be empty&#x22;)    largest_seen = numbers[0]    for number in numbers[1:]:        if number > largest_seen:            largest_seen = number    return largest_seen"><div></div></button></div></figure></div>
+<p>The code is short, but the algorithm has important properties. It examines each item once. It keeps only one current answer in memory. It works for positive numbers, negative numbers, and mixed values as long as the values can be compared. It does not require the list to be sorted.</p>
+<p>Algorithms are usually evaluated by several questions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Question</th><th>Why It Matters</th></tr></thead><tbody><tr><td>What input does the algorithm accept?</td><td>Defines the problem boundary and valid use cases</td></tr><tr><td>What output should it produce?</td><td>Defines the expected result</td></tr><tr><td>Does it always finish?</td><td>Prevents infinite loops or unresolved states</td></tr><tr><td>Is it correct for all valid inputs?</td><td>Avoids solutions that work only for convenient examples</td></tr><tr><td>How much time does it require?</td><td>Affects responsiveness and scalability</td></tr><tr><td>How much memory does it require?</td><td>Affects cost, capacity, and system stability</td></tr><tr><td>How does it behave when input is invalid or unexpected?</td><td>Affects reliability and security</td></tr></tbody></table>
+<p>Some algorithms are exact. They always produce the correct answer if implemented correctly and given valid input. Sorting a list of numbers into ascending order is an exact problem. Other algorithms may be approximate or heuristic. A route planner may estimate travel time based on current traffic. A spam filter may classify a message as suspicious based on patterns. A recommendation system may predict what a user might like. These systems still use algorithms, but their outputs may involve probability, ranking, or tradeoffs rather than a single guaranteed answer.</p>
+<p>The word algorithm is sometimes used as if it means a mysterious decision-making system. In practice, an algorithm can be simple or complex, transparent or opaque, deterministic or probabilistic. What matters is that there is a defined process. In professional computing, algorithms should be understood not only as code behavior, but also as design decisions that affect users, operations, security, and business outcomes.</p>
+<blockquote>
+<p><strong>Example:</strong> A login rate-limiting algorithm might count failed attempts per account, per IP address, or per device fingerprint. Each choice affects usability and security differently. Counting only by account may allow distributed attacks from many IP addresses. Counting only by IP address may block many legitimate users behind the same office network. The algorithm is not only a technical detail; it shapes real system behavior.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="correctness-and-efficiency">Correctness and Efficiency</h2><a class="sl-anchor-link" href="#correctness-and-efficiency"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Correctness and Efficiency”</span></a></div>
+<p>A correct algorithm produces the required result for all valid inputs under the assumptions of the problem. Correctness is more important than speed. A fast algorithm that produces wrong answers is not successful. However, correctness alone is not always enough. A correct algorithm may be too slow, use too much memory, or fail to meet operational requirements at real-world scale.</p>
+<p>Consider a program that checks whether a username already exists. One approach is to store all usernames in a list and scan from the beginning each time a new username is checked. This can be correct. If the list contains only a few dozen users, it may also be fast enough. But if the system grows to millions of users and performs thousands of checks per second, scanning the whole list may become unacceptable.</p>
+<p>Correctness has several dimensions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Correctness Concern</th><th>Example</th></tr></thead><tbody><tr><td>Handles ordinary input</td><td>Finds an existing username in a list</td></tr><tr><td>Handles boundary cases</td><td>Works when the list has one item or no items</td></tr><tr><td>Handles invalid input safely</td><td>Rejects a missing username instead of crashing unpredictably</td></tr><tr><td>Preserves required data</td><td>Does not accidentally delete or modify unrelated records</td></tr><tr><td>Produces stable results</td><td>Gives consistent output for the same input when expected</td></tr><tr><td>Maintains invariants</td><td>Keeps a sorted list sorted after insertion</td></tr></tbody></table>
+<p>A boundary case is an input at the edge of what the program should handle. Empty lists, lists with one item, duplicate values, very large values, negative numbers, missing fields, and unusually long strings are common boundary cases. Many defects appear because code was tested only with ordinary examples.</p>
+<p>Efficiency describes how much resource an algorithm uses. The most common resources are time and memory, but real systems also care about network calls, disk reads, database locks, cache behavior, battery power, and operational complexity. A program that makes one database query may behave differently from a program that makes one query per item in a loop. A script that works well on a folder with 50 files may fail on a file share with 5 million files.</p>
+<p>The relationship between correctness and efficiency can be subtle. Sometimes a simple, less efficient algorithm is the best choice because the input is small, the code is easier to maintain, and the performance is acceptable. Sometimes a more complex algorithm is justified because the system must handle large inputs or strict latency requirements. Engineering requires judgment.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Situation</th><th>Reasonable Choice</th></tr></thead><tbody><tr><td>Small one-time script</td><td>Simple algorithm that is easy to read and verify</td></tr><tr><td>Frequently used library function</td><td>More careful algorithm with predictable behavior</td></tr><tr><td>Large production data pipeline</td><td>Scalable algorithm with clear memory and failure behavior</td></tr><tr><td>Security-sensitive validation</td><td>Correct and conservative algorithm, even if slightly slower</td></tr><tr><td>User-interface interaction</td><td>Algorithm optimized for responsiveness and perceived delay</td></tr></tbody></table>
+<p>Testing helps establish correctness for known examples, but testing alone cannot prove that an algorithm is correct for every possible input. Careful reasoning is also needed. For simple algorithms, a programmer may reason informally: after each loop iteration, the variable <code dir="auto">largest_seen</code> contains the largest value among the items examined so far. This kind of statement is called a loop invariant. It helps explain why the algorithm works.</p>
+<p>Efficiency should also be measured, not only assumed. Developers often guess incorrectly about performance bottlenecks. A program that appears inefficient in one function may actually spend most of its time waiting for network responses or database queries. Before making code more complex for performance reasons, it is usually better to measure where time and memory are actually being spent.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A clever algorithm is not automatically a better algorithm. If the input is small and the simple version is easier to understand, test, and maintain, the simple version may be the better engineering choice.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="big-o-notation">Big O Notation</h2><a class="sl-anchor-link" href="#big-o-notation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Big O Notation”</span></a></div>
+<p>Big O notation is a way to describe how an algorithm’s resource use grows as the input size grows. It does not usually describe the exact number of seconds or bytes. Instead, it describes the shape of growth. This helps compare algorithms independently of a specific computer, programming language, or hardware platform.</p>
+<p>The input size is often written as <code dir="auto">n</code>. If a list has 10 items, <code dir="auto">n</code> is 10. If it has 1,000,000 items, <code dir="auto">n</code> is 1,000,000. Big O asks what happens as <code dir="auto">n</code> becomes larger.</p>
+<p>For example, an algorithm that checks every item in a list once has linear growth, written as <code dir="auto">O(n)</code>. If the list doubles in size, the amount of work roughly doubles. An algorithm that compares every item with every other item has quadratic growth, written as <code dir="auto">O(n²)</code>. If the list doubles in size, the amount of work may grow by about four times.</p>
+<p>Common growth patterns include the following.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Big O Class</th><th>Common Name</th><th>General Meaning</th><th>Example Pattern</th></tr></thead><tbody><tr><td><code dir="auto">O(1)</code></td><td>Constant time</td><td>Work does not grow with input size</td><td>Access an array item by index</td></tr><tr><td><code dir="auto">O(log n)</code></td><td>Logarithmic time</td><td>Work grows slowly as input grows</td><td>Binary search in a sorted list</td></tr><tr><td><code dir="auto">O(n)</code></td><td>Linear time</td><td>Work grows in proportion to input size</td><td>Scan every item once</td></tr><tr><td><code dir="auto">O(n log n)</code></td><td>Linearithmic time</td><td>Common efficient sorting growth</td><td>Merge sort or typical comparison sorting</td></tr><tr><td><code dir="auto">O(n²)</code></td><td>Quadratic time</td><td>Work grows with pairs of items</td><td>Compare each item with every other item</td></tr><tr><td><code dir="auto">O(2ⁿ)</code></td><td>Exponential time</td><td>Work doubles with each additional input element</td><td>Try every subset of a set</td></tr></tbody></table>
+<p>Big O usually focuses on dominant growth. If an algorithm performs <code dir="auto">3n + 20</code> operations, it is still described as <code dir="auto">O(n)</code> because the linear term dominates as <code dir="auto">n</code> grows. Constant factors matter in real performance, but Big O deliberately abstracts them away to compare scalability.</p>
+<p>This abstraction is useful, but it can be misused. An <code dir="auto">O(n)</code> algorithm is not always faster than an <code dir="auto">O(log n)</code> algorithm for tiny inputs if the constant overhead differs. An algorithm with better Big O behavior may be harder to implement, less cache-friendly, or unnecessary for the problem size. Big O is a tool for reasoning, not a substitute for measurement.</p>
+<p>Consider searching for a name in an unsorted list. In the worst case, the program may need to check every item. This is <code dir="auto">O(n)</code>.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">contains_name</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#7FDBCA;--1:#096E72">names</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">target</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> name </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> names:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> name </span><span style="--0:#C792EA;--1:#8844AE">==</span><span style="--0:#D6DEEB;--1:#403F53"> target:</span></div></div><div class="ec-line"><div class="code"><span class="indent">            </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6A83;--1:#A24848">True</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6A83;--1:#A24848">False</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="def contains_name(names, target):    for name in names:        if name == target:            return True    return False"><div></div></button></div></figure></div>
+<p>If the names are sorted, binary search can repeatedly eliminate half the remaining items. This is <code dir="auto">O(log n)</code>.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">binary_search</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#7FDBCA;--1:#096E72">sorted_names</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">target</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">low </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">high </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">len</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">sorted_names</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">while</span><span style="--0:#D6DEEB;--1:#403F53"> low </span><span style="--0:#C792EA;--1:#8844AE">&#x3C;=</span><span style="--0:#D6DEEB;--1:#403F53"> high:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">middle </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> (low </span><span style="--0:#C792EA;--1:#8844AE">+</span><span style="--0:#D6DEEB;--1:#403F53"> high) </span><span style="--0:#C792EA;--1:#8844AE">//</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">value </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> sorted_names[middle]</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> value </span><span style="--0:#C792EA;--1:#8844AE">==</span><span style="--0:#D6DEEB;--1:#403F53"> target:</span></div></div><div class="ec-line"><div class="code"><span class="indent">            </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6A83;--1:#A24848">True</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> value </span><span style="--0:#C792EA;--1:#8844AE">&#x3C;</span><span style="--0:#D6DEEB;--1:#403F53"> target:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">            </span></span><span style="--0:#D6DEEB;--1:#403F53">low </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> middle </span><span style="--0:#C792EA;--1:#8844AE">+</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">else</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">            </span></span><span style="--0:#D6DEEB;--1:#403F53">high </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> middle </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6A83;--1:#A24848">False</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="def binary_search(sorted_names, target):    low = 0    high = len(sorted_names) - 1    while low <= high:        middle = (low + high) // 2        value = sorted_names[middle]        if value == target:            return True        if value < target:            low = middle + 1        else:            high = middle - 1    return False"><div></div></button></div></figure></div>
+<p>Binary search is more efficient for large sorted lists, but it requires the data to be sorted. Sorting itself has a cost. If a program will search once, sorting first may not be worth it. If it will search thousands of times, sorting or using another structure may be a better choice.</p>
+<p>Big O can describe different cases.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Case</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Best case</td><td>The most favorable input</td><td>The first item in a list is the target</td></tr><tr><td>Average case</td><td>Expected behavior under typical assumptions</td><td>A target is equally likely to appear anywhere</td></tr><tr><td>Worst case</td><td>The most expensive valid input</td><td>The target is missing from the list</td></tr></tbody></table>
+<p>Worst-case analysis is important for reliability and security. Attackers may deliberately choose inputs that trigger poor behavior. A web application that handles ordinary requests quickly may become vulnerable to denial-of-service if certain inputs cause excessive CPU or memory use.</p>
+<p>Space complexity describes how memory use grows. An algorithm may be fast but require a large auxiliary data structure. Another may be slower but use less memory. For example, sorting by copying data into new lists may be easier to reason about, while sorting in place may use less additional memory.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Big O helps identify scalability problems, but production performance also depends on constants, hardware, memory layout, caching, storage, network calls, database design, and implementation quality.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="arrays-and-lists">Arrays and Lists</h2><a class="sl-anchor-link" href="#arrays-and-lists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Arrays and Lists”</span></a></div>
+<p>Arrays and lists are among the most common data structures. They store collections of items in an ordered sequence. A shopping cart, a list of log entries, a set of sensor readings, a series of characters in a string, and a collection of database rows can all be represented in list-like ways.</p>
+<p>An array usually means a contiguous block of memory holding elements of the same size. Because each element has a predictable position, the program can calculate where an item is stored based on its index. Accessing an item by index is therefore efficient.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Index:  0   1   2   3   4</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Value: 12  18  25  31  44</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Index:  0   1   2   3   4Value: 12  18  25  31  44"><div></div></button></div></figure></div>
+<p>If each element occupies the same amount of memory, the address of item <code dir="auto">i</code> can be calculated from the start address plus <code dir="auto">i</code> times the element size. This is why array indexing is often described as <code dir="auto">O(1)</code>.</p>
+<p>The term list is used differently across languages. In Python, a <code dir="auto">list</code> is a dynamic array-like structure. In some contexts, a linked list is a separate structure where each item points to the next item. In everyday programming discussion, list often means a sequence that can grow or shrink. Because terminology varies, it is important to understand the behavior of the specific language or library being used.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Operation</th><th>Array or Dynamic Array Behavior</th><th>Practical Meaning</th></tr></thead><tbody><tr><td>Access by index</td><td>Usually <code dir="auto">O(1)</code></td><td>Fast access to the item at a known position</td></tr><tr><td>Append at end</td><td>Often amortized <code dir="auto">O(1)</code> for dynamic arrays</td><td>Usually efficient, but occasional resizing may occur</td></tr><tr><td>Insert near beginning</td><td>Usually <code dir="auto">O(n)</code></td><td>Existing items may need to shift</td></tr><tr><td>Delete near beginning</td><td>Usually <code dir="auto">O(n)</code></td><td>Existing items may need to shift</td></tr><tr><td>Search unsorted items</td><td>Usually <code dir="auto">O(n)</code></td><td>May need to inspect each item</td></tr><tr><td>Iterate in order</td><td>Usually efficient</td><td>Memory locality is often good</td></tr></tbody></table>
+<p>Dynamic arrays can grow when more space is needed. A common strategy is to allocate more capacity than currently required. When the array fills, the system allocates a larger block and copies existing items. Individual append operations may sometimes be expensive, but averaged over many appends, the cost is often treated as amortized <code dir="auto">O(1)</code>.</p>
+<p>A linked list stores items as nodes, where each node contains a value and one or more links to other nodes. A singly linked list points from each node to the next node. A doubly linked list points both forward and backward.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">[12] -> [18] -> [25] -> [31] -> [44]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="[12] -> [18] -> [25] -> [31] -> [44]"><div></div></button></div></figure></div>
+<p>Linked lists can insert or remove nodes efficiently when the program already has a reference to the correct location. However, finding that location may require walking through the list. Linked lists also use extra memory for links and may perform poorly with CPU caches because nodes can be scattered in memory.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Structure</th><th>Strengths</th><th>Limitations</th></tr></thead><tbody><tr><td>Fixed-size array</td><td>Simple, compact, fast index access</td><td>Size cannot easily change</td></tr><tr><td>Dynamic array</td><td>Fast index access, efficient appending in many cases</td><td>Insertions and deletions in the middle can be costly</td></tr><tr><td>Singly linked list</td><td>Efficient insertion after a known node</td><td>Slow random access; extra memory for links</td></tr><tr><td>Doubly linked list</td><td>Efficient movement in both directions</td><td>More memory and pointer management</td></tr></tbody></table>
+<p>For many beginner programs, dynamic arrays or language-provided lists are the right default. They are simple, efficient for common operations, and well supported by libraries. Linked lists are important conceptually and useful in some systems programming and specialized cases, but they are not automatically better because insertions can be efficient in theory.</p>
+<p>A practical example is a list of recent search results shown in a web application. The program often needs to display results in order, access items by position, and iterate through them. A dynamic array is usually appropriate. A linked list would add complexity without clear benefit.</p>
+<p>Another example is a text editor. Internally, editing large documents efficiently can require more specialized structures than a simple contiguous array of characters, because inserting text near the beginning of a large file could require moving a large amount of data. Real editors may use gap buffers, ropes, piece tables, or other structures. The general principle remains: the data structure should match the operations the program performs frequently.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="stacks-and-queues">Stacks and Queues</h2><a class="sl-anchor-link" href="#stacks-and-queues"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Stacks and Queues”</span></a></div>
+<p>Stacks and queues are data structures defined by how items are added and removed. They are less about physical storage and more about access rules.</p>
+<p>A stack follows last in, first out behavior. The most recently added item is the first one removed. The common operations are <code dir="auto">push</code>, which adds an item, and <code dir="auto">pop</code>, which removes the most recent item.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Push A</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Push B</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Push C</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Pop returns C</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Pop returns B</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Pop returns A</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Push APush BPush CPop returns CPop returns BPop returns A"><div></div></button></div></figure></div>
+<p>Stacks appear in many computing systems. Function calls use a call stack. When one function calls another, the system stores information needed to return later. Undo features often use stack-like behavior. Browser back buttons, expression evaluation, syntax parsing, and depth-first graph traversal can also use stacks.</p>
+<p>A queue follows first in, first out behavior. The first item added is the first item removed. The common operations are enqueue, which adds an item to the back, and dequeue, which removes an item from the front.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Enqueue A</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Enqueue B</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Enqueue C</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Dequeue returns A</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Dequeue returns B</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Dequeue returns C</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Enqueue AEnqueue BEnqueue CDequeue returns ADequeue returns BDequeue returns C"><div></div></button></div></figure></div>
+<p>Queues appear wherever work should be processed in arrival order. Print jobs, background tasks, customer support tickets, message brokers, network packets waiting for transmission, and event loops all use queue-like concepts.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Structure</th><th>Removal Rule</th><th>Common Operations</th><th>Common Uses</th></tr></thead><tbody><tr><td>Stack</td><td>Last in, first out</td><td><code dir="auto">push</code>, <code dir="auto">pop</code>, <code dir="auto">peek</code></td><td>Function calls, undo, parsing, depth-first traversal</td></tr><tr><td>Queue</td><td>First in, first out</td><td><code dir="auto">enqueue</code>, <code dir="auto">dequeue</code>, <code dir="auto">peek</code></td><td>Task processing, print jobs, message handling, breadth-first traversal</td></tr><tr><td>Priority queue</td><td>Highest priority first</td><td><code dir="auto">insert</code>, <code dir="auto">remove highest priority</code></td><td>Scheduling, route finding, event simulation</td></tr><tr><td>Deque</td><td>Add or remove at either end</td><td><code dir="auto">append</code>, <code dir="auto">appendleft</code>, <code dir="auto">pop</code>, <code dir="auto">popleft</code></td><td>Flexible buffering and windowed processing</td></tr></tbody></table>
+<p>A priority queue removes items according to priority rather than strict arrival order. A hospital triage system, task scheduler, or network quality-of-service system may need priority behavior. A priority queue is often implemented with a heap, which is a tree-based structure that supports efficient insertion and removal of the highest or lowest priority item.</p>
+<p>Stacks and queues are useful because they make control flow explicit. If a program should process work in arrival order, a queue makes that rule clear. If it should explore the most recent unfinished path first, a stack may be appropriate. Choosing the right structure can make code easier to reason about.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Queues require capacity planning. If producers add work faster than consumers process it, the queue grows. A growing queue may increase latency, consume memory or disk, and eventually cause failure. Production systems need monitoring for queue depth, processing rate, retry rate, and oldest item age.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="hash-tables">Hash Tables</h2><a class="sl-anchor-link" href="#hash-tables"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hash Tables”</span></a></div>
+<p>A hash table stores values by key. Instead of searching through every item to find a match, the program computes a hash from the key and uses that hash to locate where the value should be stored. In many common cases, lookup, insertion, and deletion are expected to be close to <code dir="auto">O(1)</code> on average.</p>
+<p>Hash tables are widely used because many programs need fast lookup by identifier. Examples include finding a user by username, a product by SKU, a session by token, a cached response by URL, or a configuration setting by name.</p>
+<p>In many programming languages, hash tables appear as dictionaries, maps, associative arrays, or objects.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">user_email_by_username </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">amina</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">amina@example.com</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">leo</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">leo@example.com</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">mei</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">mei@example.com</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">user_email_by_username</span><span style="--0:#D6DEEB;--1:#403F53">[</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">amina</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">])</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="user_email_by_username = {    &#x22;amina&#x22;: &#x22;amina@example.com&#x22;,    &#x22;leo&#x22;: &#x22;leo@example.com&#x22;,    &#x22;mei&#x22;: &#x22;mei@example.com&#x22;,}print(user_email_by_username[&#x22;amina&#x22;])"><div></div></button></div></figure></div>
+<p>The key is <code dir="auto">"amina"</code>. The value is <code dir="auto">"amina@example.com"</code>. The program does not need to scan through every user when it wants that specific value, assuming the hash table is functioning well.</p>
+<p>A hash function converts a key into a hash value. The table uses that hash value to decide where the item belongs. Because many possible keys must fit into a finite number of table positions, collisions can occur. A collision happens when two different keys map to the same location or bucket. Hash table implementations handle collisions through techniques such as chaining or open addressing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Meaning</th></tr></thead><tbody><tr><td>Key</td><td>Value used for lookup, such as username or product ID</td></tr><tr><td>Value</td><td>Data associated with the key</td></tr><tr><td>Hash function</td><td>Function that converts a key into a hash value</td></tr><tr><td>Bucket</td><td>Location or group of locations where entries may be stored</td></tr><tr><td>Collision</td><td>Situation where different keys map to the same bucket or position</td></tr><tr><td>Load factor</td><td>Measure of how full the table is</td></tr></tbody></table>
+<p>Hash tables usually resize when they become too full. A crowded table increases collisions and slows operations. Resizing requires allocating a larger table and redistributing existing entries. This can make one insertion more expensive, but average performance remains strong when the implementation is well designed.</p>
+<p>Hash tables do not normally preserve sorted order. Some language implementations preserve insertion order for dictionaries, but that behavior is separate from hashing itself. If a program needs data sorted by name, time, or priority, a hash table alone is usually not enough.</p>
+<p>Hash tables are also affected by key choice. A stable, unique identifier is a good key. A person’s display name is often not a good key because names may not be unique and may change. An email address may be useful in some systems but problematic if users can change addresses. A database-generated user ID may be more stable.</p>
+<p>Hashing in data structures should not be confused with cryptographic hashing. A hash table needs a hash function that distributes keys efficiently. A cryptographic hash function is designed for security properties such as preimage resistance and collision resistance. Some secure systems use cryptographic hashes, but ordinary hash table hashing has a different purpose.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Poor hash behavior can become a denial-of-service risk. If an attacker can send many inputs that collide in a hash table, operations that are normally fast may become slow. Modern languages and frameworks often include protections, but developers should still be careful when accepting large volumes of untrusted keys.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="trees-and-graphs">Trees and Graphs</h2><a class="sl-anchor-link" href="#trees-and-graphs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Trees and Graphs”</span></a></div>
+<p>Trees and graphs represent relationships. They are used when data is not simply a flat sequence.</p>
+<p>A tree is a structure made of nodes connected by edges, with a hierarchy from a root node to child nodes. Each node may have children, and nodes without children are called leaves. File systems, organization charts, parsed programming-language syntax, document object models, and decision structures can all be represented as trees.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Root</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">├── Documents</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">│   ├── Reports</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">│   └── Invoices</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">└── Pictures</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">├── Events</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">└── Products</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Root├── Documents│   ├── Reports│   └── Invoices└── Pictures    ├── Events    └── Products"><div></div></button></div></figure></div>
+<p>A binary tree is a tree where each node has at most two children. A binary search tree is a binary tree with an ordering rule: values smaller than a node go to one side, and larger values go to the other. If balanced, this structure can support efficient search, insertion, and deletion. If badly unbalanced, it can behave more like a linked list.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tree Type</th><th>Main Idea</th><th>Common Use</th></tr></thead><tbody><tr><td>General tree</td><td>Nodes may have many children</td><td>File systems, menus, organization charts</td></tr><tr><td>Binary tree</td><td>Each node has at most two children</td><td>Teaching, expression trees, some search structures</td></tr><tr><td>Binary search tree</td><td>Ordered tree for lookup</td><td>Maps, sets, sorted data when balanced</td></tr><tr><td>Heap</td><td>Tree-like structure where parent priority relates to child priority</td><td>Priority queues and scheduling</td></tr><tr><td>Trie</td><td>Tree based on prefixes of strings</td><td>Autocomplete, dictionaries, routing tables in some contexts</td></tr><tr><td>B-tree or B+ tree</td><td>Wide balanced tree optimized for storage systems</td><td>Databases and file systems</td></tr></tbody></table>
+<p>Balanced trees are important because they keep operations efficient as data grows. If a tree becomes too tall, search may require many steps. Many production data structures use balancing strategies. Databases often use B-tree or B+ tree variants because they work well with storage pages and range queries.</p>
+<p>A graph is a more general relationship structure. A graph contains vertices, also called nodes, and edges connecting them. Unlike a tree, a graph may contain cycles, multiple paths, and no single root. Networks, maps, dependency relationships, social connections, permission relationships, and service call graphs can all be modeled as graphs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Graph Concept</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Vertex or node</td><td>An entity in the graph</td><td>A router, user, city, service, or package</td></tr><tr><td>Edge</td><td>A connection between nodes</td><td>A link, road, dependency, or relationship</td></tr><tr><td>Directed edge</td><td>Connection with direction</td><td>Service A calls Service B</td></tr><tr><td>Undirected edge</td><td>Connection without direction</td><td>Two devices are connected on the same link</td></tr><tr><td>Weighted edge</td><td>Connection with a cost or value</td><td>Distance, latency, price, or risk</td></tr><tr><td>Cycle</td><td>Path that returns to a previous node</td><td>Circular dependency between services</td></tr></tbody></table>
+<p>Graphs are useful because many real systems are networks of relationships. A package manager resolves dependencies between software libraries. A navigation system finds paths between roads. A security tool may analyze which identities can reach which systems. A monitoring platform may show which services depend on which databases or APIs.</p>
+<p>Two common graph traversal methods are depth-first search and breadth-first search. Depth-first search follows one path as far as possible before backing up. Breadth-first search explores nearby nodes first before moving farther away. These traversals are building blocks for many algorithms.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Traversal</th><th>General Behavior</th><th>Common Supporting Structure</th></tr></thead><tbody><tr><td>Depth-first search</td><td>Explore deeply before backtracking</td><td>Stack or recursion</td></tr><tr><td>Breadth-first search</td><td>Explore neighbors before moving farther away</td><td>Queue</td></tr></tbody></table>
+<p>Graphs can become complex quickly. A simple diagram of five nodes is easy to understand. A real enterprise network, dependency graph, or social graph may contain millions of nodes and edges. Algorithm choice and data representation become important because naive approaches may not scale.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="searching-and-sorting">Searching and Sorting</h2><a class="sl-anchor-link" href="#searching-and-sorting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Searching and Sorting”</span></a></div>
+<p>Searching and sorting are foundational algorithmic tasks. Searching finds whether an item exists or retrieves an item matching a condition. Sorting places items into a defined order. These operations appear in user interfaces, databases, file systems, logs, analytics systems, and countless application features.</p>
+<p>The simplest search is linear search. It checks each item until it finds a match or reaches the end. Linear search works on unsorted data and is easy to implement. Its worst-case time complexity is <code dir="auto">O(n)</code>.</p>
+<p>Binary search is faster for sorted sequences. It checks the middle item, then eliminates half the remaining search space. Its time complexity is <code dir="auto">O(log n)</code>, but it requires random access and sorted data.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Search Method</th><th align="right">Requires Sorted Data</th><th>Typical Time</th><th>Notes</th></tr></thead><tbody><tr><td>Linear search</td><td align="right">No</td><td><code dir="auto">O(n)</code></td><td>Simple and works on any sequence</td></tr><tr><td>Binary search</td><td align="right">Yes</td><td><code dir="auto">O(log n)</code></td><td>Fast but requires sorted random-access data</td></tr><tr><td>Hash table lookup</td><td align="right">No sorted order required</td><td>Average <code dir="auto">O(1)</code></td><td>Fast key lookup, but not sorted traversal</td></tr><tr><td>Tree lookup</td><td align="right">Usually ordered by structure</td><td>Often <code dir="auto">O(log n)</code> if balanced</td><td>Useful for ordered maps and range queries</td></tr><tr><td>Graph search</td><td align="right">Depends on graph structure</td><td>Varies</td><td>Used for paths, dependencies, and relationships</td></tr></tbody></table>
+<p>Sorting organizes data by a comparison rule, such as alphabetical order, numeric order, timestamp order, or priority. Sorting makes data easier to display and can enable faster searching. It also supports grouping, merging, deduplication, reporting, and indexing.</p>
+<p>Common sorting algorithms include insertion sort, selection sort, merge sort, quicksort, and heapsort. Beginners do not need to memorize all implementation details, but they should understand that sorting algorithms differ in speed, memory use, stability, and worst-case behavior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Sorting Algorithm</th><th>General Time Behavior</th><th align="right">Stable</th><th>Practical Notes</th></tr></thead><tbody><tr><td>Insertion sort</td><td><code dir="auto">O(n²)</code> worst case</td><td align="right">Yes</td><td>Simple and efficient for small or nearly sorted data</td></tr><tr><td>Selection sort</td><td><code dir="auto">O(n²)</code></td><td align="right">Usually no</td><td>Simple teaching algorithm; rarely best in practice</td></tr><tr><td>Merge sort</td><td><code dir="auto">O(n log n)</code></td><td align="right">Yes</td><td>Predictable and stable; uses additional memory in common implementations</td></tr><tr><td>Quicksort</td><td>Average <code dir="auto">O(n log n)</code>, worst <code dir="auto">O(n²)</code></td><td align="right">Usually no</td><td>Often fast in practice with careful pivot selection</td></tr><tr><td>Heapsort</td><td><code dir="auto">O(n log n)</code></td><td align="right">No</td><td>In-place with predictable worst-case time</td></tr><tr><td>Timsort</td><td><code dir="auto">O(n log n)</code> worst case</td><td align="right">Yes</td><td>Used by Python and some other systems; exploits existing order</td></tr></tbody></table>
+<p>A stable sort preserves the relative order of items that compare equal. This matters when sorting by multiple fields. For example, if a list of employees is sorted by department and then stably sorted by last name, employees with the same last name may preserve their department ordering depending on sort sequence. Stability can matter in reports, user interfaces, and data processing pipelines.</p>
+<p>Sorting can be expensive for large datasets. Databases and search engines therefore build indexes so they do not need to sort or scan all data for every request. An index is itself a data structure designed to speed lookup, filtering, or ordering. Database indexes are covered later, but the algorithmic idea begins here: if a system will perform the same kind of lookup repeatedly, it may be worth maintaining an auxiliary structure.</p>
+<p>A practical example is an online store. Product search may need to filter by category, sort by price, rank by relevance, and paginate results. A naive approach that loads every product into application memory and sorts it for every request may work in a prototype. A production system usually relies on database indexes, search engine indexes, caching, and careful query design.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Sorting and searching large datasets can consume CPU, memory, disk I/O, and temporary storage. Production systems should monitor slow queries, memory spills, timeout rates, and index usage rather than assuming these operations are harmless.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="recursion-and-iterative-alternatives">Recursion and Iterative Alternatives</h2><a class="sl-anchor-link" href="#recursion-and-iterative-alternatives"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Recursion and Iterative Alternatives”</span></a></div>
+<p>Recursion is a technique where a function calls itself to solve a smaller version of the same problem. It is useful when a problem naturally has nested or repeated structure, such as trees, directories, mathematical definitions, parsing, and graph traversal.</p>
+<p>A recursive solution must have at least one base case. The base case stops the recursion. Without it, the function continues calling itself until the program fails.</p>
+<p>A simple recursive function for counting down might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">count_down</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#7FDBCA;--1:#096E72">number</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> number </span><span style="--0:#C792EA;--1:#8844AE">&#x3C;=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">done</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">return</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">number</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#B2CCD6;--1:#096E72">count_down</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">number </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="def count_down(number):    if number <= 0:        print(&#x22;done&#x22;)        return    print(number)    count_down(number - 1)"><div></div></button></div></figure></div>
+<p>The base case is <code dir="auto">number &#x3C;= 0</code>. Each recursive call moves closer to that base case.</p>
+<p>Recursion can express tree traversal clearly. For example, a function that walks through a directory tree may process the current directory, then recursively process each child directory. Similarly, a program that evaluates an expression tree can evaluate the left branch, evaluate the right branch, and combine the result at the current node.</p>
+<p>However, recursion is not always the best implementation. Each recursive call usually consumes stack space. If recursion goes too deep, the program may exceed its call stack limit. Some languages optimize certain forms of recursion, but many common runtimes do not guarantee that deeply recursive code will be safe.</p>
+<p>Many recursive algorithms have iterative alternatives. An iterative solution uses loops and explicit data structures such as stacks or queues. The logic may be longer, but it can provide better control over memory use and failure behavior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Strengths</th><th>Risks or Limitations</th></tr></thead><tbody><tr><td>Recursion</td><td>Expresses nested structures clearly; often concise</td><td>Can overflow call stack; may repeat work if poorly designed</td></tr><tr><td>Iteration</td><td>Explicit control over loops and memory</td><td>Can be more verbose for tree-like problems</td></tr><tr><td>Recursion with memoization</td><td>Avoids repeated calculations by caching results</td><td>Uses additional memory and requires correct cache keys</td></tr><tr><td>Iteration with stack or queue</td><td>Avoids call stack limits; useful for traversal</td><td>Requires managing the traversal structure manually</td></tr></tbody></table>
+<p>A classic example of inefficient recursion is a naive Fibonacci function.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">fibonacci</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#7FDBCA;--1:#096E72">number</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> number </span><span style="--0:#C792EA;--1:#8844AE">&#x3C;=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> number</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#096E72">fibonacci</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">number </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">+</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#096E72">fibonacci</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">number </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="def fibonacci(number):    if number <= 1:        return number    return fibonacci(number - 1) + fibonacci(number - 2)"><div></div></button></div></figure></div>
+<p>This code is mathematically simple, but it repeats the same calculations many times. It becomes very slow as <code dir="auto">number</code> grows. A memoized or iterative version avoids repeated work.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">fibonacci_iterative</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#7FDBCA;--1:#096E72">number</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> number </span><span style="--0:#C792EA;--1:#8844AE">&#x3C;=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> number</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">previous </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">current </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> _ </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">range</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> number </span><span style="--0:#C792EA;--1:#8844AE">+</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">):</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">previous, current </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> current, previous </span><span style="--0:#C792EA;--1:#8844AE">+</span><span style="--0:#D6DEEB;--1:#403F53"> current</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> current</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="def fibonacci_iterative(number):    if number <= 1:        return number    previous = 0    current = 1    for _ in range(2, number + 1):        previous, current = current, previous + current    return current"><div></div></button></div></figure></div>
+<p>The iterative version is not as close to the mathematical definition, but it is much more efficient.</p>
+<p>Recursion is therefore a design tool, not a requirement. Use it when it matches the structure of the problem and the depth is controlled. Use iteration when it makes resource use clearer or avoids stack-depth risk. In production systems, unbounded recursion over user-supplied or externally sourced data can become a reliability and security problem.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="memory-speed-and-complexity-tradeoffs">Memory, Speed, and Complexity Tradeoffs</h2><a class="sl-anchor-link" href="#memory-speed-and-complexity-tradeoffs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Memory, Speed, and Complexity Tradeoffs”</span></a></div>
+<p>Algorithm and data structure choices involve tradeoffs. A design that saves time may use more memory. A design that saves memory may require more computation. A design that is simple for one operation may make another operation expensive.</p>
+<p>Caching is a common time-memory tradeoff. A cache stores previously computed or retrieved data so future requests are faster. Web browsers cache files. Applications cache configuration. Databases cache pages. Content delivery networks cache web content near users. Caching improves speed when data is reused, but it consumes memory or storage and introduces freshness concerns.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tradeoff</th><th>Example</th><th>Practical Question</th></tr></thead><tbody><tr><td>More memory for faster lookup</td><td>Hash table instead of repeated list scans</td><td>Is the lookup frequent enough to justify the memory?</td></tr><tr><td>More preprocessing for faster queries</td><td>Build an index before searching repeatedly</td><td>How often will the data change?</td></tr><tr><td>More CPU for less storage</td><td>Compress data before storing it</td><td>Is CPU cheaper than storage or network transfer?</td></tr><tr><td>More storage for faster recovery</td><td>Keep snapshots or precomputed results</td><td>How much retention is affordable?</td></tr><tr><td>Simpler code for acceptable performance</td><td>Linear scan over a small list</td><td>Is the input size reliably small?</td></tr><tr><td>More complex code for scale</td><td>Balanced tree, heap, or indexed structure</td><td>Is the performance requirement real and measured?</td></tr></tbody></table>
+<p>Memory layout affects speed. Arrays often perform well because data is stored contiguously, which helps CPU caches. Pointer-heavy structures such as linked lists and some graph representations may require following references to scattered memory locations. Even if two operations have similar Big O behavior, the one with better memory locality may be faster in practice.</p>
+<p>Data structure choice also affects concurrency. A shared structure that many threads update may require locks or synchronization. Lock contention can make a theoretically efficient structure slow under real load. Some systems use immutable data, partitioned data, lock-free structures, or message passing to reduce contention. These techniques are beyond the scope of a beginner chapter, but the principle is important: data organization affects parallel execution.</p>
+<p>Complexity includes human complexity. A highly optimized custom structure may be hard to read, test, and maintain. If the original author leaves, the system may become fragile. Standard library structures are usually well tested and familiar to other developers. Custom algorithms should be justified by clear requirements.</p>
+<p>A practical example is a report generator. The first version scans a list of invoices for each customer. This is simple and correct for 100 invoices. At 10 million invoices, it becomes too slow. A better design might first group invoices by customer ID using a hash table, then generate each customer’s section from that grouped structure. The improved version uses more memory but avoids repeated full scans.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">invoices_by_customer </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> {}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> invoice </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> invoices:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">customer_id </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> invoice[</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">customer_id</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">invoices_by_customer.</span><span style="--0:#B2CCD6;--1:#096E72">setdefault</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">customer_id</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D9F5DD;--1:#111111">[]</span><span style="--0:#D6DEEB;--1:#403F53">).</span><span style="--0:#B2CCD6;--1:#096E72">append</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">invoice</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="invoices_by_customer = {}for invoice in invoices:    customer_id = invoice[&#x22;customer_id&#x22;]    invoices_by_customer.setdefault(customer_id, []).append(invoice)"><div></div></button></div></figure></div>
+<p>This example shows a common pattern: build a lookup structure once, then use it many times. The right choice depends on the number of invoices, available memory, reporting frequency, and whether the data can be streamed instead of fully loaded.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-algorithms-matter-in-real-systems">Why Algorithms Matter in Real Systems</h2><a class="sl-anchor-link" href="#why-algorithms-matter-in-real-systems"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Algorithms Matter in Real Systems”</span></a></div>
+<p>Algorithms and data structures are not only interview topics or academic exercises. They affect real systems that people rely on. A slow login page, overloaded database, delayed message queue, expensive cloud workload, or unresponsive user interface may be caused by inefficient algorithms or poor data organization.</p>
+<p>In databases, indexes are data structures that make lookup and sorting faster. Without a useful index, a database may scan many rows to answer a query. With an appropriate index, it may find the relevant records quickly. The tradeoff is that indexes consume storage and must be updated when data changes.</p>
+<p>In networking, routing algorithms decide how traffic should move through a network. In cybersecurity, graph analysis may reveal how an attacker can move from one compromised account to sensitive systems. In cloud platforms, schedulers decide where workloads should run. In search engines, ranking algorithms decide which results appear first. In artificial intelligence, training and inference depend on algorithms that process large amounts of data.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>System Area</th><th>Algorithmic Concern</th><th>Example</th></tr></thead><tbody><tr><td>User interface</td><td>Responsiveness</td><td>Filtering a list as the user types</td></tr><tr><td>Database</td><td>Indexing and query planning</td><td>Finding orders by customer and date</td></tr><tr><td>Networking</td><td>Path selection and queuing</td><td>Routing traffic and managing congestion</td></tr><tr><td>Security</td><td>Pattern detection and access analysis</td><td>Detecting suspicious login behavior</td></tr><tr><td>Cloud operations</td><td>Scheduling and resource allocation</td><td>Placing containers on available nodes</td></tr><tr><td>Analytics</td><td>Aggregation and sorting</td><td>Summarizing millions of events</td></tr><tr><td>Search</td><td>Ranking and retrieval</td><td>Returning relevant documents quickly</td></tr></tbody></table>
+<p>Algorithms also affect cost. In cloud environments, inefficient code may require more CPU time, memory, storage, or network transfer, which can increase spending. In mobile devices, inefficient algorithms can drain battery. In embedded systems, algorithm choice may determine whether the device can meet timing constraints with limited hardware.</p>
+<p>Algorithms affect fairness and accountability when they influence human outcomes. Ranking, scoring, filtering, fraud detection, moderation, and recommendation systems can affect what people see, what opportunities they receive, or how they are treated. Technical correctness is not the only concern. Data quality, bias, explainability, governance, and human oversight also matter.</p>
+<p>For most software professionals, the practical goal is not to invent new algorithms every day. It is to choose appropriate known approaches, understand the performance of standard library structures, recognize when a simple approach will not scale, and know when to measure or redesign.</p>
+<blockquote>
+<p><strong>Example:</strong> A monitoring system that checks every server by scanning a flat list may work for 50 servers. At 50,000 servers, it may need indexed metadata, partitioning, batching, queues, and careful scheduling. The problem did not change in kind; the scale changed enough that the algorithmic design became visible.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that algorithms are only relevant to advanced programmers. In reality, every program uses algorithms, whether the programmer names them or not. A beginner who loops through a list, sorts records, searches for a value, or processes a queue is already using algorithmic thinking.</p>
+<p>Another misunderstanding is that Big O notation tells the whole performance story. Big O describes growth as input size increases. It does not include every constant factor, hardware effect, implementation detail, cache behavior, or network delay. It is possible for a theoretically better algorithm to be slower for small inputs or for a theoretically worse algorithm to be acceptable in a small, simple system.</p>
+<p>A third misunderstanding is that data structures are interchangeable containers. A list, hash table, tree, and queue may all store items, but they support different operations efficiently. Choosing a structure without considering access patterns can produce slow or complicated code.</p>
+<p>It is also common to assume that recursion is more advanced or more elegant than iteration. Recursion can be elegant for tree-shaped problems, but it can also create stack depth problems or repeated work. Iteration can be clearer and safer for many tasks.</p>
+<p>Finally, beginners sometimes treat optimization as a goal by itself. Optimization should be guided by requirements and evidence. Code should first be correct and understandable. When performance matters, measure the bottleneck, choose an appropriate improvement, and test the result.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Algorithmic choices can become security and operational issues. A system may be functionally correct under ordinary use but vulnerable under adversarial or unusually large input. Attackers often look for inputs that cause excessive CPU work, memory allocation, recursion depth, database scanning, or queue growth.</p>
+<p>One category of risk is algorithmic complexity attacks. If a web service accepts a large request that causes an expensive sort, deep recursion, catastrophic pattern matching, or many hash collisions, an attacker may be able to consume resources cheaply. Rate limiting, input size limits, timeouts, safe parsers, and careful algorithm choice reduce this risk.</p>
+<p>Operational systems must also consider backpressure. If a queue receives work faster than workers process it, the backlog grows. If retry logic adds failed work back too aggressively, the system may amplify an outage. If a cache grows without limits, it may exhaust memory. Algorithms that appear local in code can have system-wide effects when deployed at scale.</p>
+<p>Data structure choices can affect confidentiality and integrity. Caches may store sensitive data longer than expected. Indexes may expose fields that need access control. Logs may record values used as keys. Temporary files or intermediate data structures may contain personal or confidential information. Efficient processing should not bypass data protection requirements.</p>
+<p>Timing can also matter in security-sensitive code. Some comparisons, especially around secrets such as tokens or message authentication codes, should avoid leaking information through how long comparisons take. This topic belongs more fully in the cryptography and application security chapters, but it illustrates a broader point: algorithm behavior can reveal information.</p>
+<p>Operationally, algorithms should be observable where they affect service behavior. Slow query logs, queue-depth metrics, cache hit rates, memory usage, timeout counts, and error rates help teams identify when an algorithm or data structure is no longer suitable for the workload.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concern</th><th>Example Risk</th><th>Practical Mitigation</th></tr></thead><tbody><tr><td>Unbounded input</td><td>Large request consumes memory or CPU</td><td>Input limits, streaming, pagination</td></tr><tr><td>Deep recursion</td><td>Stack overflow or process failure</td><td>Depth limits or iterative traversal</td></tr><tr><td>Expensive search</td><td>Full scan on every request</td><td>Indexes, hash tables, caching</td></tr><tr><td>Queue growth</td><td>Latency and resource exhaustion</td><td>Backpressure, scaling, monitoring</td></tr><tr><td>Hash collisions</td><td>Degraded lookup performance</td><td>Robust hash implementations and request limits</td></tr><tr><td>Sensitive cached data</td><td>Confidential values retained too long</td><td>Expiration, encryption, access controls</td></tr></tbody></table>
+<p>Good software design treats algorithms as part of the operational system. The question is not only whether the code works in a unit test. It is whether the approach remains safe, understandable, recoverable, and cost-effective under real conditions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Algorithm</td><td>A finite, well-defined sequence of steps for solving a problem or performing a task.</td></tr><tr><td>Data structure</td><td>A way of organizing data so that operations such as lookup, insertion, deletion, and traversal can be performed effectively.</td></tr><tr><td>Correctness</td><td>The property that an algorithm produces the required result for all valid inputs under its stated assumptions.</td></tr><tr><td>Efficiency</td><td>How much resource an algorithm uses, commonly time, memory, storage, or network activity.</td></tr><tr><td>Big O notation</td><td>A notation for describing how resource use grows as input size grows.</td></tr><tr><td>Time complexity</td><td>How the running time of an algorithm grows with input size.</td></tr><tr><td>Space complexity</td><td>How the memory use of an algorithm grows with input size.</td></tr><tr><td>Array</td><td>A sequence-like structure that stores items in indexed positions, often in contiguous memory.</td></tr><tr><td>Linked list</td><td>A structure made of nodes where each node links to another node.</td></tr><tr><td>Stack</td><td>A last-in, first-out structure where the most recently added item is removed first.</td></tr><tr><td>Queue</td><td>A first-in, first-out structure where the earliest added item is removed first.</td></tr><tr><td>Hash table</td><td>A key-value structure that uses a hash function to support fast lookup in many common cases.</td></tr><tr><td>Collision</td><td>A situation where two different keys map to the same hash table location or bucket.</td></tr><tr><td>Tree</td><td>A hierarchical structure of nodes and edges, usually with a root and child relationships.</td></tr><tr><td>Graph</td><td>A structure of nodes and edges that represents general relationships, including networks and dependencies.</td></tr><tr><td>Recursion</td><td>A technique where a function calls itself to solve a smaller version of a problem.</td></tr><tr><td>Iteration</td><td>Repetition using loops or explicit control structures rather than self-calling functions.</td></tr><tr><td>Cache</td><td>A storage area for data that may be reused, often trading memory for speed.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a comparison of common Big O growth curves for <code dir="auto">O(1)</code>, <code dir="auto">O(log n)</code>, <code dir="auto">O(n)</code>, <code dir="auto">O(n log n)</code>, and <code dir="auto">O(n²)</code>. The purpose is to help readers see that small differences may look minor at low input sizes but become significant as input grows.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the same data represented as a dynamic array, linked list, hash table, tree, and graph. The purpose is to emphasize that data structures are not just containers; they organize relationships and access patterns differently.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a queue-based background job system with producers, a queue, workers, retries, and monitoring. The purpose is to connect data structures to operational concerns such as backlog, throughput, and failure handling.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is an algorithm, and how is it different from a program?</li>
+<li>Why is correctness more important than efficiency?</li>
+<li>What is a boundary case? Give two examples for an algorithm that searches a list.</li>
+<li>What does Big O notation describe?</li>
+<li>Why can an <code dir="auto">O(n)</code> algorithm still be acceptable in some systems?</li>
+<li>Why does binary search require sorted data?</li>
+<li>What operation is usually efficient for an array but inefficient for a linked list?</li>
+<li>How does a stack differ from a queue?</li>
+<li>Why are hash tables useful for key-based lookup?</li>
+<li>What is a hash collision, and why can collisions affect performance?</li>
+<li>Give an example of a real system that can be modeled as a graph.</li>
+<li>Why can recursion be risky when processing deeply nested input?</li>
+<li>Describe one time-memory tradeoff in software design.</li>
+<li>How can algorithmic choices create operational or security risk?</li>
+<li>Why should optimization usually be guided by measurement?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Compare simple algorithms and data structures by measuring how lookup behavior changes as input size grows.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Create a small list of usernames and write a function that checks whether a target username exists by scanning the list.</li>
+<li>Create a dictionary or map using the same usernames as keys and write a function that checks whether a target username exists through key lookup.</li>
+<li>Increase the number of usernames to at least 10,000 generated values.</li>
+<li>Measure or estimate the difference between scanning the list and looking up a key in the dictionary or map.</li>
+<li>Sort the list and implement or use binary search against the sorted data.</li>
+<li>Write a short comparison of the three approaches: linear search, binary search, and hash table lookup.</li>
+<li>Identify which approach is easiest to understand, which is fastest for repeated lookup, and which requires the most preparation or memory.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain why different data structures produce different lookup behavior, why preparation such as sorting or indexing can improve repeated searches, and why the best choice depends on input size, access pattern, memory use, and maintainability.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Algorithms define methods for solving problems, while data structures define how information is organized for use by those methods. Together they shape correctness, performance, memory use, reliability, and operational behavior.</p>
+<p>Big O notation helps describe how an algorithm’s resource use grows with input size. It is useful for reasoning about scalability, but it does not replace measurement or practical engineering judgment. Constants, hardware, memory layout, database behavior, network calls, and implementation quality still matter.</p>
+<p>Arrays, lists, stacks, queues, hash tables, trees, and graphs each support different access patterns. A structure that is excellent for one operation may be inefficient for another. Good software design starts by understanding what operations the system performs most often and what constraints matter most.</p>
+<p>Searching, sorting, recursion, iteration, caching, indexing, and queueing are not isolated academic topics. They appear in user interfaces, databases, cloud systems, security tools, monitoring platforms, web applications, and automation scripts. As systems grow, algorithmic choices become more visible in cost, latency, reliability, and failure modes.</p>
+<p>The practical goal is not to memorize every possible algorithm. It is to reason clearly about data, work, scale, and tradeoffs so that software remains correct, understandable, and suitable for the environment where it runs.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Programming Fundamentals</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Programming Languages and Paradigms</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Network Security | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-31-network-security/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Network Security"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-31-network-security/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A foundational chapter on network security for modern environments, including firewall policy, IDS and IPS behavior, VPN design, segmentation, Zero Trust networking, secure remote access, common network attacks, and network security monitoring."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A foundational chapter on network security for modern environments, including firewall policy, IDS and IPS behavior, VPN design, segmentation, Zero Trust networking, secure remote access, common network attacks, and network security monitoring."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VI — Cybersecurity and Information Security / Chapter 31</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#firewalls-and-access-control" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Firewalls and Access Control</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#intrusion-detection-and-prevention-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Intrusion Detection and Prevention Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-private-networks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Private Networks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#segmentation-and-microsegmentation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Segmentation and Microsegmentation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#zero-trust-networking-principles" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Zero Trust Networking Principles</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-remote-access" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Remote Access</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-network-attacks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Network Attacks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-security-monitoring" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Security Monitoring</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#firewalls-and-access-control" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Firewalls and Access Control</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#intrusion-detection-and-prevention-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Intrusion Detection and Prevention Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-private-networks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Private Networks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#segmentation-and-microsegmentation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Segmentation and Microsegmentation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#zero-trust-networking-principles" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Zero Trust Networking Principles</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-remote-access" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Remote Access</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-network-attacks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Network Attacks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-security-monitoring" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Security Monitoring</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-31--network-security">Chapter 31 — Network Security</h1><a class="sl-anchor-link" href="#chapter-31--network-security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 31 — Network Security”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Network security is the discipline of protecting communication paths between systems. It controls which devices, users, applications, services, and networks can communicate; detects suspicious activity; limits the impact of compromise; and supports investigation when something goes wrong. It builds on the networking concepts introduced earlier in the textbook: IP addresses, ports, transport protocols, routing, switching, DNS, HTTP, wireless networks, cloud connectivity, and global internet paths.</p>
+<p>A network is not only a set of cables, switches, routers, and wireless access points. It is also a set of trust relationships. A laptop trusts a DNS server to resolve names. A web browser trusts a certificate authority to support HTTPS validation. A database trusts that only approved application servers can reach its listening port. A backup system trusts management traffic from a small set of administrative systems. A cloud workload may trust traffic from a load balancer, a service mesh, or an identity-aware proxy. Network security exists because these communication relationships can be misused, misconfigured, intercepted, disrupted, or abused.</p>
+<p>In earlier security chapters, confidentiality, integrity, availability, identity, authorization, and least privilege were introduced as general security ideas. Network security applies those ideas to traffic flow. Confidentiality is supported by encryption and by preventing unauthorized access to sensitive services. Integrity is supported by authenticated protocols, secure routing, and protection against tampering. Availability is supported by resilient network design, denial-of-service protections, capacity planning, monitoring, and incident response.</p>
+<p>Network security is often imagined as a single firewall at the edge of an organization. That mental model is incomplete. Modern environments include remote users, mobile devices, cloud networks, software-as-a-service applications, APIs, containers, third-party integrations, development environments, operational technology, and encrypted application traffic. A single network perimeter no longer describes where trust begins and ends. The organization still needs boundaries, but those boundaries exist at multiple layers: identity, device, application, workload, data, network segment, cloud account, and administrative plane.</p>
+<p>This chapter explains the major building blocks of network security: firewalls and access control, intrusion detection and prevention systems, virtual private networks, segmentation and microsegmentation, Zero Trust networking principles, secure remote access, common network attacks, and monitoring. The goal is not to make the reader a network security engineer in one chapter. The goal is to build a practical mental model for how network protections reduce risk and how they fit into broader security operations.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Network security does not replace identity security, endpoint security, application security, or data protection. It reduces the ways systems can communicate and helps detect misuse, but it cannot make an unsafe application or overprivileged account safe by itself.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="firewalls-and-access-control">Firewalls and Access Control</h2><a class="sl-anchor-link" href="#firewalls-and-access-control"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Firewalls and Access Control”</span></a></div>
+<p>A <strong>firewall</strong> is a policy enforcement point that controls network traffic according to rules. At a basic level, a firewall decides whether to allow or deny a packet or connection based on information such as source address, destination address, protocol, port, direction, interface, zone, application, user identity, or session state. Firewalls may exist at the internet edge, between internal network segments, on individual hosts, inside cloud networks, within container platforms, or in front of specific applications.</p>
+<p>The simplest firewall rule might say that traffic from one subnet to another is allowed only on a specific port. A more advanced rule might allow only managed devices belonging to a specific user group to access an internal application through a secure gateway. The underlying purpose is the same: define permitted communication and block traffic that is not required.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Firewall type</th><th>Typical location</th><th>Common purpose</th></tr></thead><tbody><tr><td>Network firewall</td><td>Between networks or security zones</td><td>Control traffic between subnets, sites, data centers, or the internet</td></tr><tr><td>Host firewall</td><td>On a server, workstation, or endpoint</td><td>Limit inbound and outbound traffic for one device</td></tr><tr><td>Cloud security group</td><td>Attached to cloud resources or network interfaces</td><td>Control traffic to cloud instances, services, or workloads</td></tr><tr><td>Network access control list</td><td>Applied to a subnet, router, or switch path</td><td>Enforce stateless or simple packet filtering rules</td></tr><tr><td>Web application firewall</td><td>In front of web applications</td><td>Inspect HTTP and HTTPS requests for application-layer threats</td></tr><tr><td>Container or Kubernetes network policy</td><td>Around pods or workloads</td><td>Control service-to-service communication in a cluster</td></tr></tbody></table>
+<p>Many firewalls are <strong>stateful</strong>. A stateful firewall tracks connection state and can allow return traffic for an established connection without requiring a separate inbound rule for every response packet. For example, if an internal client initiates an HTTPS connection to a public website, a stateful firewall can allow the response packets because they belong to an established connection. A <strong>stateless</strong> filter evaluates packets independently and usually requires rules that account for both directions of traffic.</p>
+<p>Firewall policy should follow the principle of least privilege. Instead of allowing broad traffic and blocking only known bad destinations, a sensitive environment should generally allow only required flows. This is often called an allow-list or default-deny approach. A default-deny model is stronger, but it requires accurate knowledge of legitimate communication paths. Poorly understood systems often lead to overly broad exceptions such as <code dir="auto">any</code> source, <code dir="auto">any</code> destination, or <code dir="auto">any</code> service.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Rule element</th><th>What it describes</th><th>Example</th></tr></thead><tbody><tr><td>Source</td><td>Where traffic comes from</td><td><code dir="auto">10.20.30.0/24</code>, user VPN pool, application subnet</td></tr><tr><td>Destination</td><td>Where traffic is going</td><td>Database subnet, web server, internal API endpoint</td></tr><tr><td>Protocol</td><td>Transport or network protocol</td><td>TCP, UDP, ICMP</td></tr><tr><td>Port or service</td><td>Application listening point</td><td>TCP <code dir="auto">443</code> for HTTPS, TCP <code dir="auto">22</code> for SSH, UDP <code dir="auto">53</code> for DNS</td></tr><tr><td>Direction</td><td>Flow relative to a boundary</td><td>Inbound, outbound, east-west, management-plane</td></tr><tr><td>Action</td><td>Decision taken by the policy</td><td>Allow, deny, reject, log, inspect</td></tr><tr><td>Context</td><td>Additional conditions</td><td>User group, device posture, application identity, time, risk level</td></tr></tbody></table>
+<p>A useful firewall rule is specific enough to explain why it exists. Compare these two rule descriptions:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Weak rule description</th><th>Stronger rule description</th></tr></thead><tbody><tr><td>Allow internal to server</td><td>Allow application subnet <code dir="auto">10.40.12.0/24</code> to payroll database listener on TCP <code dir="auto">5432</code> for the payroll application</td></tr><tr><td>Allow admin</td><td>Allow privileged access workstation subnet to Linux servers on TCP <code dir="auto">22</code> through the approved jump host only</td></tr><tr><td>Allow web traffic</td><td>Allow internet clients to the public load balancer on TCP <code dir="auto">443</code>; deny direct internet access to application servers</td></tr></tbody></table>
+<p>The stronger descriptions identify the source, destination, service, business purpose, and boundary. This makes review, troubleshooting, and audit easier. It also helps detect stale rules. A firewall rule that no one can explain should be treated as a risk, because it may be unnecessary, overly broad, or tied to a retired system.</p>
+<p>Firewall access control is not limited to inbound traffic. <strong>Egress filtering</strong> controls outbound traffic from a network or workload. Egress filtering can reduce malware command-and-control communication, prevent accidental data transfer to unapproved destinations, and limit the ability of a compromised system to reach the internet. Many environments focus heavily on inbound rules and leave outbound access too open. This can weaken containment when an internal system is compromised.</p>
+<p>Firewalls also protect management planes. Management interfaces for routers, switches, hypervisors, cloud consoles, storage arrays, backup systems, and administrative protocols should not be reachable from ordinary user networks or the public internet. Access should come from controlled administrative workstations, jump hosts, privileged access workflows, or secure management networks.</p>
+<p>A firewall is only as useful as its policy and operation. A firewall with broad allow rules, poor logging, weak administrative access, outdated firmware, no configuration backup, or no review process may provide less protection than its presence suggests. Rule lifecycle management is therefore part of network security: rules should be requested, justified, approved, implemented, tested, documented, reviewed, and removed when no longer needed.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Network Address Translation (NAT) is not the same as a firewall. NAT changes address information in packets and may hide internal addressing, but protection comes from explicit traffic policy, not from address translation itself.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="intrusion-detection-and-prevention-systems">Intrusion Detection and Prevention Systems</h2><a class="sl-anchor-link" href="#intrusion-detection-and-prevention-systems"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Intrusion Detection and Prevention Systems”</span></a></div>
+<p>An <strong>intrusion detection system (IDS)</strong> monitors activity and generates alerts when it observes traffic, events, or behavior that may indicate an attack or policy violation. An <strong>intrusion prevention system (IPS)</strong> sits inline with traffic and can block, reset, rate-limit, or otherwise interfere with traffic that matches prevention rules. The difference is action: detection observes and alerts; prevention can actively stop traffic.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capability</th><th>IDS</th><th>IPS</th></tr></thead><tbody><tr><td>Traffic position</td><td>Usually passive or out-of-band</td><td>Inline with traffic path</td></tr><tr><td>Primary action</td><td>Alert, log, enrich investigation</td><td>Block, drop, reset, quarantine, or alert</td></tr><tr><td>Availability risk</td><td>Lower, because traffic does not depend on it</td><td>Higher, because failure or false blocking can affect service</td></tr><tr><td>Operational focus</td><td>Visibility and investigation</td><td>Prevention policy and careful tuning</td></tr><tr><td>Common concern</td><td>Too many alerts or missed detections</td><td>False positives causing outages</td></tr></tbody></table>
+<p>Network intrusion detection commonly observes traffic through a tap, switch port mirror, packet broker, cloud traffic mirror, or sensor placed at a strategic network location. Host-based intrusion detection observes events on individual systems, such as file changes, process activity, authentication attempts, or local network connections. Modern security programs often combine network visibility with endpoint detection and response, identity logs, cloud logs, and application telemetry.</p>
+<p>IDS and IPS technologies use several detection approaches. Signature-based detection compares activity to known patterns, such as recognizable exploit attempts or malware communication. Protocol analysis checks whether traffic follows expected protocol behavior. Anomaly detection looks for unusual patterns compared with a baseline. Reputation-based detection uses known malicious IP addresses, domains, URLs, or file indicators. Behavioral detection examines sequences of activity that may suggest reconnaissance, lateral movement, command-and-control, or data exfiltration.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Detection approach</th><th>Strength</th><th>Limitation</th></tr></thead><tbody><tr><td>Signature-based</td><td>Good for known threats with recognizable patterns</td><td>May miss new or modified techniques</td></tr><tr><td>Protocol analysis</td><td>Identifies malformed or suspicious protocol use</td><td>Requires protocol understanding and careful tuning</td></tr><tr><td>Anomaly-based</td><td>Can detect unusual behavior without a known signature</td><td>May produce noise if normal behavior is not well understood</td></tr><tr><td>Reputation-based</td><td>Useful for known malicious infrastructure</td><td>Can become stale and may miss newly created infrastructure</td></tr><tr><td>Behavioral</td><td>Connects multiple weak signals into a stronger pattern</td><td>Requires context, correlation, and tuning</td></tr></tbody></table>
+<p>Placement matters. A sensor at the internet edge may see scanning, exploit attempts, and inbound attacks, but it may not see lateral movement between internal systems. A sensor inside a data center may see traffic between application tiers, but not endpoint traffic on a remote user’s home network. A cloud traffic mirror may see workload traffic inside a virtual network, but not traffic handled entirely by a managed platform service. No single sensor location sees everything.</p>
+<p>Encryption changes what network sensors can observe. When traffic is protected by Transport Layer Security (TLS), the network may still reveal metadata such as source, destination, timing, volume, protocol negotiation details, and certificate information, but the request and response contents are not visible unless traffic is decrypted at an approved inspection point or observed at the endpoint. This is a security tradeoff: encryption protects confidentiality, while inspection supports detection. Organizations must balance monitoring needs with privacy, performance, legal requirements, and trust.</p>
+<p>False positives and false negatives are unavoidable. A <strong>false positive</strong> is an alert for activity that is not actually harmful. A <strong>false negative</strong> is a harmful event that is not detected. Too many false positives overwhelm analysts and lead to alert fatigue. Too many false negatives create blind spots. IDS and IPS operations therefore require tuning, baselining, enrichment, suppression rules, severity levels, and feedback from investigations.</p>
+<p>IPS deployment requires particular care because inline prevention can break legitimate traffic. A prevention rule that blocks a production application, backup job, domain controller, or payment integration can create an outage. For this reason, many organizations begin with detection-only mode, tune rules, understand false positives, and then enable blocking for high-confidence categories. Some controls are better suited for prevention; others are better suited for alerting and investigation.</p>
+<p>IDS and IPS alerts are most useful when enriched with context. An alert saying that <code dir="auto">10.5.18.23</code> contacted a suspicious domain is less useful than an alert saying that a finance workstation assigned to a specific user contacted a domain associated with credential theft shortly after a phishing email was delivered. Asset inventory, identity information, DNS logs, endpoint telemetry, and vulnerability data can turn a low-context network alert into an actionable incident lead.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A prevention control should have a rollback plan. Before enabling IPS blocking on critical traffic, teams should know how to test the policy, monitor impact, disable a rule, bypass a failed device, and communicate with affected service owners.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="virtual-private-networks">Virtual Private Networks</h2><a class="sl-anchor-link" href="#virtual-private-networks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Virtual Private Networks”</span></a></div>
+<p>A <strong>virtual private network (VPN)</strong> creates an encrypted tunnel across a network that is not fully trusted. VPNs are commonly used to connect remote users to organizational resources, connect branch offices to headquarters, connect data centers, or link cloud networks with on-premises environments. The tunnel protects traffic between VPN endpoints and can make remote systems appear as though they are connected to a private network.</p>
+<p>A VPN is not a single technology. Different VPN designs use different protocols, authentication methods, routing models, and access controls. Common categories include remote-access VPNs for individual users and site-to-site VPNs for connecting networks. Some VPNs operate at the IP layer, while others use TLS-based application or network tunnels. The security of a VPN depends on protocol configuration, authentication strength, endpoint security, access policy, logging, patching, and network segmentation behind the VPN.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>VPN model</th><th>Typical use</th><th>Main concern</th></tr></thead><tbody><tr><td>Remote-access VPN</td><td>Individual users connect from laptops or mobile devices</td><td>Strong user and device authentication, least-privilege access</td></tr><tr><td>Site-to-site VPN</td><td>Two networks exchange traffic over an encrypted tunnel</td><td>Routing, key management, segmentation, availability</td></tr><tr><td>Clientless or browser-based access</td><td>Users access selected web applications through a portal</td><td>Application compatibility and session security</td></tr><tr><td>Cloud-to-site tunnel</td><td>Cloud virtual network connects to an on-premises network</td><td>Redundant tunnels, routing policy, monitoring</td></tr><tr><td>Vendor VPN</td><td>Third party connects for support or operations</td><td>Approval, time limits, monitoring, and restricted access</td></tr></tbody></table>
+<p>VPNs protect traffic in transit across untrusted paths, but they do not automatically make the endpoint or internal network safe. If an attacker compromises a user laptop and the laptop connects through a VPN, the attacker may inherit the network reachability provided to that device. If a vendor VPN has broad access to production systems, compromise of the vendor account or device can become an entry path. VPN access must therefore be combined with identity controls, device posture checks, segmentation, monitoring, and privilege management.</p>
+<p>Routing design is one of the most important VPN decisions. In a <strong>full-tunnel</strong> configuration, most or all user traffic is routed through the VPN. This can improve inspection and policy enforcement, but it may increase bandwidth consumption and latency. In a <strong>split-tunnel</strong> configuration, only traffic destined for organizational resources uses the VPN, while ordinary internet traffic exits locally. This can improve performance and reduce central capacity requirements, but it may reduce visibility and control over internet-bound traffic.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Routing model</th><th>Benefit</th><th>Tradeoff</th></tr></thead><tbody><tr><td>Full tunnel</td><td>Central inspection and consistent policy are easier</td><td>Higher bandwidth demand and possible latency</td></tr><tr><td>Split tunnel</td><td>Better performance for general internet use</td><td>Less central visibility and more reliance on endpoint controls</td></tr><tr><td>Application-specific tunnel</td><td>Limits access to selected applications</td><td>Requires application compatibility and careful policy design</td></tr></tbody></table>
+<p>VPN authentication should be stronger than a password alone. Multi-factor authentication, certificate-based device authentication, hardware-backed keys, managed device checks, and conditional access policies can reduce the chance that stolen credentials alone are enough to connect. For site-to-site VPNs, key and certificate lifecycle management matters. Expired certificates, weak pre-shared keys, stale tunnel definitions, and undocumented routing changes are common operational risks.</p>
+<p>VPN infrastructure itself is part of the attack surface. VPN gateways are exposed to remote users and often to the internet. They must be patched, monitored, capacity-planned, configured securely, and protected with administrative access controls. Authentication logs, connection logs, source locations, device identifiers, and tunnel status should be available for investigation. A VPN outage can block remote work or site connectivity, so availability planning is also necessary.</p>
+<p>VPNs remain useful, but they are not always the best access model for every application. Some organizations use identity-aware proxies, Zero Trust Network Access (ZTNA), secure web gateways, or software-defined per-application access instead of broad network tunnels. These approaches try to grant access to specific applications rather than placing a user broadly onto an internal network. The best design depends on application architecture, user population, device management, regulatory requirements, and operational maturity.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A VPN is not a guarantee that remote access is secure. A VPN protects the tunnel and may provide private reachability, but the security outcome still depends on authentication, endpoint health, authorization, segmentation, monitoring, and what the connected user or device can reach.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="segmentation-and-microsegmentation">Segmentation and Microsegmentation</h2><a class="sl-anchor-link" href="#segmentation-and-microsegmentation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Segmentation and Microsegmentation”</span></a></div>
+<p><strong>Segmentation</strong> divides a network into smaller zones or segments and controls traffic between them. The purpose is to reduce unnecessary communication, limit the blast radius of compromise, protect sensitive systems, support compliance boundaries, and make monitoring more meaningful. Instead of allowing every internal system to reach every other internal system, segmentation asks which systems genuinely need to communicate.</p>
+<p>Traditional segmentation often uses subnets, virtual local area networks (VLANs), routers, firewalls, access control lists, and demilitarized zones (DMZs). For example, an organization may separate guest wireless, employee workstations, server networks, payment systems, backup infrastructure, management interfaces, and development environments. Each segment has different trust assumptions and access requirements.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Segment</th><th>Typical contents</th><th>Security purpose</th></tr></thead><tbody><tr><td>Guest network</td><td>Visitor devices and unmanaged personal devices</td><td>Prevent access to internal resources</td></tr><tr><td>User network</td><td>Employee workstations and managed laptops</td><td>Limit direct access to sensitive server or management networks</td></tr><tr><td>Server network</td><td>Internal applications and services</td><td>Control access between application tiers and users</td></tr><tr><td>DMZ</td><td>Public-facing proxies, gateways, or front-end services</td><td>Expose limited services without exposing internal systems directly</td></tr><tr><td>Management network</td><td>Administrative interfaces and infrastructure control planes</td><td>Restrict powerful management access to approved admin paths</td></tr><tr><td>Backup network</td><td>Backup repositories, backup servers, replication paths</td><td>Protect recovery systems from ordinary user and server compromise</td></tr><tr><td>Development or test network</td><td>Nonproduction systems and test data</td><td>Separate lower-trust environments from production</td></tr><tr><td>Operational technology network</td><td>Industrial or facility systems</td><td>Protect safety and availability-sensitive systems</td></tr></tbody></table>
+<p>Segmentation is especially important because many attacks do not stop at the first compromised system. After gaining access to one endpoint, an attacker may attempt <strong>lateral movement</strong>, which means moving from one system to another inside the environment. Flat networks make lateral movement easier because many systems can reach each other directly. Segmented networks force attackers to cross controlled boundaries where traffic can be blocked, logged, inspected, or challenged.</p>
+<p>A simple three-tier application illustrates the idea. Public users should reach the web tier through HTTPS. The web tier may need to call an application tier. The application tier may need to query a database. The database should not normally accept connections from the internet, ordinary user workstations, or unrelated servers. This reduces exposure even if one tier is attacked.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Internet users</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ HTTPS only</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Public load balancer or reverse proxy</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ approved application traffic</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Web or application tier</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ database listener only</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Database tier</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Internet users  ↓ HTTPS onlyPublic load balancer or reverse proxy  ↓ approved application trafficWeb or application tier  ↓ database listener onlyDatabase tier"><div></div></button></div></figure></div>
+<p>Segmentation is not only north-south traffic between the internet and internal systems. It also applies to <strong>east-west traffic</strong>, which is traffic between internal systems or workloads. In many environments, east-west traffic is where lateral movement, unauthorized service access, and internal data transfer occur. Cloud networks, data centers, Kubernetes clusters, and virtualized environments all require east-west policy design.</p>
+<p><strong>Microsegmentation</strong> applies segmentation at a finer level, often around individual workloads, applications, hosts, containers, or identity-based service relationships. Instead of creating only broad network zones, microsegmentation may define that service <code dir="auto">A</code> can call service <code dir="auto">B</code> on one port, but cannot call service <code dir="auto">C</code>; or that a database accepts connections only from a specific application identity. Microsegmentation can be implemented through host firewalls, software-defined networking, cloud security groups, Kubernetes NetworkPolicy, service mesh policies, or specialized platforms.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Segmentation level</th><th>Example control</th><th>Strength</th><th>Challenge</th></tr></thead><tbody><tr><td>Network zone</td><td>Firewall between user and server subnets</td><td>Clear boundaries and familiar operations</td><td>Can be too coarse for modern workloads</td></tr><tr><td>Application tier</td><td>Web, application, and database tiers separated</td><td>Matches common application architecture</td><td>Requires accurate dependency mapping</td></tr><tr><td>Host or workload</td><td>Host firewall or cloud security group per server</td><td>More precise control</td><td>Rule lifecycle can become complex</td></tr><tr><td>Container or pod</td><td>Kubernetes NetworkPolicy or service mesh rule</td><td>Controls service-to-service communication</td><td>Requires platform expertise and labeling discipline</td></tr><tr><td>Identity-aware access</td><td>Policy based on user, device, workload, and context</td><td>Aligns access to trust decisions</td><td>Depends on strong identity and policy integration</td></tr></tbody></table>
+<p>Segmentation design should begin with communication mapping. Teams need to understand which systems talk to each other, which ports and protocols are used, which dependencies are critical, and which flows are unnecessary. Without this knowledge, segmentation projects often produce either outages from blocking legitimate traffic or weak controls from allowing too much traffic.</p>
+<p>Segmentation also requires policy ownership. A firewall rule between two segments may be requested by one team, approved by another, implemented by a network team, and used by an application team. If ownership is unclear, rules accumulate and become difficult to remove. Each segment and major rule set should have owners who can confirm purpose, risk, and continued need.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A VLAN is not automatically a security boundary. VLANs separate broadcast domains and can support segmentation, but security depends on routing policy, firewall rules, switch configuration, management controls, monitoring, and correct implementation.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="zero-trust-networking-principles">Zero Trust Networking Principles</h2><a class="sl-anchor-link" href="#zero-trust-networking-principles"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Zero Trust Networking Principles”</span></a></div>
+<p><strong>Zero Trust</strong> is a security model that avoids assuming that a user, device, or workload is trustworthy merely because it is inside a network boundary. A common summary is “never trust, always verify,” but the practical meaning is more specific: verify requests explicitly, grant least-privilege access, and design as though compromise may already exist somewhere in the environment.</p>
+<p>Traditional perimeter models often treated the internal network as more trustworthy than the outside internet. That model became less effective as organizations adopted cloud services, mobile work, remote access, outsourced operations, software-as-a-service applications, bring-your-own-device scenarios, and interconnected supply chains. A user may be outside the office but legitimate. A device may be inside a building but compromised. A cloud workload may be production-critical but not located on an internal data center subnet. Network location alone is not enough to make an access decision.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Perimeter-centered assumption</th><th>Zero Trust-oriented approach</th></tr></thead><tbody><tr><td>Inside the network is trusted</td><td>Every request is evaluated based on context</td></tr><tr><td>VPN access often means broad network reachability</td><td>Access is granted to specific applications or resources</td></tr><tr><td>Firewall location defines most trust boundaries</td><td>Identity, device, workload, data, and policy define trust decisions</td></tr><tr><td>Internal traffic may be lightly monitored</td><td>Internal traffic is monitored for misuse and compromise</td></tr><tr><td>One successful login may provide long-lived access</td><td>Access can be conditional, limited, and reassessed</td></tr></tbody></table>
+<p>Zero Trust networking depends heavily on identity and access management. A system must know who or what is requesting access, what device or workload is involved, what resource is being requested, what level of risk exists, and what policy applies. This may involve user identity, device compliance, certificate identity, workload identity, role, location, authentication strength, application sensitivity, and recent behavior.</p>
+<p>Zero Trust also depends on segmentation. If every authenticated user can still reach every internal service, the model has not changed much. Least-privilege network access means users and workloads should reach only the applications, services, or ports they need. Network segmentation, microsegmentation, identity-aware proxies, ZTNA gateways, and service-to-service authorization all support this goal.</p>
+<p>A Zero Trust access decision may consider several signals:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Signal</th><th>Example question</th></tr></thead><tbody><tr><td>User identity</td><td>Is the user authenticated with strong enough assurance?</td></tr><tr><td>Device state</td><td>Is the device managed, encrypted, patched, and healthy?</td></tr><tr><td>Resource sensitivity</td><td>Is the target system public, internal, regulated, or privileged?</td></tr><tr><td>Application context</td><td>Is the request going to the expected application path?</td></tr><tr><td>Location and network</td><td>Is the request coming from an expected region or network type?</td></tr><tr><td>Behavior</td><td>Is the request unusual for this identity or service?</td></tr><tr><td>Session risk</td><td>Has risk changed since the session began?</td></tr></tbody></table>
+<p>Zero Trust should not be reduced to a product purchase. Many products support Zero Trust patterns, but the architecture requires policy design, identity quality, device management, application inventory, segmentation, monitoring, governance, and operational procedures. Buying a gateway or labeling a VPN as “Zero Trust” does not automatically create least-privilege access.</p>
+<p>Zero Trust also does not mean trusting nothing in a literal sense. Systems must still make trust decisions to function. The point is that trust should be explicit, limited, verified, and continuously reassessed where practical. A user may be trusted to access one application for one role from one managed device, but not trusted to access every subnet or administrative interface.</p>
+<p>A practical Zero Trust migration is usually incremental. An organization may begin by requiring multi-factor authentication for remote access, removing direct access to administrative ports, placing sensitive applications behind identity-aware access, segmenting production from user networks, enforcing device compliance for high-risk applications, and improving logging. Attempting to redesign every network and application at once usually creates unnecessary risk.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Zero Trust can improve security by reducing implicit network trust, but it can also add policy complexity. The design must be understandable, supportable, and testable, or teams may create exceptions that weaken the model.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="secure-remote-access">Secure Remote Access</h2><a class="sl-anchor-link" href="#secure-remote-access"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Secure Remote Access”</span></a></div>
+<p>Secure remote access allows legitimate users, administrators, vendors, and automation systems to reach resources from outside a traditional office or data center network. It is necessary for remote work, cloud operations, support, incident response, distributed teams, and third-party maintenance. It is also a high-value attack surface because successful remote access may provide a direct path into sensitive systems.</p>
+<p>Remote access should be designed around least privilege. The question should not be “How do we put this user on the internal network?” The better question is “Which specific resources does this user, device, or vendor need, under what conditions, and for how long?” The answer may involve a VPN, ZTNA gateway, remote desktop gateway, bastion host, privileged access management system, web portal, device management platform, or a combination of controls.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Remote access scenario</th><th>Safer design pattern</th></tr></thead><tbody><tr><td>Employee accesses internal web application</td><td>Identity-aware proxy or VPN with MFA and application-specific authorization</td></tr><tr><td>Administrator manages servers</td><td>Privileged access workstation, jump host, MFA, session logging, and separate admin account</td></tr><tr><td>Vendor performs support</td><td>Time-limited access, approval workflow, restricted destination, monitored session</td></tr><tr><td>Developer accesses cloud environment</td><td>Federated identity, least-privilege role, short-lived credentials, audit logging</td></tr><tr><td>Emergency production access</td><td>Break-glass procedure, strong authentication, alerting, and after-action review</td></tr></tbody></table>
+<p>Administrative remote access requires stronger controls than ordinary user access. Protocols such as Remote Desktop Protocol (RDP), Secure Shell (SSH), management consoles, database administration tools, hypervisor consoles, and cloud control planes can change systems directly. These interfaces should not be exposed directly to the internet. They should be reachable through approved access paths such as bastion hosts, jump servers, privileged access management systems, or cloud-native session management tools.</p>
+<p>A <strong>bastion host</strong> or <strong>jump host</strong> is a controlled system used as an intermediary for administrative access. Instead of allowing administrators to connect directly from any workstation to production servers, the organization requires connections through a hardened and monitored access point. The jump host can enforce authentication, restrict destinations, record sessions, centralize logging, and reduce the number of systems exposed to administrative protocols.</p>
+<p>Secure remote access often includes these controls:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control</th><th>Purpose</th></tr></thead><tbody><tr><td>Multi-factor authentication</td><td>Reduces the risk from stolen passwords</td></tr><tr><td>Device posture checks</td><td>Limits access from unmanaged, unhealthy, or noncompliant devices</td></tr><tr><td>Least-privilege authorization</td><td>Grants access only to required applications and systems</td></tr><tr><td>Session time limits</td><td>Reduces risk from abandoned or long-lived sessions</td></tr><tr><td>Just-in-time access</td><td>Grants elevated access only when needed and approved</td></tr><tr><td>Session logging or recording</td><td>Supports investigation and accountability</td></tr><tr><td>Network segmentation</td><td>Prevents remote users from reaching unrelated systems</td></tr><tr><td>Conditional access</td><td>Adjusts access based on risk, location, device, or authentication strength</td></tr><tr><td>Strong recovery controls</td><td>Prevents account recovery from becoming an attacker bypass</td></tr></tbody></table>
+<p>Third-party access deserves special attention. Vendors may need support access to applications, appliances, remote monitoring systems, or operational technology. Their access should have a named business owner, defined purpose, expiration or review date, approved access path, logging, and limited destinations. Shared vendor accounts should be avoided where possible because they weaken accountability.</p>
+<p>Remote access also depends on endpoint security. A managed laptop with disk encryption, endpoint detection, secure configuration, current patches, and phishing-resistant authentication provides a stronger base than an unmanaged personal device. However, endpoint checks should be realistic and supportable. If the requirements are too brittle, users may be locked out of legitimate work or pressured to create exceptions.</p>
+<p>Emergency access must be planned before an incident. During an outage, identity provider failure, VPN failure, cloud console lockout, ransomware event, or network disruption, normal access paths may not work. Break-glass accounts, emergency network paths, offline recovery procedures, and out-of-band contacts should exist, but they must be strongly protected and monitored because they bypass normal controls.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Direct exposure of administrative services such as RDP, SSH, database administration ports, or infrastructure management consoles to the public internet should be treated as a high-risk design unless there is a strong, documented, and well-controlled reason.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-network-attacks">Common Network Attacks</h2><a class="sl-anchor-link" href="#common-network-attacks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Network Attacks”</span></a></div>
+<p>Network attacks target communication paths, exposed services, naming systems, routing behavior, authentication interfaces, and the availability of networked systems. Some attacks exploit software vulnerabilities. Others abuse weak configuration, excessive trust, unencrypted traffic, exposed management interfaces, or lack of monitoring. Many real incidents combine network techniques with phishing, stolen credentials, endpoint compromise, and application weaknesses.</p>
+<p>Reconnaissance is often an early stage. Attackers or automated tools may identify public IP addresses, open ports, service banners, domain names, certificates, exposed remote access systems, cloud storage endpoints, VPN gateways, and web applications. Reconnaissance does not always mean compromise has occurred, but it helps attackers choose targets. External attack surface management and careful exposure review help reduce unnecessary targets.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Attack or technique</th><th>Basic idea</th><th>Common defensive measures</th></tr></thead><tbody><tr><td>Port scanning</td><td>Identify reachable services and ports</td><td>Minimize exposure, firewall policy, alert on unusual scanning</td></tr><tr><td>Exploitation of exposed services</td><td>Use a software or configuration weakness in a reachable service</td><td>Patch management, secure configuration, IPS, vulnerability management</td></tr><tr><td>Brute force and password spraying</td><td>Attempt authentication using guessed or reused credentials</td><td>MFA, lockout controls, rate limiting, monitoring, strong identity policy</td></tr><tr><td>Denial of service</td><td>Overwhelm or disrupt a service or network path</td><td>DDoS protection, rate limiting, capacity planning, upstream filtering</td></tr><tr><td>Man-in-the-middle attack</td><td>Intercept or alter communication between parties</td><td>TLS, certificate validation, secure Wi-Fi, VPN or secure tunnels where appropriate</td></tr><tr><td>ARP spoofing or local network impersonation</td><td>Mislead devices on a local network about address mappings</td><td>Switch protections, segmentation, endpoint controls, monitoring</td></tr><tr><td>Rogue DHCP</td><td>Provide incorrect network configuration to clients</td><td>DHCP snooping, network access control, switch security</td></tr><tr><td>DNS spoofing or hijacking</td><td>Direct users to wrong destinations or malicious services</td><td>Secure DNS configuration, DNS monitoring, registrar protection, validation where available</td></tr><tr><td>DNS tunneling</td><td>Hide data or command traffic inside DNS queries</td><td>DNS logging, anomaly detection, egress controls, domain reputation</td></tr><tr><td>Lateral movement</td><td>Move from one internal system to another after initial compromise</td><td>Segmentation, least privilege, endpoint detection, credential protection</td></tr><tr><td>Data exfiltration</td><td>Transfer sensitive data out of the environment</td><td>Egress filtering, data loss controls, monitoring, encryption, access governance</td></tr></tbody></table>
+<p>Denial-of-service attacks focus on availability. A distributed denial-of-service attack may use many sources to send large volumes of traffic or expensive requests toward a target. Network-layer defenses may include upstream filtering, content delivery networks, traffic scrubbing, rate limiting, resilient architecture, and coordination with internet providers or cloud services. Application-layer denial of service may require application-specific controls, caching, authentication, queue protection, and capacity management.</p>
+<p>Man-in-the-middle attacks target confidentiality and integrity. An attacker attempts to observe, relay, modify, or impersonate communication between parties. Modern encryption protocols reduce this risk when implemented correctly, but users and systems must still validate certificates, avoid insecure fallback, protect private keys, and avoid trusting hostile networks. Local network attacks, rogue wireless access points, compromised routers, and malicious proxies can all create interception opportunities.</p>
+<p>Name resolution attacks are powerful because users and systems rely on names. If a system can be tricked into resolving a trusted name to an attacker-controlled destination, the attacker may capture credentials, deliver malware, or redirect traffic. DNS security therefore includes secure registrar accounts, protected zone management, DNS logging, careful resolver configuration, and monitoring for unusual domain activity.</p>
+<p>Lateral movement is one of the most important internal network risks. A compromised workstation should not be able to reach every server, management interface, file share, backup repository, and database. Segmentation, strong identity controls, privileged access management, endpoint detection, and network monitoring all work together to slow or stop lateral movement.</p>
+<p>Network attacks also include abuse of legitimate tools. Remote administration tools, file transfer utilities, scripting frameworks, cloud command-line interfaces, and built-in operating system protocols can be misused by attackers after compromise. Network security monitoring should therefore focus not only on obviously malicious traffic, but also on unusual use of legitimate protocols, unexpected destinations, and abnormal data movement.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> The purpose of learning common network attacks is defensive understanding. The practical goal is to reduce exposure, detect suspicious behavior, harden configurations, and plan response—not to test systems without authorization.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="network-security-monitoring">Network Security Monitoring</h2><a class="sl-anchor-link" href="#network-security-monitoring"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Network Security Monitoring”</span></a></div>
+<p><strong>Network security monitoring</strong> is the collection, analysis, and use of network-related signals to detect suspicious activity, investigate incidents, verify controls, and understand communication patterns. Monitoring turns network security from a static rule set into an evidence-driven process. Without monitoring, defenders may not know whether controls are working, whether traffic patterns changed, or whether a compromised system is communicating with suspicious destinations.</p>
+<p>Network monitoring can include packet data, flow records, DNS logs, firewall logs, proxy logs, VPN logs, load balancer logs, DHCP logs, wireless controller logs, cloud network logs, IDS and IPS alerts, and application gateway events. Each signal answers different questions. Packet capture can show detailed protocol behavior, but it is expensive to store at scale. Flow records show who talked to whom, when, and how much data moved, but not full content. DNS logs show name lookups, which are often useful in malware and phishing investigations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Signal</th><th>What it helps answer</th><th>Common limitation</th></tr></thead><tbody><tr><td>Firewall logs</td><td>Was traffic allowed or denied at a boundary?</td><td>May be too noisy or lack application context</td></tr><tr><td>Flow records</td><td>Which systems communicated and how much traffic moved?</td><td>Usually do not include payload content</td></tr><tr><td>DNS logs</td><td>What names did systems try to resolve?</td><td>Encrypted or external DNS use may bypass visibility</td></tr><tr><td>Proxy logs</td><td>Which web destinations were accessed?</td><td>Coverage depends on proxy enforcement and application support</td></tr><tr><td>VPN logs</td><td>Who connected remotely, from where, and for how long?</td><td>May not show what happened after connection without other logs</td></tr><tr><td>IDS or IPS alerts</td><td>Which traffic matched detection or prevention rules?</td><td>Alerts require tuning and investigation context</td></tr><tr><td>Packet capture</td><td>What exactly happened on the wire?</td><td>Storage, privacy, encryption, and analysis complexity</td></tr><tr><td>Cloud network logs</td><td>Which cloud resources communicated?</td><td>Provider-specific formats and partial visibility</td></tr></tbody></table>
+<p>Monitoring begins with knowing what normal looks like. A domain controller communicating with many clients may be normal. A user workstation connecting directly to many database servers may not be. A backup server transferring large volumes at night may be expected. A laptop uploading large encrypted archives to an unknown destination may require investigation. Baselines should be used carefully because attackers may operate slowly or abuse normal tools, but baseline awareness is still valuable.</p>
+<p>Network alerts are more useful when enriched with asset and identity context. A connection from <code dir="auto">10.12.44.8</code> means little unless teams know whether that address belongs to a printer, executive laptop, development server, domain controller, cloud workload, or temporary container. DHCP data, asset inventory, endpoint management, cloud tags, identity logs, and service catalogs improve the value of network telemetry.</p>
+<p>A basic investigation path for a suspicious outbound connection might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Suspicious destination detected</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Identify the source asset and owner</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check DNS, proxy, firewall, and flow logs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Review endpoint and identity activity for the same time period</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Determine whether the traffic matches legitimate business use</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Contain, escalate, or close with documented reasoning</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Suspicious destination detected  ↓Identify the source asset and owner  ↓Check DNS, proxy, firewall, and flow logs  ↓Review endpoint and identity activity for the same time period  ↓Determine whether the traffic matches legitimate business use  ↓Contain, escalate, or close with documented reasoning"><div></div></button></div></figure></div>
+<p>Monitoring should cover both edge and internal traffic where practical. Edge monitoring helps identify inbound attacks, outbound command-and-control attempts, and unusual internet destinations. Internal monitoring helps identify lateral movement, unauthorized service access, scanning, and abnormal data transfer between systems. Cloud environments require special attention because traffic may not pass through traditional data center sensors.</p>
+<p>Time synchronization is essential. If firewall logs, endpoint logs, VPN logs, identity provider logs, and cloud logs use different clocks, incident timelines become difficult to reconstruct. Network Time Protocol (NTP) or another approved time synchronization approach should be part of the logging foundation. Timestamps should include time zone or use a consistent standard such as UTC in centralized analysis systems.</p>
+<p>Retention and privacy matter. Network telemetry can reveal user behavior, application usage, internal system names, IP addresses, account identifiers, and sometimes sensitive content. Retention should be long enough to support investigation, compliance, and threat hunting, but not so broad that it creates unnecessary privacy or storage risk. Access to monitoring data should be controlled and audited.</p>
+<p>Monitoring is not valuable simply because data is collected. It becomes valuable when signals are connected to detections, dashboards, investigations, control validation, and incident response. A mature monitoring program defines which questions the telemetry should answer, which alerts require action, which data sources are authoritative, who owns response, and how detections are improved over time.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Logs that are collected but never reviewed, tuned, retained appropriately, or connected to response processes provide limited security value. Monitoring must be operated, not merely enabled.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that a firewall makes a network secure by default. A firewall is a policy enforcement tool. If the policy is too broad, poorly maintained, or not aligned with actual system needs, the firewall may allow risky traffic while creating a false sense of protection.</p>
+<p>Another misunderstanding is that the internal network is safe. Internal systems can be compromised through phishing, malware, stolen credentials, vulnerable applications, unmanaged devices, vendor access, or misconfiguration. Internal traffic should be controlled and monitored according to risk rather than assumed trustworthy.</p>
+<p>VPNs are also often misunderstood. A VPN can protect traffic through an encrypted tunnel and provide access to private resources, but it does not prove that the endpoint is healthy, the user should reach every internal service, or the activity is legitimate. VPNs require identity, device, segmentation, and monitoring controls around them.</p>
+<p>Some beginners assume that intrusion prevention systems can automatically block attacks without side effects. Prevention rules can be valuable, but false positives can disrupt legitimate business traffic. Detection and prevention both require tuning, context, testing, and operational ownership.</p>
+<p>Segmentation is sometimes reduced to creating VLANs. VLANs can help organize traffic, but segmentation becomes a security control only when traffic between segments is controlled, monitored, and aligned with system requirements. A segmented design with broad <code dir="auto">allow any</code> rules is not meaningfully restrictive.</p>
+<p>Zero Trust is often misunderstood as a product category rather than an architecture and operating model. Products may support Zero Trust patterns, but the model depends on identity quality, device management, application inventory, least privilege, segmentation, logging, policy design, and governance.</p>
+<p>A final misunderstanding is that encryption eliminates the need for network monitoring. Encryption protects content, but defenders can still learn from metadata, endpoint logs, DNS activity, firewall decisions, proxy logs, identity events, and application telemetry. Monitoring strategies must adapt to encryption rather than ignore it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Network security controls must be designed for both protection and operation. A firewall rule, VPN gateway, IDS sensor, segmentation policy, or remote access path can improve security, but it can also cause outages, block legitimate work, create blind spots, or become unmanageable if operated poorly.</p>
+<p>Rule management is a persistent operational challenge. Firewall and access control rules should have business justification, owner, source, destination, service, expiration or review date, and change history. Rules should be reviewed periodically for excessive scope, unused access, duplicate entries, shadowed rules, temporary exceptions that became permanent, and references to retired systems.</p>
+<p>Availability planning matters because many network security controls sit in traffic paths. Firewalls, VPN concentrators, proxies, load balancers, IPS devices, DNS filters, and remote access gateways can become single points of failure. High availability designs, capacity planning, configuration backups, tested failover, and maintenance procedures are necessary for critical environments.</p>
+<p>Administrative access to network security devices should be treated as privileged access. Firewall consoles, router configurations, VPN gateways, wireless controllers, DNS management, cloud network controls, and monitoring platforms can all affect security and availability. Administrative access should use strong authentication, named accounts, role-based permissions, logging, configuration review, and separation between routine user access and administrative functions.</p>
+<p>Changes should be tested where possible. A small firewall change can break a payment workflow, backup job, authentication flow, monitoring path, or application dependency. Change requests should identify expected traffic, rollback steps, affected owners, monitoring checks, and maintenance windows when needed. Emergency changes may still be necessary, but they should be reviewed afterward.</p>
+<p>Documentation is part of network security. Accurate network diagrams, data flow diagrams, firewall rule documentation, VPN topology, segment ownership, IP address management, and remote access procedures help teams troubleshoot and review risk. Outdated diagrams can be actively harmful if teams rely on them during incidents.</p>
+<p>Cloud and hybrid environments require special attention. Traffic may flow through cloud security groups, network security groups, route tables, private endpoints, service endpoints, load balancers, managed firewalls, Kubernetes network policies, and identity-aware gateways. A traditional data center firewall diagram may not show these paths. Cloud network security should be reviewed through both architecture diagrams and actual configuration.</p>
+<p>Monitoring and privacy must be balanced. Network telemetry is valuable for security, but it can also reveal sensitive user and business behavior. Organizations should define who can access monitoring data, how long it is retained, what is redacted, and how investigations are approved and documented.</p>
+<p>Finally, network security is a shared responsibility across teams. Network engineers, security engineers, cloud engineers, system administrators, application teams, identity teams, compliance staff, and service owners all influence communication paths. The strongest designs usually emerge when these teams coordinate early rather than treating security review as a late-stage approval step.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Access control list</td><td>A rule set that allows or denies traffic or actions based on defined conditions such as source, destination, protocol, or port.</td></tr><tr><td>Bastion host</td><td>A hardened intermediary system used to access protected administrative environments.</td></tr><tr><td>Default deny</td><td>A security policy that denies traffic unless an explicit rule allows it.</td></tr><tr><td>Demilitarized zone</td><td>A network segment used to expose limited services while separating them from more sensitive internal systems.</td></tr><tr><td>Distributed denial-of-service attack</td><td>An attack that uses many sources to overwhelm or disrupt a target service or network path.</td></tr><tr><td>East-west traffic</td><td>Traffic that moves between internal systems, workloads, or segments rather than entering or leaving the organization.</td></tr><tr><td>Egress filtering</td><td>Control of outbound traffic from a network, host, workload, or segment.</td></tr><tr><td>Firewall</td><td>A policy enforcement point that controls network traffic according to rules.</td></tr><tr><td>Flow record</td><td>A summary of network communication, often including source, destination, ports, protocol, timestamps, and byte counts.</td></tr><tr><td>Full tunnel</td><td>A VPN routing model where most or all traffic from a client is sent through the VPN.</td></tr><tr><td>Intrusion detection system</td><td>A system that monitors traffic or events and generates alerts for suspicious activity.</td></tr><tr><td>Intrusion prevention system</td><td>An inline system that can block or modify traffic based on detection or prevention rules.</td></tr><tr><td>Jump host</td><td>A controlled system used as an intermediate access point for administration of protected systems.</td></tr><tr><td>Lateral movement</td><td>Movement from one system to another inside an environment after initial access.</td></tr><tr><td>Microsegmentation</td><td>Fine-grained segmentation around workloads, applications, hosts, containers, or service identities.</td></tr><tr><td>Network security monitoring</td><td>Collection and analysis of network-related signals to detect suspicious activity and support investigation.</td></tr><tr><td>North-south traffic</td><td>Traffic that crosses a boundary, such as between an internal network and the internet.</td></tr><tr><td>Packet capture</td><td>Recorded packet-level network traffic used for troubleshooting or investigation.</td></tr><tr><td>Remote-access VPN</td><td>A VPN that allows individual users or devices to connect to private resources.</td></tr><tr><td>Segmentation</td><td>Division of a network into controlled zones or segments to reduce unnecessary communication and limit blast radius.</td></tr><tr><td>Site-to-site VPN</td><td>A VPN that connects two networks, such as a branch office and a data center.</td></tr><tr><td>Split tunnel</td><td>A VPN routing model where only selected traffic uses the VPN and other traffic exits locally.</td></tr><tr><td>Stateful firewall</td><td>A firewall that tracks connection state and uses that state when making allow or deny decisions.</td></tr><tr><td>Virtual private network</td><td>An encrypted tunnel used to protect traffic across a network that is not fully trusted.</td></tr><tr><td>Zero Trust</td><td>A security model that verifies access explicitly, grants least privilege, and avoids relying on network location alone as proof of trust.</td></tr><tr><td>Zero Trust Network Access</td><td>An access model that grants users or devices access to specific applications or resources based on identity, device, and policy context.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a layered network security design with internet edge, DMZ, user networks, application networks, database networks, management networks, and backup networks. The purpose is to show that different zones have different trust assumptions and access rules.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show traffic moving from a remote user through MFA, device posture check, VPN or ZTNA gateway, firewall policy, and finally to a specific application. The purpose is to distinguish remote access from broad internal network trust.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a three-tier application with public HTTPS access to a load balancer, controlled access to an application tier, and database access only from the application tier. The purpose is to illustrate segmentation and least-privilege traffic flow.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show network security monitoring data sources flowing into a central analysis platform: firewall logs, DNS logs, VPN logs, flow records, IDS alerts, endpoint telemetry, identity logs, and cloud network logs. The purpose is to show that useful detection depends on multiple signals, not a single sensor.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What problem does a firewall solve, and why is firewall policy more important than the presence of a firewall device?</li>
+<li>How does a stateful firewall differ from a stateless packet filter?</li>
+<li>Why is egress filtering useful in addition to inbound filtering?</li>
+<li>What is the difference between an intrusion detection system and an intrusion prevention system?</li>
+<li>Why can encryption make network-based inspection more difficult, and what signals may still be useful?</li>
+<li>What is the difference between a remote-access VPN and a site-to-site VPN?</li>
+<li>Why does a VPN not automatically make remote access secure?</li>
+<li>What is segmentation, and how does it reduce the blast radius of compromise?</li>
+<li>How does microsegmentation differ from traditional network segmentation?</li>
+<li>What does Zero Trust mean in network security, and why is it not simply a product?</li>
+<li>Why should administrative remote access be handled differently from ordinary user access?</li>
+<li>Give three examples of common network attacks and one defensive measure for each.</li>
+<li>Why is asset and identity context important for network security monitoring?</li>
+<li>What are some operational risks introduced by network security controls themselves?</li>
+<li>Why should firewall rules and remote access exceptions have owners and review dates?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a network security model for a small organization and explain how each control reduces risk without relying on unauthorized testing or attack activity.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>A small organization has employee laptops, guest Wi-Fi, an internal file server, a public website, a payroll application, a database server, a backup server, cloud-hosted development systems, and a remote-access requirement for employees and one external support vendor.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Identify at least six network zones or segments that would be useful for this organization.</li>
+<li>For each segment, describe what systems belong there and what the segment should generally be allowed to communicate with.</li>
+<li>Create a simple firewall rule table with at least eight allowed flows. Include source, destination, protocol or port, purpose, and owner.</li>
+<li>Identify at least five flows that should be explicitly denied or avoided, such as direct internet access to administrative ports.</li>
+<li>Choose a remote access model for employees and a separate model for the external support vendor.</li>
+<li>List the authentication, device, authorization, and monitoring controls required for each remote access model.</li>
+<li>Identify where IDS, IPS, firewall logging, DNS logging, VPN logging, and flow records would be useful.</li>
+<li>Describe how segmentation would limit damage if one employee laptop were compromised.</li>
+<li>Explain one tradeoff between full-tunnel and split-tunnel VPN routing for this organization.</li>
+<li>Write a short incident investigation outline for suspicious outbound traffic from the payroll application server.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to design a basic segmented network, connect firewall rules to business purposes, distinguish VPN access from authorization, identify useful monitoring signals, and explain how network security controls reduce risk while still supporting legitimate work.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Network security protects communication paths between systems. It controls which users, devices, applications, services, and networks may communicate; detects suspicious behavior; limits the impact of compromise; and supports investigation. It is not a substitute for identity security, endpoint security, application security, or governance, but it is a foundational layer in defense in depth.</p>
+<p>Firewalls enforce traffic policy. Useful firewall rules are specific, justified, owned, logged where appropriate, and reviewed over time. Stateful firewalls track connection state, while stateless filters evaluate packets independently. Firewalls can exist at network boundaries, hosts, cloud resources, application gateways, and container platforms. Egress filtering and management-plane protection are as important as inbound filtering.</p>
+<p>Intrusion detection systems alert on suspicious activity, while intrusion prevention systems can block traffic inline. Detection methods include signatures, protocol analysis, anomaly detection, reputation, and behavioral patterns. IDS and IPS value depends on placement, tuning, context, response processes, and careful handling of false positives and false negatives.</p>
+<p>Virtual private networks create encrypted tunnels across untrusted networks. They are useful for remote access and site-to-site connectivity, but they do not automatically guarantee secure access. VPNs require strong authentication, device controls, segmentation, monitoring, patching, capacity planning, and careful routing decisions such as full tunnel or split tunnel.</p>
+<p>Segmentation divides networks into controlled zones. Microsegmentation applies finer-grained control around workloads, hosts, containers, applications, or identities. Both reduce unnecessary communication and limit lateral movement. Segmentation is effective only when communication paths are understood, policy is enforced, and exceptions are reviewed.</p>
+<p>Zero Trust networking avoids assuming that network location proves trust. It verifies access explicitly, grants least privilege, and assumes compromise may exist. In practice, Zero Trust requires identity quality, device management, segmentation, application-aware access, monitoring, governance, and incremental implementation.</p>
+<p>Secure remote access must be designed around specific access needs rather than broad internal reachability. Administrative access, vendor access, and emergency access require stronger controls than ordinary application access. Bastion hosts, privileged access workflows, session logging, time-limited approval, and strong authentication help reduce risk.</p>
+<p>Common network attacks include scanning, exploitation of exposed services, denial of service, man-in-the-middle activity, DNS abuse, rogue network services, lateral movement, and data exfiltration. Network security monitoring uses signals such as firewall logs, flow records, DNS logs, proxy logs, VPN logs, IDS alerts, packet capture, and cloud network logs to detect and investigate suspicious activity. Monitoring becomes useful when it is connected to asset context, identity context, response procedures, privacy controls, and continuous improvement.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Identity and Access Management</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Endpoint and Device Security</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Network Infrastructure and Design | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Network Infrastructure and Design"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part III — Networking and Internet Technologies / Chapter 13</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#routers-switches-and-network-boundaries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Routers, Switches, and Network Boundaries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-local-area-networks-and-trunks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Local Area Networks and Trunks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#firewalls-and-access-control-lists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Firewalls and Access Control Lists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#load-balancers-and-traffic-distribution" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Load Balancers and Traffic Distribution</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#proxy-servers-and-secure-gateways" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Proxy Servers and Secure Gateways</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-segmentation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Segmentation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#high-availability-network-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">High Availability Network Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wide-area-and-cloud-connectivity" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wide Area and Cloud Connectivity</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-documentation-and-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Documentation and Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-defined-networking-and-network-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software-Defined Networking and Network Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#routers-switches-and-network-boundaries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Routers, Switches, and Network Boundaries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#virtual-local-area-networks-and-trunks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Virtual Local Area Networks and Trunks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#firewalls-and-access-control-lists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Firewalls and Access Control Lists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#load-balancers-and-traffic-distribution" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Load Balancers and Traffic Distribution</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#proxy-servers-and-secure-gateways" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Proxy Servers and Secure Gateways</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-segmentation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Segmentation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#high-availability-network-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">High Availability Network Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#wide-area-and-cloud-connectivity" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Wide Area and Cloud Connectivity</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-documentation-and-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Documentation and Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-defined-networking-and-network-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software-Defined Networking and Network Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-13--network-infrastructure-and-design">Chapter 13 — Network Infrastructure and Design</h1><a class="sl-anchor-link" href="#chapter-13--network-infrastructure-and-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 13 — Network Infrastructure and Design”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>The previous chapters introduced the foundations of network communication: packets, frames, addressing, ports, transport behavior, layered models, routing, switching, and core protocols such as DNS, DHCP, HTTP, SSH, and NTP. Those concepts explain how communication works. Network infrastructure design asks a broader question: how should the devices, links, boundaries, policies, and management practices be arranged so that communication is reliable, secure, maintainable, and appropriate for the organization?</p>
+<p>A network is not only a collection of cables and devices. It is an engineered system of paths and rules. Routers decide how traffic moves between IP networks. Switches connect devices within local networks. VLANs divide switching environments into separate logical segments. Firewalls and access control lists enforce policy. Load balancers distribute client requests across multiple servers. Proxies and secure gateways mediate traffic between users, applications, and external services. Documentation, monitoring, and change control make the design supportable over time.</p>
+<p>The design choices are rarely neutral. A flat network may be simple at first, but it can allow failures or attacks to spread widely. A heavily segmented network may improve control, but it can create complexity if policies are not documented and tested. Redundant paths can improve availability, but they can also create loops or asymmetric routing if the design is poorly understood. Cloud connectivity can improve reach and flexibility, but it introduces new routing, identity, security, cost, and operational boundaries.</p>
+<p>This chapter explains the major infrastructure components and design patterns used in practical networks. It is not a vendor-specific configuration guide. The goal is to build a mental model for how network components interact and why network design must consider traffic flow, failure domains, security policy, operational support, and future growth.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="routers-switches-and-network-boundaries">Routers, Switches, and Network Boundaries</h2><a class="sl-anchor-link" href="#routers-switches-and-network-boundaries"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Routers, Switches, and Network Boundaries”</span></a></div>
+<p>Routers and switches are two of the most important building blocks in network infrastructure. They are often installed in the same racks, managed by the same teams, and sometimes combined in the same physical device. Their roles are different.</p>
+<p>A switch connects devices within a local network and forwards frames using Media Access Control (MAC) addresses. A traditional Ethernet switch operates primarily at Layer 2. It learns which MAC addresses are reachable on which ports by observing traffic. When a frame arrives, the switch forwards it toward the port associated with the destination MAC address, floods it when the destination is unknown, or filters it when the frame should not be forwarded.</p>
+<p>A router connects different IP networks and forwards packets using IP addresses. A router examines the destination IP address, consults a routing table, and chooses the next hop or outgoing interface. Routing creates boundaries between networks. A laptop on one subnet sends traffic to its default gateway when it needs to reach a destination outside its local subnet. That gateway is usually a router, firewall, or Layer 3 switch performing a routing function.</p>
+<p>The distinction can be summarized as follows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Device or Function</th><th>Primary Decision</th><th>Common Scope</th><th>Example Use</th></tr></thead><tbody><tr><td>Layer 2 switch</td><td>Which port should receive this Ethernet frame?</td><td>Same VLAN or broadcast domain</td><td>Connecting office devices to an access network</td></tr><tr><td>Router</td><td>Which next hop should receive this IP packet?</td><td>Between IP networks</td><td>Connecting a user subnet to a server subnet or the internet</td></tr><tr><td>Layer 3 switch</td><td>Performs high-speed routing and switching in one platform</td><td>Campus, data center, or distribution layer</td><td>Routing between VLANs inside an enterprise network</td></tr><tr><td>Firewall</td><td>Should this traffic be allowed by policy?</td><td>Between trust zones or security boundaries</td><td>Controlling access from users to servers</td></tr><tr><td>Gateway</td><td>General term for a device that provides exit from one network to another</td><td>Depends on context</td><td>Default gateway, internet gateway, VPN gateway</td></tr></tbody></table>
+<p>A network boundary is a place where design intent changes. A boundary may separate two IP subnets, two security zones, two administrative domains, two organizations, two cloud networks, or two availability zones. A boundary may be enforced by a router, firewall, load balancer, proxy, or gateway service. The important point is not the label on the device; it is the change in policy, addressing, path selection, trust, or ownership.</p>
+<p>A small home network often hides these distinctions inside one appliance. A home router may act as a switch, wireless access point, router, firewall, DHCP server, DNS forwarder, and network address translation device. In an enterprise network, these functions are often separated or distributed because the environment is larger, more security-sensitive, and more operationally complex.</p>
+<p>Enterprise networks are commonly described using access, distribution, and core layers, though not every modern design follows this exact model. The access layer connects end devices such as laptops, phones, printers, access points, cameras, and industrial equipment. The distribution layer aggregates access switches and applies routing or policy between areas. The core layer provides fast transport between major network areas. In smaller networks, these layers may collapse into fewer devices. In data centers, leaf-spine designs are common, with top-of-rack leaf switches connected to spine switches for predictable east-west traffic flow.</p>
+<p>Network boundaries affect troubleshooting. If two devices in the same VLAN cannot communicate, the problem may involve switching, cabling, port security, MAC learning, or endpoint configuration. If two devices in different subnets cannot communicate, the problem may involve default gateways, routing tables, firewall policy, return paths, network address translation, or DNS assumptions. Understanding where the boundary sits helps narrow the investigation.</p>
+<p>Network boundaries also affect security. A user workstation, a domain controller, a database server, a payment system, and a guest wireless client should not usually share the same unrestricted network. Routers and switches move traffic, but security design decides which traffic should be allowed to move.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A device called a “switch” may still perform routing if it is a Layer 3 switch, and a device called a “router” may still apply firewall or NAT functions. In network design, focus on the function being performed, not only the product label.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="virtual-local-area-networks-and-trunks">Virtual Local Area Networks and Trunks</h2><a class="sl-anchor-link" href="#virtual-local-area-networks-and-trunks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Virtual Local Area Networks and Trunks”</span></a></div>
+<p>A Virtual Local Area Network (VLAN) divides a switched network into separate logical broadcast domains. Without VLANs, every device connected to a set of switches might appear to be part of the same local Ethernet network. That can be simple, but it does not scale well. Broadcast traffic spreads widely, troubleshooting becomes harder, and devices with very different roles may share the same local network.</p>
+<p>A VLAN allows one physical switching infrastructure to carry several separate logical networks. For example, an organization might use separate VLANs for employee workstations, voice phones, printers, wireless access points, servers, security cameras, and guest devices. Devices in one VLAN behave as if they are on the same local network. Devices in different VLANs must communicate through a routing function, often called inter-VLAN routing.</p>
+<p>VLANs are commonly identified by a VLAN ID. In Ethernet networks, IEEE 802.1Q tagging allows a switch to insert a VLAN tag into frames carried across a trunk link. An access port normally carries traffic for one VLAN and connects to an endpoint device. A trunk port carries traffic for multiple VLANs between switches, between a switch and a router, between a switch and a firewall, or between a switch and a virtualization host.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Port Type</th><th>Typical Use</th><th>VLAN Behavior</th></tr></thead><tbody><tr><td>Access port</td><td>Connects an ordinary endpoint such as a workstation, printer, or camera</td><td>Carries one assigned VLAN, usually untagged to the endpoint</td></tr><tr><td>Trunk port</td><td>Connects switches, routers, firewalls, access points, or hypervisor hosts</td><td>Carries multiple VLANs, usually with 802.1Q tags</td></tr><tr><td>Hybrid or general port</td><td>Vendor-specific mixed behavior</td><td>May carry tagged and untagged traffic depending on configuration</td></tr><tr><td>Voice-enabled access port</td><td>Connects a desk phone and sometimes a workstation behind it</td><td>May carry separate voice and data VLANs</td></tr></tbody></table>
+<p>VLANs provide operational separation. A broadcast from one VLAN does not normally reach another VLAN. DHCP scopes can be assigned per VLAN. Firewall policies can be written between VLANs. Troubleshooting can focus on a smaller logical area. Addressing plans can map subnets to VLANs in a structured way.</p>
+<p>VLANs also introduce design responsibilities. VLAN IDs must be consistent where the same VLAN is carried across multiple switches. Trunk links should carry only the VLANs needed on that path. Unused ports should not remain casually assigned to sensitive VLANs. The native VLAN on trunks should be understood and controlled. A mismatch between switch configurations can create confusing connectivity problems, especially when one side expects tagged frames and the other side expects untagged frames.</p>
+<p>VLANs are often used with IP subnets, but the two concepts are not identical. A VLAN is a Layer 2 broadcast domain. An IP subnet is a Layer 3 addressing range. In common designs, one VLAN maps to one IP subnet. For example, VLAN <code dir="auto">20</code> might carry the <code dir="auto">10.20.0.0/24</code> workstation subnet. This mapping is not a law of nature, but it is a common operational practice because it makes routing, DHCP, documentation, and troubleshooting easier.</p>
+<p>Inter-VLAN routing is required when devices in different VLANs need to communicate. This routing can occur on a router, a Layer 3 switch, a firewall, or a virtual networking device. If routing occurs on a firewall, the firewall can enforce policy between VLANs. If routing occurs on a Layer 3 switch, traffic may move faster with lower latency, but policy may be less detailed unless access control lists or other controls are applied.</p>
+<p>A practical example is a school network with staff devices, student devices, guest wireless devices, printers, and administrative servers. Putting all devices into one VLAN would be easy at first but risky. A guest device might discover internal printers. Student devices might reach administrative systems. Broadcast traffic could grow unnecessarily. Separate VLANs allow the school to apply different DHCP scopes, firewall rules, monitoring, and internet access policies.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> VLANs help create logical separation, but they are not a complete security control by themselves. Security depends on correct switch configuration, controlled trunking, inter-VLAN policy, endpoint controls, monitoring, and physical port management.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="firewalls-and-access-control-lists">Firewalls and Access Control Lists</h2><a class="sl-anchor-link" href="#firewalls-and-access-control-lists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Firewalls and Access Control Lists”</span></a></div>
+<p>A firewall enforces rules about which network traffic is allowed, denied, logged, inspected, or redirected. Firewalls are placed at network boundaries where policy matters: between internal networks and the internet, between user networks and server networks, between production and development environments, between cloud networks, or in front of sensitive applications.</p>
+<p>A simple firewall rule might allow HTTPS traffic from employee workstations to a web application while denying direct database access. A more detailed rule may specify source addresses, destination addresses, ports, protocols, users, applications, time windows, logging requirements, and inspection profiles. The purpose is not merely to block traffic; it is to make communication match the organization’s intended policy.</p>
+<p>Access control lists (ACLs) are ordered rule sets that permit or deny traffic based on defined criteria. ACLs may be applied on routers, switches, firewalls, cloud security groups, host firewalls, or other network platforms. Some ACLs are simple and stateless: they evaluate individual packets without remembering previous traffic. Many modern firewalls are stateful: they track connections and allow return traffic for established sessions without requiring a separate rule for every response packet.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control Type</th><th>Common Location</th><th>Typical Decision</th><th>Common Use</th></tr></thead><tbody><tr><td>Router ACL</td><td>Router or Layer 3 switch interface</td><td>Permit or deny traffic by IP, protocol, and port</td><td>Basic filtering near routing boundaries</td></tr><tr><td>Stateful firewall rule</td><td>Network firewall or host firewall</td><td>Allow traffic based on policy and connection state</td><td>User-to-server or internet-edge control</td></tr><tr><td>Cloud security group</td><td>Cloud network interface, instance, or service boundary</td><td>Allow inbound or outbound traffic for cloud resources</td><td>Controlling access to virtual machines and services</td></tr><tr><td>Web application firewall</td><td>In front of web applications</td><td>Detect or block suspicious HTTP behavior</td><td>Reducing application-layer attack exposure</td></tr><tr><td>Host firewall</td><td>Endpoint or server operating system</td><td>Control traffic to and from one host</td><td>Local protection even inside a trusted network</td></tr></tbody></table>
+<p>Rule order matters in many systems. A firewall may evaluate rules from top to bottom and stop at the first match. A broad allow rule placed above a specific deny rule may accidentally permit traffic that was intended to be blocked. A default deny posture means traffic is denied unless explicitly allowed. This is common for sensitive boundaries, but it requires careful planning so legitimate services are not accidentally interrupted.</p>
+<p>Firewall placement matters as much as rule syntax. A firewall at the internet edge does not automatically control traffic between two internal VLANs if that traffic never passes through the firewall. A firewall in front of a data center server segment may not protect traffic inside the same segment. A host firewall may protect a server even when network-level segmentation is imperfect. Strong designs often use multiple layers rather than trusting one control point to solve every problem.</p>
+<p>Firewalls also interact with Network Address Translation (NAT). NAT changes IP address information as traffic crosses a boundary. Many internet-edge firewalls perform NAT so internal private addresses can communicate with public services. Some designs also use destination NAT or port forwarding to publish internal services. NAT can be useful, but it can also make logging, troubleshooting, and policy interpretation harder because the observed address may not be the original address.</p>
+<p>Logging is part of firewall value. A rule that silently drops traffic may protect a service, but it may not help administrators understand whether a legitimate dependency is broken or whether scanning is occurring. Logging everything can overwhelm storage and analysts. Logging strategy should focus on denied traffic at sensitive boundaries, policy exceptions, administrative changes, and high-value systems.</p>
+<p>A practical firewall policy begins with application requirements. Instead of saying “allow the application,” the team should identify which clients need access, which servers are involved, which ports and protocols are required, whether traffic is encrypted, whether name resolution or authentication dependencies are needed, and which direction sessions start. Many firewall problems come from incomplete dependency mapping. For example, an application may require not only HTTPS to a server but also DNS, NTP, directory lookup, database access, logging export, certificate validation, and backup traffic.</p>
+<p>Firewalls should not be treated as magic security barriers. They enforce known policies at known points. They do not automatically fix vulnerable applications, stolen credentials, malicious insiders, weak endpoint controls, or poorly managed cloud identities. They are one control in a broader security architecture.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A firewall rule should have an owner, purpose, source, destination, service, justification, review date, and logging expectation. Unowned rules accumulate over time and make the network harder to secure or change safely.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="load-balancers-and-traffic-distribution">Load Balancers and Traffic Distribution</h2><a class="sl-anchor-link" href="#load-balancers-and-traffic-distribution"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Load Balancers and Traffic Distribution”</span></a></div>
+<p>A load balancer distributes client traffic across multiple backend systems. Instead of sending all requests to one server, clients connect to a virtual address or service name, and the load balancer forwards each request or connection to an available backend. This improves scalability, availability, and operational flexibility.</p>
+<p>Load balancing exists because a service may need more capacity or resilience than one server can provide. A busy website may run on several web servers. An API may need to remain available while one application instance is patched. A database read service may spread queries across replicas. A remote access service may distribute users across gateways. The load balancer becomes a controlled entry point for the service.</p>
+<p>Load balancers commonly operate at Layer 4 or Layer 7. A Layer 4 load balancer distributes traffic based on transport-level information such as IP addresses and TCP or UDP ports. It does not need to understand the application protocol deeply. A Layer 7 load balancer understands application-layer details, such as HTTP hostnames, paths, headers, cookies, or request methods. Layer 7 balancing can make more intelligent decisions, but it requires more processing and protocol awareness.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Load Balancing Type</th><th>Decision Basis</th><th>Example Use</th><th>Tradeoff</th></tr></thead><tbody><tr><td>Layer 4 load balancing</td><td>IP addresses, transport protocol, ports, connection state</td><td>Distributing TCP traffic to several servers</td><td>Fast and general, but less application-aware</td></tr><tr><td>Layer 7 load balancing</td><td>HTTP headers, paths, hostnames, cookies, application data</td><td>Sending <code dir="auto">/api</code> traffic to API servers and <code dir="auto">/images</code> traffic to static servers</td><td>More flexible, but more complex</td></tr><tr><td>Global server load balancing</td><td>Site, region, DNS, latency, health, or policy</td><td>Directing users to a regional service endpoint</td><td>Useful for geographic resilience, but depends on DNS or global routing behavior</td></tr><tr><td>Client-side load balancing</td><td>Client or service mesh chooses backend</td><td>Microservices or distributed systems</td><td>Reduces central bottlenecks, but shifts complexity to clients or sidecars</td></tr></tbody></table>
+<p>Health checks are essential. A load balancer should not keep sending traffic to a backend that is powered on but unable to serve requests correctly. A basic health check may test whether a TCP port is open. A better health check may request a specific application endpoint such as <code dir="auto">/health</code> and verify that the application can reach its database or dependencies. Health checks must be designed carefully because shallow checks can miss application failures, while overly deep checks can remove healthy servers due to a temporary dependency issue.</p>
+<p>Traffic distribution algorithms vary. Round robin cycles through available backends. Least connections sends new traffic to the backend with fewer active connections. Weighted algorithms send more traffic to more capable servers. Hash-based methods may keep related requests on the same backend. The correct method depends on the workload. A server handling one long file upload is not equivalent to a server handling one short metadata request, even though both may have one connection.</p>
+<p>Session persistence, sometimes called stickiness, keeps a client associated with the same backend for a period of time. This may be necessary when an application stores session state locally on one server. However, persistence can reduce balancing effectiveness and complicate failover. A more scalable application design stores session state in a shared store or uses stateless tokens when appropriate, allowing any backend to handle the next request.</p>
+<p>TLS termination is another common load balancer function. Clients may establish HTTPS connections to the load balancer, which decrypts traffic, applies policy, and forwards traffic to backends. The backend connection may be plain HTTP on a trusted internal network or re-encrypted using HTTPS. Termination simplifies certificate management and enables Layer 7 inspection, but it also means decrypted traffic exists at the load balancer. Security requirements determine whether re-encryption is needed.</p>
+<p>Load balancers themselves must be highly available. If all clients depend on one load balancer and it fails, the service fails even if all backend servers are healthy. Production designs often use redundant load balancer nodes, virtual IP failover, cloud-managed load balancing services, or distributed architectures. Monitoring should include backend health, load balancer capacity, certificate expiration, error rates, latency, and configuration changes.</p>
+<p>A practical example is an internal expense-reporting application. Users access <code dir="auto">expenses.example.internal</code>, which resolves to a load-balanced virtual address. The load balancer terminates HTTPS, checks whether each application server responds to <code dir="auto">/health</code>, and distributes requests across three backend servers. During patching, administrators remove one backend from rotation, update it, verify health, return it to service, and then patch the next server. The users may never notice that individual servers are being maintained.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Load balancing can improve availability and maintenance flexibility, but it cannot make a broken application architecture reliable by itself. Application state, database dependencies, health checks, certificates, capacity, and deployment processes must also support the design.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="proxy-servers-and-secure-gateways">Proxy Servers and Secure Gateways</h2><a class="sl-anchor-link" href="#proxy-servers-and-secure-gateways"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Proxy Servers and Secure Gateways”</span></a></div>
+<p>A proxy server makes network requests on behalf of another system or mediates traffic between clients and services. Proxies are used for access control, logging, filtering, caching, protocol translation, security inspection, and application publishing. They are related to load balancers and firewalls, but their focus is usually mediation at a higher level of the communication path.</p>
+<p>A forward proxy is used by clients to reach external services. For example, employee browsers may send web requests to a secure web gateway. The gateway can enforce acceptable-use policy, block known malicious domains, inspect downloads, apply data-loss controls, and log web access. The external website sees traffic coming from the proxy rather than directly from each client, depending on the design.</p>
+<p>A reverse proxy sits in front of servers and receives requests from clients. It may publish internal web applications, terminate TLS, route requests to backend services, enforce authentication, add security headers, cache content, rate-limit clients, or hide internal server details. Many load balancers perform reverse proxy functions, especially at Layer 7.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Proxy or Gateway Type</th><th>Primary Direction</th><th>Common Purpose</th></tr></thead><tbody><tr><td>Forward proxy</td><td>Internal clients to external services</td><td>Web filtering, logging, caching, policy enforcement</td></tr><tr><td>Reverse proxy</td><td>External or internal clients to protected servers</td><td>Application publishing, TLS termination, routing, protection</td></tr><tr><td>Secure web gateway</td><td>Users to internet web services</td><td>Malware filtering, category filtering, inspection, user policy</td></tr><tr><td>API gateway</td><td>Clients to backend APIs</td><td>Authentication, authorization, rate limiting, routing, version control</td></tr><tr><td>Mail gateway</td><td>External mail systems to internal mail service</td><td>Spam filtering, malware scanning, policy enforcement</td></tr><tr><td>Remote access gateway</td><td>Remote users to internal resources</td><td>VPN, identity-aware access, session control</td></tr></tbody></table>
+<p>Proxies can improve visibility because they observe application-level requests rather than only IP addresses and ports. A firewall may see that a client connected to TCP port <code dir="auto">443</code> on a destination. A web proxy may see the requested domain, URL category, user identity, file type, response code, and policy decision. This visibility helps with security monitoring, compliance, troubleshooting, and usage analysis.</p>
+<p>Caching is a traditional proxy function. A proxy can store frequently requested content and serve it locally, reducing bandwidth use and improving response time. Caching is less visible in many modern HTTPS-heavy environments because encrypted traffic limits what an intermediary can cache unless it participates in TLS termination or the application is designed for caching through content delivery networks or explicit cache headers.</p>
+<p>TLS inspection is a sensitive proxy feature. Because much modern traffic is encrypted, a secure gateway cannot inspect content unless it terminates or intercepts TLS using enterprise-managed certificates and client trust configuration. This can help detect malware or data leakage, but it also creates privacy, legal, performance, and security considerations. Sensitive categories such as banking, healthcare, personal email, or privileged administrative portals may need bypass rules. The gateway itself becomes a high-value system because it can see decrypted traffic.</p>
+<p>API gateways are increasingly important in application architectures. They may validate tokens, enforce rate limits, route requests to different backend services, transform headers, expose metrics, and centralize some security controls. An API gateway can simplify client access, but it must not become the only place where security is enforced. Backend services should still validate authorization and input assumptions appropriate to their role.</p>
+<p>A proxy can also be a failure point. If every user’s web access depends on one proxy cluster, a proxy outage becomes a business outage. If a reverse proxy certificate expires, published applications may become unreachable. If proxy rules are too broad, users may bypass intended controls. If proxy logging is poorly managed, privacy or storage problems may occur. Proxy infrastructure should therefore be monitored and governed like other core network services.</p>
+<p>A practical example is a company publishing an internal HR portal to remote employees. Rather than exposing the application server directly to the internet, the company places a reverse proxy or application gateway in front of it. The gateway terminates HTTPS, requires single sign-on, checks device posture, forwards approved requests to the backend, and logs access. This design reduces direct exposure, but the backend still needs patching, authorization checks, and secure configuration.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="network-segmentation">Network Segmentation</h2><a class="sl-anchor-link" href="#network-segmentation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Network Segmentation”</span></a></div>
+<p>Network segmentation divides a network into smaller zones or segments based on function, trust, sensitivity, ownership, or operational requirements. Segmentation limits unnecessary communication. It helps contain failures, reduce attack paths, simplify policy, and make network behavior easier to understand.</p>
+<p>A flat network allows many systems to reach many other systems directly. This may be convenient at first, but it creates risk. If malware infects one workstation, it may scan or attack servers, printers, file shares, management interfaces, and other workstations. If a misconfigured device floods the network, it may affect unrelated systems. If all systems share similar access, administrators have fewer policy tools to separate normal communication from suspicious communication.</p>
+<p>Segmentation can be physical, logical, or policy-based. Physical segmentation uses separate hardware or cabling. Logical segmentation uses VLANs, subnets, virtual routing and forwarding instances, tunnels, or overlays. Policy-based segmentation uses firewalls, ACLs, host firewalls, identity-aware gateways, software-defined networking, or microsegmentation tools. Real environments often combine these methods.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Segmentation Method</th><th>How It Separates Traffic</th><th>Typical Use</th><th>Limitation</th></tr></thead><tbody><tr><td>Physical separation</td><td>Separate switches, cabling, or appliances</td><td>Highly sensitive or specialized environments</td><td>Costly and less flexible</td></tr><tr><td>VLAN and subnet separation</td><td>Separate Layer 2 and Layer 3 domains</td><td>User, server, voice, guest, or device networks</td><td>Needs routing and policy between segments</td></tr><tr><td>Firewall zones</td><td>Policy enforcement between trust areas</td><td>Internet edge, DMZ, user-to-server control</td><td>Can become complex if rules are unmanaged</td></tr><tr><td>VRF or routing-instance separation</td><td>Separate routing tables on shared infrastructure</td><td>Multi-tenant or overlapping networks</td><td>Requires careful route leaking and operations knowledge</td></tr><tr><td>Microsegmentation</td><td>Fine-grained host or workload policies</td><td>Data center, cloud, and zero trust designs</td><td>Requires accurate inventory and policy modeling</td></tr><tr><td>Cloud network controls</td><td>Security groups, network ACLs, route tables, private endpoints</td><td>Cloud workloads and managed services</td><td>Provider-specific concepts and shared responsibility</td></tr></tbody></table>
+<p>Common enterprise segments include user workstations, guest networks, server networks, management networks, voice networks, printer networks, building systems, security cameras, development environments, production environments, payment systems, backup networks, and demilitarized zones. A demilitarized zone (DMZ) is a network area used to expose selected services to less trusted networks while limiting access to internal systems. The exact design varies, but the principle is to avoid placing public-facing systems directly inside the most trusted internal network.</p>
+<p>Segmentation should follow communication requirements. A payroll application server may need to talk to a database server on a specific port. It probably does not need direct access to every workstation. Backup servers may need controlled access to many systems, making them sensitive and worth protecting carefully. Management interfaces such as hypervisor consoles, storage controllers, and baseboard management controllers should usually be on restricted management networks, not general user networks.</p>
+<p>North-south and east-west traffic are useful terms. North-south traffic moves into or out of a network area, such as user-to-internet or branch-to-data-center traffic. East-west traffic moves laterally inside an environment, such as application server to database server, virtual machine to virtual machine, or container to container. Older security designs often focused heavily on north-south traffic at the internet perimeter. Modern environments also require visibility and control over east-west traffic because many attacks move laterally after the first compromise.</p>
+<p>Good segmentation is not only a security project. It is also an operations project. Teams need an inventory of systems, owners, dependencies, required ports, DNS names, service accounts, data sensitivity, and recovery priorities. If segmentation is applied without understanding dependencies, applications may fail unpredictably. If segmentation is never applied, unnecessary access becomes normal and difficult to remove later.</p>
+<p>A practical segmentation design for a small organization might include separate networks for corporate devices, guest wireless, servers, management interfaces, and backups. The firewall allows corporate devices to reach approved server ports, allows guest devices only to the internet, allows administrators to reach management interfaces through a controlled access path, and restricts backup infrastructure to required backup flows. This is not overly elaborate, but it is much safer than one shared network for every device.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Segmentation is not the same as secrecy. A hidden subnet name, undocumented VLAN, or unusual address range does not protect systems. Segmentation works when traffic paths are intentionally controlled, monitored, documented, and reviewed.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="high-availability-network-design">High Availability Network Design</h2><a class="sl-anchor-link" href="#high-availability-network-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “High Availability Network Design”</span></a></div>
+<p>High availability network design aims to keep communication working when individual components fail or require maintenance. It uses redundant devices, links, paths, power feeds, routing designs, failover mechanisms, and operational procedures to reduce the chance that one failure causes a service outage.</p>
+<p>Redundancy is not the same as availability. A network may contain duplicate devices but still fail if both devices depend on the same power circuit, share the same misconfiguration, connect to the same upstream failure point, or require manual failover that no one has practiced. High availability requires both design and validation.</p>
+<p>Common redundancy patterns include dual uplinks from access switches, redundant core or distribution switches, firewall pairs, multiple internet circuits, redundant WAN links, multiple wireless controllers or cloud-managed control planes, redundant load balancers, and dual network adapters on critical servers. The value of each pattern depends on whether the failure paths are truly independent.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>High Availability Technique</th><th>Purpose</th><th>Design Risk</th></tr></thead><tbody><tr><td>Redundant links</td><td>Preserve connectivity if one cable, port, or path fails</td><td>Loops, misconfigured aggregation, shared physical path</td></tr><tr><td>Link aggregation</td><td>Combine multiple links for capacity or resilience</td><td>Not always a substitute for path diversity</td></tr><tr><td>Redundant switches</td><td>Avoid dependence on one switch</td><td>Both switches may share power, firmware bug, or configuration error</td></tr><tr><td>First-hop redundancy</td><td>Provide a resilient default gateway for clients</td><td>Split-brain or incorrect priority can disrupt routing</td></tr><tr><td>Dynamic routing</td><td>Recalculate paths after topology changes</td><td>Poor metrics or route leaks can send traffic the wrong way</td></tr><tr><td>Firewall failover pair</td><td>Maintain policy enforcement if one firewall fails</td><td>State synchronization and asymmetric traffic must be considered</td></tr><tr><td>Multiple providers</td><td>Reduce dependence on one carrier or ISP</td><td>Circuits may still share conduit, building entry, or upstream dependency</td></tr><tr><td>Load-balanced services</td><td>Keep applications reachable across backend failures</td><td>Health checks may not detect real application failure</td></tr></tbody></table>
+<p>Layer 2 redundancy requires special care because Ethernet networks can create loops. A loop can cause frames to circulate repeatedly, potentially overwhelming switches and making the network unstable. Spanning Tree Protocol (STP) and related mechanisms help prevent loops by blocking redundant paths until they are needed. Some modern designs use link aggregation, multi-chassis link aggregation, routing at the access layer, or fabric technologies to reduce reliance on large Layer 2 domains.</p>
+<p>Layer 3 redundancy uses routing behavior to select alternate paths. Dynamic routing protocols can update routes when a path fails. First-hop redundancy protocols can provide a virtual default gateway so clients continue forwarding traffic even if one gateway device fails. In many campus and data center designs, routing boundaries are moved closer to the access layer to make failure domains smaller and convergence more predictable.</p>
+<p>Firewall high availability introduces state concerns. A stateful firewall tracks active sessions. If traffic fails over to another firewall, the second firewall may need session state to avoid dropping existing connections. Some designs synchronize state between firewall nodes. Others accept that some sessions will reconnect. The right answer depends on application tolerance, firewall platform, performance, and risk.</p>
+<p>Asymmetric routing is a common high availability issue. It occurs when traffic from client to server follows one path while return traffic follows a different path. Some networks handle this well. Stateful firewalls and NAT devices may not. If a firewall sees only one direction of a session, it may drop traffic because it cannot validate the state. High availability designs should consider both forward and return paths.</p>
+<p>Operational testing is essential. Teams should test link failure, device failure, firewall failover, routing convergence, load balancer node removal, power path loss, DNS failover, and provider outage scenarios where appropriate. Testing should be planned because failover tests can themselves cause disruption. The purpose is to learn during controlled conditions rather than during a real incident.</p>
+<p>A practical high availability problem occurs when two internet circuits enter a building through the same conduit. On paper, the organization has two providers. In reality, one construction accident outside the building can cut both links. True diversity requires understanding physical path, carrier handoff, building entry, upstream dependency, and routing behavior, not only buying two services.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A highly available network should have documented normal state and documented degraded state. Operators should know what the network looks like when everything is healthy and what alerts, routing changes, or performance changes are expected after a component fails.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="wide-area-and-cloud-connectivity">Wide Area and Cloud Connectivity</h2><a class="sl-anchor-link" href="#wide-area-and-cloud-connectivity"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Wide Area and Cloud Connectivity”</span></a></div>
+<p>A wide area network (WAN) connects sites across larger distances. A branch office, data center, colocation facility, cloud environment, remote workforce, and partner network may all need to communicate. WAN design affects application performance, security, cost, resilience, and user experience.</p>
+<p>Traditional enterprise WANs often used private circuits such as leased lines or Multiprotocol Label Switching (MPLS) services. These services can provide predictable routing and service-level agreements, but they may be expensive and slower to provision than internet-based options. Many organizations now combine private connectivity, broadband internet, cellular backup, site-to-site VPNs, software-defined WAN (SD-WAN), and direct cloud connectivity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Connectivity Type</th><th>Typical Use</th><th>Strengths</th><th>Limitations</th></tr></thead><tbody><tr><td>Private circuit</td><td>Site-to-site enterprise connectivity</td><td>Predictable service model and provider support</td><td>Cost and provisioning time</td></tr><tr><td>Internet VPN</td><td>Encrypted tunnel over internet service</td><td>Flexible and often cost-effective</td><td>Depends on internet quality and VPN endpoint capacity</td></tr><tr><td>SD-WAN</td><td>Policy-based use of multiple WAN links</td><td>Application-aware routing and centralized control</td><td>Requires good design, monitoring, and operational maturity</td></tr><tr><td>Cellular backup</td><td>Secondary path for branches or edge sites</td><td>Useful when wired links fail</td><td>Data limits, signal quality, and latency variability</td></tr><tr><td>Direct cloud connection</td><td>Private or dedicated path to cloud provider network</td><td>Predictable access to cloud workloads</td><td>Cost, routing complexity, and provider-specific design</td></tr><tr><td>Remote access service</td><td>User-to-enterprise or user-to-cloud access</td><td>Supports mobile and remote work</td><td>Identity, device posture, and capacity must be managed</td></tr></tbody></table>
+<p>WAN design must account for latency as well as bandwidth. A branch may have a high-bandwidth link but still experience poor performance if an application requires many round trips to a distant data center. Some legacy applications assume local network latency and perform poorly across WAN links. Caching, application redesign, regional hosting, content delivery networks, or local breakout may be better solutions than simply buying more bandwidth.</p>
+<p>Cloud connectivity adds new design boundaries. Cloud networks use constructs such as virtual private clouds, virtual networks, subnets, route tables, security groups, private endpoints, internet gateways, NAT gateways, peering, transit gateways, and provider-managed load balancers. These resemble traditional network concepts, but they are implemented through cloud control planes and APIs. A cloud route table mistake can be as disruptive as a physical router mistake.</p>
+<p>Hybrid connectivity connects on-premises environments to cloud environments. This may use site-to-site VPN, dedicated private connectivity, SD-WAN integration, or third-party network services. Hybrid designs must consider routing, overlapping address ranges, DNS resolution, identity dependencies, firewall policy, logging, encryption, monitoring, and failover. An application may fail if it can reach a cloud server by IP address but cannot resolve the correct internal DNS name or authenticate to the required identity provider.</p>
+<p>Address planning matters. Overlapping private address ranges are a common problem in mergers, partner networks, VPN connections, and cloud environments. If two networks both use <code dir="auto">10.0.0.0/16</code>, routing between them becomes difficult without renumbering, NAT, or more complex translation designs. Early address planning reduces future integration pain.</p>
+<p>Internet breakout design is another practical question. Should branch office internet traffic return through a central data center for inspection, or should branches access the internet directly through local security controls? Centralized breakout can simplify policy enforcement but adds latency and dependency on WAN links. Local breakout improves performance for cloud services but requires distributed security controls and consistent policy management. Secure Access Service Edge (SASE) and cloud-based secure web gateways are modern approaches to this problem, but the underlying design question remains: where should traffic be inspected and controlled?</p>
+<p>WAN and cloud links also need monitoring. Teams should track availability, latency, jitter, packet loss, throughput, tunnel status, route changes, VPN errors, provider incidents, and cost. Cloud data transfer charges can become significant, especially when large volumes of data move across regions, out to the internet, or between providers.</p>
+<p>A practical example is a company moving its file services to a cloud platform while keeping identity services on-premises. Users in branches access files through the internet, but authentication still depends on connectivity to identity infrastructure. If the WAN link to headquarters fails, users may reach the cloud service but fail authentication or group lookup. The design must account for all dependencies, not only the path to the visible application.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="network-documentation-and-diagrams">Network Documentation and Diagrams</h2><a class="sl-anchor-link" href="#network-documentation-and-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Network Documentation and Diagrams”</span></a></div>
+<p>Network documentation records how the network is intended to work and how it is actually built. Without documentation, troubleshooting depends on memory, assumptions, and device-by-device discovery. This may work in a very small network, but it becomes dangerous as networks grow.</p>
+<p>Good network documentation is not a single diagram. It is a set of maintained records that support operations, security, troubleshooting, audits, onboarding, and change planning. Useful documentation includes logical diagrams, physical diagrams, IP address plans, VLAN lists, routing summaries, firewall policies, circuit records, device inventories, cable maps, wireless coverage information, cloud network diagrams, monitoring dashboards, and operational runbooks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Documentation Type</th><th>What It Shows</th><th>Practical Use</th></tr></thead><tbody><tr><td>Logical network diagram</td><td>Subnets, VLANs, routing, zones, major traffic paths</td><td>Understanding how communication should flow</td></tr><tr><td>Physical network diagram</td><td>Devices, ports, cabling, racks, circuits, providers</td><td>Troubleshooting physical failures and planning changes</td></tr><tr><td>IP address plan</td><td>Subnets, allocations, reserved ranges, DHCP scopes</td><td>Preventing conflicts and supporting growth</td></tr><tr><td>VLAN and trunk matrix</td><td>VLAN IDs, names, where they are allowed</td><td>Avoiding trunk mistakes and locating broadcast domains</td></tr><tr><td>Firewall rule register</td><td>Rule owner, source, destination, service, purpose, review date</td><td>Policy governance and cleanup</td></tr><tr><td>Circuit inventory</td><td>Provider, bandwidth, handoff, demarcation, contract, support contact</td><td>WAN troubleshooting and renewal planning</td></tr><tr><td>Cloud network map</td><td>Virtual networks, subnets, gateways, route tables, security controls</td><td>Hybrid and cloud operations</td></tr><tr><td>Network runbook</td><td>Standard procedures and escalation steps</td><td>Consistent response during incidents and maintenance</td></tr></tbody></table>
+<p>A logical diagram emphasizes relationships and traffic flow. It may show user networks, server networks, firewalls, routers, cloud networks, internet connections, VPNs, and major application paths. It does not need to show every cable. A physical diagram shows the actual devices, ports, racks, patch panels, and circuits. Both are necessary because they answer different questions.</p>
+<p>Documentation should include boundaries and ownership. A line on a diagram may represent a provider circuit, a VPN tunnel, a firewall interface, a trunk, a routing adjacency, or a cloud peering connection. The diagram should make clear who manages each side, what the connection is for, and what happens if it fails. Ambiguous diagrams can create false confidence.</p>
+<p>IP address management is a common source of operational discipline. Small networks may use spreadsheets, but larger environments benefit from an IP address management system. Records should show which subnets exist, which VLANs they map to, which DHCP scopes serve them, which ranges are reserved, which addresses are statically assigned, and which networks are deprecated. Inaccurate address records cause outages when teams accidentally reuse addresses or route overlapping ranges.</p>
+<p>Firewall and segmentation documentation should focus on intent, not only configuration exports. A firewall configuration may show many rules, but it may not explain why each rule exists, who owns it, which application depends on it, and when it should be reviewed. A rule without context is difficult to remove safely. Over time, this leads to rule sprawl, where old exceptions remain because no one knows whether they are still required.</p>
+<p>Diagrams must be maintained through change management. A diagram created during a project and never updated can be worse than no diagram because it leads teams to trust incorrect information. The best documentation workflows connect updates to normal operations. When a VLAN is added, a firewall zone changed, a circuit replaced, or a cloud network peered, the documentation should be updated as part of the same change.</p>
+<p>A good network diagram is readable under pressure. During an outage, operators should be able to identify major paths, dependencies, boundaries, and escalation points quickly. Overly decorative diagrams with every minor detail can be hard to use. Separate high-level and detailed diagrams are often better than one overloaded drawing.</p>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the difference between a logical network diagram and a physical network diagram for the same small environment. The logical diagram should show user, server, guest, and internet zones with traffic paths. The physical diagram should show switches, firewall, router, access points, rack location, and uplinks.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="software-defined-networking-and-network-automation">Software-Defined Networking and Network Automation</h2><a class="sl-anchor-link" href="#software-defined-networking-and-network-automation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Software-Defined Networking and Network Automation”</span></a></div>
+<p>Traditional network operations often involve configuring individual routers, switches, firewalls, and load balancers. <strong>Software-defined networking (SDN)</strong> and network automation shift more of that work into software-controlled policies, templates, controllers, APIs, and repeatable workflows. The goal is not to remove networking fundamentals; it is to manage complex networks more consistently.</p>
+<p>In an SDN design, a controller or management platform may define forwarding behavior, segmentation, overlays, or policy across many devices. In network automation, scripts, templates, infrastructure-as-code tools, and configuration management systems may generate or apply device configuration. Cloud networks also use software-defined concepts because virtual networks, security groups, routes, and load balancers are created through APIs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Practical benefit</th><th>Risk to manage</th></tr></thead><tbody><tr><td>Configuration templates</td><td>Reduces manual variation</td><td>A template error can affect many devices</td></tr><tr><td>Network APIs</td><td>Enables automation and integration</td><td>Requires authentication, authorization, and change control</td></tr><tr><td>SDN controllers</td><td>Centralizes policy and orchestration</td><td>Controller failure or misconfiguration can have broad impact</td></tr><tr><td>Infrastructure as code</td><td>Makes network changes reviewable and repeatable</td><td>Requires testing and state management</td></tr></tbody></table>
+<p>Automation improves consistency, but it can also amplify mistakes. A manual error may affect one device; an automated error can affect an entire region or environment. For that reason, automated network changes need validation, staged rollout, rollback plans, configuration backups, and monitoring.</p>
+<p>Network automation works best when the underlying design is clear. VLANs, routes, firewall rules, address plans, naming conventions, diagrams, and ownership still matter. Automation cannot compensate for a design that no one understands.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that routers and switches are interchangeable. They may be combined in the same device, but switching and routing answer different questions. Switching moves frames within a local Layer 2 domain. Routing moves packets between IP networks. Knowing which function is involved is essential for troubleshooting and design.</p>
+<p>Another misunderstanding is that VLANs automatically provide strong security. VLANs separate Layer 2 broadcast domains, but security depends on controlled inter-VLAN routing, firewall policy, trunk configuration, endpoint security, monitoring, and administrative discipline. A VLAN with permissive routing to every other VLAN does not provide meaningful isolation.</p>
+<p>Some beginners assume that a firewall protects everything behind it. A firewall enforces policy only for traffic that passes through it. If two systems communicate inside the same segment, the perimeter firewall may not see that traffic. Internal segmentation, host firewalls, identity controls, and monitoring may still be needed.</p>
+<p>It is also common to confuse load balancing with disaster recovery. A load balancer can distribute traffic across multiple healthy backends, but it does not automatically protect against database failure, shared storage failure, configuration error, expired certificates, regional outage, or application bugs deployed to every backend.</p>
+<p>Another misunderstanding is that redundancy always improves reliability. Redundant links, devices, and providers help only when they remove real single points of failure. If redundant components share the same upstream dependency, configuration mistake, power source, or physical conduit, the design may still fail as one system.</p>
+<p>Finally, some teams treat documentation as an administrative afterthought. In network operations, documentation is a reliability control. Accurate diagrams, address plans, rule ownership, and circuit records reduce recovery time and prevent avoidable mistakes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Network infrastructure is both a connectivity system and a security control plane. The same devices that move traffic can also expose systems if they are misconfigured, outdated, poorly monitored, or administered too broadly. Secure network operations require attention to device management, configuration control, segmentation, logging, and resilience.</p>
+<p>Management access should be restricted. Routers, switches, firewalls, wireless controllers, load balancers, and cloud network control planes should not be administered from ordinary user networks without additional controls. Management interfaces should use strong authentication, role-based access, logging, secure protocols, and protected management networks where practical. Default credentials and unused services should be removed.</p>
+<p>Configuration changes should be controlled. A small change to a trunk, route, ACL, NAT rule, firewall policy, or load balancer health check can cause broad outages. Changes should include a stated purpose, affected systems, implementation steps, validation steps, rollback plan, and documentation update. Emergency changes may be necessary, but they should still be recorded afterward.</p>
+<p>Network device software and firmware require lifecycle management. Vulnerabilities in firewalls, VPN appliances, switches, routers, and management interfaces are routinely targeted because these systems sit at critical boundaries. Patch planning must balance security urgency against outage risk. High availability pairs and redundant paths can help, but only if failover has been tested.</p>
+<p>Monitoring should cover device health and traffic behavior. Device CPU, memory, interface errors, dropped packets, power supply status, fan status, temperature, routing neighbor state, VPN tunnel state, firewall session counts, load balancer pool health, certificate expiration, and WAN latency can all indicate problems. Traffic logs and flow records can help detect unusual communication patterns, scanning, data exfiltration, or misrouted traffic.</p>
+<p>Access reviews apply to networks as well as applications. Firewall rules, VPN users, administrative accounts, cloud security groups, wireless networks, and management jump hosts should be reviewed periodically. Old project exceptions and temporary rules often become permanent risk if no one removes them.</p>
+<p>Operational resilience depends on practice. Teams should periodically test backup management access, configuration restore, firewall failover, routing convergence, WAN failover, load balancer maintenance procedures, certificate renewal, and out-of-band access. Testing reveals whether the documented design matches reality.</p>
+<p>Network design must also account for human error. Clear naming conventions, consistent interface descriptions, cable labels, change templates, peer review, automation, and validation tools reduce mistakes. The goal is not to eliminate human judgment but to make routine changes less dependent on memory and improvisation.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Access control list (ACL)</td><td>An ordered set of rules that permits or denies traffic based on criteria such as source, destination, protocol, or port.</td></tr><tr><td>Access port</td><td>A switch port that normally carries traffic for one VLAN to an endpoint device.</td></tr><tr><td>Core layer</td><td>A high-speed network layer that transports traffic between major network areas in some enterprise designs.</td></tr><tr><td>Default gateway</td><td>The router or routing function a device uses to reach destinations outside its local subnet.</td></tr><tr><td>Demilitarized zone (DMZ)</td><td>A network segment used to expose selected services to less trusted networks while limiting access to internal systems.</td></tr><tr><td>Firewall</td><td>A control point that enforces network traffic policy between systems, zones, or networks.</td></tr><tr><td>Forward proxy</td><td>A proxy used by clients to reach external services, often for filtering, logging, or policy enforcement.</td></tr><tr><td>High availability</td><td>A design goal focused on keeping services usable despite component failures or maintenance.</td></tr><tr><td>Inter-VLAN routing</td><td>Routing between devices located in different VLANs.</td></tr><tr><td>Layer 3 switch</td><td>A switch that can also perform routing between IP networks or VLANs.</td></tr><tr><td>Load balancer</td><td>A system that distributes client traffic across multiple backend systems according to health and policy.</td></tr><tr><td>Microsegmentation</td><td>Fine-grained segmentation that applies policy between individual workloads or small groups of workloads.</td></tr><tr><td>Network boundary</td><td>A point where routing, trust, ownership, policy, or addressing changes.</td></tr><tr><td>Network segmentation</td><td>The practice of dividing a network into smaller zones or segments to control communication and reduce risk.</td></tr><tr><td>Proxy server</td><td>A system that mediates requests between clients and services.</td></tr><tr><td>Reverse proxy</td><td>A proxy placed in front of servers to publish, protect, route, or optimize access to applications.</td></tr><tr><td>Trunk port</td><td>A switch port that carries traffic for multiple VLANs, typically using VLAN tags.</td></tr><tr><td>VLAN</td><td>A logical Layer 2 network segment carried over switching infrastructure.</td></tr><tr><td>WAN</td><td>A wide area network that connects sites, users, data centers, or cloud environments across larger distances.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a small enterprise network with separate user, guest, server, management, and internet zones. Label the switches, router or Layer 3 gateway, firewall, wireless access points, and load balancer. Show which traffic crosses policy boundaries.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show access ports and trunk ports across two switches. The diagram should show endpoint devices connected to access ports in specific VLANs and a trunk link carrying multiple tagged VLANs between switches.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a highly available internet edge with two firewalls, two switches, two internet circuits, and a load-balanced application. Indicate where redundancy exists and where shared dependencies could still remain.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is the main difference between switching and routing?</li>
+<li>Why is a network boundary more than just a physical device?</li>
+<li>How does a VLAN differ from an IP subnet?</li>
+<li>What is the difference between an access port and a trunk port?</li>
+<li>Why does inter-VLAN routing matter for both connectivity and security?</li>
+<li>What is the difference between a stateless ACL and a stateful firewall rule?</li>
+<li>Why can firewall rule order affect the final policy outcome?</li>
+<li>What role do health checks play in load balancing?</li>
+<li>Why might session persistence reduce the effectiveness of load balancing?</li>
+<li>How does a forward proxy differ from a reverse proxy?</li>
+<li>Give an example of network segmentation that reduces risk in an organization.</li>
+<li>Why can redundant network components still fail as a single system?</li>
+<li>What problems can overlapping private IP address ranges create in WAN or cloud connectivity?</li>
+<li>Why should network documentation include both logical and physical views?</li>
+<li>Choose one network infrastructure component and explain one security risk and one operational risk associated with it.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a small segmented network and explain how traffic should flow between users, servers, guests, management interfaces, and the internet.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Draw a logical network diagram for a small organization with at least five segments: corporate users, guest wireless, servers, management, and internet edge.</li>
+<li>Assign a sample subnet and VLAN ID to each internal segment.</li>
+<li>Identify the default gateway or routing function for each segment.</li>
+<li>Write a short policy table showing which segments may communicate with each other and on which general services.</li>
+<li>Add one load-balanced internal or web application and describe how clients reach it.</li>
+<li>Identify at least three high availability improvements and at least three remaining single points of failure.</li>
+<li>List the documentation records that would be needed to operate this network safely.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain how routers, switches, VLANs, firewalls, load balancers, proxies, and documentation work together in a practical network design. The exercise should show that network design is not only about connecting devices; it is about defining controlled paths, policy boundaries, failure behavior, and operational support.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Network infrastructure design turns networking concepts into an operational system. Routers move packets between IP networks. Switches move frames within local network segments. VLANs divide switching environments into logical broadcast domains. Firewalls and ACLs enforce policy at boundaries. Load balancers distribute traffic across service instances. Proxies and secure gateways mediate traffic for visibility, control, and application publishing.</p>
+<p>Segmentation is one of the central design ideas in practical networking. It reduces unnecessary communication, limits failure spread, and supports security policy. Good segmentation depends on accurate inventories, clear traffic requirements, controlled routing, firewall policy, monitoring, and documentation.</p>
+<p>High availability requires more than duplicate equipment. Redundant links, switches, firewalls, circuits, and load balancers must be designed to avoid shared failure points, tested under realistic conditions, and supported by monitoring and procedures. WAN and cloud connectivity add additional concerns such as latency, routing, address planning, provider dependencies, and shared responsibility.</p>
+<p>Documentation is part of the network, not an optional afterthought. Logical diagrams, physical diagrams, IP address plans, VLAN records, firewall rule ownership, circuit inventories, and runbooks help teams operate networks safely. A network that is connected but undocumented is difficult to troubleshoot, secure, audit, and improve.</p>
+<p>The next chapter moves from wired and logical infrastructure into wireless networking, where radio behavior, coverage planning, authentication, encryption, roaming, and guest access introduce additional design constraints.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Core Internet Protocols and Network Services</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Wireless Networking</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Endpoint and Device Security | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Endpoint and Device Security"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A foundational chapter on endpoint and device security, including antivirus and endpoint detection and response, patch management, hardening, application control, disk encryption, mobile device security, compliance, telemetry, and endpoint response workflows."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A foundational chapter on endpoint and device security, including antivirus and endpoint detection and response, patch management, hardening, application control, disk encryption, mobile device security, compliance, telemetry, and endpoint response workflows."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VI — Cybersecurity and Information Security / Chapter 32</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#antivirus-and-endpoint-detection-and-response" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Antivirus and Endpoint Detection and Response</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#patch-management-and-hardening" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Patch Management and Hardening</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#application-control" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Application Control</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#disk-and-device-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Disk and Device Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#mobile-device-security-and-compliance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Mobile Device Security and Compliance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#endpoint-telemetry-and-response" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Endpoint Telemetry and Response</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#endpoint-lifecycle-and-inventory" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Endpoint Lifecycle and Inventory</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#local-privilege-and-administrative-access" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Local Privilege and Administrative Access</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#antivirus-and-endpoint-detection-and-response" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Antivirus and Endpoint Detection and Response</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#patch-management-and-hardening" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Patch Management and Hardening</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#application-control" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Application Control</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#disk-and-device-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Disk and Device Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#mobile-device-security-and-compliance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Mobile Device Security and Compliance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#endpoint-telemetry-and-response" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Endpoint Telemetry and Response</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#endpoint-lifecycle-and-inventory" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Endpoint Lifecycle and Inventory</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#local-privilege-and-administrative-access" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Local Privilege and Administrative Access</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-32--endpoint-and-device-security">Chapter 32 — Endpoint and Device Security</h1><a class="sl-anchor-link" href="#chapter-32--endpoint-and-device-security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 32 — Endpoint and Device Security”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>An <strong>endpoint</strong> is a computing device that users, services, or workloads interact with directly. Laptops, desktops, mobile phones, tablets, servers, virtual desktops, point-of-sale devices, and cloud-hosted virtual machines can all be endpoints depending on context. Endpoints matter because they are where identities are used, data is accessed, software runs, credentials are cached, files are opened, browsers connect to services, and administrative work is performed.</p>
+<p>Endpoint and device security is the discipline of protecting these systems across their lifecycle. It includes preventing malware, detecting suspicious behavior, applying patches, enforcing secure configuration, controlling which applications can run, encrypting local data, managing mobile devices, collecting telemetry, and responding when compromise is suspected. It connects directly to identity and access management, network security, application security, vulnerability management, incident response, data protection, and enterprise operations.</p>
+<p>Endpoints are attractive targets because they sit close to users and business activity. A phishing email may deliver a malicious attachment. A browser exploit may execute code. A stolen laptop may contain cached data. A local administrator password may allow attackers to disable controls. An unpatched server may expose a vulnerable service. A mobile phone may contain business email and authentication prompts. A developer workstation may contain source code, signing keys, cloud credentials, and access to production systems.</p>
+<p>Endpoint security is not a single product. Antivirus software is one control. Endpoint detection and response is another. Patching, hardening, encryption, local privilege management, device inventory, application control, mobile management, logging, backup, and user behavior all contribute. A device can have modern security tools installed and still be risky if it is unmanaged, unpatched, overprivileged, misconfigured, or invisible to monitoring.</p>
+<p>This chapter explains the major endpoint and device security controls used in modern environments. It focuses on practical concepts rather than vendor-specific administration. The goal is to help the reader understand how endpoint controls reduce risk, what they can and cannot do, and why endpoint security must be operated as a lifecycle program rather than treated as a one-time installation.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Endpoint security is not only about blocking viruses. Modern endpoint defense also protects against credential theft, ransomware behavior, unsafe configuration, malicious scripts, unauthorized applications, stolen devices, excessive privileges, and suspicious activity that may not match a traditional malware signature.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="antivirus-and-endpoint-detection-and-response">Antivirus and Endpoint Detection and Response</h2><a class="sl-anchor-link" href="#antivirus-and-endpoint-detection-and-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Antivirus and Endpoint Detection and Response”</span></a></div>
+<p><strong>Antivirus</strong> software began as a way to detect known malicious files. Traditional antivirus tools compared files against known signatures, scanned storage for malicious patterns, and attempted to quarantine or remove malware. This remains useful, but it is no longer enough by itself. Attackers may use new malware, modified tools, legitimate administrative utilities, scripts, memory-only techniques, stolen credentials, and built-in operating system features in ways that do not look like a simple malicious file.</p>
+<p>Modern endpoint protection commonly includes several layers: signature-based detection, behavior monitoring, exploit prevention, script scanning, reputation checks, cloud-assisted analysis, machine-learning-assisted classification, controlled folder access, and integration with centralized management. These controls try to detect not only what a file is, but also what a process is doing.</p>
+<p><strong>Endpoint Detection and Response (EDR)</strong> extends endpoint protection by collecting endpoint telemetry, detecting suspicious behavior, supporting investigation, and enabling response actions. EDR products typically record process creation, command-line arguments, file changes, network connections, registry or configuration changes, module loads, user logons, parent-child process relationships, and security alerts. Analysts can use this evidence to answer questions such as: What ran? Who launched it? What files changed? Did it connect to another system? Did it create persistence? Did it attempt credential access?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capability</th><th>Traditional antivirus focus</th><th>EDR focus</th></tr></thead><tbody><tr><td>Primary goal</td><td>Detect and block known malware</td><td>Detect, investigate, and respond to suspicious endpoint behavior</td></tr><tr><td>Main evidence</td><td>Files, signatures, known malicious patterns</td><td>Processes, commands, network activity, identity context, timelines, alerts</td></tr><tr><td>Response options</td><td>Quarantine, delete, block execution</td><td>Isolate host, kill process, collect evidence, remediate artifacts, hunt across endpoints</td></tr><tr><td>Strength</td><td>Efficient detection of known threats</td><td>Better visibility into behavior and attack chains</td></tr><tr><td>Limitation</td><td>May miss novel, fileless, or legitimate-tool abuse</td><td>Requires tuning, skilled analysis, and operational follow-through</td></tr></tbody></table>
+<p>EDR is especially useful because many attacks unfold as a chain of actions rather than a single malicious file. An attacker may obtain credentials through phishing, log in legitimately, open a command shell, run discovery commands, dump credentials, move laterally, disable security tools, compress files, and deploy ransomware. Any one action may appear ambiguous. Together, the sequence becomes suspicious.</p>
+<p>A simplified endpoint investigation timeline might look like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User opens attachment</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Office process starts script interpreter</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Script downloads executable</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Executable creates scheduled task</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Process connects to external address</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Credential access attempt occurs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">EDR isolates endpoint for investigation</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User opens attachment  ↓Office process starts script interpreter  ↓Script downloads executable  ↓Executable creates scheduled task  ↓Process connects to external address  ↓Credential access attempt occurs  ↓EDR isolates endpoint for investigation"><div></div></button></div></figure></div>
+<p>The value of EDR depends on telemetry quality and response process. A noisy alert that no one investigates does not reduce risk. A high-quality alert without authority to isolate a device may not contain damage. An EDR console without asset ownership data may show a hostname but not who uses the device or what business process is affected. Detection and response tools must be connected to inventory, identity, network context, ticketing, incident response, and operational ownership.</p>
+<p>EDR also has limits. It runs on the endpoint it is trying to protect. If an attacker gains high privileges, exploits the operating system kernel, tampers with the sensor, or compromises the management platform, visibility may be reduced. Some systems cannot run full EDR agents because of performance, compatibility, regulatory, or embedded-device constraints. Endpoint security therefore still needs defense in depth: hardening, least privilege, network segmentation, identity controls, backups, and monitoring from multiple sources.</p>
+<p>Servers and workstations often need different endpoint policies. A developer workstation may need compilers, package managers, local containers, and debugging tools. A finance workstation may need office applications and access to sensitive documents. A production database server should run a much smaller software set and should not be used for browsing or email. A domain controller, identity server, or backup server needs especially careful protection because compromise can affect many other systems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Endpoint type</th><th>Common risk</th><th>Endpoint protection concern</th></tr></thead><tbody><tr><td>User laptop</td><td>Phishing, malicious attachments, unsafe browsing, stolen device</td><td>Strong EDR, encryption, browser protection, least privilege, rapid isolation</td></tr><tr><td>Developer workstation</td><td>Source code, build secrets, package dependencies, elevated tools</td><td>Strong monitoring, secrets protection, controlled admin rights, supply chain awareness</td></tr><tr><td>Server</td><td>Exposed services, lateral movement, privilege abuse</td><td>Minimal software, patching, change control, EDR tuned for server workloads</td></tr><tr><td>Administrative workstation</td><td>High-value credentials and privileged tools</td><td>Hardened configuration, restricted browsing, strong authentication, session logging</td></tr><tr><td>Virtual desktop</td><td>Centralized user sessions and data access</td><td>Image management, profile protection, session monitoring, access control</td></tr><tr><td>Kiosk or point-of-sale device</td><td>Narrow function but high exposure</td><td>Application control, device lockdown, tamper resistance, monitored updates</td></tr></tbody></table>
+<p>Antivirus and EDR should be centrally managed. Central management allows policy deployment, health monitoring, alert collection, version control, exclusions, isolation actions, and reporting. Without central visibility, an organization may not know which devices are protected, which agents are out of date, which endpoints have stopped reporting, or which detections require response.</p>
+<p>Exclusions require special care. Security tools sometimes need exclusions for performance or compatibility, such as database directories, backup operations, development build folders, or specialized applications. Poorly designed exclusions can create blind spots that attackers exploit. Every exclusion should have a business reason, owner, scope, review date, and compensating controls where needed.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Disabling endpoint protection to solve a performance or compatibility problem should be treated as a risk exception, not as a normal troubleshooting shortcut. The safer approach is to identify the narrow cause, apply the smallest necessary exclusion, document it, and review it periodically.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="patch-management-and-hardening">Patch Management and Hardening</h2><a class="sl-anchor-link" href="#patch-management-and-hardening"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Patch Management and Hardening”</span></a></div>
+<p><strong>Patch management</strong> is the process of identifying, testing, deploying, verifying, and documenting updates that fix security vulnerabilities, reliability problems, or functional defects. Endpoints need patches for operating systems, firmware, drivers, browsers, office software, productivity tools, development runtimes, remote access clients, security agents, and third-party applications. A fully patched operating system does not protect a device if the browser, PDF reader, VPN client, or remote management agent remains vulnerable.</p>
+<p>Patch management matters because many successful attacks use known vulnerabilities for which fixes already exist. Attackers often move faster than organizations can patch every system. This makes prioritization essential. Internet-facing systems, exploited vulnerabilities, remote code execution flaws, identity infrastructure, browsers, VPN clients, email clients, and privilege escalation bugs often deserve faster attention than low-impact issues on isolated systems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Patch management stage</th><th>What happens</th><th>Common failure</th></tr></thead><tbody><tr><td>Inventory</td><td>Identify devices, operating systems, applications, and versions</td><td>Unknown devices or unmanaged software remain unpatched</td></tr><tr><td>Assessment</td><td>Determine which updates apply and how urgent they are</td><td>Severity is treated without asset or exploit context</td></tr><tr><td>Testing</td><td>Validate updates against representative systems</td><td>Testing is skipped or does not match production conditions</td></tr><tr><td>Deployment</td><td>Roll updates out to endpoints in controlled waves</td><td>Updates are delayed indefinitely or pushed without rollback planning</td></tr><tr><td>Verification</td><td>Confirm that updates installed successfully</td><td>Reports show attempted deployment rather than actual patch state</td></tr><tr><td>Exception handling</td><td>Track systems that cannot be patched immediately</td><td>Exceptions have no owner, expiration, or compensating controls</td></tr></tbody></table>
+<p>A practical endpoint patch process usually deploys updates in rings. A small pilot group receives updates first. A broader group follows if no major issue appears. Critical systems may have maintenance windows, additional testing, or backup requirements. Emergency patches may move faster when active exploitation is likely, but faster deployment still requires communication and monitoring.</p>
+<p>Patch management must account for restart behavior. Many endpoint updates require rebooting to complete installation. Users may postpone restarts, servers may need scheduled downtime, and remote devices may be offline during deployment windows. A patch report that shows an update downloaded but not applied after reboot can create false confidence. Completion criteria should distinguish between offered, downloaded, installed, pending restart, and successfully verified states.</p>
+<p><strong>Hardening</strong> is the process of reducing unnecessary exposure by configuring systems securely. A hardened endpoint has fewer unnecessary services, safer defaults, restricted administrative privileges, controlled remote access, secure logging, strong authentication, encrypted storage, managed firewall policy, and reduced attack surface. Hardening does not mean making a system unusable. It means aligning configuration with the system’s purpose and risk.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hardening area</th><th>Example control</th><th>Risk reduced</th></tr></thead><tbody><tr><td>Local privileges</td><td>Users do not operate daily as local administrators</td><td>Malware and user mistakes have less system-wide impact</td></tr><tr><td>Services</td><td>Unneeded listening services are disabled</td><td>Fewer exposed entry points</td></tr><tr><td>Remote access</td><td>Remote desktop, SSH, and management tools are restricted</td><td>Less unauthorized access and lateral movement</td></tr><tr><td>Authentication</td><td>Strong screen lock, MFA where supported, secure password policy</td><td>Reduced unauthorized local or remote access</td></tr><tr><td>Browser and email settings</td><td>Unsafe macros, downloads, and extensions are restricted</td><td>Reduced phishing and drive-by compromise risk</td></tr><tr><td>Logging</td><td>Security events and agent health are collected centrally</td><td>Better detection and investigation</td></tr><tr><td>Firewall</td><td>Host firewall blocks unnecessary inbound traffic</td><td>Less exposure on untrusted networks</td></tr><tr><td>Hardware security</td><td>Secure boot and trusted hardware features are enabled where appropriate</td><td>Harder tampering with boot path and stored keys</td></tr></tbody></table>
+<p>Security baselines help standardize hardening. A baseline is a documented set of configuration expectations for a device class. A laptop baseline may include disk encryption, screen lock, EDR, host firewall, automatic updates, browser restrictions, and no persistent local administrator rights. A server baseline may include restricted services, centralized logging, vulnerability scanning, change control, configuration drift monitoring, and role-specific firewall rules.</p>
+<p>Baselines should be practical and tested. A baseline that breaks ordinary work will be bypassed. A baseline that is too vague will be inconsistently applied. A mature program defines different baselines for workstations, servers, administrative workstations, mobile devices, development systems, kiosks, and high-risk systems. It also measures compliance over time rather than assuming a build image remains secure forever.</p>
+<p>Configuration drift is a common operational problem. A device may begin with a secure baseline but change over time as users install software, administrators troubleshoot issues, policies are temporarily relaxed, or legacy settings remain after migrations. Drift detection compares the current state with the intended state. Endpoint management platforms, configuration management tools, mobile device management systems, and security posture tools can help identify drift.</p>
+<p>Hardening must be balanced with usability and supportability. Blocking all scripts may sound secure, but it may disrupt legitimate administration, development, and automation. Disabling every external device may protect against removable media risk, but it may prevent accessibility devices or approved peripherals. A good hardening program uses risk-based policy, exceptions, compensating controls, and clear support procedures.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Patch management and hardening are not one-time projects. New vulnerabilities appear, software changes, devices move between networks, users change roles, and attackers adapt. Endpoint posture must be measured continuously.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="application-control">Application Control</h2><a class="sl-anchor-link" href="#application-control"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Application Control”</span></a></div>
+<p><strong>Application control</strong> limits which software can run on an endpoint. It helps prevent unauthorized, malicious, vulnerable, or unapproved applications from executing. Application control is stronger than relying only on detection after execution, because it can block code that is not trusted before it runs.</p>
+<p>There are several application control models. A deny-list blocks known unwanted software. An allow-list permits only approved software. Reputation-based controls use information about publisher, prevalence, age, source, or known behavior. Signing-based controls allow software from trusted publishers or internally approved signing processes. Policy-based controls may consider file path, hash, certificate, user, group, device type, or risk level.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control model</th><th>How it works</th><th>Strength</th><th>Limitation</th></tr></thead><tbody><tr><td>Deny-list</td><td>Blocks known unwanted applications</td><td>Easy to start, low friction</td><td>Misses new or renamed software</td></tr><tr><td>Allow-list</td><td>Allows only approved applications</td><td>Strong control against unknown software</td><td>Requires careful maintenance and exception handling</td></tr><tr><td>Publisher rule</td><td>Allows software signed by trusted publishers</td><td>Easier than listing every file hash</td><td>Trust may be too broad if publisher signs many tools</td></tr><tr><td>Hash rule</td><td>Allows or blocks exact file versions</td><td>Precise</td><td>Breaks when files update or change</td></tr><tr><td>Path rule</td><td>Allows software from controlled directories</td><td>Simple to manage</td><td>Weak if users can write to allowed paths</td></tr><tr><td>Reputation rule</td><td>Uses cloud or ecosystem trust signals</td><td>Adapts to new software</td><td>Depends on telemetry, vendor judgment, and policy tuning</td></tr></tbody></table>
+<p>Application control is useful against malware, ransomware, unauthorized tools, risky utilities, and shadow IT. It can also reduce support costs by limiting unapproved software combinations. In regulated environments, it may help demonstrate that only authorized applications are used on sensitive systems.</p>
+<p>Allow-listing is powerful but operationally demanding. If a policy is too strict, legitimate work stops. If it is too permissive, the control loses value. Organizations often begin in audit mode, where the system records what would have been blocked without enforcing the block. This helps teams understand normal application behavior before enabling enforcement. Pilot groups and staged rollouts are important because different teams use different tools.</p>
+<p>Application control must account for scripts, macros, interpreters, and living-off-the-land techniques. An attacker may not need to run an obvious malicious executable if they can abuse a trusted scripting engine, office macro, remote management tool, command shell, or system administration utility. Policy should consider not only executable files, but also script interpreters, document macros, package managers, browser extensions, plug-ins, and administrative tools.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Software category</th><th>Application control concern</th><th>Example policy question</th></tr></thead><tbody><tr><td>Office macros</td><td>Malicious documents may execute code</td><td>Are internet-origin macros blocked or restricted?</td></tr><tr><td>Script interpreters</td><td>Scripts can download payloads or automate abuse</td><td>Who may run PowerShell, Bash, Python, or JavaScript automation?</td></tr><tr><td>Remote management tools</td><td>Legitimate tools can be abused by attackers</td><td>Which tools are approved, logged, and restricted?</td></tr><tr><td>Package managers</td><td>Developers may install large dependency trees</td><td>Which repositories and package sources are trusted?</td></tr><tr><td>Browser extensions</td><td>Extensions can access pages and data</td><td>Which extensions are approved for business use?</td></tr><tr><td>Portable apps</td><td>Software may run without installation</td><td>Are user-writable directories allowed as execution locations?</td></tr></tbody></table>
+<p>Application control is closely related to least privilege. If users cannot install software but can run arbitrary programs from writable directories, the control may be weak. If users have local administrator rights, they may disable or bypass policies. If developers require elevated tools, the environment should provide controlled methods rather than broad permanent privilege.</p>
+<p>Software signing can improve trust, but a signature does not guarantee that software is safe. A digital signature can indicate who signed the file and whether it has been modified since signing. It does not prove the software has no vulnerabilities, no unwanted behavior, or no malicious intent. A trusted publisher rule should still be scoped carefully.</p>
+<p>Application control also has lifecycle requirements. Approved software needs owners, update channels, version policy, security review, and retirement. Blocking software without offering approved alternatives can encourage workarounds. Allowing software forever because it was once approved can preserve old risk. Application control is most effective when combined with software asset management and patch management.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Application control is not the same as antivirus. Antivirus tries to detect malicious or suspicious code. Application control defines what code is permitted to run, regardless of whether it is currently known to be malicious.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="disk-and-device-encryption">Disk and Device Encryption</h2><a class="sl-anchor-link" href="#disk-and-device-encryption"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Disk and Device Encryption”</span></a></div>
+<p>Endpoint encryption protects data stored on a device if the device is lost, stolen, decommissioned, or accessed without authorization. The most common endpoint control is <strong>full-disk encryption</strong>, which encrypts most or all data on the internal storage device. When properly configured, full-disk encryption helps prevent someone from removing a drive or booting another operating system to read local files.</p>
+<p>Disk encryption supports confidentiality. It does not make an actively running device immune to compromise. Once a user signs in and the disk is unlocked, malware running in that user’s session may be able to access files the user can access. Encryption also does not replace authorization, backup, data loss prevention, or secure application design. Its main value is protecting data at rest when the endpoint is powered off, locked, or otherwise not available to an authenticated user.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Encryption type</th><th>What it protects</th><th>Common use</th></tr></thead><tbody><tr><td>Full-disk encryption</td><td>Data stored on an endpoint drive when locked or powered off</td><td>Laptops, desktops, mobile devices, some servers</td></tr><tr><td>File or folder encryption</td><td>Specific files or directories</td><td>Sensitive local data needing additional protection</td></tr><tr><td>Removable media encryption</td><td>Data on USB drives or external disks</td><td>Controlled transfer or offline storage</td></tr><tr><td>Mobile device encryption</td><td>Device storage and app data under mobile OS controls</td><td>Phones and tablets</td></tr><tr><td>Backup encryption</td><td>Data stored in endpoint or device backups</td><td>Protection of recovery copies</td></tr></tbody></table>
+<p>Encryption depends on key protection. A strong encryption algorithm provides little benefit if the key is exposed, stored with the device in an unsafe way, or recoverable by an attacker. Modern endpoint encryption often uses hardware-backed protection, such as a Trusted Platform Module (TPM), secure enclave, or mobile hardware security feature. These components can help protect keys and verify boot integrity.</p>
+<p>Recovery keys are essential. Users forget passwords, hardware fails, firmware changes, motherboards are replaced, and operating systems become corrupted. Without a recovery process, encryption can turn a recoverable device problem into permanent data loss. Recovery keys should be escrowed securely, access to recovery keys should be logged, and recovery procedures should verify identity before disclosure.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Encryption concern</th><th>Why it matters</th><th>Good practice</th></tr></thead><tbody><tr><td>Recovery key storage</td><td>Lost keys can mean lost data; exposed keys defeat encryption</td><td>Store keys in a controlled management system with audit logs</td></tr><tr><td>Pre-boot authentication</td><td>Determines how the drive unlocks before OS access</td><td>Match policy to device risk and usability needs</td></tr><tr><td>Secure boot integration</td><td>Helps protect the boot path from tampering</td><td>Enable and monitor where supported</td></tr><tr><td>Sleep and hibernation</td><td>Device state may leave data accessible</td><td>Configure lock, sleep, hibernate, and wake behavior carefully</td></tr><tr><td>External media</td><td>Data may leave managed devices</td><td>Require encryption or block unmanaged removable storage</td></tr><tr><td>Decommissioning</td><td>Old drives may contain sensitive data</td><td>Use secure wipe, cryptographic erase, or certified destruction</td></tr></tbody></table>
+<p>Mobile devices normally include built-in encryption that depends on a device passcode, biometric unlock, hardware keys, and operating system security design. The strength of this protection depends on policy: passcode length, lock timeout, biometric settings, operating system version, jailbreak or root status, and whether the device is enrolled in management.</p>
+<p>Disk encryption should be verified, not assumed. A policy may require encryption, but some devices may fail to encrypt because of hardware issues, unsupported configuration, user interruption, or management errors. Compliance reporting should show encryption state, recovery key escrow state, and policy enforcement status. A laptop that reports “encryption pending” for months should be treated as a security finding.</p>
+<p>Encryption can also affect operations. Forensic imaging, hardware repair, data recovery, boot troubleshooting, and remote support may require additional procedures when drives are encrypted. Organizations need documented workflows for locked devices, employee departure, legal holds, eDiscovery, damaged hardware, and incident response.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Full-disk encryption is most effective when paired with strong device lock policy, secure boot, hardware-backed key protection, recovery key escrow, and rapid reporting of lost or stolen devices.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="mobile-device-security-and-compliance">Mobile Device Security and Compliance</h2><a class="sl-anchor-link" href="#mobile-device-security-and-compliance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Mobile Device Security and Compliance”</span></a></div>
+<p>Mobile devices are endpoints with special constraints. Phones and tablets are highly portable, frequently used outside managed networks, often contain personal and business data together, and depend on mobile operating systems, app stores, wireless carriers, cloud accounts, and user behavior. They may receive email, access documents, approve MFA prompts, join meetings, store chat history, and use business applications.</p>
+<p>Mobile security usually relies on <strong>Mobile Device Management (MDM)</strong>, <strong>Mobile Application Management (MAM)</strong>, or broader <strong>Unified Endpoint Management (UEM)</strong>. MDM manages device settings and compliance. MAM manages specific business applications and their data, sometimes without fully managing the whole device. UEM attempts to manage mobile devices, desktops, laptops, and sometimes other endpoints through a common platform.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Management model</th><th>What is managed</th><th>Typical use</th></tr></thead><tbody><tr><td>Corporate-owned managed device</td><td>The organization controls the device and policy</td><td>High-control environments, regulated work, frontline devices</td></tr><tr><td>Bring your own device</td><td>The user owns the device; organization controls access or apps</td><td>Personal phones used for business email or MFA</td></tr><tr><td>MDM</td><td>Device-level settings, compliance, restrictions, inventory</td><td>Enforcing passcode, encryption, OS version, remote wipe</td></tr><tr><td>MAM</td><td>Business app data and app-level policy</td><td>Protecting corporate email or documents on personal devices</td></tr><tr><td>UEM</td><td>Multiple endpoint types through one management platform</td><td>Centralized device compliance and policy reporting</td></tr></tbody></table>
+<p>Mobile compliance means the device meets required security conditions before accessing protected resources. A compliance policy may require a supported operating system version, encryption enabled, screen lock configured, no jailbreak or root detection, approved applications, no critical security findings, and recent check-in with management. Conditional access can then use compliance state as one input when deciding whether to allow email, document access, VPN, or application access.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Compliance signal</th><th>Security purpose</th></tr></thead><tbody><tr><td>Supported OS version</td><td>Reduces exposure to known mobile vulnerabilities</td></tr><tr><td>Device encryption enabled</td><td>Protects local data if the device is lost</td></tr><tr><td>Passcode or biometric lock configured</td><td>Reduces unauthorized physical access</td></tr><tr><td>Jailbreak or root not detected</td><td>Avoids devices with weakened platform protections</td></tr><tr><td>Recent management check-in</td><td>Confirms the device is still visible to policy enforcement</td></tr><tr><td>Approved app version</td><td>Reduces risk from outdated or vulnerable business apps</td></tr><tr><td>Remote wipe available</td><td>Supports response to lost devices or employee departure</td></tr></tbody></table>
+<p>Mobile device security must consider ownership and privacy. On a corporate-owned device, the organization may reasonably enforce broad controls. On a personal device, users may expect limits on what the organization can see or erase. MAM can help by separating business app data from personal data. Clear policy matters: users should understand what data may be collected, what actions the organization can take, and what happens during remote wipe or account removal.</p>
+<p>Mobile devices are also part of the identity system. Many users receive MFA prompts or passkeys on phones. If a phone is compromised, stolen, or socially engineered, identity risk increases. Mobile security therefore affects IAM. Device registration, biometric unlock, phishing-resistant authentication, app protection policy, and lost-device procedures all matter.</p>
+<p>Application distribution is another mobile security issue. Corporate devices may use managed app stores or approved app catalogs. Personal devices may install many consumer apps. Business data can leak if users copy files into unmanaged applications, synchronize documents to personal cloud accounts, take screenshots, or forward messages. App protection policies can restrict copy-paste, save-as, unmanaged app sharing, offline storage, and backup of corporate data depending on platform capability.</p>
+<p>Mobile patching is uneven. Some devices receive operating system updates quickly. Others depend on manufacturer, carrier, device age, region, or platform support. A mobile security program should define minimum supported versions and retire devices that no longer receive security updates. Continuing to allow unsupported devices creates a growing exposure.</p>
+<p>Remote wipe is useful but should be handled carefully. A full device wipe removes all data on the device, which may be appropriate for corporate-owned devices. A selective wipe removes business data and management profiles while leaving personal data intact, which is often better for bring-your-own-device scenarios. Mistakes in wipe policy can damage trust and create legal or employee-relations issues.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Bring-your-own-device programs improve convenience and reduce hardware cost, but they create privacy, support, compliance, data separation, and incident response challenges. The organization must decide which data and applications are appropriate for personally owned devices.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="endpoint-telemetry-and-response">Endpoint Telemetry and Response</h2><a class="sl-anchor-link" href="#endpoint-telemetry-and-response"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Endpoint Telemetry and Response”</span></a></div>
+<p>Endpoint telemetry is the evidence collected from devices about their state and activity. Useful telemetry may include process creation, command lines, file events, network connections, DNS lookups, user logons, privilege changes, installed software, service creation, scheduled tasks, driver loads, removable device activity, encryption status, patch state, security control health, and crash information. This evidence supports detection, troubleshooting, compliance, vulnerability management, and incident response.</p>
+<p>Telemetry is valuable because endpoints often show the earliest signs of compromise. A malicious login may be visible in identity logs, but the endpoint may show what happened after login. A network alert may show a suspicious connection, but the endpoint may identify the process that made it. A file server may show mass file modifications, but an endpoint may reveal the ransomware process and user session responsible.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Telemetry source</th><th>Example evidence</th><th>Security use</th></tr></thead><tbody><tr><td>Operating system security logs</td><td>Logons, privilege use, service changes</td><td>Account misuse and persistence detection</td></tr><tr><td>EDR sensor</td><td>Process tree, command line, file and network activity</td><td>Attack timeline and response actions</td></tr><tr><td>Endpoint management agent</td><td>Installed software, patch state, configuration</td><td>Compliance and vulnerability context</td></tr><tr><td>Host firewall logs</td><td>Allowed or blocked local traffic</td><td>Network exposure and suspicious connection analysis</td></tr><tr><td>Disk encryption status</td><td>Encryption and recovery key state</td><td>Lost-device risk and compliance reporting</td></tr><tr><td>Mobile management logs</td><td>Device compliance, OS version, app policy</td><td>Conditional access and mobile incident response</td></tr><tr><td>Browser telemetry</td><td>Extension use, unsafe downloads, site reputation</td><td>Web-based threat investigation</td></tr></tbody></table>
+<p>Response actions should be proportional to risk. An analyst may isolate an endpoint from the network, kill a suspicious process, quarantine a file, collect a forensic package, remove a persistence mechanism, reset credentials, disable an account, trigger a full scan, roll back certain changes where supported, or reimage the device. The right action depends on evidence, business impact, device role, user activity, and incident severity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Response action</th><th>Purpose</th><th>Caution</th></tr></thead><tbody><tr><td>Network isolation</td><td>Prevent further communication while preserving management access</td><td>May disrupt business work or remote support</td></tr><tr><td>Kill process</td><td>Stop suspicious activity quickly</td><td>Process may restart if persistence remains</td></tr><tr><td>Quarantine file</td><td>Prevent execution or access to suspicious file</td><td>False positives can disrupt legitimate applications</td></tr><tr><td>Collect evidence</td><td>Preserve logs, files, memory, or forensic artifacts</td><td>Evidence handling must protect privacy and integrity</td></tr><tr><td>Reset credentials</td><td>Reduce risk after suspected credential theft</td><td>Must account for tokens, sessions, and cached credentials</td></tr><tr><td>Reimage device</td><td>Restore endpoint to known-good state</td><td>Data preservation and root cause investigation may be needed first</td></tr><tr><td>Remove from access</td><td>Block noncompliant or compromised device from services</td><td>Must coordinate with identity and device management systems</td></tr></tbody></table>
+<p>Endpoint response should avoid destroying evidence prematurely. Reimaging a device may be the fastest way to return it to service, but it may erase useful evidence if done before collection. In a minor malware event, immediate cleanup may be appropriate. In a serious incident involving privilege escalation, lateral movement, data theft, or ransomware preparation, evidence preservation becomes more important.</p>
+<p>A simple endpoint response workflow may look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Alert received</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Triage severity and affected device</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Identify user, owner, and business role</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Review process, file, network, and logon timeline</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Contain if needed</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Collect evidence and determine scope</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Remediate endpoint and related accounts</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Restore service and monitor for recurrence</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Document lessons learned</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Alert received  ↓Triage severity and affected device  ↓Identify user, owner, and business role  ↓Review process, file, network, and logon timeline  ↓Contain if needed  ↓Collect evidence and determine scope  ↓Remediate endpoint and related accounts  ↓Restore service and monitor for recurrence  ↓Document lessons learned"><div></div></button></div></figure></div>
+<p>Scope matters. A suspicious process on one laptop may be isolated to that device, or it may be part of a broader campaign. Analysts should ask whether the same file hash, command line, domain, IP address, scheduled task, user account, or behavior appears elsewhere. Endpoint telemetry enables threat hunting: proactive searching across many endpoints for signs of compromise or risky behavior.</p>
+<p>Telemetry also creates privacy and governance obligations. Endpoint logs may reveal file names, user activity, websites visited, command history, application usage, device location, and personal information. Organizations should collect telemetry that is justified, protect it with access control, define retention periods, document acceptable use, and respect legal and labor requirements. Security visibility must be balanced with privacy and proportionality.</p>
+<p>Telemetry quality depends on sensor health. A device that has not checked in for weeks may be offline, retired, broken, unmanaged, or compromised. Agent health monitoring should detect missing sensors, outdated versions, disabled services, policy failures, and devices that are visible in one system but missing in another. Gaps in telemetry are themselves findings.</p>
+<p>Endpoint telemetry becomes more useful when enriched with context. A hostname alone may not tell an analyst whether a device is a chief financial officer’s laptop, a shared kiosk, a developer workstation, or a production server. Context such as user, owner, department, device type, criticality, location, management status, software inventory, and identity risk helps prioritize response.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Endpoint telemetry is not useful merely because it is collected. It must be searchable, retained for an appropriate period, protected from tampering, connected to asset and identity context, and tied to response procedures.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="endpoint-lifecycle-and-inventory">Endpoint Lifecycle and Inventory</h3><a class="sl-anchor-link" href="#endpoint-lifecycle-and-inventory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Endpoint Lifecycle and Inventory”</span></a></div>
+<p>Endpoint security begins before a device is attacked. It starts when a device is procured, enrolled, configured, assigned, and connected to organizational resources. It continues through daily use, patching, monitoring, support, reassignment, repair, retirement, and disposal. A device that bypasses this lifecycle may become invisible to security controls.</p>
+<p>Inventory is the foundation. Organizations need to know which endpoints exist, who owns them, where they are, what operating system and software they run, whether they are managed, whether they are encrypted, whether protection agents are healthy, and whether they are allowed to access sensitive resources. Unknown endpoints create blind spots for patching, detection, access control, and incident response.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lifecycle stage</th><th>Security concern</th><th>Example control</th></tr></thead><tbody><tr><td>Procurement</td><td>Untrusted or unsupported hardware may enter the environment</td><td>Approved models, vendor support requirements, asset tagging</td></tr><tr><td>Enrollment</td><td>Device may not receive policies or certificates</td><td>Automated enrollment into management and identity systems</td></tr><tr><td>Provisioning</td><td>Insecure defaults may persist</td><td>Standard build images and configuration baselines</td></tr><tr><td>Assignment</td><td>Ownership may be unclear</td><td>Asset record linked to user, team, and business purpose</td></tr><tr><td>Operation</td><td>Device may drift, miss patches, or lose agent health</td><td>Continuous compliance monitoring</td></tr><tr><td>Repair</td><td>Data may leave control during service</td><td>Encryption, repair procedures, secure vendor handling</td></tr><tr><td>Reassignment</td><td>Previous user data or access may remain</td><td>Wipe, re-enroll, and verify baseline before reuse</td></tr><tr><td>Retirement</td><td>Drives and data may be exposed</td><td>Secure wipe, cryptographic erase, destruction, asset disposal record</td></tr></tbody></table>
+<p>Device trust should not be assumed forever. A device may be compliant today and noncompliant tomorrow. It may miss patches, disable encryption, lose EDR connectivity, install risky software, or be reported stolen. Modern access policies often use device compliance as part of the decision to allow access to email, files, internal applications, or administrative systems.</p>
+<p>Endpoint inventory should reconcile multiple sources. An identity system may know registered devices. An endpoint management system may know managed devices. An EDR console may know protected devices. A vulnerability scanner may know network-visible devices. A purchasing system may know acquired assets. These systems rarely match perfectly. Reconciliation helps find devices that are owned but unmanaged, managed but unprotected, protected but missing from asset records, or still active after supposed retirement.</p>
+<blockquote>
+<p><strong>Example:</strong> If a laptop appears in the identity system and can access cloud email, but it does not appear in the endpoint management platform or EDR console, the organization has an access-control and visibility gap. The issue is not only missing inventory; it is that an unmanaged endpoint may be reaching business data.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h3"><h3 id="local-privilege-and-administrative-access">Local Privilege and Administrative Access</h3><a class="sl-anchor-link" href="#local-privilege-and-administrative-access"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Local Privilege and Administrative Access”</span></a></div>
+<p>Local administrative privileges are one of the most important endpoint security decisions. A local administrator can install software, change system settings, stop services, modify security controls, create users, access many files, and sometimes extract credentials or secrets. If malware runs under a local administrator account, its ability to persist and damage the system increases.</p>
+<p>Least privilege means users should perform ordinary work without local administrator rights. Administrative rights should be granted only when needed, for a specific purpose, and preferably for a limited time. Developers, IT support staff, and power users may need elevated capabilities, but permanent broad local administrator access should be justified rather than assumed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Privilege model</th><th>Description</th><th>Risk</th></tr></thead><tbody><tr><td>Everyone is local admin</td><td>Users can install and change most settings freely</td><td>High malware impact, weak control, inconsistent configurations</td></tr><tr><td>Standard user by default</td><td>Users perform daily work without admin rights</td><td>Requires support process for approved elevation</td></tr><tr><td>Just-in-time elevation</td><td>Admin rights granted temporarily after approval or policy check</td><td>Needs reliable workflow and logging</td></tr><tr><td>Separate admin account</td><td>Administrative work uses a different account from daily work</td><td>Requires discipline and credential protection</td></tr><tr><td>Privileged workstation</td><td>Admin tasks performed only from hardened devices</td><td>Stronger protection but higher operational overhead</td></tr></tbody></table>
+<p>Endpoint local privilege also affects lateral movement. Attackers commonly search for local administrator credentials, cached tokens, reusable passwords, remote management permissions, and weak service accounts. If the same local administrator password is used across many machines, compromise of one endpoint may enable compromise of many. Unique local administrator credentials and controlled remote administration reduce this risk.</p>
+<p>Administrative tools should be monitored. Remote shell tools, remote desktop, secure shell, management consoles, scripting frameworks, software deployment tools, and remote monitoring agents are useful for IT operations, but attackers can abuse them. Endpoint security should distinguish approved administration from suspicious use by considering identity, device, time, destination, command behavior, and change records.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that installing antivirus means an endpoint is secure. Antivirus is valuable, but endpoint security also depends on patching, hardening, encryption, least privilege, application control, monitoring, backup, identity protection, and response. A fully protected endpoint is managed and maintained, not merely scanned.</p>
+<p>Another misunderstanding is that EDR prevents every compromise. EDR improves visibility and response, but it can miss activity, generate false positives, be tampered with, or require human analysis. It is a detection and response layer, not a guarantee that attacks cannot happen.</p>
+<p>It is also common to assume that patching is only an operating system task. Many endpoint compromises involve third-party applications, browsers, plug-ins, remote access tools, drivers, or firmware. Patch management must cover the software actually installed and used, not only the base operating system.</p>
+<p>Some beginners think full-disk encryption protects files in all situations. It mainly protects data at rest when the device is locked, powered off, or physically accessed without authorization. It does not stop an authenticated user, compromised session, or malware process from reading files available to that user.</p>
+<p>A further misunderstanding is that mobile devices are safer because app stores and mobile operating systems are controlled. Mobile platforms often provide strong sandboxing, but risks remain: phishing, malicious or overprivileged apps, outdated devices, lost phones, unsafe networks, insecure backups, and MFA prompt abuse.</p>
+<p>Finally, application control is sometimes mistaken for a simple blocklist. Strong application control requires understanding legitimate software, update behavior, scripts, interpreters, publishers, paths, user roles, exceptions, and business workflows. Without that operational understanding, application control either blocks too much or allows too much.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Endpoint controls must be designed for real operations. A security policy that prevents users from working, breaks business applications, blocks accessibility tools, or causes constant false positives will be bypassed or weakened. A mature endpoint program uses staged rollout, pilot groups, exception management, monitoring, and feedback from support teams.</p>
+<p>Agent health is a security control. Endpoint protection, EDR, vulnerability scanning, configuration management, and MDM tools often rely on agents. If agents stop reporting, become outdated, fail to update, or conflict with one another, the organization loses visibility and control. Agent health should be monitored with alerts and remediation processes.</p>
+<p>Backups and recovery remain important. Endpoint controls may prevent or contain many incidents, but they do not eliminate data loss, ransomware, hardware failure, accidental deletion, or corruption. Critical endpoint data should be stored in managed locations or backed up according to policy. Local-only storage on laptops is difficult to protect and recover.</p>
+<p>Endpoint security must account for remote and hybrid work. Devices may spend long periods outside corporate networks, connect through home Wi-Fi, use public networks, or access cloud applications directly. Cloud-managed endpoint tools, conditional access, VPN or Zero Trust access, DNS protection, and internet-based update delivery help maintain security when devices are not on premises.</p>
+<p>Operational teams need clear response authority. Who may isolate a laptop during an incident? Who contacts the user? Who approves reimaging? Who preserves evidence? Who resets credentials? Who decides whether a device can return to service? Without defined roles, response can be slow or inconsistent.</p>
+<p>Security tools can also create availability risk. A bad detection rule, faulty agent update, misconfigured application control policy, or overly aggressive quarantine action can disrupt many devices. Endpoint security platforms should be tested, deployed gradually where possible, and monitored after policy changes.</p>
+<p>Privacy and proportionality matter. Endpoint monitoring can reveal sensitive information about employees and business activity. Access to telemetry should be role-based, audited, and limited to legitimate operational and security purposes. Retention should be defined. Monitoring should be explained in policy and aligned with legal requirements.</p>
+<p>Finally, endpoint security needs executive and business support. Removing local administrator rights, enforcing restarts, blocking unsupported devices, requiring encryption, restricting mobile access, and isolating compromised endpoints can inconvenience users. These controls are easier to sustain when leaders understand the risk they reduce and support consistent enforcement.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Application control</td><td>A security control that limits which software, scripts, or code may run on an endpoint.</td></tr><tr><td>Antivirus</td><td>Endpoint protection software that detects and blocks known or suspected malware, traditionally through signatures and scanning.</td></tr><tr><td>Bring your own device</td><td>A model where users access organizational resources from personally owned devices under defined policy.</td></tr><tr><td>Compliance policy</td><td>A set of required conditions a device must meet before it is considered acceptable for access.</td></tr><tr><td>Configuration drift</td><td>The gradual difference between a device’s intended secure configuration and its actual current state.</td></tr><tr><td>Device encryption</td><td>Encryption that protects data stored on a device or removable media.</td></tr><tr><td>Endpoint</td><td>A device or system that users, services, or workloads interact with directly, such as a laptop, phone, server, or virtual desktop.</td></tr><tr><td>Endpoint Detection and Response</td><td>A security capability that collects endpoint telemetry, detects suspicious behavior, supports investigation, and enables response actions.</td></tr><tr><td>Endpoint telemetry</td><td>Evidence collected from devices about activity, configuration, security state, and events.</td></tr><tr><td>Full-disk encryption</td><td>Encryption that protects most or all data on a storage device when it is locked or powered off.</td></tr><tr><td>Hardening</td><td>The process of reducing attack surface by configuring systems securely and disabling unnecessary capabilities.</td></tr><tr><td>Jailbreak or root</td><td>A modification that weakens or bypasses normal mobile operating system security restrictions.</td></tr><tr><td>Just-in-time elevation</td><td>Temporary granting of administrative privilege for a specific approved task.</td></tr><tr><td>Mobile Application Management</td><td>Management of business application data and policy, often without controlling the whole personal device.</td></tr><tr><td>Mobile Device Management</td><td>Centralized management of mobile device settings, compliance, inventory, and security actions.</td></tr><tr><td>Patch management</td><td>The process of identifying, testing, deploying, verifying, and documenting software and firmware updates.</td></tr><tr><td>Recovery key</td><td>A key or secret used to regain access to encrypted data when normal unlock methods fail.</td></tr><tr><td>Security baseline</td><td>A documented set of required configuration settings and controls for a class of systems.</td></tr><tr><td>Unified Endpoint Management</td><td>A platform or approach for managing multiple endpoint types such as laptops, desktops, phones, and tablets.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show endpoint security as layered controls around a laptop: identity, device enrollment, patching, hardening, EDR, application control, disk encryption, host firewall, telemetry, and response. The purpose is to show that endpoint security is a stack of controls rather than one tool.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an endpoint attack timeline from phishing attachment to script execution, payload download, credential access, lateral movement attempt, EDR alert, isolation, and remediation. The purpose is to explain why behavior-based telemetry is useful.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the endpoint lifecycle from procurement, enrollment, provisioning, assignment, operation, monitoring, repair, reassignment, retirement, and disposal. Include inventory and ownership records across the lifecycle.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show mobile access decision flow: user identity, device compliance, app protection policy, MFA or passkey, conditional access decision, and approved business application access. The purpose is to connect mobile management with identity-based access control.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why are endpoints common targets for attackers?</li>
+<li>How does traditional antivirus differ from Endpoint Detection and Response?</li>
+<li>Why does EDR require operational response processes in addition to telemetry collection?</li>
+<li>What are the main stages of a practical patch management process?</li>
+<li>Why should patch management include third-party applications and not only the operating system?</li>
+<li>What is endpoint hardening, and how does it reduce attack surface?</li>
+<li>How does application control differ from malware detection?</li>
+<li>Why can allow-listing be more secure but more operationally demanding than deny-listing?</li>
+<li>What does full-disk encryption protect, and what does it not protect?</li>
+<li>Why are recovery keys important for encrypted devices?</li>
+<li>How do MDM, MAM, and UEM differ?</li>
+<li>Why does mobile device compliance matter for access to business data?</li>
+<li>What kinds of telemetry are useful during endpoint incident investigation?</li>
+<li>Why is local administrator access risky on ordinary user endpoints?</li>
+<li>Why should endpoint monitoring consider privacy and retention requirements?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a practical endpoint security baseline and response workflow for a small organization without performing any intrusive testing or attack activity.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>A small organization has 80 employees, mostly using laptops. It also has several shared desktops, a few servers, mobile phones used for email and MFA, and a small group of developers who need additional tools. Employees work both in the office and remotely.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Define separate endpoint categories for standard laptops, developer workstations, shared desktops, servers, and mobile devices.</li>
+<li>For each category, list the required controls for antivirus or EDR, patching, hardening, encryption, application control, and telemetry.</li>
+<li>Create a patch deployment plan with pilot, broad rollout, emergency patch, and verification stages.</li>
+<li>Define a local administrator policy for standard users, developers, and IT support staff.</li>
+<li>Specify which mobile device compliance checks should be required before allowing email or document access.</li>
+<li>List at least eight telemetry signals that should be collected from laptops or servers.</li>
+<li>Design a response workflow for a suspected ransomware infection on one laptop, including containment, evidence collection, credential actions, remediation, and return to service.</li>
+<li>Identify three privacy or employee-trust concerns raised by endpoint monitoring and explain how policy or access control can reduce them.</li>
+<li>Define five metrics that would help leadership understand endpoint security posture.</li>
+<li>Write a short exception process for a business application that conflicts with the standard endpoint baseline.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain how endpoint controls work together, design a baseline for different device types, distinguish prevention from detection and response, and connect endpoint security decisions to operational support, privacy, and business risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Endpoint and device security protects the systems where users, applications, credentials, and data interact directly. Laptops, desktops, servers, mobile phones, tablets, virtual desktops, and specialized devices can all become security entry points. Endpoint security is therefore a critical part of defense in depth.</p>
+<p>Antivirus detects and blocks known or suspected malware. Endpoint Detection and Response adds behavior-based telemetry, investigation capability, and response actions such as isolation, process termination, evidence collection, and remediation. EDR is powerful, but it requires healthy agents, skilled analysis, context, and clear response processes.</p>
+<p>Patch management reduces exposure to known vulnerabilities across operating systems, firmware, drivers, browsers, third-party applications, remote access tools, and business software. Hardening reduces attack surface by enforcing secure configuration, least privilege, restricted services, safe remote access, host firewall policy, logging, and security baselines. Both require continuous measurement because endpoints drift over time.</p>
+<p>Application control limits which software, scripts, and code may run. Deny-lists, allow-lists, publisher rules, hash rules, path rules, and reputation systems each have strengths and limitations. Strong application control can reduce malware and unauthorized software risk, but it must be managed carefully to avoid blocking legitimate work or creating unsafe exceptions.</p>
+<p>Disk and device encryption protect local data when devices are lost, stolen, retired, or physically accessed without authorization. Encryption depends on key protection, recovery key management, secure boot behavior, device lock policy, and verification. It does not protect data from malware or users after the device is unlocked.</p>
+<p>Mobile security uses device management, application management, compliance policy, conditional access, encryption, app protection, and remote wipe to protect business data on phones and tablets. Ownership models such as corporate-owned devices and bring-your-own-device programs create different privacy, support, and control tradeoffs.</p>
+<p>Endpoint telemetry supports detection, investigation, compliance, and response. Useful telemetry includes process activity, logons, file changes, network connections, software inventory, patch state, encryption status, and security agent health. Telemetry must be protected, searchable, retained appropriately, and connected to asset and identity context.</p>
+<p>Effective endpoint security is a lifecycle program. Devices must be inventoried, enrolled, configured, patched, monitored, supported, reassigned, and retired securely. Controls must be usable, measurable, and backed by operational processes. Endpoint security succeeds when prevention, detection, response, recovery, privacy, and business support are treated as connected responsibilities.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Network Security</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Cryptography and Secure Communication</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

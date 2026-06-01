@@ -1,0 +1,902 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Software Development Practices | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-20-software-development-practices/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Software Development Practices"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-20-software-development-practices/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IV — Software Development and Applications / Chapter 20</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-software-development-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Software Development Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#requirements-user-stories-and-acceptance-criteria" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Requirements, User Stories, and Acceptance Criteria</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#agile-scrum-and-kanban" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Agile, Scrum, and Kanban</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#version-control-and-git" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Version Control and Git</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#testing-levels-and-test-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Testing Levels and Test Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#documentation-and-code-reviews" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Documentation and Code Reviews</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dependency-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Dependency Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#release-management-and-change-risk" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Release Management and Change Risk</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#product-discovery-roadmaps-and-stakeholder-feedback" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Product Discovery, Roadmaps, and Stakeholder Feedback</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#open-source-licensing-and-developer-obligations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Open Source Licensing and Developer Obligations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-software-development-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Software Development Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#requirements-user-stories-and-acceptance-criteria" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Requirements, User Stories, and Acceptance Criteria</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#agile-scrum-and-kanban" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Agile, Scrum, and Kanban</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#version-control-and-git" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Version Control and Git</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#testing-levels-and-test-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Testing Levels and Test Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#documentation-and-code-reviews" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Documentation and Code Reviews</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dependency-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Dependency Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#release-management-and-change-risk" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Release Management and Change Risk</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#product-discovery-roadmaps-and-stakeholder-feedback" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Product Discovery, Roadmaps, and Stakeholder Feedback</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#open-source-licensing-and-developer-obligations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Open Source Licensing and Developer Obligations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-20--software-development-practices">Chapter 20 — Software Development Practices</h1><a class="sl-anchor-link" href="#chapter-20--software-development-practices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 20 — Software Development Practices”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Software development is not only the act of writing code. Professional software work includes understanding needs, designing changes, organizing work, managing source code, testing behavior, documenting decisions, reviewing changes, controlling dependencies, and releasing updates safely. Code is central, but it exists inside a larger system of people, tools, environments, and operating practices.</p>
+<p>Earlier chapters introduced programming, algorithms, programming languages, and application architecture. Those chapters explain what software is and how systems are structured. This chapter explains how software is built and maintained in practice. It focuses on the routines that help individuals and teams turn ideas into reliable software over time.</p>
+<p>A small personal script may be written, tested, and changed by one person in a single file. An enterprise application may involve dozens of developers, product owners, designers, testers, security specialists, infrastructure teams, release managers, and support staff. The larger the system and team become, the more important disciplined development practices become. Without them, software may still be produced, but it becomes harder to understand, test, deploy, secure, and repair.</p>
+<p>Good software development practices do not guarantee success. A team can follow a formal process and still build the wrong product or introduce serious defects. However, weak practices make failure more likely. Unclear requirements, uncontrolled changes, missing tests, undocumented decisions, unmanaged dependencies, and rushed releases all increase risk. Development practices exist to make work visible, decisions traceable, quality measurable, and change safer.</p>
+<p>This chapter introduces the software development lifecycle, requirements, user stories, acceptance criteria, Agile, Scrum, Kanban, version control with Git, testing levels, test automation, documentation, code reviews, dependency management, and release management. The goal is to give the reader a practical mental model of how professional software work is organized.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-software-development-lifecycle">The Software Development Lifecycle</h2><a class="sl-anchor-link" href="#the-software-development-lifecycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The Software Development Lifecycle”</span></a></div>
+<p>The software development lifecycle, often shortened to SDLC, is the overall process used to plan, build, test, release, operate, and improve software. Different organizations use different lifecycle models, but most software work involves the same underlying concerns: identifying a need, deciding what to build, implementing it, verifying it, delivering it, and learning from use.</p>
+<p>A simple lifecycle can be described as a sequence:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Need or problem</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Requirements and planning</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Design and architecture</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Implementation</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Testing and review</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Release and deployment</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Operation and feedback</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Further changes</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Need or problem  ↓Requirements and planning  ↓Design and architecture  ↓Implementation  ↓Testing and review  ↓Release and deployment  ↓Operation and feedback  ↓Further changes"><div></div></button></div></figure></div>
+<p>Real projects are rarely this neat. Requirements change, defects are discovered, design assumptions fail, users provide feedback, security issues appear, and operations teams identify reliability problems. The lifecycle is therefore not only a one-time sequence. It is a continuing loop of change and learning.</p>
+<p>The SDLC helps a team answer basic questions before, during, and after development.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lifecycle Question</th><th>Why It Matters</th><th>Example</th></tr></thead><tbody><tr><td>What problem are we solving?</td><td>Prevents building technically correct software that does not meet a real need</td><td>A reporting tool should reduce manual spreadsheet work, not merely display data differently</td></tr><tr><td>Who will use or operate it?</td><td>Shapes usability, access control, support, and documentation</td><td>A tool for developers may need command-line output; a tool for finance staff may need spreadsheet export</td></tr><tr><td>What constraints apply?</td><td>Makes tradeoffs visible early</td><td>Budget, compliance, integration limits, performance targets, and support capacity</td></tr><tr><td>How will we verify it works?</td><td>Turns vague goals into testable expectations</td><td>Acceptance criteria, automated tests, review checklists, and monitoring signals</td></tr><tr><td>How will it be released safely?</td><td>Reduces change-related outages</td><td>Staged rollout, rollback plan, migration plan, and release communication</td></tr><tr><td>How will it be maintained?</td><td>Prevents short-term delivery from creating long-term fragility</td><td>Ownership, documentation, dependency updates, and operational runbooks</td></tr></tbody></table>
+<p>Traditional lifecycle models often describe phases such as requirements, design, implementation, testing, deployment, and maintenance. A highly sequential approach is sometimes called a waterfall model because work flows from one phase to the next. This can be appropriate when requirements are stable, the environment is regulated, or changes are expensive. It can also become rigid when teams need frequent feedback or when the problem is not fully understood at the beginning.</p>
+<p>Iterative and incremental approaches split work into smaller pieces. Instead of waiting until the end of a long project to deliver value, a team delivers parts of the system, learns from use, and adjusts future work. This is common in modern software development because many products evolve continuously. User needs, security threats, infrastructure platforms, dependencies, and business priorities change over time.</p>
+<p>Lifecycle models are tools, not laws of nature. A team building safety-critical medical software, a public website, a payroll integration, an internal automation script, and a mobile game will not use identical practices. The correct process depends on risk, complexity, regulatory obligations, team size, release frequency, user impact, and operational environment.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> A heavier lifecycle can improve traceability and control, but it can also slow delivery and create administrative overhead. A lighter lifecycle can improve speed, but it may fail if important decisions, tests, and approvals are skipped.</p>
+</blockquote>
+<p>Maintenance is part of the lifecycle, not an afterthought. After software is released, it must be monitored, patched, adapted to new requirements, updated for dependency changes, secured against new threats, and supported when users encounter problems. In many organizations, the cost and effort of maintaining software over years exceeds the effort of building the first version.</p>
+<p>A practical example is an internal expense approval application. The first version may support submitting expenses and manager approval. Later changes may add mobile receipts, accounting export, audit reports, currency conversion, policy exceptions, and integration with identity systems. Each change requires requirements, design, implementation, testing, documentation, release planning, and support. The SDLC provides a framework for handling these changes without treating every request as an isolated coding task.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="requirements-user-stories-and-acceptance-criteria">Requirements, User Stories, and Acceptance Criteria</h2><a class="sl-anchor-link" href="#requirements-user-stories-and-acceptance-criteria"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Requirements, User Stories, and Acceptance Criteria”</span></a></div>
+<p>Requirements describe what a system needs to do, what qualities it must have, and what constraints it must satisfy. Requirements are not just a list of desired features. They are a shared understanding of the problem, the expected behavior, and the conditions under which the solution is considered acceptable.</p>
+<p>A requirement may describe functional behavior. Functional requirements state what the system should do. For example, an inventory system should allow authorized users to record incoming stock, adjust quantities, search by product identifier, and generate low-stock reports.</p>
+<p>A requirement may also describe a quality attribute or constraint. These are sometimes called non-functional requirements, although the term can be misleading because they strongly affect how the system functions in practice. Examples include performance, availability, security, usability, accessibility, auditability, data retention, compatibility, and legal requirements.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Requirement Type</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td>Functional requirement</td><td>Behavior the system must provide</td><td>Users can reset their password after verifying their identity</td></tr><tr><td>Performance requirement</td><td>Speed, throughput, or responsiveness target</td><td>Search results should appear within two seconds for ordinary queries</td></tr><tr><td>Availability requirement</td><td>Expected uptime or service continuity</td><td>The application should remain usable during normal business hours</td></tr><tr><td>Security requirement</td><td>Protection against unauthorized access or misuse</td><td>Only payroll administrators can view salary records</td></tr><tr><td>Usability requirement</td><td>How effectively users can perform tasks</td><td>A new employee should be able to submit a timesheet without training</td></tr><tr><td>Accessibility requirement</td><td>Support for users with disabilities and assistive technologies</td><td>Form controls should have labels and keyboard navigation</td></tr><tr><td>Compliance requirement</td><td>Legal, regulatory, contractual, or policy obligation</td><td>Audit logs must be retained for a defined period</td></tr><tr><td>Operational requirement</td><td>Support, monitoring, deployment, and maintenance needs</td><td>Failed background jobs should create alerts visible to operations staff</td></tr></tbody></table>
+<p>Requirements can be written in many forms. A formal specification may be appropriate for a regulated system or a large contract. A small internal project may use a lightweight backlog of tasks and decisions. What matters is not the label but the quality of understanding. Ambiguous requirements produce ambiguous software.</p>
+<p>A user story is a common way to express a small piece of desired value from a user’s perspective. A typical form is:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">As a [type of user], I want [capability], so that [benefit or purpose].</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="As a [type of user], I want [capability], so that [benefit or purpose]."><div></div></button></div></figure></div>
+<p>For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">As a department manager, I want to approve or reject expense reports from a queue, so that reimbursements can be processed without email back-and-forth.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="As a department manager, I want to approve or reject expense reports from a queue, so that reimbursements can be processed without email back-and-forth."><div></div></button></div></figure></div>
+<p>The value of this format is that it connects a feature to a user and a purpose. It helps prevent work from becoming a disconnected list of interface elements. However, user stories are not magic. A poorly written story can still be vague, too large, or disconnected from real needs.</p>
+<p>Acceptance criteria define the conditions that must be true for a piece of work to be accepted. They make expectations testable. Without acceptance criteria, two people may agree that a feature is “done” while imagining different behavior.</p>
+<p>A user story with acceptance criteria might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Story:</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">As a department manager, I want to approve or reject expense reports from a queue, so that reimbursements can be processed without email back-and-forth.</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Acceptance criteria:</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1. The queue shows only expense reports assigned to the signed-in manager.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">2. Each queue item shows employee name, total amount, submission date, and current status.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">3. The manager can approve a report with one action after opening the report details.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">4. The manager must enter a reason when rejecting a report.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">5. Approved and rejected reports are removed from the active queue.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">6. Each decision is recorded in an audit log with manager identity and timestamp.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Story:As a department manager, I want to approve or reject expense reports from a queue, so that reimbursements can be processed without email back-and-forth.Acceptance criteria:1. The queue shows only expense reports assigned to the signed-in manager.2. Each queue item shows employee name, total amount, submission date, and current status.3. The manager can approve a report with one action after opening the report details.4. The manager must enter a reason when rejecting a report.5. Approved and rejected reports are removed from the active queue.6. Each decision is recorded in an audit log with manager identity and timestamp."><div></div></button></div></figure></div>
+<p>Good acceptance criteria are specific enough to guide implementation and testing, but not so detailed that they unnecessarily dictate internal design. For example, “the audit log must record manager identity and timestamp” is useful. “the audit log must be stored in a table named <code dir="auto">expense_approval_audit_v2</code>” may be too implementation-specific unless there is a strong reason.</p>
+<p>Requirements also include constraints and assumptions. If an application must integrate with a legacy accounting system, support a specific browser, run without public internet access, use a particular identity provider, or meet a legal retention rule, those constraints should be recorded early. Hidden constraints often become expensive surprises.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Requirements are not the same as guesses about interface design. “Add a blue button on the dashboard” may be a design suggestion. The underlying requirement may be “allow managers to start the approval workflow from the dashboard.” Understanding the need gives designers and developers room to choose a better solution.</p>
+</blockquote>
+<p>Requirements work is collaborative. Users may understand the workflow but not the technical constraints. Developers may understand implementation tradeoffs but not the business context. Security staff may identify access-control requirements that users overlook. Operations teams may know what must be monitored or supported. Good requirements emerge from conversation, observation, documentation, prototypes, and feedback.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="agile-scrum-and-kanban">Agile, Scrum, and Kanban</h2><a class="sl-anchor-link" href="#agile-scrum-and-kanban"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Agile, Scrum, and Kanban”</span></a></div>
+<p>Agile software development is an approach to software work that emphasizes adaptability, frequent feedback, working software, collaboration, and incremental delivery. Agile is not a single process or tool. It is a family of ideas and practices that grew partly in response to rigid development methods that struggled when requirements changed or when users could not fully describe the desired system in advance.</p>
+<p>The practical goal of Agile is to reduce the risk of building the wrong thing for too long. Instead of spending months designing and building in isolation, a team breaks work into smaller increments, delivers usable pieces, receives feedback, and adjusts. This does not mean planning disappears. It means planning becomes continuous and connected to learning.</p>
+<p>Agile practices can be helpful when the problem is complex, feedback matters, and the team can deliver small improvements regularly. They can be misused when organizations treat Agile as a set of ceremonies without improving collaboration, technical quality, or decision-making.</p>
+<p>Scrum is a commonly used Agile framework. It organizes work into fixed-length iterations, often called sprints. During a sprint, the team selects work from a prioritized backlog, plans how to complete it, meets regularly to coordinate, reviews completed work, and reflects on how to improve. Scrum also defines roles and events, although organizations often adapt them.</p>
+<p>Kanban is another approach that focuses on visualizing work, limiting work in progress, managing flow, and improving continuously. Work items move through states such as <code dir="auto">To do</code>, <code dir="auto">In progress</code>, <code dir="auto">Review</code>, <code dir="auto">Testing</code>, and <code dir="auto">Done</code>. The team watches for bottlenecks and limits how many items can be active at once.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Main Focus</th><th>Common Practices</th><th>Useful When</th></tr></thead><tbody><tr><td>Agile</td><td>Adaptability, feedback, incremental delivery</td><td>Small increments, collaboration, frequent review</td><td>Requirements may evolve and users can provide feedback</td></tr><tr><td>Scrum</td><td>Iterative planning and delivery within timeboxed sprints</td><td>Product backlog, sprint planning, daily coordination, review, retrospective</td><td>A team can plan and deliver work in regular cycles</td></tr><tr><td>Kanban</td><td>Flow of work through a visible system</td><td>Board, work-in-progress limits, cycle time, bottleneck management</td><td>Work arrives continuously or priorities shift frequently</td></tr><tr><td>Waterfall-style delivery</td><td>Sequential phases and formal handoffs</td><td>Requirements phase, design phase, build phase, test phase, release phase</td><td>Scope is stable, compliance requires documentation, or changes are costly</td></tr></tbody></table>
+<p>Scrum and Kanban are not opposites. Some teams use Scrum for planning cycles and Kanban-style boards to visualize flow. Others use Kanban for operational and support work where tasks arrive unpredictably. The best method depends on team context.</p>
+<p>A simple Kanban board might contain the following columns:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Backlog → Ready → In progress → Code review → Testing → Ready for release → Done</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Backlog → Ready → In progress → Code review → Testing → Ready for release → Done"><div></div></button></div></figure></div>
+<p>The board is useful only if it reflects reality. If work sits in <code dir="auto">Testing</code> for many days, the bottleneck may be limited test capacity, unclear acceptance criteria, unstable environments, or too much work entering the system. Visibility is valuable because it reveals where the process is actually constrained.</p>
+<p>Agile practices depend heavily on technical discipline. A team that delivers small increments but lacks tests, code review, release control, documentation, and monitoring may simply deliver defects faster. Agile does not remove the need for architecture, quality, security, or operational planning. It changes how the team learns and responds.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Agile does not mean “no planning” or “no documentation.” It means planning and documentation should support delivery, feedback, quality, and maintainability rather than existing only as disconnected paperwork.</p>
+</blockquote>
+<p>A practical example is a team building a self-service password reset feature. Instead of attempting every possible identity recovery scenario in one large release, the team might first support internal employees with multi-factor authentication, then add external users, then add audit reporting, then add support workflow integration. Each increment can be reviewed, tested, and improved.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="version-control-and-git">Version Control and Git</h2><a class="sl-anchor-link" href="#version-control-and-git"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Version Control and Git”</span></a></div>
+<p>Version control is the practice of tracking changes to files over time. It allows developers to see what changed, who changed it, when it changed, and why. It supports collaboration, experimentation, review, release management, and recovery from mistakes.</p>
+<p>Without version control, teams often resort to file names such as <code dir="auto">final</code>, <code dir="auto">final2</code>, <code dir="auto">new-final</code>, or <code dir="auto">working-copy</code>. This becomes unmanageable quickly. Version control provides a structured history instead of a collection of confusing file copies.</p>
+<p>Git is a widely used distributed version control system. In Git, each developer usually has a local repository containing the project history. Developers can commit changes locally, create branches, compare versions, merge work, and synchronize with remote repositories. Platforms such as hosted Git services add collaboration features such as pull requests, issue tracking, access control, and automated checks, but Git itself is the underlying version control system.</p>
+<p>A repository is a storage area for version-controlled content and history. A commit is a recorded snapshot of changes, usually with an identifier, author, timestamp, and message. A branch is an independent line of development. A merge combines changes from one branch into another. A remote is another copy of the repository used for synchronization.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Git Concept</th><th>Meaning</th><th>Practical Use</th></tr></thead><tbody><tr><td>Repository</td><td>Version-controlled project history and files</td><td>Stores the codebase and its change history</td></tr><tr><td>Commit</td><td>Recorded change with metadata</td><td>Creates a traceable point in history</td></tr><tr><td>Branch</td><td>Independent line of work</td><td>Allows feature work, fixes, or experiments without changing the main line immediately</td></tr><tr><td>Merge</td><td>Combines changes from branches</td><td>Integrates completed work</td></tr><tr><td>Rebase</td><td>Reapplies commits on top of another base commit</td><td>Creates a cleaner linear history when used carefully</td></tr><tr><td>Remote</td><td>Another repository location</td><td>Enables collaboration and backup of repository history</td></tr><tr><td>Tag</td><td>Named pointer to a specific commit</td><td>Marks releases or important versions</td></tr><tr><td>Pull request or merge request</td><td>Review workflow around proposed changes</td><td>Supports discussion, review, testing, and approval before integration</td></tr></tbody></table>
+<p>A basic Git workflow might look like this:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">git</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">checkout</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-b</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">add-expense-approval</span></div></div><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F"># edit files</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">git</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">status</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">git</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">add</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">src/approval.py</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tests/test_approval.py</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">git</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">commit</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Add expense approval workflow</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">git</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">push</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">origin</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">add-expense-approval</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="git checkout -b add-expense-approvalgit statusgit add src/approval.py tests/test_approval.pygit commit -m &#x22;Add expense approval workflow&#x22;git push origin add-expense-approval"><div></div></button></div></figure></div>
+<p>The exact commands and branch names vary, but the intent is common: create a branch, make changes, inspect them, commit them, and share them for review.</p>
+<p>Commit messages should explain the purpose of a change, not merely restate that files were changed. A message such as <code dir="auto">fix bug</code> is weak because it gives little future context. A message such as <code dir="auto">Reject expense approvals without audit reason</code> is more useful because it explains the behavior affected.</p>
+<p>Branching strategies vary. Some teams use short-lived feature branches and integrate frequently. Some use trunk-based development, where developers integrate small changes into the main branch often, protected by automated tests and review. Some maintain long-lived release branches for supported versions. The correct strategy depends on release cadence, team size, product risk, and deployment model.</p>
+<p>Git is powerful, but it does not replace communication or design discipline. A repository can record what changed, but it cannot by itself explain product intent, security assumptions, architectural decisions, or operational procedures. Those still require good documentation, review, and collaboration.</p>
+<p>Version control also supports traceability. When a defect appears, a team can inspect history to find when behavior changed. When a security vulnerability is fixed, the team can identify affected branches or releases. When a release is deployed, a tag can record exactly which commit was delivered.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Source repositories often contain sensitive information accidentally: passwords, API keys, private certificates, customer data, or internal endpoints. Secrets should not be committed to Git. If a secret is committed, deleting the line in a later commit is not enough because the secret may remain in history and in remote copies.</p>
+</blockquote>
+<p>Git should also be used carefully for generated files and large binary assets. Source code, configuration templates, tests, documentation, and small structured files usually work well in Git. Large build artifacts, database dumps, and generated dependency folders may be better handled through artifact repositories, package registries, or build systems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="testing-levels-and-test-automation">Testing Levels and Test Automation</h2><a class="sl-anchor-link" href="#testing-levels-and-test-automation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Testing Levels and Test Automation”</span></a></div>
+<p>Testing is the practice of checking whether software behaves as expected and identifying defects before they cause harm. Testing cannot prove that software is perfect. It can provide evidence that specific behavior works under specific conditions. Good testing reduces uncertainty and improves confidence, especially when software changes frequently.</p>
+<p>Testing occurs at different levels. Each level has a different purpose, cost, speed, and failure signal. A balanced testing strategy uses multiple levels rather than relying on one kind of test.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Testing Level</th><th>What It Checks</th><th>Typical Strength</th><th>Common Limitation</th></tr></thead><tbody><tr><td>Unit test</td><td>Small piece of code such as a function or class</td><td>Fast, focused, useful during development</td><td>May miss integration problems</td></tr><tr><td>Integration test</td><td>Interaction between components</td><td>Finds interface and data-flow issues</td><td>Slower and more environment-dependent</td></tr><tr><td>End-to-end test</td><td>Full user or system workflow</td><td>Validates behavior across the stack</td><td>Can be slow, brittle, and harder to diagnose</td></tr><tr><td>Acceptance test</td><td>Whether requirements or acceptance criteria are met</td><td>Connects testing to user value</td><td>Requires clear criteria and representative scenarios</td></tr><tr><td>Regression test</td><td>Previously fixed or expected behavior</td><td>Prevents old defects from returning</td><td>Only covers known cases</td></tr><tr><td>Performance test</td><td>Speed, throughput, or resource behavior</td><td>Reveals capacity and scalability issues</td><td>Requires realistic data and load patterns</td></tr><tr><td>Security test</td><td>Vulnerabilities or unsafe behavior</td><td>Reduces exposure to common attacks</td><td>Cannot replace secure design and review</td></tr><tr><td>Usability or accessibility test</td><td>Human use, clarity, assistive technology support</td><td>Finds problems automated tests may miss</td><td>Requires representative users or specialist review</td></tr></tbody></table>
+<p>Unit tests are usually small and fast. For example, a function that calculates sales tax can be tested with known inputs and outputs. Unit tests help developers change code with confidence because they detect broken assumptions quickly.</p>
+<p>Integration tests check whether parts work together. A web application may need to test that an API endpoint stores data correctly in a database and returns the expected response. Integration tests are valuable because many defects occur at boundaries: mismatched data formats, missing permissions, wrong configuration, network assumptions, or database schema changes.</p>
+<p>End-to-end tests simulate complete workflows. For example, a test might open a browser, sign in as a user, create an order, submit payment through a test payment service, and verify that the order appears in the user’s history. These tests can be useful, but they are often slower and more fragile than lower-level tests. A good testing strategy usually uses a small number of high-value end-to-end tests, supported by many faster lower-level tests.</p>
+<p>Test automation means tests can be run repeatedly by tools rather than only by manual effort. Automated tests are commonly run in continuous integration pipelines whenever code changes. This gives teams rapid feedback. If a change breaks existing behavior, the team learns before the change reaches production.</p>
+<p>A simplified automated test pipeline might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Developer pushes branch</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Install dependencies</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Run linting and static checks</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Run unit tests</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Run integration tests</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Build deployable artifact</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Report pass or fail to review workflow</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Developer pushes branch  ↓Install dependencies  ↓Run linting and static checks  ↓Run unit tests  ↓Run integration tests  ↓Build deployable artifact  ↓Report pass or fail to review workflow"><div></div></button></div></figure></div>
+<p>Manual testing still matters. Humans are better at noticing confusing workflows, unclear text, unexpected visual behavior, and mismatches between software and real work. Manual exploratory testing is especially useful when requirements are still evolving or when user experience matters. The goal is not to automate everything. The goal is to automate repeatable checks and use human judgment where it adds value.</p>
+<p>Test data is an important concern. Tests should avoid using real sensitive data unless there is a controlled and justified reason. Synthetic or anonymized data is usually safer. Tests should also cover boundary conditions: empty input, very long input, invalid values, duplicate submissions, permission failures, network timeouts, and unusual but realistic user behavior.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A test that passes only on one developer’s laptop is not enough. Professional teams need tests that can run reliably in shared environments, with documented prerequisites, controlled data, and predictable configuration.</p>
+</blockquote>
+<p>Testing is also a design tool. Code that is extremely difficult to test may be too tightly coupled, too dependent on hidden global state, or too reliant on external services. Writing testable code often encourages clearer boundaries, simpler functions, dependency injection, and better separation of concerns.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="documentation-and-code-reviews">Documentation and Code Reviews</h2><a class="sl-anchor-link" href="#documentation-and-code-reviews"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Documentation and Code Reviews”</span></a></div>
+<p>Documentation helps people understand, use, operate, maintain, and change software. Code alone is not enough. Source code can show what the software currently does, but it may not explain why a decision was made, what tradeoffs were considered, how to deploy the system, how to recover from failure, or how users should perform their work.</p>
+<p>Different documentation serves different audiences.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Documentation Type</th><th>Primary Audience</th><th>Purpose</th></tr></thead><tbody><tr><td>README or project overview</td><td>Developers and maintainers</td><td>Explain what the project is, how to run it, and where to start</td></tr><tr><td>User documentation</td><td>End users</td><td>Explain how to perform tasks with the software</td></tr><tr><td>API documentation</td><td>Developers integrating with the system</td><td>Explain endpoints, payloads, authentication, errors, and examples</td></tr><tr><td>Architecture documentation</td><td>Developers, architects, security, operations</td><td>Explain system structure, boundaries, dependencies, and tradeoffs</td></tr><tr><td>Runbook</td><td>Operations and support teams</td><td>Explain how to monitor, troubleshoot, restart, recover, or escalate</td></tr><tr><td>Decision record</td><td>Future maintainers</td><td>Explain why a significant technical decision was made</td></tr><tr><td>Change log or release notes</td><td>Users, support, operations</td><td>Explain what changed between versions</td></tr><tr><td>Security documentation</td><td>Security, auditors, maintainers</td><td>Explain controls, threat assumptions, data handling, and review expectations</td></tr></tbody></table>
+<p>Good documentation is close to the work it supports. A command in a runbook should be tested. An API example should match the actual API. A setup guide should work for a new developer. Outdated documentation can be worse than missing documentation because it creates false confidence.</p>
+<p>Documentation also has a lifecycle. It should be updated when behavior changes. A team may include documentation updates in acceptance criteria, code review checklists, or release readiness checks. Documentation that depends on memory and goodwill often falls behind.</p>
+<p>Code review is the practice of having another person examine proposed code changes before they are merged or released. Code review can identify defects, improve maintainability, spread knowledge, enforce standards, and catch security or operational issues. It is also a communication mechanism: reviewers learn what is changing, and authors receive feedback.</p>
+<p>A review should focus on more than formatting. Automated tools can check many formatting and style rules. Human reviewers should look for correctness, clarity, maintainability, security, test coverage, operational impact, and alignment with requirements.</p>
+<p>Useful code review questions include:</p>
+<ul>
+<li>Does the change solve the stated problem?</li>
+<li>Are edge cases and failure cases handled?</li>
+<li>Is the code understandable for future maintainers?</li>
+<li>Are tests present and meaningful?</li>
+<li>Are permissions, input validation, logging, and error handling appropriate?</li>
+<li>Does the change introduce unnecessary coupling or complexity?</li>
+<li>Could the change affect deployment, monitoring, migration, or support?</li>
+<li>Are secrets, personal data, or sensitive logs handled correctly?</li>
+</ul>
+<p>Code review quality depends on culture. Reviewers should be precise, respectful, and focused on improving the work. Authors should treat review as part of engineering, not as personal criticism. Teams should avoid both extremes: rubber-stamp reviews that provide no value and hostile reviews that slow work and damage trust.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Code review is not only for finding mistakes. It is also a way to share context, maintain consistency, mentor teammates, and make future maintenance easier.</p>
+</blockquote>
+<p>Documentation and code review are related. A reviewer may ask whether a change needs updated documentation. A new endpoint may require API documentation. A new background job may require monitoring notes. A change in deployment behavior may require runbook updates. A significant architectural change may require a decision record.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="dependency-management">Dependency Management</h2><a class="sl-anchor-link" href="#dependency-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Dependency Management”</span></a></div>
+<p>Most software depends on other software. A web application may use a programming language runtime, framework, database driver, logging library, authentication library, testing framework, container base image, operating system packages, and browser libraries. These dependencies save time and reduce duplication, but they also introduce risk.</p>
+<p>Dependency management is the practice of selecting, tracking, updating, securing, and replacing external software components. It includes open-source libraries, commercial packages, internal shared libraries, container images, operating system packages, build tools, and infrastructure modules.</p>
+<p>Dependencies create several kinds of value. They allow teams to build on existing work, use mature implementations, follow common standards, and focus on domain-specific problems. A team should not write its own cryptographic library, database driver, or date-time parser casually. Well-maintained dependencies can improve quality.</p>
+<p>Dependencies also create several kinds of risk.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dependency Risk</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td>Vulnerability risk</td><td>A dependency contains a security flaw</td><td>A web framework version allows request smuggling or authentication bypass</td></tr><tr><td>Maintenance risk</td><td>A dependency is abandoned or poorly maintained</td><td>A critical library stops receiving fixes</td></tr><tr><td>Compatibility risk</td><td>Updates break expected behavior</td><td>A new major version changes API names or defaults</td></tr><tr><td>Supply chain risk</td><td>A package source or maintainer account is compromised</td><td>A malicious version is published to a package registry</td></tr><tr><td>License risk</td><td>License terms conflict with project requirements</td><td>A library requires obligations the organization cannot meet</td></tr><tr><td>Transitive dependency risk</td><td>Dependencies bring other dependencies</td><td>A project depends indirectly on a vulnerable package</td></tr><tr><td>Operational risk</td><td>Dependency behavior affects runtime systems</td><td>A logging library changes output format and breaks monitoring rules</td></tr></tbody></table>
+<p>A package manager is a tool that installs, updates, and records dependencies. Examples include language package managers, operating system package managers, container registries, and infrastructure module registries. Package managers usually use manifest files and lock files. A manifest describes what the project depends on. A lock file records exact resolved versions so builds are repeatable.</p>
+<p>A simplified dependency manifest might say:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"dependencies"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"web-framework"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">^4.2.0</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"database-client"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">2.8.1</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"devDependencies"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"test-runner"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">^1.6.0</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;dependencies&#x22;: {    &#x22;web-framework&#x22;: &#x22;^4.2.0&#x22;,    &#x22;database-client&#x22;: &#x22;2.8.1&#x22;  },  &#x22;devDependencies&#x22;: {    &#x22;test-runner&#x22;: &#x22;^1.6.0&#x22;  }}"><div></div></button></div></figure></div>
+<p>This example is conceptual. Different ecosystems use different file formats and version rules. The important idea is that dependencies should be explicit, reviewable, and reproducible.</p>
+<p>Version constraints matter. A project may allow compatible patch updates automatically but require deliberate review for major version changes. Lock files help ensure that development, testing, and production use the same dependency versions. Without lock files or equivalent controls, two environments may install different versions from the same manifest and behave differently.</p>
+<p>Dependency updates should be routine, not only emergency work. If a team never updates dependencies, it accumulates security vulnerabilities and compatibility debt. If a team updates everything without testing, it risks breaking the application. A sustainable practice includes automated dependency scanning, scheduled update review, automated tests, release notes review, and rollback planning.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Dependency scanning tools are useful, but they do not understand every business context. A vulnerability may be critical in one application and irrelevant in another if the vulnerable code path is not used. Teams still need human assessment, prioritization, and compensating controls.</p>
+</blockquote>
+<p>Software bills of materials, often shortened to SBOMs, are increasingly used to record the components included in software. An SBOM can help organizations understand exposure when a dependency vulnerability is announced. It is not a substitute for secure development, but it improves visibility.</p>
+<p>A practical example is a team using an authentication library. The library saves months of work and implements complex standards. Later, a security issue is reported in certain versions. If the team has clear dependency records, automated tests, and a predictable release process, it can assess exposure and update quickly. If dependencies are undocumented and deployments are manual, the same issue becomes much harder to manage.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="release-management-and-change-risk">Release Management and Change Risk</h2><a class="sl-anchor-link" href="#release-management-and-change-risk"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Release Management and Change Risk”</span></a></div>
+<p>Release management is the practice of preparing, approving, delivering, and validating changes to software environments. A release may be a new product version, a bug fix, a security patch, a configuration change, a database migration, a feature flag change, or an infrastructure update. Change risk is the possibility that a change will cause unintended harm.</p>
+<p>Software changes are one of the most common sources of outages. A change may introduce a bug, break compatibility, overload a database, expose sensitive data, fail during migration, remove a needed configuration value, or behave differently under production load. Release management exists to make change safer, not to prevent change entirely.</p>
+<p>A release process often includes several stages.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Release Stage</th><th>Purpose</th><th>Typical Evidence</th></tr></thead><tbody><tr><td>Build</td><td>Create a deployable artifact from source</td><td>Build logs, artifact identifier, commit hash</td></tr><tr><td>Test</td><td>Verify expected behavior before release</td><td>Automated test results, manual test notes, security checks</td></tr><tr><td>Package</td><td>Prepare the artifact for deployment</td><td>Container image, installer, package, migration scripts</td></tr><tr><td>Approve</td><td>Confirm readiness and risk acceptance</td><td>Review approvals, change record, release checklist</td></tr><tr><td>Deploy</td><td>Move the release into an environment</td><td>Deployment logs, version markers, infrastructure changes</td></tr><tr><td>Validate</td><td>Confirm the release behaves correctly</td><td>Health checks, monitoring, smoke tests, user verification</td></tr><tr><td>Roll back or fix forward</td><td>Recover from unacceptable issues</td><td>Rollback plan, previous artifact, hotfix process</td></tr></tbody></table>
+<p>Modern release practices often separate building from deploying. The same artifact that passes tests should be the artifact deployed to production. Rebuilding separately for production can introduce differences that were not tested. Artifact identifiers, commit hashes, version numbers, and tags help teams know exactly what is running.</p>
+<p>Deployment strategies reduce risk by limiting the blast radius of change. A blue-green deployment maintains two production-like environments. Traffic moves from the old environment to the new one after validation. A canary release sends a small percentage of users or traffic to the new version first. A rolling deployment updates instances gradually. Feature flags allow code to be deployed with a feature turned off until the team enables it deliberately.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Deployment Strategy</th><th>Basic Idea</th><th>Strength</th><th>Risk or Limitation</th></tr></thead><tbody><tr><td>Big-bang deployment</td><td>Replace the old version all at once</td><td>Simple to understand</td><td>High blast radius if something fails</td></tr><tr><td>Rolling deployment</td><td>Update instances gradually</td><td>Maintains some service availability</td><td>Mixed versions may need compatibility planning</td></tr><tr><td>Blue-green deployment</td><td>Switch traffic between old and new environments</td><td>Fast rollback when environments are equivalent</td><td>Requires duplicate capacity and careful data migration handling</td></tr><tr><td>Canary release</td><td>Expose a small portion of users or traffic first</td><td>Detects issues before full rollout</td><td>Requires monitoring and traffic control</td></tr><tr><td>Feature flag</td><td>Control behavior separately from deployment</td><td>Enables gradual rollout and quick disablement</td><td>Too many stale flags create complexity</td></tr></tbody></table>
+<p>Database changes are a common release risk. Code can often be rolled back quickly, but database schema changes and data migrations may be harder to reverse. A safe pattern is to make database changes backward compatible when possible. For example, add a new column before requiring the application to use it, deploy application changes that write both old and new formats if needed, then remove old structures only after the transition is complete.</p>
+<p>Release readiness should include operational checks. Monitoring dashboards should show whether the new version is healthy. Logs should include enough information to diagnose failures without exposing sensitive data. Alerts should detect important symptoms. Support teams should know what changed. Users may need communication, especially when workflows change.</p>
+<p>Rollback is not always simple. A previous application version may not understand data written by the new version. A migration may have modified records. External systems may have received messages. Users may have performed actions that cannot be undone. Release planning should therefore include both rollback and fix-forward thinking. In some cases, the fastest safe response is to disable a feature flag or deploy a small corrective change rather than revert the whole system.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A release is not complete when deployment commands finish. It is complete only when the team has validated that the system is healthy, important workflows work, monitoring is clean, and support teams understand the change.</p>
+</blockquote>
+<p>Change risk varies by system. Updating an internal dashboard used by three analysts is not the same as updating a payment system, hospital scheduling system, identity provider, or public API used by customers. Higher-risk systems require stronger testing, approvals, communication, observability, and recovery planning.</p>
+<p>A practical example is releasing a change to an online checkout system. The team builds the release from a tagged commit, runs automated tests, deploys to staging, performs a smoke test, reviews payment-provider integration, deploys to a small canary group, watches error rates and conversion metrics, then gradually increases traffic. If errors increase, the team disables the new checkout path through a feature flag while investigating. This process is slower than copying files directly to production, but it reduces the chance of a business-impacting failure.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="product-discovery-roadmaps-and-stakeholder-feedback">Product Discovery, Roadmaps, and Stakeholder Feedback</h2><a class="sl-anchor-link" href="#product-discovery-roadmaps-and-stakeholder-feedback"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Product Discovery, Roadmaps, and Stakeholder Feedback”</span></a></div>
+<p>Software development is not only the act of implementing known requirements. Many teams must first discover what problem should be solved, who experiences the problem, how success will be measured, and which tradeoffs are acceptable. <strong>Product discovery</strong> is the process of learning enough about users, workflows, constraints, and outcomes to choose useful work.</p>
+<p>A roadmap describes intended direction over time. It is not the same as a fixed promise that every feature will ship on a specific date. A healthy roadmap communicates priorities, dependencies, and uncertainty. Teams revise plans when they learn new information, encounter technical constraints, or observe that users behave differently than expected.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Practice</th><th>Purpose</th></tr></thead><tbody><tr><td>User interviews</td><td>Understand goals, pain points, and workflows</td></tr><tr><td>Prototypes</td><td>Test ideas before full implementation</td></tr><tr><td>Roadmaps</td><td>Communicate direction, priorities, and sequencing</td></tr><tr><td>Feedback loops</td><td>Learn from users, telemetry, support tickets, and incidents</td></tr><tr><td>Outcome metrics</td><td>Measure whether the product change solved the intended problem</td></tr></tbody></table>
+<p>Stakeholder feedback must be interpreted carefully. A stakeholder may request a feature, but the team still needs to understand the underlying need. Building exactly what was requested may not solve the real problem if the request was based on incomplete information. Good development practice connects requirements, design, testing, release management, support, and measurement.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="open-source-licensing-and-developer-obligations">Open Source Licensing and Developer Obligations</h2><a class="sl-anchor-link" href="#open-source-licensing-and-developer-obligations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Open Source Licensing and Developer Obligations”</span></a></div>
+<p>Open source software is widely used in modern development. It can accelerate delivery, improve quality, and allow communities to share maintenance. However, open source does not mean “no rules.” Each open source component is distributed under a license, and that license defines permissions and obligations.</p>
+<p>Some licenses are permissive and mainly require attribution or preservation of license notices. Others are copyleft licenses that may require derivative works or distributed modifications to be shared under compatible terms. Organizations also consider patent clauses, warranty disclaimers, export restrictions, and compatibility between multiple licenses.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Licensing concern</th><th>Practical question</th></tr></thead><tbody><tr><td>Attribution</td><td>Must license notices be included in distributed software?</td></tr><tr><td>Copyleft</td><td>Does distribution trigger source-sharing obligations?</td></tr><tr><td>Compatibility</td><td>Can components under different licenses be combined?</td></tr><tr><td>Commercial use</td><td>Does the license allow intended business use?</td></tr><tr><td>Support and maintenance</td><td>Who fixes vulnerabilities or bugs in the component?</td></tr></tbody></table>
+<p>Developers are usually not expected to act as lawyers, but they are expected to follow organizational policy. That may include using approved dependency sources, recording third-party components, avoiding unapproved licenses, maintaining a software bill of materials, and escalating licensing questions to legal or governance teams.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that process is bureaucracy and coding is the real work. Poor process can certainly become bureaucracy, but disciplined development practices exist because code changes affect people, data, operations, security, and business outcomes. Requirements, testing, review, documentation, and release planning are part of building software responsibly.</p>
+<p>Another misunderstanding is that Agile means developers can change direction at any time without planning. Agile methods support adaptation, but they still require priorities, backlog management, feedback, technical quality, and delivery discipline. Constant interruption is not agility. It is instability.</p>
+<p>Beginners also sometimes assume that version control is mainly a backup system. Git can help recover earlier versions, but its deeper value is history, collaboration, review, branching, traceability, and controlled integration. A repository filled with unclear commits and unreviewed changes is not a mature development practice.</p>
+<p>It is also easy to believe that testing is something done after development is complete. In modern software work, testing is part of development. Developers write and run tests while building. Automated tests run during integration. Reviewers examine whether important behavior is covered. Operations teams validate releases after deployment.</p>
+<p>Another misunderstanding is that documentation must be long to be useful. Effective documentation is accurate, findable, current, and written for a clear audience. A short runbook that works during an outage is more valuable than a long document that nobody trusts.</p>
+<p>Finally, many teams underestimate dependency and release risk. A small library update can affect authentication, serialization, logging, performance, or security. A small release can fail if it includes a database migration, configuration change, or external API assumption. The size of a code diff is not always the same as the size of operational risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Security and operations are woven through software development practices. Requirements should include security and operational needs. Design should consider abuse cases, data handling, logging, monitoring, and recovery. Code review should look for unsafe input handling, weak authorization, secret exposure, and missing error handling. Testing should include failure and permission scenarios. Release management should include validation and rollback planning.</p>
+<p>Secure development begins with clarity about data and trust. What data does the system process? Which data is sensitive? Who can access it? Which external systems are trusted? What happens if input is malicious, incomplete, delayed, duplicated, or out of order? These questions affect requirements, design, tests, logging, and operations.</p>
+<p>Operational readiness should be considered before production release. A system should have enough logging to investigate problems, enough monitoring to detect failure, enough documentation to support recovery, and enough ownership clarity to know who responds. A feature that works in development but cannot be monitored or supported is not fully ready.</p>
+<p>Access control applies to development tools. Source repositories, package registries, build systems, deployment pipelines, secrets stores, test environments, and production dashboards should use appropriate permissions. Developers may need broad access in some contexts, but production access should be controlled, logged, and reviewed. Build and deployment systems are sensitive because they can change what runs in production.</p>
+<p>Secrets management is especially important. Passwords, tokens, private keys, certificates, and API credentials should not be stored in source code, commit history, screenshots, plain documentation, or ordinary logs. Development and production secrets should be separated. Test data should avoid unnecessary sensitive information.</p>
+<p>Supply chain security is part of development practice. Dependencies, build tools, container images, and automation scripts can introduce vulnerabilities. Teams should track dependencies, review updates, verify artifact sources, scan for known issues, and reduce unnecessary dependencies. Automated tools help, but they do not replace judgment.</p>
+<p>Change management does not need to be heavy for every system, but it should match risk. A small internal tool may need lightweight review and automated tests. A customer-facing payment system may need release windows, approvals, deployment monitoring, database migration plans, and incident response readiness. Matching process to risk is a professional skill.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Software development lifecycle (SDLC)</td><td>The overall process used to plan, build, test, release, operate, and improve software.</td></tr><tr><td>Requirement</td><td>A statement describing behavior, quality, constraint, or condition a system must satisfy.</td></tr><tr><td>Functional requirement</td><td>A requirement describing what the system should do.</td></tr><tr><td>Quality attribute</td><td>A requirement describing qualities such as performance, security, availability, usability, or maintainability.</td></tr><tr><td>User story</td><td>A short description of desired value from a user or stakeholder perspective.</td></tr><tr><td>Acceptance criteria</td><td>Specific conditions that must be met for work to be considered acceptable.</td></tr><tr><td>Agile</td><td>A family of development approaches emphasizing adaptability, feedback, collaboration, and incremental delivery.</td></tr><tr><td>Scrum</td><td>An Agile framework that organizes work into timeboxed iterations and defined planning, review, and improvement activities.</td></tr><tr><td>Kanban</td><td>A method for visualizing work, limiting work in progress, and improving flow.</td></tr><tr><td>Version control</td><td>The practice of tracking changes to files and history over time.</td></tr><tr><td>Git</td><td>A distributed version control system widely used for software development.</td></tr><tr><td>Repository</td><td>A version-controlled storage area containing project files and history.</td></tr><tr><td>Commit</td><td>A recorded change in version control, usually with author, timestamp, identifier, and message.</td></tr><tr><td>Branch</td><td>An independent line of development in a version control system.</td></tr><tr><td>Merge</td><td>The act of integrating changes from one branch or line of development into another.</td></tr><tr><td>Pull request</td><td>A review workflow for proposed changes before they are integrated.</td></tr><tr><td>Unit test</td><td>A test focused on a small piece of code such as a function or class.</td></tr><tr><td>Integration test</td><td>A test that checks whether components work together correctly.</td></tr><tr><td>End-to-end test</td><td>A test that validates a full workflow across multiple system layers.</td></tr><tr><td>Test automation</td><td>The practice of running repeatable tests through tools rather than only manual effort.</td></tr><tr><td>Code review</td><td>Examination of proposed code changes by one or more people before integration.</td></tr><tr><td>Dependency</td><td>External software or component used by a project.</td></tr><tr><td>Lock file</td><td>A file that records exact dependency versions for reproducible installation or builds.</td></tr><tr><td>Software bill of materials (SBOM)</td><td>A structured record of software components included in an application or artifact.</td></tr><tr><td>Release management</td><td>The practice of preparing, approving, deploying, and validating software changes.</td></tr><tr><td>Change risk</td><td>The possibility that a change causes unintended harm to users, data, security, or operations.</td></tr><tr><td>Rollback</td><td>Returning a system to a previous version or state after a problematic release.</td></tr><tr><td>Feature flag</td><td>A control that allows behavior to be enabled or disabled separately from code deployment.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the software development lifecycle as a loop rather than a straight line: requirements, design, implementation, testing, release, operation, feedback, and further change. The learning purpose is to show that software evolves after first release.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a Git workflow with a feature branch, commits, pull request, automated checks, code review, merge into the main branch, release tag, and deployment artifact. The learning purpose is to connect version control to collaboration and release traceability.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show testing levels as a pyramid or layered stack: many unit tests, fewer integration tests, fewer end-to-end tests, with manual exploratory testing shown alongside. The learning purpose is to show why teams use different kinds of tests rather than one universal test type.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a release pipeline from source commit to build, tests, artifact creation, staging deployment, approval, production deployment, validation, and rollback or fix-forward decision. The learning purpose is to connect release management to change risk.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is the software development lifecycle, and why is it more than writing code?</li>
+<li>How do functional requirements differ from quality attributes?</li>
+<li>What is the purpose of acceptance criteria?</li>
+<li>Why can a user story be useful even though it is not a full specification?</li>
+<li>How do Scrum and Kanban differ in how they organize work?</li>
+<li>Why is version control important for collaboration and traceability?</li>
+<li>What is the difference between a commit, a branch, and a merge in Git?</li>
+<li>Why should teams use multiple levels of testing instead of relying only on end-to-end tests?</li>
+<li>What makes code review valuable beyond finding defects?</li>
+<li>Why can dependencies create security and operational risk?</li>
+<li>What is the difference between deployment and release validation?</li>
+<li>Why can a database migration make rollback more difficult than reverting application code?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Practice turning a small software idea into a development-ready work item with requirements, acceptance criteria, testing considerations, review expectations, and release planning.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a simple feature for a familiar application, such as adding password reset, exporting a report, filtering search results, or sending notification emails.</li>
+<li>Write one short problem statement explaining why the feature is needed.</li>
+<li>Write one user story using the format <code dir="auto">As a..., I want..., so that...</code>.</li>
+<li>Write five to eight acceptance criteria that describe observable behavior.</li>
+<li>Identify at least three test cases, including one ordinary case, one boundary case, and one failure or permission case.</li>
+<li>List what documentation would need to be updated if the feature were released.</li>
+<li>Identify at least two security or operational considerations.</li>
+<li>Write a short release note and a basic rollback or disablement plan.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should understand that professional software work includes defining behavior, checking quality, communicating change, and planning safe release—not only writing implementation code.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Software development practices help teams build, change, and operate software responsibly. The software development lifecycle provides a structure for moving from need to requirements, design, implementation, testing, release, operation, and feedback. The exact lifecycle model may differ, but every serious software effort must handle these concerns.</p>
+<p>Requirements, user stories, and acceptance criteria help teams understand what to build and how to know whether it works. Clear requirements reduce ambiguity, while acceptance criteria make expected behavior testable. Agile, Scrum, and Kanban provide ways to organize work, gather feedback, and manage flow, but they do not remove the need for technical discipline.</p>
+<p>Version control and Git provide history, collaboration, branching, review, and traceability. Testing levels and test automation help detect problems early and provide confidence during change. Documentation and code reviews support maintainability, knowledge sharing, quality, and operational readiness.</p>
+<p>Dependency management and release management connect software development to security and operations. External dependencies must be tracked, updated, and assessed. Releases must be prepared, validated, monitored, and recoverable. Change is necessary, but unmanaged change is risky.</p>
+<p>A professional software team does not treat process as separate from engineering. Good practices make engineering work visible, reviewable, repeatable, secure, and sustainable over time.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Software Design and Application Architecture</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Files, Formats, and Data Exchange</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

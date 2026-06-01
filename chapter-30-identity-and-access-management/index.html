@@ -1,0 +1,1219 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Identity and Access Management | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Identity and Access Management"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A foundational chapter on identity and access management for modern systems, including accounts, principals, credentials, authorization models, SSO, directories, privileged access management, passwordless authentication, and lifecycle governance."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A foundational chapter on identity and access management for modern systems, including accounts, principals, credentials, authorization models, SSO, directories, privileged access management, passwordless authentication, and lifecycle governance."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VI — Cybersecurity and Information Security / Chapter 30</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identities-accounts-and-security-principals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identities, Accounts, and Security Principals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authentication" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authentication</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authorization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authorization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#multi-factor-authentication" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Multi-Factor Authentication</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#single-sign-on-and-federation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Single Sign-On and Federation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#directory-services-and-groups" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Directory Services and Groups</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#privileged-access-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Privileged Access Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#passwordless-technologies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Passwordless Technologies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identity-lifecycle-and-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identity Lifecycle and Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identities-accounts-and-security-principals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identities, Accounts, and Security Principals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authentication" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authentication</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authorization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authorization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#multi-factor-authentication" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Multi-Factor Authentication</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#single-sign-on-and-federation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Single Sign-On and Federation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#directory-services-and-groups" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Directory Services and Groups</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#privileged-access-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Privileged Access Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#passwordless-technologies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Passwordless Technologies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identity-lifecycle-and-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identity Lifecycle and Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-30--identity-and-access-management">Chapter 30 — Identity and Access Management</h1><a class="sl-anchor-link" href="#chapter-30--identity-and-access-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 30 — Identity and Access Management”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Identity and access management, often shortened to <strong>IAM</strong>, is the discipline of controlling who or what can access systems, data, and services. IAM connects people, accounts, devices, applications, service accounts, policies, approvals, and audit evidence. It is one of the most important foundations of cybersecurity because many security failures begin with excessive access, weak authentication, stolen credentials, unmanaged accounts, or unclear ownership.</p>
+<p>In earlier chapters, access appeared in several contexts: operating system users and permissions, API authentication, cloud shared responsibility, Kubernetes service accounts, delivery pipeline credentials, and the cybersecurity principle of least privilege. This chapter brings those ideas together. It explains the difference between an identity, an account, a credential, and a security principal; distinguishes authentication from authorization; introduces multi-factor authentication; explains single sign-on and federation; describes directory services and groups; and examines privileged access, passwordless technologies, and identity governance.</p>
+<p>IAM is sometimes treated as a login problem: a user enters a password, the system checks it, and access is granted. Real environments are more complex. A human employee may use a corporate directory account, a laptop identity, a password manager, a passkey, a cloud identity, a payroll application role, and a temporary administrator privilege. A software deployment pipeline may use a workload identity to push an image, assume a cloud role, read a secret, and update production. Each identity relationship creates a security decision.</p>
+<p>A useful way to think about IAM is that it answers four operational questions:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Question</th><th>IAM concern</th><th>Example</th></tr></thead><tbody><tr><td>Who or what is requesting access?</td><td>Identity and authentication</td><td>Is this the employee, application, device, or service it claims to be?</td></tr><tr><td>What is being requested?</td><td>Resource and action</td><td>Is the request to read a file, approve a payment, start a server, or reset a password?</td></tr><tr><td>Should the request be allowed?</td><td>Authorization and policy</td><td>Does this principal have the required permission under the current conditions?</td></tr><tr><td>Can the decision be reviewed later?</td><td>Logging, governance, and audit</td><td>Who approved the access, when was it used, and should it still exist?</td></tr></tbody></table>
+<p>IAM also has a strong human and organizational dimension. Access must be granted when people join, changed when their jobs change, and removed when they leave. Emergency access must work during incidents. Administrative privileges must be controlled without blocking legitimate operations. Recovery options must protect users without giving attackers an easy bypass. The challenge is not merely to create accounts, but to manage trust over time.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> IAM is not only for human users. Modern environments contain many non-human identities, including service accounts, API clients, automation jobs, workloads, devices, certificates, robots, and integration connectors. These identities often have powerful access and require the same level of governance as user accounts.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="identities-accounts-and-security-principals">Identities, Accounts, and Security Principals</h2><a class="sl-anchor-link" href="#identities-accounts-and-security-principals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Identities, Accounts, and Security Principals”</span></a></div>
+<p>An <strong>identity</strong> is a representation of a person, device, application, service, or other entity within a system. It may include identifiers, attributes, credentials, group memberships, assigned roles, and relationships to other systems. An identity is not the person or service itself; it is the system’s record of that entity.</p>
+<p>An <strong>account</strong> is a concrete record that allows an identity to interact with a particular system or directory. A person may have one identity in an organization but several accounts: a standard user account, an administrator account, a test environment account, and accounts in several software-as-a-service applications. A service may have an account in a database, a cloud platform, and a source control system. Accounts are where many access decisions become operational.</p>
+<p>A <strong>security principal</strong> is an entity that can be authenticated, assigned permissions, or used in an access decision. Depending on the system, a principal may be a user, group, computer, service account, application, workload, role, or managed identity. The exact terminology differs across operating systems, directories, cloud platforms, and applications, but the general idea is stable: a principal is something the security system can reason about.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Plain meaning</th><th>Example</th></tr></thead><tbody><tr><td>Identity</td><td>A representation of an entity</td><td>The employee record for Morgan Lee in the identity system</td></tr><tr><td>Account</td><td>A system-specific record used for access</td><td><code dir="auto">morgan.lee@example.com</code> in a corporate directory</td></tr><tr><td>Credential</td><td>Evidence used to prove control of an account or identity</td><td>Password, passkey, smart card, one-time code, private key</td></tr><tr><td>Authenticator</td><td>The thing that produces or protects authentication evidence</td><td>Hardware security key, authenticator app, phone, smart card</td></tr><tr><td>Security principal</td><td>Entity that can be assigned permissions or evaluated by policy</td><td>User account, group, application, service account, cloud role</td></tr><tr><td>Session</td><td>Temporary authenticated interaction after login</td><td>Browser session cookie or access token after sign-in</td></tr></tbody></table>
+<p>A username is usually an identifier, not proof of identity. Typing <code dir="auto">morgan.lee@example.com</code> tells the system which account is being claimed. The system still needs authentication evidence before it can trust that the requester controls that account. After authentication, the system usually creates a session so the user or application does not need to repeat the full login process for every request.</p>
+<p>Identity attributes describe facts or properties about an identity. Examples include display name, department, job title, manager, email address, employee type, office location, device ownership, account status, and assigned risk level. These attributes can support authorization decisions, provisioning rules, access reviews, and reporting. Attribute quality matters because a stale department or incorrect manager can lead to wrong access.</p>
+<p>Some identities are personal and accountable to an individual. Others are shared, automated, or tied to workloads. Shared accounts create accountability problems because activity cannot reliably be traced to one person. Service accounts and workload identities create a different challenge: they may not have a human present during authentication, yet they may access sensitive systems. Their owners, purpose, permissions, secrets, and rotation procedures must be documented.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Identity type</th><th>Typical use</th><th>Governance concern</th></tr></thead><tbody><tr><td>Human user</td><td>Employee, contractor, customer, student</td><td>Joiner, mover, leaver lifecycle; MFA; access reviews</td></tr><tr><td>Administrator</td><td>Elevated human access for management tasks</td><td>Privilege separation, approval, monitoring, emergency access</td></tr><tr><td>Service account</td><td>Application or background service access</td><td>Ownership, credential rotation, excessive permissions</td></tr><tr><td>Workload identity</td><td>Cloud workload, container, function, or job</td><td>Scoped permissions, federation, deployment control</td></tr><tr><td>Device identity</td><td>Laptop, phone, server, printer, IoT device</td><td>Enrollment, compliance, certificate lifecycle, ownership</td></tr><tr><td>Application identity</td><td>API client or enterprise application</td><td>Consent, secrets, token scope, integration ownership</td></tr><tr><td>Break-glass identity</td><td>Emergency access when normal systems fail</td><td>Strong protection, limited use, monitoring, periodic testing</td></tr></tbody></table>
+<p>Identity systems must also handle uniqueness and change. A person’s name may change. An email address may change. A contractor may become an employee. A service may move from one team to another. A cloud workload may be recreated many times. Good identity design uses stable internal identifiers where possible and avoids treating display names or email addresses as permanent unique keys.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> The most important identity attribute is often ownership. Every user account, service account, application registration, group, role, and privileged account should have a known owner who can approve changes, respond to incidents, and confirm whether access is still needed.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="authentication">Authentication</h2><a class="sl-anchor-link" href="#authentication"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Authentication”</span></a></div>
+<p><strong>Authentication</strong> is the process of proving that an entity is the one it claims to be. In a typical login, the user first identifies the account and then presents evidence, such as a password, passkey, one-time code, smart card, or certificate. If the evidence is valid, the system gains confidence that the requester controls the account.</p>
+<p>Authentication should not be confused with authorization. Authentication answers, “Who or what is this?” Authorization answers, “What is this principal allowed to do?” A user may authenticate successfully and still be denied access to a payroll report, production server, customer record, or administrative function.</p>
+<p>A simplified authentication flow looks like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Requester claims an identity</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">System asks for authentication evidence</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Requester proves control of a credential or authenticator</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">System validates the evidence</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">System creates a session or issues a token</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Requester claims an identity  ↓System asks for authentication evidence  ↓Requester proves control of a credential or authenticator  ↓System validates the evidence  ↓System creates a session or issues a token"><div></div></button></div></figure></div>
+<p>Passwords are the most familiar authentication method. A password is a memorized secret shared with or verified by a system. Passwords are convenient because they require no special hardware, but they are vulnerable to phishing, reuse, guessing, password spraying, credential stuffing, malware, and accidental disclosure. Password managers help because they can generate unique passwords and reduce reuse across sites.</p>
+<p>Authentication can use several categories of factors.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Factor category</th><th>Plain meaning</th><th>Examples</th><th>Common risk</th></tr></thead><tbody><tr><td>Something you know</td><td>A secret the user remembers</td><td>Password, PIN, recovery phrase</td><td>Guessing, reuse, phishing, disclosure</td></tr><tr><td>Something you have</td><td>A physical or software authenticator</td><td>Phone, hardware security key, smart card, authenticator app</td><td>Theft, loss, cloning, weak recovery process</td></tr><tr><td>Something you are</td><td>A biometric characteristic</td><td>Fingerprint, face, iris, voice</td><td>False matches, sensor quality, privacy concerns</td></tr><tr><td>Something you are or do behaviorally</td><td>A behavioral signal</td><td>Typing pattern, location pattern, device behavior</td><td>False positives, bias, explainability, privacy concerns</td></tr></tbody></table>
+<p>The factor categories are useful, but they can be oversimplified. A phone approval prompt may involve something the user has, but if the phone can be unlocked by a weak PIN or compromised by malware, the protection depends on the device and enrollment process. A biometric match often does not travel to the server; it may unlock a local authenticator that then performs cryptographic authentication. A risk score based on location or behavior may support a decision, but it is not automatically a substitute for a true authentication factor.</p>
+<p>Modern authentication also depends on the system proving itself to the user. If a user enters credentials into a fake website, the user may authenticate to an attacker rather than to the legitimate service. Transport Layer Security, certificate validation, correct domain names, browser protections, and phishing-resistant authenticators all help reduce this risk.</p>
+<p>After successful authentication, most systems create a session. A browser may receive a session cookie. An API client may receive an access token. A command-line tool may cache credentials for a limited time. Sessions improve usability, but they become valuable targets. If an attacker steals a session cookie or bearer token, they may bypass the original login step until the session expires or is revoked.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Authentication artifact</th><th>Purpose</th><th>Security concern</th></tr></thead><tbody><tr><td>Password hash</td><td>Stored verifier for a password</td><td>Must be salted, hardened, protected, and never logged</td></tr><tr><td>Session cookie</td><td>Maintains web session after login</td><td>Theft can allow session hijacking</td></tr><tr><td>Access token</td><td>Allows API access for a period</td><td>Bearer tokens must be protected in storage and transit</td></tr><tr><td>Refresh token</td><td>Obtains new access tokens</td><td>Long-lived tokens require stronger protection and revocation options</td></tr><tr><td>Private key</td><td>Proves possession in cryptographic authentication</td><td>Must not be exportable or exposed to unauthorized processes</td></tr><tr><td>Recovery code</td><td>Allows access when normal factor is unavailable</td><td>Often becomes a weak backup path if poorly protected</td></tr></tbody></table>
+<p>Authentication strength should match risk. A public newsletter subscription may require little assurance. A payroll system, production cloud console, source code repository, or remote access service requires stronger authentication. Systems may also use <strong>step-up authentication</strong>, where a user with an existing session must perform stronger authentication before a sensitive action such as changing payment details, exporting data, approving an invoice, or granting administrator access.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Account recovery is part of authentication security. A strong login process can be defeated by a weak reset process that allows attackers to take over accounts through help desk social engineering, compromised email, weak security questions, or unprotected backup codes.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="authorization">Authorization</h2><a class="sl-anchor-link" href="#authorization"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Authorization”</span></a></div>
+<p><strong>Authorization</strong> is the process of deciding whether an authenticated principal may perform a specific action on a specific resource under specific conditions. Authorization is where identity becomes access. The decision may depend on role, group membership, resource ownership, data classification, device state, network location, time, risk, approval status, or business rule.</p>
+<p>A useful authorization statement is precise: “Members of the finance approvers group may approve invoices under <code dir="auto">10,000</code> in the production invoice system if they are using a compliant device and have completed step-up authentication.” This is clearer than saying “finance has access.” It identifies the principal, action, resource, limit, environment, and conditions.</p>
+<p>Authorization models vary by system.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Model</th><th>Main idea</th><th>Example</th><th>Strength</th><th>Risk</th></tr></thead><tbody><tr><td>Access control list</td><td>Permissions are attached to a resource</td><td>File grants read access to selected users</td><td>Simple for small resource sets</td><td>Hard to manage at scale</td></tr><tr><td>Role-based access control</td><td>Permissions are assigned to roles</td><td>Help desk role can reset non-admin passwords</td><td>Easier to standardize</td><td>Roles can become too broad</td></tr><tr><td>Attribute-based access control</td><td>Decisions use attributes and conditions</td><td>Allow access if department is finance and device is compliant</td><td>Flexible and context-aware</td><td>Requires accurate attributes and policy design</td></tr><tr><td>Policy-based access control</td><td>Central policies evaluate requests</td><td>Policy engine checks user, action, resource, and environment</td><td>Consistent and auditable</td><td>Policies can become complex</td></tr><tr><td>Relationship-based access control</td><td>Access depends on relationships</td><td>Manager can approve access for direct reports</td><td>Useful for collaboration and hierarchy</td><td>Relationship data must be correct</td></tr></tbody></table>
+<p>Many real systems combine models. A cloud platform may use roles, resource policies, tags, conditions, and temporary credentials. A database may use roles and object permissions. A file server may use groups and access control lists. A business application may use application roles, row-level rules, and approval workflows.</p>
+<p>The principle of <strong>least privilege</strong> states that principals should have only the access they need for legitimate work, for only as long as they need it. Least privilege does not mean denying all work. It means reducing unnecessary access so that mistakes, malware, stolen credentials, or misuse cause less harm.</p>
+<p>A conceptual authorization policy might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"principal"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">group:finance-approvers</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"action"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">approve_invoice</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"resource"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">invoice</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"conditions"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"amountLessThan"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">10000</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"environment"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">production</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"requiresStepUpAuthentication"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">true</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;principal&#x22;: &#x22;group:finance-approvers&#x22;,  &#x22;action&#x22;: &#x22;approve_invoice&#x22;,  &#x22;resource&#x22;: &#x22;invoice&#x22;,  &#x22;conditions&#x22;: {    &#x22;amountLessThan&#x22;: 10000,    &#x22;environment&#x22;: &#x22;production&#x22;,    &#x22;requiresStepUpAuthentication&#x22;: true  }}"><div></div></button></div></figure></div>
+<p>This example is not tied to one product. It shows the structure of an access decision: principal, action, resource, and conditions. In real systems, policies must also handle denies, exceptions, inheritance, conflict resolution, logging, and approval history.</p>
+<p>Authorization should be enforced by the system, not merely by the user interface. Hiding a button in a web page is not enough if a user can still send the underlying request directly. An application should check authorization for each sensitive request at the server or service boundary. This is especially important for APIs, administrative functions, data exports, and object-level access.</p>
+<p>Common authorization mistakes include broad administrator roles, stale group membership, missing object-level checks, hardcoded permissions, unused accounts with inherited access, and assumptions that authentication alone is sufficient. Another common problem is granting access to solve an urgent issue and never removing it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Authorization failure</th><th>Example consequence</th><th>Better practice</th></tr></thead><tbody><tr><td>Excessive role assignment</td><td>User can modify systems outside their job scope</td><td>Use narrower roles and periodic access review</td></tr><tr><td>Missing object-level check</td><td>User can view another customer’s record by changing an ID</td><td>Enforce resource ownership and row-level rules</td></tr><tr><td>Stale group membership</td><td>Former project member still has repository access</td><td>Automate removal and review group membership</td></tr><tr><td>Shared administrator role</td><td>No one knows who changed a setting</td><td>Use named admin accounts and audit logs</td></tr><tr><td>Permanent emergency access</td><td>Temporary exception becomes normal privilege</td><td>Use time-bound approval and expiration</td></tr></tbody></table>
+<p>Authorization also involves separation of duties. Some combinations of access create risk even if each permission seems reasonable alone. For example, one person should not be able to create a vendor, approve payment to that vendor, and modify audit records without oversight. Identity governance programs often track these toxic combinations and require review, mitigation, or approval.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Authorization is not automatically solved by groups. Groups are useful containers, but the access granted through those groups must still match business need, be understandable, be reviewed, and be removed when no longer required.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="multi-factor-authentication">Multi-Factor Authentication</h2><a class="sl-anchor-link" href="#multi-factor-authentication"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Multi-Factor Authentication”</span></a></div>
+<p><strong>Multi-factor authentication</strong>, or <strong>MFA</strong>, requires proof using two or more different categories of authentication factors. A common example is a password plus a one-time code from an authenticator app. Another example is a hardware security key that requires touch and a PIN. MFA reduces the risk that a stolen password alone can lead to account takeover.</p>
+<p>MFA is important because password compromise is common. Users may reuse passwords across services. Attackers may phish passwords through fake login pages. Malware may capture credentials. Data breaches may expose password hashes that can be cracked. Password spraying attacks try common passwords across many accounts. MFA adds another barrier so the password is not the only control.</p>
+<p>Not all MFA methods provide the same protection.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>MFA method</th><th>How it works</th><th>Strengths</th><th>Limitations</th></tr></thead><tbody><tr><td>SMS or voice code</td><td>Code sent to phone number</td><td>Easy to deploy and understand</td><td>Vulnerable to SIM swap, interception, phishing, phone number loss</td></tr><tr><td>Email code</td><td>Code sent to email account</td><td>Familiar and low cost</td><td>Weak if email account is compromised; often same recovery channel</td></tr><tr><td>Time-based one-time password</td><td>App generates rotating code</td><td>Does not require mobile network; widely supported</td><td>Can still be phished by a fake login page</td></tr><tr><td>Push approval</td><td>User approves a prompt on a device</td><td>Convenient and fast</td><td>Susceptible to prompt fatigue if poorly designed</td></tr><tr><td>Number matching push</td><td>User enters or confirms a displayed number</td><td>Reduces accidental approval</td><td>Still depends on user understanding and device security</td></tr><tr><td>Hardware security key</td><td>Physical key performs cryptographic authentication</td><td>Strong phishing resistance when properly implemented</td><td>Requires device logistics, enrollment, and recovery planning</td></tr><tr><td>Smart card or certificate-based MFA</td><td>Card or device uses a private key, often with PIN</td><td>Strong enterprise control</td><td>Requires infrastructure, issuance, and lifecycle management</td></tr><tr><td>Passkey</td><td>Public-key credential unlocked by device PIN, biometric, or equivalent</td><td>Strong usability and phishing resistance</td><td>Requires application support and recovery design</td></tr></tbody></table>
+<p>MFA can fail when attackers target the enrollment or recovery path. If an attacker can register their own authenticator after convincing a help desk to reset an account, the normal MFA process has been bypassed. If backup codes are stored in email or screenshots, they may be stolen. If push prompts appear too frequently, users may approve one just to stop the noise. These failure modes show why MFA is a system design issue, not only a technology checkbox.</p>
+<p>A <strong>phishing-resistant</strong> MFA method is designed so that authentication evidence cannot easily be replayed to a fake site. FIDO2 security keys and WebAuthn passkeys use cryptographic credentials scoped to the legitimate relying party. A one-time password, by contrast, can be typed into a fake page and immediately relayed to the real service by an attacker.</p>
+<p>MFA deployment should be risk-based but not limited only to administrators. Privileged accounts, remote access, cloud consoles, source code repositories, financial systems, and identity administration portals are high-priority. However, ordinary user accounts are also valuable because they can access email, collaboration tools, file storage, internal applications, and password reset flows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>MFA design question</th><th>Why it matters</th></tr></thead><tbody><tr><td>Which accounts require MFA?</td><td>Attackers often use ordinary accounts as entry points before escalating.</td></tr><tr><td>Which methods are allowed?</td><td>Some methods are easier to phish or socially engineer than others.</td></tr><tr><td>How are authenticators enrolled?</td><td>Weak enrollment allows attackers to add their own factor.</td></tr><tr><td>How are lost devices handled?</td><td>Recovery must support users without creating an easy bypass.</td></tr><tr><td>How are risky sign-ins detected?</td><td>Impossible travel, unfamiliar devices, or suspicious IP addresses may require step-up.</td></tr><tr><td>How is MFA fatigue prevented?</td><td>Excessive prompts train users to approve without thinking.</td></tr></tbody></table>
+<p>MFA should be paired with clear user experience. Prompts should show enough context for the user to recognize suspicious activity, such as application name, location, device, or number matching. Users should know how to report unexpected MFA prompts. Security teams should monitor repeated denials, unusual enrollment, and attempts to disable MFA.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> MFA reduces the likelihood of account takeover, but it does not prevent all misuse. A user who is already authorized can still make harmful changes, approve fraudulent requests, or disclose data. Authorization, monitoring, training, and governance still matter.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="single-sign-on-and-federation">Single Sign-On and Federation</h2><a class="sl-anchor-link" href="#single-sign-on-and-federation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Single Sign-On and Federation”</span></a></div>
+<p><strong>Single sign-on</strong>, or <strong>SSO</strong>, allows a user to authenticate once through a central identity provider and then access multiple applications without separately logging in to each one. SSO improves user experience and can strengthen security because authentication policy, MFA, device checks, and logging can be managed centrally.</p>
+<p><strong>Federation</strong> allows one system or organization to trust identity information from another. In a federated model, an application does not need to store and verify the user’s password directly. Instead, it relies on an identity provider to authenticate the user and send a token or assertion containing identity information. Federation is common between corporate directories and cloud applications, between business partners, and between educational institutions and service providers.</p>
+<p>A simplified SSO flow looks like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User opens application</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application redirects user to identity provider</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Identity provider authenticates the user</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Identity provider sends token or assertion to application</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application validates the token or assertion</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application creates its own session and applies authorization rules</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User opens application  ↓Application redirects user to identity provider  ↓Identity provider authenticates the user  ↓Identity provider sends token or assertion to application  ↓Application validates the token or assertion  ↓Application creates its own session and applies authorization rules"><div></div></button></div></figure></div>
+<p>The major roles in federation are straightforward but easy to mix up.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Identity provider</td><td>System that authenticates users and issues identity information</td><td>Corporate identity platform</td></tr><tr><td>Service provider or relying party</td><td>Application that relies on the identity provider</td><td>Payroll, CRM, cloud console, learning platform</td></tr><tr><td>Assertion or token</td><td>Signed statement containing identity or access information</td><td>SAML assertion, ID token, access token</td></tr><tr><td>Claim or attribute</td><td>Piece of information about the subject</td><td>Email, name, group, role, employee ID</td></tr><tr><td>Trust relationship</td><td>Configuration that lets systems rely on each other</td><td>Certificates, metadata, issuer, audience, redirect URI</td></tr></tbody></table>
+<p>Several protocols and standards appear in IAM discussions. Security Assertion Markup Language (SAML) is widely used for enterprise web SSO and commonly exchanges XML-based assertions. OpenID Connect (OIDC) is an identity layer built on OAuth 2.0 and commonly uses JSON Web Tokens. OAuth 2.0 is primarily an authorization framework for delegated access, not a general-purpose login protocol by itself. In practice, many systems use OIDC for authentication and OAuth-style access tokens for API authorization.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Technology</th><th>Main use</th><th>Common beginner confusion</th></tr></thead><tbody><tr><td>SAML</td><td>Enterprise federation and browser-based SSO</td><td>Assuming SAML automatically provisions accounts</td></tr><tr><td>OAuth 2.0</td><td>Delegated authorization to protected resources</td><td>Treating OAuth alone as proof of user login</td></tr><tr><td>OpenID Connect</td><td>Authentication and identity claims built on OAuth 2.0</td><td>Confusing ID tokens with access tokens</td></tr><tr><td>JWT</td><td>Compact signed token format used by many systems</td><td>Assuming any JWT is trustworthy without validation</td></tr><tr><td>SCIM</td><td>Automated user and group provisioning between systems</td><td>Confusing provisioning with authentication</td></tr></tbody></table>
+<p>A token must be validated before it is trusted. The relying application should check the issuer, audience, signature, expiration time, token type, and relevant claims. It should also understand whether a claim is authoritative. For example, a group claim from a corporate identity provider may be useful for enterprise access, while a self-asserted profile field may not be appropriate for sensitive authorization.</p>
+<p>SSO has clear benefits. Users have fewer passwords to remember. Organizations can enforce MFA, conditional access, account disablement, and sign-in monitoring from a central place. Applications can avoid storing passwords. Access removal may become faster when applications honor federation and provisioning correctly.</p>
+<p>SSO also creates concentration risk. If the identity provider is unavailable, users may be unable to access many applications. If the identity provider is compromised, many relying systems may be affected. If a federation certificate expires or metadata is misconfigured, SSO may fail across multiple services. Centralized identity therefore requires strong security, high availability, monitoring, change control, and tested recovery procedures.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Federation failure mode</th><th>Practical effect</th><th>Mitigation</th></tr></thead><tbody><tr><td>Expired signing certificate</td><td>Applications reject assertions or tokens</td><td>Certificate lifecycle tracking and planned rollover</td></tr><tr><td>Wrong audience or redirect URI</td><td>Token validation fails or creates security risk</td><td>Strict application registration and review</td></tr><tr><td>Stale group claims</td><td>User retains or loses application access incorrectly</td><td>Accurate provisioning and periodic access review</td></tr><tr><td>IdP outage</td><td>Many applications cannot start new sessions</td><td>High availability, break-glass plans, cached access where appropriate</td></tr><tr><td>Misconfigured consent</td><td>Application receives excessive data or permissions</td><td>Admin review, least privilege scopes, consent governance</td></tr><tr><td>Token theft</td><td>Attacker uses valid session or access token</td><td>Short lifetimes, device binding where supported, monitoring, revocation</td></tr></tbody></table>
+<p>Federation does not remove the need for local authorization. After an application receives a valid identity assertion, it still needs to decide what the principal can do inside the application. Some applications map external groups to internal roles. Others maintain local roles. Some use claims directly. The safest design makes these mappings visible, reviewed, and tested.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> SSO means one authentication experience, not one universal authorization model. An SSO login may prove who the user is, but each application must still decide what that user may do.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="directory-services-and-groups">Directory Services and Groups</h2><a class="sl-anchor-link" href="#directory-services-and-groups"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Directory Services and Groups”</span></a></div>
+<p>A <strong>directory service</strong> stores and organizes identity-related information so systems can find users, groups, devices, service accounts, and related attributes. Directories commonly support authentication, lookup, group membership, policy application, and synchronization with other systems. They act as a shared source of identity information for many applications and infrastructure services.</p>
+<p>Directory services have a long history in enterprise computing. Lightweight Directory Access Protocol (LDAP) is a common protocol for querying and modifying directory information. Microsoft Active Directory is a widely used enterprise directory that supports domains, users, groups, computers, authentication, and policy. Cloud directories and identity providers extend similar concepts to SaaS, mobile devices, cloud platforms, and hybrid environments. Chapter 39 will examine enterprise identity infrastructure in more depth.</p>
+<p>A directory is often organized around objects and attributes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Directory object</th><th>Common attributes</th><th>Example use</th></tr></thead><tbody><tr><td>User</td><td>Name, username, email, department, manager, status</td><td>Authentication, application access, address book</td></tr><tr><td>Group</td><td>Name, members, owner, type, description</td><td>Permission assignment, distribution, role mapping</td></tr><tr><td>Device</td><td>Name, owner, certificate, compliance state</td><td>Conditional access, inventory, management</td></tr><tr><td>Service account</td><td>Name, owner, purpose, credential metadata</td><td>Application authentication and automation</td></tr><tr><td>Application registration</td><td>Client ID, redirect URI, certificate, scopes</td><td>SSO and API access integration</td></tr><tr><td>Role</td><td>Permissions or administrative capability</td><td>Delegated administration or application access</td></tr></tbody></table>
+<p>Groups are one of the most common tools for access management. Instead of assigning permissions one user at a time, administrators assign permissions to a group and then manage group membership. This can simplify access when group purpose, ownership, and membership rules are clear.</p>
+<p>Groups can also become confusing. A group may be used for email distribution, file access, cloud role assignment, application SSO, project collaboration, or administrative delegation. Some groups are manually managed. Others are dynamic, based on attributes such as department or location. Some groups are nested inside other groups. Without naming conventions and ownership, group sprawl becomes a serious governance problem.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Group design issue</th><th>Example problem</th><th>Better practice</th></tr></thead><tbody><tr><td>Vague name</td><td><code dir="auto">TeamAccess2</code> gives no clue what it grants</td><td>Use descriptive names tied to purpose and resource</td></tr><tr><td>No owner</td><td>No one can approve membership changes</td><td>Assign a business or technical owner</td></tr><tr><td>Mixed purpose</td><td>Same group used for email and privileged access</td><td>Separate communication groups from security groups</td></tr><tr><td>Deep nesting</td><td>Effective access becomes hard to understand</td><td>Limit nesting and document inheritance</td></tr><tr><td>Permanent project groups</td><td>Temporary access remains after project ends</td><td>Add review dates or expiration rules</td></tr><tr><td>Attribute errors</td><td>Dynamic group includes wrong users</td><td>Validate source attributes and monitor changes</td></tr></tbody></table>
+<p>Directories often synchronize with other systems. An organization may synchronize employees from a human resources system into a directory, then provision accounts into cloud applications. Hybrid environments may synchronize on-premises directory objects to a cloud identity provider. These integrations create operational dependencies. A bad attribute, duplicate identity, synchronization failure, or delayed deprovisioning event can affect many downstream systems.</p>
+<p>Directory data should be treated as sensitive. A directory may reveal names, job titles, email addresses, reporting lines, group memberships, privileged roles, device names, and application relationships. Attackers often use directory information to plan phishing, privilege escalation, and lateral movement. Access to read or modify directory data should therefore be controlled and monitored.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A directory is not automatically the source of truth for every identity fact. Human resources may be authoritative for employment status, device management may be authoritative for device compliance, and an application may be authoritative for application-specific roles. IAM design should identify the authoritative source for each important attribute.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="privileged-access-management">Privileged Access Management</h2><a class="sl-anchor-link" href="#privileged-access-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Privileged Access Management”</span></a></div>
+<p><strong>Privileged access management</strong>, or <strong>PAM</strong>, controls accounts and permissions that can make high-impact changes. Privileged access can create users, reset passwords, alter security policy, deploy code, change network rules, access sensitive data, disable monitoring, delete logs, or modify production systems. Because privileged accounts can affect many other controls, they are among the most important assets to protect.</p>
+<p>Privileged access is broader than a traditional administrator account. It includes cloud tenant administrators, directory administrators, database administrators, root accounts, local administrators, backup operators, security tool administrators, CI/CD deployment identities, break-glass accounts, and service accounts with broad permissions. A developer with permission to alter production deployment pipelines may have practical privilege even if their account is not called an administrator.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Privileged identity</th><th>Why it matters</th><th>Common control</th></tr></thead><tbody><tr><td>Domain or directory administrator</td><td>Can control accounts, groups, authentication, and policy</td><td>Separate admin account, MFA, just-in-time activation</td></tr><tr><td>Cloud administrator</td><td>Can create resources, grant roles, change logging, and access data</td><td>Role scoping, conditional access, activity logging</td></tr><tr><td>Local administrator</td><td>Can control one endpoint or server</td><td>Local admin password management, endpoint hardening</td></tr><tr><td>Database administrator</td><td>Can read or alter sensitive data</td><td>Segregation of duties, monitoring, query auditing</td></tr><tr><td>Backup administrator</td><td>Can access or delete recovery copies</td><td>Separate credentials, immutable backup controls</td></tr><tr><td>CI/CD deployer</td><td>Can modify production releases</td><td>Pipeline protection, environment approvals, signed artifacts</td></tr><tr><td>Break-glass account</td><td>Emergency access when normal identity systems fail</td><td>Strong storage, limited use, alerting, periodic test</td></tr></tbody></table>
+<p>PAM begins with inventory. Teams should know which privileged accounts exist, what they can do, who owns them, where credentials are stored, how access is approved, and how use is logged. Unknown privileged accounts are especially dangerous because they may not have MFA, monitoring, rotation, or review.</p>
+<p>A mature PAM program uses several patterns. Administrators may have separate standard and privileged accounts. Privilege may be granted just in time for a limited duration rather than remaining permanently active. Access may require approval, ticket association, step-up authentication, device compliance, or session recording. Passwords and secrets may be stored in a vault and rotated after use. Sensitive administrative paths may require a hardened workstation or bastion host.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>PAM pattern</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Separate admin accounts</td><td>Avoid using privileged accounts for email and browsing</td><td><code dir="auto">morgan.admin</code> separate from <code dir="auto">morgan.lee</code></td></tr><tr><td>Just-in-time access</td><td>Reduce standing privilege</td><td>Activate cloud admin role for two hours</td></tr><tr><td>Just-enough administration</td><td>Grant only required capability</td><td>Help desk can reset passwords but not change global policy</td></tr><tr><td>Privileged access workstation</td><td>Reduce exposure of admin sessions</td><td>Admin logs in from hardened managed device only</td></tr><tr><td>Secret vaulting</td><td>Protect privileged credentials</td><td>Check out a password or use brokered access</td></tr><tr><td>Session monitoring</td><td>Support investigation and accountability</td><td>Record high-risk administrative sessions</td></tr><tr><td>Break-glass process</td><td>Preserve emergency access</td><td>Offline-stored emergency account with alerting</td></tr></tbody></table>
+<p>Break-glass access deserves special care. Organizations need a way to recover if normal identity systems fail, MFA services are unavailable, conditional access rules lock out administrators, or a federation configuration breaks. However, break-glass accounts can become a backdoor if they are weakly protected. They should be few, strongly authenticated where possible, excluded only from controls that would prevent emergency use, monitored aggressively, and tested periodically.</p>
+<p>Service accounts are a common PAM weakness. A service account may run an application, connect to a database, perform backup, execute scheduled tasks, or integrate systems. Because service accounts often need non-interactive access, teams may give them long-lived passwords or broad permissions. Better approaches include managed identities, workload identity federation, short-lived credentials, certificate-based authentication, scoped permissions, and documented ownership.</p>
+<p>PAM also requires cultural discipline. Administrators may prefer permanent broad access because it is convenient. Emergency work may encourage bypasses. Teams may share passwords to save time. A good PAM program must make secure administrative work practical enough that people can follow it during normal operations and incidents.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Privileged identity systems are high-value targets. A password vault, PAM broker, administrative workstation, or identity provider can become a concentration point. These systems need strong access control, monitoring, backup, patching, and incident response planning.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="passwordless-technologies">Passwordless Technologies</h2><a class="sl-anchor-link" href="#passwordless-technologies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Passwordless Technologies”</span></a></div>
+<p><strong>Passwordless authentication</strong> removes the need for a reusable password during normal sign-in. Instead of typing a password, the user authenticates with a cryptographic credential, device, smart card, security key, passkey, certificate, or other mechanism. The goal is to reduce phishing, password reuse, credential stuffing, and help desk reset risk while improving usability.</p>
+<p>Passwordless does not mean there are no secrets anywhere. It usually means the user does not know or type a shared secret. A private key, device-bound secret, certificate, or passkey may still exist and must be protected. The security improvement comes from replacing reusable, typeable passwords with mechanisms that are harder to steal and replay.</p>
+<p>Passkeys are an important passwordless technology. A passkey is a FIDO credential based on public-key cryptography. During registration, an authenticator creates a key pair for a specific relying party. The public key is registered with the service. The private key remains protected by the user’s device, security key, or credential provider. During sign-in, the service sends a challenge, and the authenticator signs the challenge after the user unlocks or approves the authenticator. The service verifies the signature using the public key.</p>
+<p>This public-key model has two major advantages. First, the service does not store a password that can be reused elsewhere. Second, the credential is scoped to the legitimate site or application, which helps resist phishing. A fake site cannot normally obtain a valid signature for the real site because the authenticator checks the relying party context.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Passwordless method</th><th>Typical use</th><th>Strengths</th><th>Considerations</th></tr></thead><tbody><tr><td>Passkey</td><td>Consumer and enterprise web/app sign-in</td><td>Phishing-resistant, user-friendly, no typed password</td><td>Recovery, synchronization, device enrollment, application support</td></tr><tr><td>Hardware security key</td><td>High-risk users and administrators</td><td>Strong phishing resistance, portable</td><td>Physical logistics, backup key process</td></tr><tr><td>Smart card</td><td>Enterprise and government environments</td><td>Certificate-based, strong policy control</td><td>Card issuance, middleware, PKI, lifecycle complexity</td></tr><tr><td>Platform authenticator</td><td>Device-based sign-in using local unlock</td><td>Convenient and tied to managed device</td><td>Device trust and recovery design matter</td></tr><tr><td>Client certificate</td><td>Device, user, or workload authentication</td><td>Strong cryptographic identity</td><td>Certificate issuance, renewal, revocation</td></tr><tr><td>Magic link</td><td>Email-based sign-in link</td><td>Simple for low-risk use</td><td>Depends heavily on email account security</td></tr></tbody></table>
+<p>Syncable passkeys and device-bound credentials have different tradeoffs. Syncable passkeys improve usability and recovery because credentials can become available across a user’s devices through a credential provider. Device-bound credentials can provide stronger control for some enterprise scenarios because the private key is tied to a specific authenticator or device. The right choice depends on risk, user population, support model, and regulatory expectations.</p>
+<p>Biometrics are often part of passwordless sign-in, but the biometric usually unlocks a local authenticator rather than being sent to every application. This distinction matters. A face or fingerprint match may allow the device to use a private key, but the remote service receives a cryptographic response, not a copy of the biometric. Central storage of biometric templates creates different privacy and security risks and should be handled carefully.</p>
+<p>Passwordless migration requires planning. Applications must support the method. Users need enrollment paths. Help desks need recovery procedures. Administrators need fallback accounts. Devices need management and replacement workflows. Audit teams need evidence that the method meets the organization’s requirements. Legacy systems may still require passwords, so passwordless adoption may happen gradually.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Migration issue</th><th>Example question</th></tr></thead><tbody><tr><td>Enrollment</td><td>How does the user register the first authenticator securely?</td></tr><tr><td>Recovery</td><td>What happens if the user loses all devices or keys?</td></tr><tr><td>Compatibility</td><td>Which applications, browsers, devices, and operating systems support the method?</td></tr><tr><td>Governance</td><td>Are administrators required to use stronger device-bound credentials?</td></tr><tr><td>User support</td><td>How will help desk staff distinguish legitimate recovery from social engineering?</td></tr><tr><td>Legacy access</td><td>Which protocols or applications still require passwords?</td></tr></tbody></table>
+<p>Passwordless can significantly improve security, but it does not replace authorization, access reviews, privileged access controls, logging, or incident response. An attacker who compromises a device after the user signs in may still abuse the session. A user with excessive permissions can still misuse authorized access. Passwordless solves important authentication problems, not every identity problem.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> The most secure authentication method is not always the easiest to recover from. Strong passwordless systems must balance phishing resistance, user experience, device loss, accessibility, support costs, and emergency access.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="identity-lifecycle-and-governance">Identity Lifecycle and Governance</h2><a class="sl-anchor-link" href="#identity-lifecycle-and-governance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Identity Lifecycle and Governance”</span></a></div>
+<p>Identity lifecycle management controls how identities and access are created, changed, reviewed, and removed. The basic pattern is often called <strong>joiner, mover, leaver</strong>. A joiner enters the organization or system. A mover changes role, department, project, location, or responsibility. A leaver exits the organization or no longer needs access. Each stage creates security and operational work.</p>
+<p>The joiner stage establishes identity and initial access. In an enterprise, a human resources system may create the authoritative employment record. That record may trigger account creation in a directory, mailbox provisioning, device assignment, training enrollment, and application access based on role. In a customer-facing system, joiner may mean account registration and identity proofing. In a cloud platform, joiner may mean registering an application or workload identity.</p>
+<p>The mover stage is often the hardest. When a person changes roles, they may need new access while old access should be removed. Organizations frequently add new permissions but forget to remove previous ones. Over time, this creates <strong>privilege accumulation</strong>, where users have more access than their current role requires. Mover events should trigger access review and role adjustment, not only new provisioning.</p>
+<p>The leaver stage removes or disables access when an identity should no longer use a system. This includes employees leaving the organization, contractors ending an engagement, vendors losing access, applications being retired, devices being decommissioned, and service accounts no longer needed. Leaver processes should consider active sessions, API tokens, refresh tokens, SSH keys, certificates, shared secrets, mailbox access, data ownership, and records retention.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lifecycle stage</th><th>Typical activities</th><th>Common failure</th></tr></thead><tbody><tr><td>Joiner</td><td>Create identity, assign baseline access, enroll MFA, issue device</td><td>Too much access granted by default</td></tr><tr><td>Mover</td><td>Change roles, update groups, remove old access, adjust approvals</td><td>Old access remains after job change</td></tr><tr><td>Leaver</td><td>Disable account, revoke sessions, transfer ownership, preserve records</td><td>Orphaned accounts or active tokens remain</td></tr><tr><td>Rehire or return</td><td>Reconnect identity history where appropriate</td><td>Duplicate accounts or incorrect access inheritance</td></tr><tr><td>Service retirement</td><td>Remove service accounts, secrets, app registrations, and roles</td><td>Unused credentials remain active</td></tr></tbody></table>
+<p>Identity governance provides oversight for access. It defines who can request access, who can approve it, how access is reviewed, which combinations are prohibited, and what evidence is retained. Governance is especially important for regulated systems, financial workflows, privileged access, sensitive data, and third-party access.</p>
+<p>Access reviews, sometimes called certifications or attestations, ask owners to confirm whether access is still appropriate. A manager might review employee access. An application owner might review users of a sensitive application. A data owner might review access to a restricted dataset. A platform owner might review privileged cloud roles. Reviews should be risk-based and actionable; a long list of unclear entitlements will not produce meaningful decisions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Governance activity</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Access request</td><td>Provide controlled path to obtain access</td><td>User requests membership in a project role</td></tr><tr><td>Approval workflow</td><td>Ensure accountable decision-making</td><td>Data owner approves access to sensitive dataset</td></tr><tr><td>Access review</td><td>Verify access remains appropriate</td><td>Quarterly review of privileged roles</td></tr><tr><td>Segregation of duties check</td><td>Prevent risky combinations</td><td>Same user cannot both create and approve vendor payments</td></tr><tr><td>Entitlement catalog</td><td>Make permissions understandable</td><td>Role description explains what access is granted</td></tr><tr><td>Recertification evidence</td><td>Support audit and accountability</td><td>Record of reviewer, decision, and date</td></tr><tr><td>Exception management</td><td>Track approved deviations from policy</td><td>Temporary access expires after incident response period</td></tr></tbody></table>
+<p>Governance depends on understandable entitlements. If reviewers see only cryptic group names, unclear roles, or thousands of low-level permissions, they may approve everything because they cannot tell what matters. Good entitlement design uses clear names, descriptions, owners, risk ratings, and links to business purpose.</p>
+<p>Automated provisioning can improve consistency. The System for Cross-domain Identity Management (SCIM) is commonly used to provision users and groups between identity providers and SaaS applications. Cloud platforms may use federation and role assumption to avoid long-lived credentials. Application platforms may create accounts based on directory groups. Automation is valuable, but only if source data and rules are correct.</p>
+<p>Non-human identities need lifecycle governance too. A service account created for a migration may remain active for years. An application registration may retain broad API permissions after a project ends. A certificate may expire unexpectedly. A deployment token may be stored in a pipeline after the pipeline is retired. Identity governance should include workload identities, API keys, certificates, bots, integrations, and automation accounts.</p>
+<p>Metrics help identify IAM health. Useful metrics may include number of privileged accounts, percentage of accounts with MFA, dormant accounts, orphaned accounts, time to remove leaver access, number of emergency access uses, access review completion rate, high-risk entitlement count, service accounts without owners, and applications without federation.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Deprovisioning should disable access before deleting identity records. Immediate deletion can harm investigations, records retention, data ownership transfer, and audit evidence. A disabled account with retained logs is often safer than a deleted account with missing history.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that authentication and authorization are the same thing. Authentication proves control of an identity or account. Authorization determines what that principal can do. A user can log in successfully and still be denied access to a resource because they do not have the required permission.</p>
+<p>Another misunderstanding is that SSO automatically solves access management. SSO centralizes authentication and can improve policy enforcement, but applications still need provisioning, role mapping, authorization checks, session handling, and access reviews. A valid SSO token does not mean every action should be allowed.</p>
+<p>Many people assume all MFA is equally strong. MFA methods differ substantially. SMS codes and one-time passwords can reduce risk, but they can still be phished or socially engineered. Push approvals can be abused through prompt fatigue. Phishing-resistant methods such as hardware security keys and passkeys provide stronger protection when properly implemented.</p>
+<p>Passwordless authentication is sometimes misunderstood as the absence of secrets. In reality, passwordless systems usually rely on protected private keys, certificates, or device-bound credentials. The improvement is that users no longer type reusable shared secrets that can be phished, reused, or stolen from password databases.</p>
+<p>Groups are often assumed to be simple and safe. Groups are useful, but group sprawl, nesting, unclear ownership, vague names, and mixed purpose can make effective access difficult to understand. A group is a management tool, not a substitute for governance.</p>
+<p>A further misunderstanding is that privileged access only means the built-in administrator account. Privilege exists wherever an identity can make high-impact changes. A CI/CD pipeline, database owner, backup operator, cloud role, or application integration may be privileged even if it does not have the word “admin” in its name.</p>
+<p>Finally, identity governance is sometimes treated as paperwork after the real technical work is done. In practice, governance is how organizations keep access aligned with changing roles, systems, risks, and responsibilities. Without governance, access tends to accumulate, exceptions become permanent, and accountability weakens.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>IAM systems are security control planes. A compromised identity provider, directory, federation configuration, password vault, or privileged access system can affect many downstream systems. These platforms should be treated as high-criticality infrastructure with strong authentication, restricted administration, change control, logging, backup, monitoring, and tested recovery procedures.</p>
+<p>Identity availability matters. If users cannot authenticate, business systems may become unavailable even when applications themselves are healthy. Identity provider outages, federation certificate failures, expired application secrets, DNS issues, conditional access mistakes, and directory synchronization failures can all create widespread disruption. Critical environments need documented identity recovery paths and emergency access procedures.</p>
+<p>Conditional access policies should be tested carefully. A policy that requires MFA, a compliant device, a specific network, or a risk score may be appropriate for sensitive access, but a misconfigured rule can lock out administrators or block legitimate users. Policy changes should be staged, reviewed, monitored, and designed with break-glass accounts that are protected but not dependent on the same failing control.</p>
+<p>Legacy authentication protocols are a recurring risk. Some older mail, file, remote access, or application protocols do not support modern MFA or token-based controls. Attackers may target these paths because they bypass stronger policies. Organizations should inventory legacy authentication, disable it where possible, and apply compensating controls where replacement is not immediate.</p>
+<p>Token and session management must be part of IAM operations. Disabling an account may not instantly invalidate every active session, access token, refresh token, API key, SSH key, certificate, or browser cookie. High-risk events such as termination, suspected compromise, device theft, or privileged role removal should include session revocation and credential invalidation where the platform supports it.</p>
+<p>Identity logs are essential for detection and investigation. Useful events include successful and failed sign-ins, MFA challenges and denials, new authenticator enrollment, password resets, group membership changes, privileged role activation, application consent grants, token issuance, policy changes, and administrative actions. Logs should be protected from tampering and retained long enough to support incident response and audit needs.</p>
+<p>Service accounts and application identities require special handling. Long-lived secrets stored in scripts, configuration files, repositories, or pipeline variables are common sources of compromise. Prefer managed identities, workload federation, certificate-based authentication, short-lived tokens, scoped permissions, and automated rotation where practical. Every non-human identity should have an owner and documented purpose.</p>
+<p>Privileged access should be separated from ordinary activity. Administrators should not use high-privilege accounts for email, browsing, general collaboration, or daily productivity. Administrative sessions should use hardened devices or workstations where appropriate. High-risk actions should generate alerts or require approval.</p>
+<p>Privacy is also part of IAM. Identity systems store personal data such as names, email addresses, phone numbers, job roles, group memberships, authentication methods, device identifiers, locations, and sign-in behavior. Organizations should collect only what they need, protect identity data, define retention rules, and limit unnecessary disclosure of attributes to applications.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> The identity system is often the first place attackers try to gain control and the last place defenders rely on for recovery. Its security, monitoring, and resilience should receive priority equal to or greater than many application systems.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Access control list</td><td>A list of permissions attached to a resource that identifies which principals can perform specific actions.</td></tr><tr><td>Account</td><td>A system-specific record that allows an identity to interact with a directory, application, platform, or service.</td></tr><tr><td>Attribute</td><td>A fact or property associated with an identity, such as department, manager, device state, or employee type.</td></tr><tr><td>Authentication</td><td>The process of proving that an entity controls an identity, account, credential, or authenticator.</td></tr><tr><td>Authenticator</td><td>A device, application, secret, or mechanism that produces evidence used in authentication.</td></tr><tr><td>Authorization</td><td>The process of deciding whether a principal may perform an action on a resource.</td></tr><tr><td>Break-glass account</td><td>An emergency account used when normal access paths fail, requiring strong protection and monitoring.</td></tr><tr><td>Claim</td><td>A piece of information asserted about a subject in a token or assertion.</td></tr><tr><td>Credential</td><td>Evidence used to authenticate, such as a password, private key, passkey, certificate, or one-time code.</td></tr><tr><td>Directory service</td><td>A system that stores and organizes identity objects and attributes for lookup, authentication, groups, and policy.</td></tr><tr><td>Federation</td><td>A trust arrangement where one system relies on identity information issued by another system.</td></tr><tr><td>Identity</td><td>A system representation of a person, device, application, service, or other entity.</td></tr><tr><td>Identity governance</td><td>Processes that control access requests, approvals, reviews, segregation of duties, and access evidence.</td></tr><tr><td>Identity provider</td><td>A system that authenticates users or other subjects and issues identity information to relying applications.</td></tr><tr><td>Least privilege</td><td>The principle that identities should have only the access required for legitimate work.</td></tr><tr><td>Multi-factor authentication</td><td>Authentication that requires two or more different categories of evidence, such as something known and something possessed.</td></tr><tr><td>Passkey</td><td>A FIDO-based public-key credential used for passwordless authentication to a website or application.</td></tr><tr><td>Privileged access management</td><td>Controls and processes used to protect accounts and permissions that can make high-impact changes.</td></tr><tr><td>Relying party</td><td>An application or service that relies on an identity provider or authenticator to verify identity information.</td></tr><tr><td>Role-based access control</td><td>An authorization model where permissions are assigned to roles and users or principals are assigned to those roles.</td></tr><tr><td>Security principal</td><td>An entity that can be authenticated, assigned permissions, or evaluated in an access decision.</td></tr><tr><td>Service account</td><td>An account used by an application, service, job, or integration rather than by a human interactive user.</td></tr><tr><td>Single sign-on</td><td>A model where a user authenticates through a central identity provider to access multiple applications.</td></tr><tr><td>Step-up authentication</td><td>A requirement for stronger or renewed authentication before a sensitive action.</td></tr><tr><td>Workload identity</td><td>An identity assigned to software running in a cloud, container, automation, or platform environment.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the relationship among identity, account, credential, authenticator, security principal, session, and resource. The purpose is to help readers distinguish terms that are often used interchangeably.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an authentication and authorization flow: user or workload claims identity, authenticator proves control, identity provider issues session or token, application validates it, authorization policy checks action and resource, and the resource is accessed or denied.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a single sign-on federation flow between a user, identity provider, relying application, token or assertion, and local application authorization decision. Include claims and group mapping as optional inputs.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the identity lifecycle as joiner, mover, leaver, and rehire or return. Add provisioning, access review, deprovisioning, session revocation, ownership transfer, and audit evidence around the lifecycle.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is the difference between an identity, an account, a credential, and a security principal?</li>
+<li>Why is a username not proof of identity?</li>
+<li>How is authentication different from authorization?</li>
+<li>Give an example of an authorization decision that uses principal, action, resource, and condition.</li>
+<li>Why does least privilege reduce the impact of compromised accounts?</li>
+<li>Why are some MFA methods more resistant to phishing than others?</li>
+<li>What risks can appear in MFA enrollment and account recovery processes?</li>
+<li>What is the difference between single sign-on and federation?</li>
+<li>Why is OAuth 2.0 commonly described as an authorization framework rather than a complete authentication protocol by itself?</li>
+<li>How can groups simplify access management, and how can they create governance problems?</li>
+<li>Why should service accounts and workload identities be included in identity governance?</li>
+<li>What makes privileged access different from ordinary user access?</li>
+<li>Why does passwordless authentication not mean that no secrets exist anywhere?</li>
+<li>What are the joiner, mover, and leaver stages of identity lifecycle management?</li>
+<li>Why should deprovisioning include active sessions, tokens, certificates, and application integrations rather than only disabling a directory account?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Analyze identity and access management for a small organization or application and design a basic improvement plan.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="safety-and-setup">Safety and Setup</h3><a class="sl-anchor-link" href="#safety-and-setup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safety and Setup”</span></a></div>
+<p>Use a fictional organization, a classroom scenario, a lab application, or a non-production system. Do not inspect real employee access, production identity systems, customer records, or privileged accounts unless the instructor or organization has explicitly authorized the exercise.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Define a small scenario, such as a school portal, internal inventory application, customer support system, software team cloud environment, or small business file-sharing service.</li>
+<li>Identify at least five identities or principals in the scenario, including at least one non-human identity such as a service account, API client, or automation job.</li>
+<li>For each identity, list the account or system record it uses, the credential or authenticator it depends on, and the resource it needs to access.</li>
+<li>Create a simple access matrix with principals as rows and resources or actions as columns.</li>
+<li>Identify which accounts should require MFA and which authentication methods would be appropriate.</li>
+<li>Identify at least two privileged access paths and propose controls such as separate admin accounts, just-in-time access, approval, session logging, or secret vaulting.</li>
+<li>Define a joiner, mover, and leaver process for the scenario.</li>
+<li>Identify at least three access review questions an owner should answer periodically.</li>
+<li>Identify one likely IAM failure mode, such as stale group membership, weak recovery, overprivileged service account, or unrevoked token.</li>
+<li>Write a short improvement plan that prioritizes the most important risk first.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to distinguish authentication from authorization, identify human and non-human identities, describe MFA and SSO tradeoffs, recognize privileged access, and connect identity lifecycle processes to real security risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Identity and access management controls who or what can access systems, data, and services. It is a foundation of cybersecurity because many attacks and operational failures involve stolen credentials, excessive access, unmanaged accounts, weak recovery, stale groups, or unclear ownership.</p>
+<p>An identity is a representation of an entity. An account is a system-specific access record. A credential provides evidence for authentication. A security principal is an entity that can be assigned permissions or evaluated by policy. These terms are related but not interchangeable.</p>
+<p>Authentication proves control of an identity or account. Authorization decides what an authenticated principal may do. Multi-factor authentication improves security by requiring more than one kind of evidence, but MFA methods vary in strength. Phishing-resistant methods such as hardware security keys and passkeys provide stronger protection than easily relayed codes.</p>
+<p>Single sign-on and federation allow applications to rely on central identity providers. They improve usability and central control, but they also create concentration risk and require careful token validation, certificate lifecycle management, application mapping, and recovery planning. Directory services and groups help organize identity information, but they require ownership, naming discipline, attribute quality, and access review.</p>
+<p>Privileged access management protects high-impact identities such as administrators, cloud roles, database owners, deployment identities, backup operators, and break-glass accounts. Passwordless technologies reduce dependence on reusable passwords, but they still require enrollment, recovery, device support, and lifecycle governance.</p>
+<p>Identity lifecycle and governance keep access aligned with changing roles and systems. Joiner, mover, and leaver processes, access reviews, segregation of duties, entitlement catalogs, provisioning automation, and audit evidence all help prevent access from accumulating unnoticed. Effective IAM is not a one-time login configuration. It is an ongoing control system for trust, accountability, and safe access.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Foundations of Cybersecurity</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Network Security</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

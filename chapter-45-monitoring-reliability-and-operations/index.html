@@ -1,0 +1,832 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Monitoring, Reliability, and Operations | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Monitoring, Reliability, and Operations"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VII — Enterprise Infrastructure and Operations / Chapter 45</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#monitoring-compared-with-observability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Monitoring Compared with Observability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#metrics-logs-and-traces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Metrics, Logs, and Traces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-monitoring" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure Monitoring</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#alert-design-and-alert-fatigue" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Alert Design and Alert Fatigue</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#operational-dashboards" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Operational Dashboards</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#capacity-planning" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Capacity Planning</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#service-level-indicators-objectives-and-agreements" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Service-Level Indicators, Objectives, and Agreements</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#on-call-and-escalation-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">On-Call and Escalation Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#learning-from-incidents" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Learning from Incidents</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#synthetic-monitoring-and-real-user-monitoring" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Synthetic Monitoring and Real User Monitoring</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#error-budgets-and-reliability-tradeoffs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Error Budgets and Reliability Tradeoffs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#monitoring-compared-with-observability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Monitoring Compared with Observability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#metrics-logs-and-traces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Metrics, Logs, and Traces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-monitoring" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure Monitoring</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#alert-design-and-alert-fatigue" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Alert Design and Alert Fatigue</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#operational-dashboards" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Operational Dashboards</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#capacity-planning" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Capacity Planning</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#service-level-indicators-objectives-and-agreements" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Service-Level Indicators, Objectives, and Agreements</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#on-call-and-escalation-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">On-Call and Escalation Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#learning-from-incidents" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Learning from Incidents</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#synthetic-monitoring-and-real-user-monitoring" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Synthetic Monitoring and Real User Monitoring</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#error-budgets-and-reliability-tradeoffs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Error Budgets and Reliability Tradeoffs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-45--monitoring-reliability-and-operations">Chapter 45 — Monitoring, Reliability, and Operations</h1><a class="sl-anchor-link" href="#chapter-45--monitoring-reliability-and-operations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 45 — Monitoring, Reliability, and Operations”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Modern systems are expected to work continuously across many layers: applications, endpoints, networks, identity providers, databases, cloud platforms, storage systems, third-party services, and user devices. When something fails, users rarely care which layer caused the problem. They experience a slow checkout page, a failed login, a missing file, an unavailable report, or an interrupted call. Operations work begins with that practical reality: services must be understood from the user’s point of view, not only from the status of individual machines.</p>
+<p>Monitoring, reliability engineering, and operations provide the practices that help teams detect problems, understand system behavior, respond to incidents, plan capacity, and improve services over time. These practices are not limited to large technology companies. A small business application, a school portal, a hospital system, a collaboration platform, and a public cloud workload all need some way to answer basic questions: Is the service available? Is it fast enough? Is data processing keeping up? Are users affected? Who should respond? What changed? What should be improved after the incident?</p>
+<p>Earlier chapters introduced DevOps, service ownership, cybersecurity, cloud, Kubernetes, and IT service management. This chapter connects those ideas to day-to-day operations. It explains monitoring compared with observability; metrics, logs, and traces; infrastructure monitoring; alert design; dashboards; capacity planning; service-level indicators, objectives, and agreements; on-call and escalation models; incident learning; synthetic and real user monitoring; and error budgets. The goal is not to memorize every tool category. The goal is to understand how operational evidence supports reliable service delivery.</p>
+<p>Reliability is not the same as perfection. All real systems fail. Hardware ages, software has defects, networks drop packets, certificates expire, queues grow, dependencies slow down, people make mistakes, and demand changes. A reliable organization does not pretend these events will never happen. It designs systems, processes, telemetry, and teams so failures are detected quickly, understood accurately, contained effectively, and used as opportunities for improvement.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="monitoring-compared-with-observability">Monitoring Compared with Observability</h2><a class="sl-anchor-link" href="#monitoring-compared-with-observability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Monitoring Compared with Observability”</span></a></div>
+<p><strong>Monitoring</strong> is the practice of collecting, checking, and reporting information about systems and services. It is often associated with known conditions: CPU usage is too high, disk space is nearly full, a service is down, a certificate is about to expire, or an error rate has exceeded a threshold. Monitoring helps teams answer questions they already knew they should ask.</p>
+<p><strong>Observability</strong> is the ability to understand a system’s internal behavior from the signals it emits. It helps teams investigate conditions that were not fully predicted in advance. Observability is especially important in distributed systems where failures may emerge from interactions among services, networks, queues, caches, databases, identity providers, and clients. A system can have many monitoring checks and still be hard to understand if the telemetry is incomplete, inconsistent, or disconnected from user impact.</p>
+<p>Monitoring and observability are related rather than competing ideas. Monitoring is one use of observability data. A good monitoring system depends on useful telemetry, and useful observability often includes alerts, dashboards, and reports. The distinction matters because a team can monitor a few infrastructure counters while still lacking the information needed to explain why users are seeing intermittent failures.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Main purpose</th><th>Typical question</th><th>Example</th></tr></thead><tbody><tr><td>Monitoring</td><td>Detect known conditions and status changes</td><td>Is something unhealthy or outside a threshold?</td><td>Alert when disk usage exceeds 90 percent</td></tr><tr><td>Observability</td><td>Support investigation and understanding</td><td>Why is this request slow only for some users?</td><td>Correlate traces, logs, and metrics for a failing workflow</td></tr><tr><td>Telemetry</td><td>Data emitted by systems for analysis</td><td>What evidence do we have?</td><td>Metrics, logs, traces, events, and health checks</td></tr><tr><td>Alerting</td><td>Notify people or automation about action-worthy conditions</td><td>Who needs to respond now?</td><td>Page the on-call team when checkout errors exceed the SLO burn threshold</td></tr></tbody></table>
+<p>A traditional monitoring approach might check whether each server responds to a ping and whether CPU usage is below a threshold. That is useful, but it may not detect a failed payment workflow if the servers are up and the application still responds to health checks. A service-oriented approach asks whether the user-facing capability is working. Can users sign in? Can they search? Can they submit orders? Can the background worker process jobs before deadlines?</p>
+<p>Observability requires useful instrumentation. Instrumentation is the code, configuration, agents, and platform integration that cause systems to emit operational signals. A web application may emit request latency metrics, structured logs with request identifiers, distributed traces across service calls, business events such as completed orders, and dependency health information. Infrastructure may emit host metrics, container metrics, network counters, storage latency, and platform events.</p>
+<p>The quality of observability depends on context. A log line that says <code dir="auto">request failed</code> is weaker than a structured event that includes the service name, environment, version, request identifier, endpoint, status code, error category, dependency name, and approximate duration. A metric called <code dir="auto">errors</code> is weaker than an error-rate metric separated by service, endpoint, region, and deployment version. A trace is more useful when it follows a request across service boundaries and includes enough metadata to connect technical behavior with user impact.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Observability is not simply buying an observability platform. A tool can store and visualize telemetry, but the system must still emit meaningful signals, teams must know how to interpret them, and operational processes must connect evidence to action.</p>
+</blockquote>
+<p>Good monitoring and observability begin with service ownership. If a service has no owner, alerts cannot be routed reliably, dashboards become stale, and incident follow-up is weak. A useful telemetry strategy identifies which team owns the service, which signals matter, which user journeys are critical, which dependencies are fragile, and what level of reliability is expected.</p>
+<p>Monitoring also has limits. A green dashboard does not prove that users are happy. A passing health check does not prove that all workflows work. An alert that never fires may mean the service is healthy, but it may also mean the alert is misconfigured or the system is not collecting the right data. Monitoring must be tested, reviewed, and improved just like software.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="metrics-logs-and-traces">Metrics, Logs, and Traces</h2><a class="sl-anchor-link" href="#metrics-logs-and-traces"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Metrics, Logs, and Traces”</span></a></div>
+<p>Operational visibility commonly relies on three main telemetry types: metrics, logs, and traces. They answer different questions and are strongest when used together. A metric may show that error rate increased. Logs may show what errors occurred. Traces may show where requests slowed down or failed as they moved through the system.</p>
+<p>A <strong>metric</strong> is a numeric measurement over time. Examples include request count, error rate, response latency, CPU utilization, memory usage, queue depth, database connections, disk latency, cache hit ratio, and available storage. Metrics are efficient for dashboards, alerts, trend analysis, and capacity planning because they can be aggregated and compared across time windows.</p>
+<p>A <strong>log</strong> is a record of an event or message. Logs may describe application actions, errors, security events, configuration changes, administrative activity, failed jobs, or system messages. Logs are useful for investigation because they can preserve details about what happened at a specific moment. Modern systems often prefer structured logs, where fields are recorded in a machine-readable format.</p>
+<p>A <strong>trace</strong> records the path of a request or operation across components. In a distributed application, one user action may involve an API gateway, authentication service, application service, cache, database, message broker, and external provider. A trace helps show how long each step took and where failure or delay occurred.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Signal type</th><th>Strength</th><th>Common use</th><th>Limitation</th></tr></thead><tbody><tr><td>Metrics</td><td>Efficient numeric trends over time</td><td>Alerting, dashboards, capacity analysis, SLO reporting</td><td>May hide individual event details behind aggregation</td></tr><tr><td>Logs</td><td>Detailed event records</td><td>Debugging, audits, incident investigation, security review</td><td>Can be noisy, expensive, inconsistent, or missing context</td></tr><tr><td>Traces</td><td>Request path across components</td><td>Distributed-system troubleshooting, dependency latency analysis</td><td>Requires instrumentation and careful sampling choices</td></tr></tbody></table>
+<p>A simple web service might emit a metric for total HTTP requests, a metric for error responses, a metric for latency percentiles, structured logs for failed requests, and traces for sampled requests that move through several services. Together, these signals allow an operator to see that errors increased, identify the affected endpoint, inspect representative error messages, and follow the path to a failing dependency.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"timestamp"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">2026-05-26T14:03:12Z</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"level"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">error</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"service"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">orders-api</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"environment"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">production</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"version"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">2.8.4</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"request_id"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">req-83f41</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"operation"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">submit_order</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"status_code"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">503</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"dependency"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">payment-gateway</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"duration_ms"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1842</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"message"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">Payment authorization dependency timed out</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;timestamp&#x22;: &#x22;2026-05-26T14:03:12Z&#x22;,  &#x22;level&#x22;: &#x22;error&#x22;,  &#x22;service&#x22;: &#x22;orders-api&#x22;,  &#x22;environment&#x22;: &#x22;production&#x22;,  &#x22;version&#x22;: &#x22;2.8.4&#x22;,  &#x22;request_id&#x22;: &#x22;req-83f41&#x22;,  &#x22;operation&#x22;: &#x22;submit_order&#x22;,  &#x22;status_code&#x22;: 503,  &#x22;dependency&#x22;: &#x22;payment-gateway&#x22;,  &#x22;duration_ms&#x22;: 1842,  &#x22;message&#x22;: &#x22;Payment authorization dependency timed out&#x22;}"><div></div></button></div></figure></div>
+<p>This example shows structured logging. It is more useful than a plain sentence because tools can filter by <code dir="auto">service</code>, <code dir="auto">environment</code>, <code dir="auto">operation</code>, <code dir="auto">dependency</code>, or <code dir="auto">status_code</code>. The <code dir="auto">request_id</code> can also connect the log entry to other logs and traces from the same user operation.</p>
+<p>Metrics require careful naming and labeling. A label is a dimension such as service, endpoint, region, status code, or deployment version. Labels make metrics more useful, but excessive high-cardinality labels can create storage and performance problems. A label such as <code dir="auto">status_code</code> has limited possible values and is often useful. A label such as <code dir="auto">user_id</code> may create millions of unique series and may also introduce privacy concerns. The right label strategy balances analytical value, cost, performance, and data protection.</p>
+<p>Latency metrics deserve special care. Averages can hide user pain. If most requests finish quickly but a small percentage are very slow, the average may still look acceptable. Percentiles are often more informative. The 95th percentile latency means that 95 percent of measurements were at or below that value, while 5 percent were above it. Percentiles help teams see tail latency, which often matters for user experience.</p>
+<p>Logs have their own operational risks. Too little logging leaves teams blind during incidents. Too much logging increases cost, produces noise, and may expose sensitive data. Logs should avoid recording passwords, tokens, full payment details, unnecessary personal data, or sensitive request payloads. They should include enough context to investigate problems without becoming an uncontrolled secondary database of confidential information.</p>
+<p>Traces require propagation of context across boundaries. When one service calls another, it should pass trace identifiers so the receiving service can attach its work to the same operation. Without context propagation, traces break at service boundaries and lose much of their value. Traces also require sampling decisions. Recording every trace may be expensive at high volume, but sampling too aggressively can miss rare failures. Some systems use head-based sampling, tail-based sampling, or special rules to keep traces for errors and slow requests.</p>
+<p>In addition to metrics, logs, and traces, many organizations collect events and profiles. Events describe meaningful changes such as deployments, restarts, autoscaling actions, configuration updates, and failovers. Profiles show where a program spends CPU time, allocates memory, or blocks during execution. These signals can be valuable, but metrics, logs, and traces remain the foundational vocabulary for most operations discussions.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Telemetry can contain sensitive information. Access to logs, traces, dashboards, and monitoring platforms should be controlled, audited, retained appropriately, and reviewed for privacy and confidentiality risks.</p>
+</blockquote>
+<p>The most useful telemetry is connected to questions. Before adding more signals, a team should ask what it needs to know during normal operations, deployment validation, security investigation, capacity planning, and incidents. Telemetry without questions becomes storage. Questions without telemetry become guesswork.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="infrastructure-monitoring">Infrastructure Monitoring</h2><a class="sl-anchor-link" href="#infrastructure-monitoring"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Infrastructure Monitoring”</span></a></div>
+<p>Infrastructure monitoring observes the platforms and resources that support services. This includes servers, virtual machines, containers, storage systems, networks, databases, cloud resources, identity infrastructure, endpoint management platforms, and facility-level systems where relevant. Infrastructure monitoring does not replace application monitoring, but it provides essential context when services fail or degrade.</p>
+<p>A service may appear broken because of application code, but also because a disk filled, a network path changed, a database reached its connection limit, a load balancer became misconfigured, a certificate expired, a cloud quota was reached, or a virtualization cluster lost capacity. Infrastructure monitoring helps teams detect these conditions before or during user impact.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Infrastructure area</th><th>Example signals</th><th>Operational questions</th></tr></thead><tbody><tr><td>Compute</td><td>CPU utilization, load, process count, restarts, thermal events</td><td>Is the host overloaded, unstable, or failing?</td></tr><tr><td>Memory</td><td>Used memory, available memory, swap, out-of-memory kills</td><td>Are workloads constrained by memory pressure?</td></tr><tr><td>Storage</td><td>Capacity, I/O operations, latency, errors, replication status</td><td>Is storage full, slow, degraded, or at risk?</td></tr><tr><td>Network</td><td>Interface errors, throughput, packet loss, latency, dropped packets</td><td>Is traffic flowing reliably between components?</td></tr><tr><td>Virtualization</td><td>Host capacity, datastore usage, VM restarts, cluster health</td><td>Can the platform continue running workloads after failures?</td></tr><tr><td>Cloud resources</td><td>Service health, quotas, scaling activity, regional dependencies, cost signals</td><td>Are managed resources healthy and within limits?</td></tr><tr><td>Kubernetes</td><td>Node health, pod restarts, pending pods, resource pressure, control-plane events</td><td>Are workloads scheduled and running as expected?</td></tr><tr><td>Databases</td><td>Connections, query latency, replication lag, locks, storage growth</td><td>Is the data layer keeping up with workload demand?</td></tr></tbody></table>
+<p>Infrastructure monitoring should distinguish between utilization and saturation. Utilization describes how much of a resource is being used. Saturation describes the degree to which work is waiting because the resource cannot keep up. A server can show moderate CPU utilization while a single-threaded process is saturated. A storage system can show available capacity while I/O latency is too high. A queue can grow even when workers are running because arrival rate exceeds processing rate.</p>
+<p>Infrastructure health is often layered. A virtual machine depends on a hypervisor, storage datastore, network fabric, DNS, identity, time synchronization, backup agent, monitoring agent, and sometimes a cloud provider control plane. A container depends on the node, runtime, image registry, networking plugin, storage plugin, orchestrator, and resource limits. A managed database depends on provider infrastructure and customer configuration. Monitoring must account for these dependencies without overwhelming teams with low-level noise.</p>
+<p>Not every infrastructure alert should page a human. A single host with high CPU may matter if it runs a critical database without failover. It may not matter if an autoscaling group replaces it automatically and users are unaffected. A failed disk may require urgent action in a small server but may be routine in a large storage cluster if redundancy and rebuild are healthy. Operational context determines severity.</p>
+<p>Cloud and SaaS environments change infrastructure monitoring. Teams may no longer see physical servers, but they still need visibility into quotas, managed service health, network paths, identity dependencies, backup status, configuration drift, resource limits, and costs. A managed service reduces some operational burden, but it does not eliminate responsibility for configuration, access, monitoring, data protection, and recovery planning.</p>
+<p>Infrastructure monitoring also supports maintenance. Patch windows, hardware replacement, certificate rotation, storage expansion, backup validation, disaster recovery tests, and capacity upgrades all depend on reliable operational data. Trend data can show whether disk growth is accelerating, whether database latency is rising, whether network links are nearing capacity, or whether cloud spend is drifting upward.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Infrastructure monitoring should be mapped to service ownership. A platform team may own the shared cluster, but an application team may own the workload running on it. Clear boundaries prevent alerts from bouncing between teams during incidents.</p>
+</blockquote>
+<p>The best infrastructure monitoring is service-aware. It does not only report that a server has a problem; it also identifies which services, users, locations, or business processes may be affected. Asset inventory, configuration management, service catalogs, dependency maps, tags, and labels make this possible. Without this context, infrastructure alerts may be technically correct but operationally hard to act on.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="alert-design-and-alert-fatigue">Alert Design and Alert Fatigue</h2><a class="sl-anchor-link" href="#alert-design-and-alert-fatigue"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Alert Design and Alert Fatigue”</span></a></div>
+<p>An alert is a notification that a condition may require attention. Alerting is one of the most important and most commonly mishandled areas of operations. A well-designed alert helps the right person respond to a meaningful problem at the right time. A poorly designed alert creates noise, interrupts work, wakes people unnecessarily, hides real incidents among low-value messages, and trains teams to ignore the monitoring system.</p>
+<p>Alert fatigue occurs when people receive too many alerts, too many false positives, or too many alerts that do not require action. It is not only an annoyance. It is a reliability risk. If responders are exhausted or desensitized, they may miss the alert that matters. Alert fatigue also harms morale and makes on-call work unsustainable.</p>
+<p>A useful alert should usually meet four tests: it represents user impact or a credible near-term risk, it has a clear owner, it requires timely action, and it includes enough context to begin response. If an alert fails these tests, it may be better as a dashboard item, ticket, daily report, or automated remediation signal rather than a page.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Alert design question</th><th>Why it matters</th></tr></thead><tbody><tr><td>What user or service impact does this condition represent?</td><td>Prevents alerts from focusing only on low-level symptoms</td></tr><tr><td>Who owns the response?</td><td>Avoids routing alerts to people who cannot act</td></tr><tr><td>How urgent is it?</td><td>Separates pages from tickets, reports, and warnings</td></tr><tr><td>What action should the responder take first?</td><td>Reduces confusion during time-sensitive incidents</td></tr><tr><td>How often does it fire?</td><td>Identifies noise, flapping, and poor thresholds</td></tr><tr><td>What evidence should be attached?</td><td>Helps responders investigate without searching blindly</td></tr></tbody></table>
+<p>Severity levels should be meaningful. A critical alert might indicate active user impact, data loss risk, security exposure, or imminent service failure. A warning might indicate a condition that should be addressed during business hours. An informational notification might record a deployment, failover, or capacity trend. Severity should reflect impact and urgency, not the emotional importance of the system owner.</p>
+<p>Thresholds require care. Static thresholds are simple: alert when disk usage exceeds 90 percent or when error rate exceeds 5 percent. They work well for some conditions. They fail when normal behavior varies by time of day, season, region, or workload. Dynamic thresholds, anomaly detection, and rate-of-change alerts can help, but they must be understandable and tested. An alert that responders cannot explain is difficult to trust.</p>
+<p>Alert routing should match ownership and escalation. An application error-rate alert should reach the service owner. A platform capacity alert may go to the platform team. A security alert may go to security operations. A network outage may go to network operations. During a major incident, multiple teams may need to coordinate, but initial routing should not be a guessing game.</p>
+<p>Deduplication and correlation reduce noise. If one database outage causes 200 application alerts, responders should not receive 200 separate pages with equal priority. Monitoring systems should group related alerts where possible and highlight the likely shared cause. Dependency maps, service topology, event correlation, and maintenance windows can all reduce unnecessary noise.</p>
+<p>Alert messages should include context. A weak alert says “CPU high.” A better alert says which service or host is affected, when the condition began, what threshold was crossed, what user impact may occur, what changed recently, which dashboard and runbook apply, and how to escalate. The alert should help the responder move from awareness to action.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">alert</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">CheckoutHighErrorRate</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">service</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">checkout-api</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">environment</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">production</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">condition</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">5xx_error_rate > 2% for 10 minutes</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">impact</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Customers may be unable to complete purchases</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">first_response</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Check the checkout service dashboard</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Review recent deployments and dependency health</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Escalate to payments team if payment dependency errors dominate</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">runbook</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">checkout-api-incident-response</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="alert: CheckoutHighErrorRateservice: checkout-apienvironment: productioncondition: &#x22;5xx_error_rate > 2% for 10 minutes&#x22;impact: &#x22;Customers may be unable to complete purchases&#x22;first_response:  - &#x22;Check the checkout service dashboard&#x22;  - &#x22;Review recent deployments and dependency health&#x22;  - &#x22;Escalate to payments team if payment dependency errors dominate&#x22;runbook: &#x22;checkout-api-incident-response&#x22;"><div></div></button></div></figure></div>
+<p>This example is conceptual rather than tied to a specific monitoring product. Its value is that it connects the technical condition to service impact, ownership, first actions, and a runbook.</p>
+<p>Alerts should be reviewed after incidents and during normal operations. If an alert fired but did not help, revise or remove it. If responders learned about an incident from users before monitoring detected it, add or improve coverage. If an alert repeatedly fires without action, change its routing, threshold, severity, or purpose. Alert quality is an operational asset that requires maintenance.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> More alerts do not create better monitoring. Better alerts are fewer, clearer, more actionable, and more closely tied to user impact or imminent risk.</p>
+</blockquote>
+<p>Automation can respond to some alerts, but automation should be used carefully. Restarting a service, scaling a worker pool, clearing a cache, or failing over traffic can be appropriate in known scenarios. However, automated remediation should have safeguards, logging, limits, and rollback behavior. Automation that repeatedly restarts a broken service without investigation may hide a deeper problem or make it worse.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="operational-dashboards">Operational Dashboards</h2><a class="sl-anchor-link" href="#operational-dashboards"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Operational Dashboards”</span></a></div>
+<p>An operational dashboard presents selected information about systems, services, or processes. Dashboards help teams understand current health, investigate incidents, review trends, validate deployments, and communicate status. A dashboard is most useful when it is designed around decisions rather than around whatever data happens to be available.</p>
+<p>Different audiences need different dashboards. A service team may need detailed request rates, latency, errors, dependency health, deployment versions, and queue depth. A network operations center may need site connectivity, circuit status, packet loss, and device health. An executive or service owner may need service availability, customer-impacting incidents, SLO performance, and risk trends. A single dashboard rarely serves all purposes well.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dashboard type</th><th>Audience</th><th>Typical content</th></tr></thead><tbody><tr><td>Service health dashboard</td><td>Service owners and responders</td><td>Availability, error rate, latency, traffic, dependency health, recent deployments</td></tr><tr><td>Infrastructure dashboard</td><td>Infrastructure and platform teams</td><td>Host, cluster, storage, network, virtualization, and cloud resource health</td></tr><tr><td>Incident dashboard</td><td>Incident responders</td><td>Active alerts, affected services, recent changes, key logs, timelines, communications</td></tr><tr><td>Capacity dashboard</td><td>Operations and planning teams</td><td>Resource trends, saturation, growth rates, forecasted limits, cost indicators</td></tr><tr><td>Executive or business dashboard</td><td>Leaders and service managers</td><td>Service-level performance, major incidents, risk trends, customer impact</td></tr></tbody></table>
+<p>A good dashboard answers specific questions. For a web application, useful questions might include: Are users reaching the service? Are requests succeeding? Is latency acceptable? Are dependencies healthy? Did a recent deployment change behavior? Is the problem limited to one region, tenant, device type, or endpoint? Is error budget burn accelerating? These questions should shape the panels.</p>
+<p>Dashboards should show both symptoms and context. A high-level service dashboard might display request rate, error rate, latency percentiles, saturation indicators, top failing endpoints, dependency errors, deployment markers, and links to logs and traces. Deployment markers are useful because many incidents follow changes. A graph that shows error rate rising immediately after a release gives responders an important clue.</p>
+<p>Dashboards can mislead when they lack clear definitions. A panel labeled “availability” should define what it measures. Does it measure server uptime, successful synthetic probes, successful user requests, or contractual SLA performance? A panel labeled “latency” should clarify whether it shows average latency, median latency, 95th percentile latency, or end-to-end user-perceived latency. Ambiguous dashboards create false confidence.</p>
+<p>Wallboards deserve caution. A large screen with many graphs can create the appearance of operational maturity, but it may not help anyone make decisions. Wallboards are useful when they show a small number of high-value service indicators and active incidents. They are weak when they become decorative collections of colorful charts.</p>
+<p>Dashboard maintenance is part of operations. Services change, metrics are renamed, dependencies move, and ownership shifts. A stale dashboard can be worse than no dashboard because it may convince teams that a service is healthy when the dashboard is no longer measuring the right thing. Dashboards should have owners, review dates, and links to runbooks where appropriate.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Every critical production service should have a small number of trusted dashboards that responders know how to use before an incident begins. Dashboards built for the first time during an outage are usually too late.</p>
+</blockquote>
+<p>Dashboards should not replace alerts or investigation tools. Alerts notify responders when action is needed. Dashboards provide context. Logs and traces support deeper investigation. Reports support review over longer periods. A mature operations environment uses all of these artifacts for different purposes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="capacity-planning">Capacity Planning</h2><a class="sl-anchor-link" href="#capacity-planning"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Capacity Planning”</span></a></div>
+<p>Capacity planning is the practice of estimating, provisioning, and adjusting resources so systems can handle expected demand with acceptable performance, reliability, and cost. It applies to compute, memory, storage, network bandwidth, database connections, queue processing, cloud quotas, licenses, facilities, people, and support processes. Capacity planning is not only a data center concern; it is equally important in cloud and SaaS environments.</p>
+<p>Capacity problems often appear as performance or availability issues. A database reaches its connection limit. A storage volume runs out of space. A queue grows faster than workers can process it. A network link saturates during backup windows. A Kubernetes cluster cannot schedule new pods. A cloud account reaches a quota during an incident. A service desk lacks enough staff during a major rollout. In each case, demand exceeds available capacity or the system cannot use available capacity effectively.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capacity area</th><th>Example limit</th><th>Failure pattern</th></tr></thead><tbody><tr><td>CPU</td><td>Processing throughput</td><td>Requests slow down or workers fall behind</td></tr><tr><td>Memory</td><td>Working set size and cache space</td><td>Processes are killed, swap increases, latency spikes</td></tr><tr><td>Storage capacity</td><td>Available disk or object storage space</td><td>Writes fail, backups stop, databases halt growth</td></tr><tr><td>Storage performance</td><td>I/O operations and latency</td><td>Applications time out despite free space remaining</td></tr><tr><td>Network</td><td>Bandwidth, packet processing, connection limits</td><td>Replication, backups, or user traffic degrade</td></tr><tr><td>Database</td><td>Connections, locks, query throughput, replication lag</td><td>Transactions slow, fail, or block each other</td></tr><tr><td>Queue processing</td><td>Consumer throughput</td><td>Backlogs grow and deadlines are missed</td></tr><tr><td>Cloud quotas</td><td>Provider-enforced resource limits</td><td>Scaling or recovery actions fail unexpectedly</td></tr><tr><td>Human capacity</td><td>Support, on-call, review, and maintenance time</td><td>Operational work accumulates and incidents last longer</td></tr></tbody></table>
+<p>Capacity planning depends on both current measurements and future assumptions. Teams should understand baseline demand, peak demand, seasonal patterns, business events, growth trends, deployment changes, and failure scenarios. An online store may need extra capacity before a major sale. A school system may peak at the start of a semester. A payroll system may peak near pay periods. A backup network may peak overnight. Capacity must be planned around real usage patterns rather than average usage alone.</p>
+<p>Headroom is unused capacity intentionally kept available for spikes, failover, maintenance, and forecasting error. Without headroom, small changes can push a system into saturation. Too much headroom can waste money, especially in cloud environments. Capacity planning is therefore a reliability and cost tradeoff. Teams must decide how much unused capacity is justified by the service’s importance and failure behavior.</p>
+<p>Autoscaling changes capacity planning but does not remove it. An autoscaling group can add application instances when load increases, but scaling may be limited by startup time, database capacity, license limits, quotas, cold caches, network capacity, or downstream dependencies. Scaling the stateless application layer does not help if the database, queue, or external provider is already saturated. Autoscaling policies should be tested under realistic load.</p>
+<p>Capacity planning should consider bottlenecks and constraints. In many systems, one constrained resource determines throughput. Adding more web servers may not improve performance if all requests wait on a database lock. Increasing CPU may not help a workload limited by storage latency. Adding memory may not help if network bandwidth is saturated. Effective planning looks at the whole service path.</p>
+<p>Forecasting should be humble. Trend lines can be useful, but future demand is uncertain. Product launches, customer growth, marketing campaigns, regulatory changes, data retention changes, migration projects, and incident recovery can all alter demand. Capacity plans should be reviewed regularly and tied to business planning where possible.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Running close to capacity limits may reduce short-term cost but increase the risk that ordinary demand variation becomes an incident. Running with large reserves improves resilience but may be financially inefficient. Reliability and cost must be considered together.</p>
+</blockquote>
+<p>Capacity planning also includes nontechnical capacity. An organization may have enough compute resources but not enough people to review alerts, patch systems, rotate certificates, handle incident communication, or maintain runbooks. Human overload becomes operational risk. A service that depends on one expert who is always on call has a capacity problem, even if every server is underutilized.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="service-level-indicators-objectives-and-agreements">Service-Level Indicators, Objectives, and Agreements</h2><a class="sl-anchor-link" href="#service-level-indicators-objectives-and-agreements"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Service-Level Indicators, Objectives, and Agreements”</span></a></div>
+<p>Service levels translate operational behavior into measurable expectations. They help teams move from vague statements such as “the system should be reliable” to specific questions such as “What percentage of valid user requests should complete successfully within 500 milliseconds over a rolling 30-day window?” Service levels connect technical measurement to user experience and business risk.</p>
+<p>A <strong>service-level indicator</strong> (SLI) is a measurement of service behavior. A <strong>service-level objective</strong> (SLO) is a target for an SLI over a defined period. A <strong>service-level agreement</strong> (SLA) is a formal commitment, often contractual or policy-based, that may include remedies, reporting obligations, or consequences when targets are not met.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>SLI</td><td>A measured indicator of service behavior</td><td>Percentage of valid checkout requests that succeed</td></tr><tr><td>SLO</td><td>A target for an SLI over a time window</td><td>99.9 percent of valid checkout requests succeed over 30 days</td></tr><tr><td>SLA</td><td>A formal agreement or commitment</td><td>Customer contract promises 99.5 percent monthly availability with service credits</td></tr></tbody></table>
+<p>SLIs should reflect user experience or service purpose. Server uptime is sometimes useful, but it may not represent whether users can complete work. For a login service, a better SLI may be successful authentication requests. For a file-sharing system, it may be upload and download success rate. For a search service, it may be query success and latency. For a batch system, it may be completion before a deadline. For a messaging system, it may be message delivery latency and durability.</p>
+<p>Common SLI categories include availability, latency, correctness, freshness, durability, and throughput. Availability measures whether the service can perform the requested function. Latency measures how long it takes. Correctness measures whether results are valid. Freshness measures whether data is up to date. Durability measures whether accepted data is preserved. Throughput measures how much work the system can handle.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Service type</th><th>Possible SLI</th><th>Why it matters</th></tr></thead><tbody><tr><td>Web application</td><td>Percentage of successful valid requests</td><td>Users need workflows to complete</td></tr><tr><td>API</td><td>95th percentile response latency for successful requests</td><td>Clients need predictable performance</td></tr><tr><td>Data pipeline</td><td>Percentage of jobs completed before reporting deadline</td><td>Reports must be ready when business users need them</td></tr><tr><td>Messaging system</td><td>Message delivery latency and loss rate</td><td>Delays or loss may disrupt downstream processes</td></tr><tr><td>Storage platform</td><td>Successful read/write operations and durability</td><td>Data must remain accessible and intact</td></tr><tr><td>Identity service</td><td>Successful sign-ins and token issuance latency</td><td>Many systems depend on authentication</td></tr></tbody></table>
+<p>SLOs should be realistic and useful. A target of 100 percent is usually not practical for most systems because it leaves no room for maintenance, dependency failures, network issues, or defects. An overly strict SLO can create constant emergency pressure. An overly loose SLO may fail to protect users. A good SLO is demanding enough to matter but realistic enough to guide engineering decisions.</p>
+<p>The time window matters. A service may meet a 99.9 percent monthly availability objective while still suffering a painful one-hour outage. A rolling window can provide continuous visibility, while a calendar-month window may align with reporting or contracts. Short windows detect fast burn, while long windows show sustained performance. Teams often need both operational and reporting views.</p>
+<p>SLAs should be written more cautiously than internal SLOs. An SLA may have legal, financial, or customer-trust implications. It should define what is measured, which exclusions apply, how data is collected, what reporting period is used, and what happens if the target is missed. Internal SLOs can be stricter than external SLAs to give teams warning before a contractual commitment is at risk.</p>
+<p>A simple SLO record might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">service</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">customer-portal</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">user_journey</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">sign-in</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">sli</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">percentage of valid sign-in attempts that complete successfully</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">objective</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">99.9% over a rolling 30-day window</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">measurement_source</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">server-side authentication request metrics</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">exclusions</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">invalid credentials</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">planned maintenance approved through change process</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">owner</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">identity-platform-team</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">review_cycle</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">quarterly</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="service: customer-portaluser_journey: sign-insli: &#x22;percentage of valid sign-in attempts that complete successfully&#x22;objective: &#x22;99.9% over a rolling 30-day window&#x22;measurement_source: &#x22;server-side authentication request metrics&#x22;exclusions:  - &#x22;invalid credentials&#x22;  - &#x22;planned maintenance approved through change process&#x22;owner: &#x22;identity-platform-team&#x22;review_cycle: &#x22;quarterly&#x22;"><div></div></button></div></figure></div>
+<p>This example shows that an SLO is more than a number. It defines the service, user journey, measurement method, exclusions, owner, and review cycle.</p>
+<p>Service levels should guide priorities. If a service is missing its SLO, the team may need to reduce release risk, address reliability defects, improve capacity, tune dependencies, or revise operational processes. If a service greatly exceeds its SLO, the team may be over-investing in reliability relative to user needs and business value. The goal is not always maximum reliability. The goal is appropriate reliability.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> An SLA is not the same as an SLO. An SLO is usually an internal engineering target. An SLA is a formal commitment, often external or contractual. Confusing them can create unnecessary legal exposure or weak internal reliability goals.</p>
+</blockquote>
+<p>Service levels should not be imposed only by technical teams. Product owners, business stakeholders, support teams, compliance teams, and users may all have relevant input. A reporting system needed once per day has different reliability needs from a payment system used continuously. A public emergency notification system has different expectations from an internal convenience tool.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="on-call-and-escalation-models">On-Call and Escalation Models</h2><a class="sl-anchor-link" href="#on-call-and-escalation-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “On-Call and Escalation Models”</span></a></div>
+<p>On-call is the practice of assigning people to respond to urgent operational issues outside normal or expected workflow. It is necessary for services that require timely response when users, revenue, safety, compliance, or critical business operations are affected. On-call is also one of the clearest tests of operational maturity. If alerts are noisy, runbooks are missing, ownership is unclear, and systems are fragile, on-call becomes exhausting and ineffective.</p>
+<p>An on-call model should answer who receives urgent alerts, what they are expected to do, how they escalate, how they communicate, and how responsibility is handed over. The model may be simple for a small team or layered for a large enterprise. Common roles include primary responder, secondary responder, incident commander, subject matter expert, communications lead, and service owner.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>Typical responsibility</th></tr></thead><tbody><tr><td>Primary on-call responder</td><td>Receives the first page, triages the issue, and begins mitigation</td></tr><tr><td>Secondary on-call responder</td><td>Provides backup if the primary is unavailable or needs help</td></tr><tr><td>Incident commander</td><td>Coordinates response during significant incidents and manages priorities</td></tr><tr><td>Subject matter expert</td><td>Provides deep technical knowledge for a system or dependency</td></tr><tr><td>Communications lead</td><td>Updates stakeholders, support teams, and status channels</td></tr><tr><td>Service owner</td><td>Ensures follow-up, corrective actions, and reliability improvements</td></tr></tbody></table>
+<p>Escalation paths are necessary because the first responder may not be able to solve every problem. An escalation may move from service team to platform team, from platform team to network team, from operations to security, from internal support to vendor support, or from technical responders to business leadership. Escalation should be documented before incidents occur.</p>
+<p>On-call work should be sustainable. A rotation with too few people causes fatigue. A rotation with too many people may leave responders unfamiliar with systems. A healthy rotation provides training, shadowing, runbooks, backup coverage, limits on interruption, and time to recover after difficult incidents. Organizations should measure on-call load, including pages per shift, after-hours interruptions, time to acknowledge, time to resolve, and repeated causes.</p>
+<p>Runbooks support on-call responders. A runbook is a practical guide for diagnosing or responding to a known condition. It should include symptoms, initial checks, dashboards, commands or safe procedures, rollback or mitigation steps, escalation contacts, and communication guidance. A runbook should be tested and updated after incidents. An outdated runbook can be dangerous because it may direct responders toward obsolete systems or unsafe actions.</p>
+<p>Communication is part of response, not an optional extra. During an incident, users, support teams, business owners, and technical teams need timely information. Good communication states what is affected, what is known, what is being done, what users may experience, and when the next update will occur. It avoids speculation and blame. For major incidents, a dedicated communications role prevents technical responders from being overwhelmed.</p>
+<p>Follow-the-sun models distribute response across time zones. They can reduce overnight work for global teams, but they require strong handoff practices. A poor handoff can lose context and delay response. A good handoff includes current status, timeline, suspected cause, actions taken, next steps, open risks, and who owns each action.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A team should not be on call for a service it cannot observe, change, restart, roll back, or escalate. On-call responsibility without authority creates frustration and delays response.</p>
+</blockquote>
+<p>On-call also has security implications. Responders may need elevated access during incidents, but emergency access should still be controlled and logged. Break-glass accounts, privileged access workflows, and incident-specific permissions should be designed before they are needed. Excessive permanent access for all responders creates unnecessary risk.</p>
+<p>Escalation should not be treated as failure. It is normal for complex incidents to require multiple teams. The key is to escalate early enough and clearly enough. A responder who spends two hours alone on an issue that requires database or network expertise is not being careful; they are delaying mitigation. Good operations culture rewards timely escalation and collaboration.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="learning-from-incidents">Learning from Incidents</h2><a class="sl-anchor-link" href="#learning-from-incidents"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Learning from Incidents”</span></a></div>
+<p>Incidents are unwanted events that disrupt or threaten service quality, security, data, compliance, or business operations. They are also one of the most valuable sources of learning in an organization. A well-run incident review can reveal hidden dependencies, weak alerts, confusing interfaces, fragile processes, capacity limits, unclear ownership, unsafe assumptions, and documentation gaps.</p>
+<p>Learning from incidents requires moving beyond the question “Who caused it?” Human error is often a symptom of deeper system conditions: unclear procedures, missing guardrails, time pressure, confusing tools, inadequate testing, insufficient monitoring, or poor communication paths. A mature review asks how the system allowed the incident to happen and how the organization can reduce the chance or impact of similar events.</p>
+<p>A post-incident review should usually include a timeline, impact assessment, detection path, contributing factors, what went well, what did not go well, and corrective actions. It should identify both technical and organizational factors. A restart may have restored service, but the review should still ask why the service failed, why the alert fired late, why rollback took too long, or why customer support lacked information.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Review element</th><th>Purpose</th></tr></thead><tbody><tr><td>Timeline</td><td>Establishes what happened and when</td></tr><tr><td>Impact assessment</td><td>Describes affected users, services, data, and business processes</td></tr><tr><td>Detection analysis</td><td>Explains how the incident was discovered and whether monitoring worked</td></tr><tr><td>Contributing factors</td><td>Identifies technical, process, human, and organizational conditions</td></tr><tr><td>Response assessment</td><td>Reviews communication, escalation, mitigation, and coordination</td></tr><tr><td>Corrective actions</td><td>Captures concrete work to reduce future risk or impact</td></tr><tr><td>Follow-up ownership</td><td>Ensures improvements are assigned, prioritized, and tracked</td></tr></tbody></table>
+<p>Corrective actions should be specific and prioritized. “Improve monitoring” is too vague. A better action is “Add a checkout dependency error-rate alert routed to the payments integration team, with a runbook link, by the end of the sprint.” Corrective actions should have owners, due dates, and a connection to the incident findings. Not every finding requires immediate remediation, but accepted risk should be explicit.</p>
+<p>Near misses should also be reviewed. A near miss is an event that could have caused significant impact but did not, often because someone noticed it in time or a control worked. Near misses are valuable because they reveal weakness before major harm occurs. Examples include a failed deployment caught in staging, a backup restore test that almost failed, a certificate renewal completed hours before expiration, or a privileged access mistake blocked by policy.</p>
+<p>Incident metrics can help identify patterns, but they must be used carefully. Mean time to detect, acknowledge, mitigate, and resolve can provide useful trend data. Repeated incidents by service, dependency, change type, or time of day may reveal systemic issues. However, metrics can also create perverse incentives. If teams are judged only by time to close incidents, they may close them before learning is complete. If incident counts are punished, teams may underreport.</p>
+<p>A learning culture does not mean absence of accountability. People are still responsible for professional conduct, following procedures, and improving systems. The difference is that accountability focuses on learning and risk reduction rather than blame and fear. Reckless behavior, concealment, or intentional misconduct must be handled differently from ordinary mistakes in complex systems.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A post-incident review is not complete when the meeting ends. It is complete only when the important learning has been turned into tracked improvements or explicit risk acceptance.</p>
+</blockquote>
+<p>Learning from incidents should influence design. If many incidents involve rollback difficulty, release strategy needs improvement. If many involve missing ownership, service catalog data needs improvement. If many involve dependency failures, resilience patterns need attention. If many involve alert noise, alert quality needs review. Incidents are not only interruptions; they are evidence about where the system is fragile.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="synthetic-monitoring-and-real-user-monitoring">Synthetic Monitoring and Real User Monitoring</h2><a class="sl-anchor-link" href="#synthetic-monitoring-and-real-user-monitoring"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Synthetic Monitoring and Real User Monitoring”</span></a></div>
+<p>Synthetic monitoring and real user monitoring both measure service experience, but they do so from different perspectives. Synthetic monitoring uses scripted checks or probes that simulate user actions. Real user monitoring, often shortened to RUM, collects performance and behavior signals from actual user sessions. Together, they help teams understand both expected workflows and real-world user experience.</p>
+<p>Synthetic monitoring is useful because it is controlled. A synthetic check can run every minute from selected locations, test a login page, submit a search, call an API, or verify that a certificate is valid. It can detect problems even when no real users are active. It can also test from locations where the organization wants coverage, such as multiple regions or network paths.</p>
+<p>Real user monitoring is useful because it reflects actual users, devices, browsers, networks, geographies, and behavior patterns. It can reveal that a site works from the data center but is slow for users on mobile networks, that a particular browser version has errors, or that one region experiences higher latency. RUM is especially valuable for web and mobile experiences where client-side rendering, network variability, and device performance affect the user.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead><tbody><tr><td>Synthetic monitoring</td><td>Controlled, repeatable, works even without active users</td><td>Tests only scripted paths and may miss real user variation</td></tr><tr><td>Real user monitoring</td><td>Captures actual user experience across devices and networks</td><td>Depends on real traffic and raises privacy/data handling concerns</td></tr><tr><td>Server-side monitoring</td><td>Measures application and infrastructure behavior from the service side</td><td>May not see browser, device, or last-mile network problems</td></tr><tr><td>Client-side monitoring</td><td>Measures what the user device experiences</td><td>Requires client instrumentation and careful privacy review</td></tr></tbody></table>
+<p>A synthetic login test might verify that the identity provider, application, database, and session creation path are working. However, it may use a test account with fewer permissions than real users, avoid complex user flows, or run from a network location close to the service. Real users may still experience problems due to browser extensions, mobile networks, regional DNS, expired cached assets, or client-side JavaScript errors.</p>
+<p>Synthetic checks should be designed carefully. They should test meaningful user journeys rather than only shallow availability. A homepage returning HTTP <code dir="auto">200</code> is useful but incomplete. A better synthetic test might verify that a user can load the homepage, sign in with a test identity, search for an item, perform a read-only transaction, and sign out. For systems where write operations are involved, tests must avoid creating harmful data or triggering real business processes.</p>
+<p>RUM requires privacy and performance consideration. Client-side telemetry may collect URLs, user identifiers, device details, IP-derived location, error messages, timing data, and session metadata. Teams should minimize data collection, avoid sensitive payloads, honor consent and policy requirements, protect telemetry access, and define retention. RUM code should also avoid slowing the application it measures.</p>
+<p>Synthetic monitoring can be used for external dependency checks. For example, a company may probe whether its public website resolves through DNS, whether TLS certificates are valid, whether a login endpoint responds, whether an API returns expected status, or whether a third-party payment provider is reachable. These checks can help identify whether an issue is internal, external, regional, or network-specific.</p>
+<p>RUM is valuable for performance engineering. It can show page load times, client-side errors, interaction delays, resource loading problems, and differences by device class or region. Server-side latency may be acceptable while user-perceived page performance is poor because of large scripts, slow rendering, blocked resources, or client-side errors. RUM helps close this visibility gap.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Synthetic monitoring often uses test accounts, API keys, or scripted credentials. These identities should be least-privileged, monitored, rotated, excluded from inappropriate business reporting, and prevented from accessing sensitive production data unnecessarily.</p>
+</blockquote>
+<p>Synthetic and real user monitoring should feed service-level thinking. If an important user journey fails synthetically, the service may be unavailable for that workflow. If real user data shows high error rates or slow performance for a region, the service may be missing its user experience objective. The most useful monitoring combines controlled probes, real user evidence, server-side metrics, logs, and traces.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="error-budgets-and-reliability-tradeoffs">Error Budgets and Reliability Tradeoffs</h2><a class="sl-anchor-link" href="#error-budgets-and-reliability-tradeoffs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Error Budgets and Reliability Tradeoffs”</span></a></div>
+<p>An error budget is the amount of unreliability allowed by a service-level objective. If an SLO states that 99.9 percent of valid requests must succeed over 30 days, then the remaining 0.1 percent represents the budget for errors, maintenance impact, dependency failures, and other unsuccessful requests within that window. Error budgets turn reliability from a vague desire into a measurable tradeoff.</p>
+<p>The idea is not that errors are good. The idea is that pursuing perfect reliability may be impractical, expensive, or unnecessary. A service with an appropriate error budget can continue delivering features while staying within acceptable user impact. If the budget is being consumed too quickly, the team has evidence that reliability work should take priority over risky change.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>SLO target</th><th align="right">Allowed unsuccessful portion</th><th>Practical interpretation</th></tr></thead><tbody><tr><td>99.0%</td><td align="right">1.0%</td><td>Suitable for lower-criticality workflows or early-stage services</td></tr><tr><td>99.9%</td><td align="right">0.1%</td><td>Common target for important user-facing services</td></tr><tr><td>99.99%</td><td align="right">0.01%</td><td>Higher reliability expectation requiring stronger engineering and operations</td></tr><tr><td>99.999%</td><td align="right">0.001%</td><td>Very demanding and usually costly; must be justified by business need</td></tr></tbody></table>
+<p>The difficulty of each additional nine is significant. Moving from 99.0 percent to 99.9 percent may require better monitoring, redundancy, testing, and incident response. Moving from 99.9 percent to 99.99 percent may require stronger multi-zone design, automated failover, dependency resilience, operational maturity, and careful release practices. Moving higher may require substantial architectural investment. Reliability targets should be chosen deliberately.</p>
+<p>Error budget burn rate describes how quickly the budget is being consumed. A service may still have budget remaining for the month but be burning it quickly because of a current incident. Burn-rate alerts help teams respond before the full budget is exhausted. This is often more meaningful than alerting on every small error spike because it connects errors to the service’s reliability objective.</p>
+<p>Error budgets can guide release decisions. If a service is healthy and has ample budget, the team may proceed with normal releases. If the budget is nearly exhausted, the team may pause risky deployments, focus on reliability defects, improve testing, reduce alert noise, or address capacity limits. This creates a structured conversation between product velocity and reliability rather than an argument based only on opinion.</p>
+<p>Reliability tradeoffs also involve cost. Redundancy, multi-region architecture, load testing, disaster recovery, observability, on-call staffing, and operational automation all require investment. Some services justify this investment because downtime has high customer, safety, regulatory, or revenue impact. Other services do not. A small internal reporting tool may not need the same reliability target as an identity provider or payment system.</p>
+<p>Reliability can also conflict with change speed. Frequent small changes can be safer than rare large releases, but every change still carries risk. A mature delivery process uses automated tests, staged rollouts, feature flags, canaries, rollback plans, and monitoring to reduce change risk. Error budgets help decide when change risk is acceptable and when reliability improvement should take priority.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> An error budget does not excuse poor quality. It creates a shared boundary for acceptable risk. When the budget is healthy, teams can move with confidence. When it is depleted, the organization has evidence that reliability must take priority.</p>
+</blockquote>
+<p>Error budgets work best when SLOs are credible. If the SLO does not represent real user experience, the budget will not guide good decisions. If the measurement is unreliable, teams will not trust it. If leadership ignores the budget whenever deadlines are tight, the process becomes symbolic. Error budgets require organizational agreement that reliability targets matter.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that monitoring proves a service is healthy. Monitoring provides evidence, but it only measures what has been instrumented and defined. A service may have green infrastructure checks while a critical user journey is broken. Health must be evaluated from the perspective of the service’s purpose and users.</p>
+<p>Another misunderstanding is that observability means collecting as much data as possible. More telemetry can help, but uncontrolled collection increases cost, noise, privacy risk, and investigation complexity. Useful observability is shaped by questions, ownership, and service behavior.</p>
+<p>Some beginners assume that alerts should be created for every abnormal condition. In practice, alerts should be reserved for conditions that require timely action. Nonurgent issues may be better handled through tickets, reports, dashboards, or scheduled reviews. Alerting everything creates alert fatigue and reduces trust.</p>
+<p>It is also common to treat dashboards as operational maturity by themselves. A dashboard is only useful if it answers important questions, stays current, has an owner, and helps decisions. A large set of graphs that no one uses during incidents does not improve reliability.</p>
+<p>A fifth misunderstanding is that high availability is mainly an infrastructure feature. Infrastructure matters, but service reliability also depends on application design, dependencies, data stores, deployment practices, observability, on-call response, capacity planning, and incident learning.</p>
+<p>Finally, service levels are often confused. An SLI is a measurement, an SLO is a target, and an SLA is a formal commitment. Mixing these terms leads to weak reliability goals or accidental promises.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Monitoring and observability systems are sensitive operational assets. They may contain internal architecture details, user identifiers, IP addresses, errors, request paths, administrative activity, security events, and sometimes accidental secrets. Access to telemetry platforms should follow least privilege, and sensitive logs should be protected with appropriate retention, encryption, audit logging, and privacy controls.</p>
+<p>Telemetry pipelines must be reliable enough for their purpose. If monitoring fails silently during an incident, responders may lose critical visibility. Critical services should monitor the monitoring path itself: agent health, ingestion delays, dropped telemetry, storage limits, alert delivery, notification integrations, and dashboard availability. Monitoring systems are part of production operations, not external decorations.</p>
+<p>Operational data should be retained long enough to support troubleshooting, incident response, security investigation, audit, and trend analysis. Retention should also respect privacy, legal, and cost constraints. High-volume debug logs may be kept briefly. Security logs or audit records may require longer retention. Retention decisions should be deliberate rather than accidental.</p>
+<p>Alerting systems should have reliable notification paths. A critical alert that depends on one chat integration, one email route, or one person’s phone is fragile. On-call systems should support escalation, acknowledgement tracking, backup responders, and testing. Notification paths should be tested before a major incident.</p>
+<p>Dashboards, alerts, and runbooks should be treated as maintained artifacts. When services change, operational artifacts must change too. A deployment that introduces a new dependency should update dashboards and alerts. A new SLO should update service reports. A revised escalation path should update runbooks and on-call schedules.</p>
+<p>Security monitoring and reliability monitoring overlap but are not identical. Reliability monitoring focuses on service health and user impact. Security monitoring focuses on suspicious behavior, unauthorized access, data exposure, and policy violations. The same telemetry may support both, but access, retention, alerting, and response processes may differ.</p>
+<p>Operational teams should also consider the blast radius of monitoring tools. Agents can consume CPU, memory, disk, and network bandwidth. Misconfigured log collection can fill disks or overwhelm pipelines. Debug-level logging in production can increase cost and expose data. Instrumentation should be tested and reviewed like other production changes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Alert</td><td>A notification that a condition may require attention or action.</td></tr><tr><td>Alert fatigue</td><td>Reduced attention and effectiveness caused by excessive, noisy, or low-value alerts.</td></tr><tr><td>Capacity planning</td><td>Estimating and managing resources so services can meet demand with acceptable performance, reliability, and cost.</td></tr><tr><td>Dashboard</td><td>A visual display of selected operational information used for health review, investigation, or reporting.</td></tr><tr><td>Error budget</td><td>The amount of unreliability permitted by a service-level objective over a defined period.</td></tr><tr><td>Infrastructure monitoring</td><td>Monitoring of compute, storage, network, platform, cloud, database, and other supporting resources.</td></tr><tr><td>Latency percentile</td><td>A measurement showing the value below which a percentage of observations fall, such as 95th percentile latency.</td></tr><tr><td>Log</td><td>A record of an event or message emitted by an application, system, device, or service.</td></tr><tr><td>Metric</td><td>A numeric measurement collected over time.</td></tr><tr><td>Monitoring</td><td>Collecting and evaluating information about systems and services, often to detect known conditions.</td></tr><tr><td>Observability</td><td>The ability to understand system behavior from emitted signals such as metrics, logs, traces, and events.</td></tr><tr><td>On-call</td><td>A staffing model where responders are assigned to handle urgent operational issues during defined periods.</td></tr><tr><td>Real user monitoring</td><td>Collection of performance and behavior signals from actual user sessions.</td></tr><tr><td>Runbook</td><td>A practical procedure for diagnosing, mitigating, or escalating a known operational condition.</td></tr><tr><td>Service-level agreement</td><td>A formal service commitment, often contractual or policy-based.</td></tr><tr><td>Service-level indicator</td><td>A measurement that represents some aspect of service behavior.</td></tr><tr><td>Service-level objective</td><td>A target for a service-level indicator over a defined period.</td></tr><tr><td>Synthetic monitoring</td><td>Scripted monitoring that simulates user actions or service checks from controlled locations.</td></tr><tr><td>Trace</td><td>A record of the path and timing of a request or operation across components.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show the relationship between telemetry, monitoring, observability, alerting, dashboards, and incident response. The purpose is to show that metrics, logs, and traces feed multiple operational workflows.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show a service request flowing through a browser, load balancer, application service, identity provider, database, and external API. Add example telemetry at each layer: client timing, request metrics, structured logs, traces, dependency metrics, and infrastructure health.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show an error budget as a monthly reliability allowance. Include normal error consumption, a fast-burn incident, and a decision point where releases pause while reliability work takes priority.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>How is monitoring different from observability, and why do teams usually need both?</li>
+<li>What kinds of questions are best answered by metrics, logs, and traces?</li>
+<li>Why can infrastructure monitoring fail to detect a broken user journey?</li>
+<li>What makes an alert actionable?</li>
+<li>How does alert fatigue create reliability risk?</li>
+<li>Why should dashboards be designed around decisions rather than available data?</li>
+<li>What is the difference between utilization and saturation?</li>
+<li>How do service-level indicators, objectives, and agreements differ?</li>
+<li>Why is 100 percent availability usually not a practical SLO for most systems?</li>
+<li>What responsibilities should an on-call model define before an incident occurs?</li>
+<li>Why should post-incident reviews examine contributing factors rather than only individual mistakes?</li>
+<li>How do synthetic monitoring and real user monitoring complement each other?</li>
+<li>What is an error budget, and how can it influence release decisions?</li>
+<li>Why should telemetry systems be protected as sensitive operational assets?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a basic monitoring and reliability model for a small but realistic service.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>A small organization operates a customer support portal. Users must be able to sign in, search knowledge-base articles, submit support requests, and receive confirmation emails. The portal depends on a web application, identity provider, database, search index, email service, and cloud hosting platform.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Identify the most important user journeys for the support portal.</li>
+<li>Define at least three service-level indicators that reflect user experience.</li>
+<li>Propose one service-level objective for one critical user journey.</li>
+<li>List at least five metrics that should be collected from the application and infrastructure.</li>
+<li>Write two examples of structured log fields that would help incident investigation.</li>
+<li>Describe one trace that would be useful for troubleshooting a failed support request submission.</li>
+<li>Design three alerts: one critical page, one warning ticket, and one informational notification.</li>
+<li>Sketch the contents of a service health dashboard for the portal.</li>
+<li>Identify one synthetic monitoring check and one real user monitoring signal.</li>
+<li>Write a short on-call escalation path for a portal outage.</li>
+<li>Describe one likely post-incident corrective action if users reported an outage before monitoring detected it.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to connect service behavior, telemetry, alerts, dashboards, service levels, on-call response, and incident learning into a coherent operational model.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Monitoring, reliability, and operations help organizations understand whether services are working, detect problems, respond effectively, and improve over time. Monitoring detects known conditions. Observability provides the evidence needed to investigate system behavior, especially when failures emerge from interactions among components.</p>
+<p>Metrics, logs, and traces are foundational telemetry types. Metrics show numeric trends, logs preserve event detail, and traces reveal request paths across components. Infrastructure monitoring adds visibility into compute, memory, storage, network, cloud, database, virtualization, and platform layers, but it must be connected to service impact to be operationally useful.</p>
+<p>Alert design is critical because responders have limited attention. Good alerts are actionable, owned, urgent, and connected to user impact or imminent risk. Poor alerts create fatigue and reduce trust. Dashboards support health review and investigation when they answer real operational questions and remain maintained.</p>
+<p>Capacity planning ensures that systems have enough resources to meet demand without unnecessary waste. It requires understanding utilization, saturation, growth, peak patterns, bottlenecks, and human capacity. Autoscaling helps but does not remove the need for planning.</p>
+<p>Service-level indicators, objectives, and agreements provide a shared language for reliability. SLIs measure service behavior, SLOs define targets, and SLAs formalize commitments. Error budgets use SLOs to balance reliability work and change velocity. On-call and escalation models ensure that urgent issues reach people who can respond, while post-incident reviews turn failures and near misses into learning.</p>
+<p>Synthetic monitoring and real user monitoring provide complementary views of service experience. Synthetic checks test known workflows under controlled conditions, while real user monitoring captures actual user experience across devices, networks, and regions. Together with strong telemetry, maintained runbooks, and a learning-focused culture, they form the foundation of reliable operations.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">IT Service Management and Operations</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Business Continuity and Disaster Recovery</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

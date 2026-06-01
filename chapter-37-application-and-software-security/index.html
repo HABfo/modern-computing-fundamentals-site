@@ -1,0 +1,827 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Application and Software Security | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-37-application-and-software-security/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Application and Software Security"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-37-application-and-software-security/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A foundational chapter on application and software security, including secure development lifecycle practices, OWASP Top 10 risks, input validation, output encoding, authentication, sessions, APIs, dependency and supply chain risk, secrets management, threat modeling, security testing, secure CI/CD pipelines, secure code review, software bills of materials, and software provenance."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A foundational chapter on application and software security, including secure development lifecycle practices, OWASP Top 10 risks, input validation, output encoding, authentication, sessions, APIs, dependency and supply chain risk, secrets management, threat modeling, security testing, secure CI/CD pipelines, secure code review, software bills of materials, and software provenance."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VI — Cybersecurity and Information Security / Chapter 37</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-development-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Development Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#owasp-top-10" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">OWASP Top 10</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#input-validation-and-output-encoding" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Input Validation and Output Encoding</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authentication-session-and-api-risks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authentication, Session, and API Risks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dependency-and-supply-chain-risks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Dependency and Supply Chain Risks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secrets-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secrets Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#threat-modeling" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Threat Modeling</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-testing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security Testing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-cicd-pipelines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure CI/CD Pipelines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-code-review" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Code Review</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-bills-of-materials-and-software-provenance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software Bills of Materials and Software Provenance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-development-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Development Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#owasp-top-10" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">OWASP Top 10</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#input-validation-and-output-encoding" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Input Validation and Output Encoding</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authentication-session-and-api-risks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authentication, Session, and API Risks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dependency-and-supply-chain-risks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Dependency and Supply Chain Risks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secrets-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secrets Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#threat-modeling" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Threat Modeling</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-testing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security Testing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-cicd-pipelines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure CI/CD Pipelines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-code-review" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Code Review</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-bills-of-materials-and-software-provenance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software Bills of Materials and Software Provenance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-37--application-and-software-security">Chapter 37 — Application and Software Security</h1><a class="sl-anchor-link" href="#chapter-37--application-and-software-security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 37 — Application and Software Security”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Application and software security is the discipline of designing, building, testing, deploying, and maintaining software so that it resists misuse, protects data, and fails safely. It applies to web applications, mobile apps, APIs, desktop software, scripts, cloud services, embedded software, internal tools, and software supply chains. It is not limited to penetration testing at the end of a project.</p>
+<p>Software security matters because applications often sit directly between users, data, business processes, and infrastructure. A weak access control check can expose customer records. An injection flaw can allow attackers to run unintended commands. A stolen signing key can compromise a software update channel. A vulnerable dependency can affect thousands of applications. An unsafe CI/CD pipeline can become a path into production.</p>
+<p>Secure software work must happen throughout the lifecycle. Requirements should include security expectations. Designs should consider threats. Code should use safe patterns. Dependencies should be evaluated. Secrets should be handled deliberately. Tests should include security cases. Pipelines should protect artifacts and credentials. Production monitoring should detect abuse. Vulnerabilities should be fixed and lessons fed back into future development.</p>
+<p>This chapter introduces the foundations of application and software security. It covers the secure development lifecycle, OWASP Top 10 risks, input validation, output encoding, authentication, sessions, APIs, dependencies, supply chain risk, secrets management, threat modeling, security testing, secure CI/CD, secure code review, software bills of materials, and software provenance. The goal is to help readers understand how secure software is produced as an engineering practice, not as a final inspection step.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="secure-development-lifecycle">Secure Development Lifecycle</h2><a class="sl-anchor-link" href="#secure-development-lifecycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Secure Development Lifecycle”</span></a></div>
+<p>A secure development lifecycle integrates security into ordinary software development work. It does not require every developer to become a security specialist, but it does require teams to understand common risks, use secure defaults, review important decisions, test for abuse cases, and respond to vulnerabilities.</p>
+<p>Traditional software development often treated security as a late-stage activity: build the system, then ask security to test it before release. This creates predictable problems. Security defects found late are more expensive to fix. Teams may be pressured to accept risk because deadlines are near. Architectural weaknesses may be too deeply embedded to correct quickly. A secure lifecycle moves security feedback earlier while still using later validation.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lifecycle area</th><th>Security activity</th><th>Example</th></tr></thead><tbody><tr><td>Requirements</td><td>Define security and privacy expectations</td><td>Administrative actions must be audited; personal data must be minimized</td></tr><tr><td>Design</td><td>Identify threats and trust boundaries</td><td>Review how an API checks object-level authorization</td></tr><tr><td>Implementation</td><td>Use secure patterns and libraries</td><td>Use framework output encoding and parameterized queries</td></tr><tr><td>Code review</td><td>Check risky changes and security-sensitive logic</td><td>Review authentication, authorization, cryptography, and deserialization code</td></tr><tr><td>Testing</td><td>Verify controls and abuse cases</td><td>Test privilege escalation, malformed input, and session expiration</td></tr><tr><td>Delivery</td><td>Secure builds, dependencies, artifacts, and secrets</td><td>Scan dependencies and sign release artifacts</td></tr><tr><td>Operation</td><td>Monitor, patch, and respond</td><td>Detect suspicious login patterns and update vulnerable libraries</td></tr><tr><td>Retirement</td><td>Remove unused software safely</td><td>Decommission old APIs and revoke associated credentials</td></tr></tbody></table>
+<p>Security requirements should be specific enough to guide design. “The system must be secure” is not useful. Better requirements might say that users must only access records assigned to their tenant, administrative actions must be logged, password reset tokens must expire, uploaded files must be scanned and stored outside the web root, and production secrets must not be available in development environments.</p>
+<p>Secure design includes trust boundaries. A trust boundary exists where data, identity, control, or responsibility crosses from one context to another: browser to server, user to administrator, public API to internal service, application to database, tenant to tenant, or CI pipeline to production. Many application security failures happen when code assumes data or identity is more trustworthy than it is.</p>
+<p>Secure development also depends on reusable standards. Teams should not invent password storage, token signing, TLS validation, session management, or cryptography from scratch. They should use maintained frameworks, standard libraries, secure coding guidelines, and platform-provided controls where possible.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Secure development is not a single phase. It is a set of practices distributed across requirements, design, implementation, testing, delivery, operation, and retirement.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="owasp-top-10">OWASP Top 10</h2><a class="sl-anchor-link" href="#owasp-top-10"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “OWASP Top 10”</span></a></div>
+<p>The Open Worldwide Application Security Project (OWASP) Top 10 is a widely used awareness document for web application security risks. It is not a complete application security standard, but it provides a useful starting point for discussing common categories of serious application risk.</p>
+<p>The OWASP Top 10 changes over time as application architectures, attack patterns, and industry data change. The 2025 list includes categories such as broken access control, security misconfiguration, software supply chain failures, cryptographic failures, injection, insecure design, authentication failures, software or data integrity failures, security logging and alerting failures, and mishandling of exceptional conditions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>OWASP Top 10:2025 category</th><th>Plain meaning</th><th>Example</th></tr></thead><tbody><tr><td>Broken access control</td><td>Users can perform actions or access data they should not</td><td>User changes an ID in a URL to view another customer’s invoice</td></tr><tr><td>Security misconfiguration</td><td>Settings expose unnecessary risk</td><td>Debug mode, default credentials, or public storage enabled in production</td></tr><tr><td>Software supply chain failures</td><td>Components, builds, or dependencies are compromised or vulnerable</td><td>Application uses a malicious package or vulnerable dependency</td></tr><tr><td>Cryptographic failures</td><td>Sensitive data is not protected correctly</td><td>Tokens logged in plaintext or obsolete TLS configuration used</td></tr><tr><td>Injection</td><td>Untrusted input changes the meaning of a command or query</td><td>SQL injection through a search field</td></tr><tr><td>Insecure design</td><td>The architecture lacks controls for realistic threats</td><td>Password reset flow allows account takeover</td></tr><tr><td>Authentication failures</td><td>Login or identity flows can be bypassed or abused</td><td>Session tokens are predictable or not invalidated after logout</td></tr><tr><td>Software or data integrity failures</td><td>Code, updates, or data are not protected from unauthorized change</td><td>Unsigned update package accepted by production</td></tr><tr><td>Security logging and alerting failures</td><td>Abuse is not recorded or noticed</td><td>Administrative changes occur without audit logs or alerts</td></tr><tr><td>Mishandling exceptional conditions</td><td>Errors, edge cases, or failures expose security risk</td><td>Failure path grants access or reveals sensitive stack traces</td></tr></tbody></table>
+<p>The Top 10 is most useful as an awareness and prioritization tool. It helps teams recognize recurring risk categories, but it should not be treated as the whole security program. A system can avoid the Top 10 examples and still have serious business logic flaws, privacy weaknesses, supply chain risks, operational weaknesses, or unsafe infrastructure.</p>
+<p>Other OWASP resources provide more detailed guidance. The OWASP Application Security Verification Standard (ASVS) gives more specific verification requirements for web applications. The OWASP API Security Top 10 focuses on API risks. The OWASP Software Component Verification Standard addresses software supply chain assurance. These resources can complement internal standards and testing.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> The OWASP Top 10 is a starting point for awareness. Mature application security programs also need threat modeling, secure design standards, code review, testing, dependency governance, secrets management, pipeline security, and production monitoring.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="input-validation-and-output-encoding">Input Validation and Output Encoding</h2><a class="sl-anchor-link" href="#input-validation-and-output-encoding"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Input Validation and Output Encoding”</span></a></div>
+<p>Many application security flaws begin with untrusted input. Input can come from users, browsers, APIs, files, databases, queues, headers, cookies, webhooks, command-line arguments, environment variables, logs, and third-party services. Any data crossing a trust boundary should be treated as untrusted until validated or handled safely.</p>
+<p><strong>Input validation</strong> checks whether data is acceptable for a specific purpose. Validation may check type, length, range, format, allowed values, structure, and relationship to business rules. For example, an order quantity should be a positive integer within allowed limits. An email address should match expected format rules. A user ID should not only be syntactically valid; it must also refer to an object the authenticated user is authorized to access.</p>
+<p><strong>Output encoding</strong> transforms data so that it is interpreted as data rather than executable code or markup in a particular output context. Encoding is context-specific. HTML body, HTML attribute, JavaScript string, URL, CSS, SQL query, shell command, LDAP filter, and XML contexts have different rules. Using the wrong encoding can leave an application vulnerable even if some encoding is present.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Allow-list validation</td><td>Accept only known-good values</td><td><code dir="auto">status</code> must be <code dir="auto">pending</code>, <code dir="auto">approved</code>, or <code dir="auto">rejected</code></td></tr><tr><td>Type and range checks</td><td>Enforce expected structure</td><td>Quantity must be an integer between 1 and 100</td></tr><tr><td>Length limits</td><td>Prevent oversized or abusive input</td><td>Username limited to a reasonable length</td></tr><tr><td>Parameterized queries</td><td>Keep data separate from SQL commands</td><td>Prepared statement with bound variables</td></tr><tr><td>Contextual output encoding</td><td>Prevent data from becoming executable content</td><td>Encode user comments before rendering in HTML</td></tr><tr><td>File validation</td><td>Restrict uploads by content, size, and handling</td><td>Store uploaded files outside executable paths</td></tr></tbody></table>
+<p>Injection flaws occur when untrusted input changes the structure of a command, query, or expression. SQL injection is the classic example, but injection can also affect operating system commands, NoSQL queries, LDAP filters, template engines, expression languages, XML parsers, and log processing. The safest pattern is usually to avoid string-building for commands and use APIs that separate code from data.</p>
+<p>A simplified unsafe SQL pattern looks like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">SELECT * FROM users WHERE name = '" + userInput + "'</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="SELECT * FROM users WHERE name = &#x27;&#x22; + userInput + &#x22;&#x27;"><div></div></button></div></figure></div>
+<p>A safer pattern uses parameters so the input is handled as data, not SQL syntax:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">SELECT * FROM users WHERE name = ?</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="SELECT * FROM users WHERE name = ?"><div></div></button></div></figure></div>
+<p>Validation should not be confused with authorization. A valid object identifier does not mean the user may access the object. Many API breaches occur because a request contains a syntactically valid ID but the application fails to check whether the authenticated user is allowed to read or modify that object.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Escaping once at input time is not enough. Output encoding must match the context where data is used, and authorization checks must be separate from syntax validation.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="authentication-session-and-api-risks">Authentication, Session, and API Risks</h2><a class="sl-anchor-link" href="#authentication-session-and-api-risks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Authentication, Session, and API Risks”</span></a></div>
+<p>Authentication verifies an identity. Session management maintains a user’s authenticated state across requests. Authorization decides what the authenticated identity may do. APIs expose application functions to other software. These areas are tightly connected and often security-sensitive.</p>
+<p>Authentication failures include weak password handling, missing multi-factor authentication, unsafe password reset flows, credential stuffing exposure, predictable tokens, poor account lockout design, insecure enrollment, and weak identity proofing. A secure authentication flow should consider the full lifecycle: registration, login, MFA, password reset, session creation, session expiration, logout, recovery, and account deactivation.</p>
+<p>Session risks arise because web applications are often stateless at the protocol level but need to remember who the user is. Session identifiers, cookies, bearer tokens, refresh tokens, and identity tokens become valuable secrets. If they are stolen, an attacker may impersonate the user without knowing the password.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Risk area</th><th>Example failure</th><th>Safer practice</th></tr></thead><tbody><tr><td>Password storage</td><td>Passwords stored with fast unsalted hash</td><td>Use password hashing with unique salt and appropriate work factor</td></tr><tr><td>Password reset</td><td>Reset token never expires</td><td>Use single-use, short-lived reset tokens and log reset events</td></tr><tr><td>Session cookies</td><td>Cookie accessible to client-side scripts unnecessarily</td><td>Use appropriate secure cookie attributes and framework protections</td></tr><tr><td>Token handling</td><td>Bearer token stored in logs or browser storage without need</td><td>Minimize exposure, scope tokens, and avoid logging secrets</td></tr><tr><td>Authorization</td><td>User can access another user’s object by changing ID</td><td>Enforce object-level authorization on every access</td></tr><tr><td>API rate limiting</td><td>Login API allows unlimited attempts</td><td>Apply rate limits and abuse detection</td></tr><tr><td>MFA prompts</td><td>Users are spammed until they approve</td><td>Use phishing-resistant MFA or number matching and risk controls</td></tr></tbody></table>
+<p>API security requires special attention because APIs often expose direct access to business objects and operations. Broken object-level authorization is a common API risk: the application checks that a user is logged in but not whether that user is allowed to access the requested object. Broken function-level authorization occurs when users can call administrative or privileged functions without proper permission.</p>
+<p>APIs should authenticate callers, authorize each operation, validate input, limit data exposure, handle errors safely, log security-relevant actions, and apply rate limits or abuse controls. Service-to-service APIs should use scoped credentials and avoid relying only on network location as proof of trust.</p>
+<p>Sessions and tokens need lifecycle management. Tokens should have appropriate expiration, audience, issuer, scope, and revocation behavior. Long-lived tokens should be carefully protected. Refresh tokens should be stored and rotated safely. Logout should invalidate server-side session state when applicable. High-risk changes, such as email address changes or payment updates, may require reauthentication.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="dependency-and-supply-chain-risks">Dependency and Supply Chain Risks</h2><a class="sl-anchor-link" href="#dependency-and-supply-chain-risks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Dependency and Supply Chain Risks”</span></a></div>
+<p>Modern software depends on a large supply chain: open-source libraries, package registries, build tools, container base images, CI/CD plugins, deployment scripts, infrastructure modules, compilers, code generators, and third-party services. A vulnerability or malicious change in any part of that chain can affect applications that consume it.</p>
+<p>Dependency risk includes known vulnerabilities, abandoned projects, malicious packages, dependency confusion, typosquatting, compromised maintainer accounts, unsafe transitive dependencies, license issues, and packages that execute code during installation or build. A team may directly choose one library but indirectly receive hundreds of transitive dependencies.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Supply chain risk</th><th>Example</th><th>Defensive practice</th></tr></thead><tbody><tr><td>Known vulnerable component</td><td>Library version has public CVE</td><td>Software composition analysis and timely upgrades</td></tr><tr><td>Malicious package</td><td>Package steals environment variables during install</td><td>Use trusted registries, lock files, review new dependencies</td></tr><tr><td>Dependency confusion</td><td>Build pulls public package instead of private one</td><td>Configure package sources and namespace controls carefully</td></tr><tr><td>Typosquatting</td><td>Developer installs similarly named package</td><td>Use dependency review and approved package lists</td></tr><tr><td>Compromised build pipeline</td><td>Attacker modifies artifact during build</td><td>Harden CI/CD, isolate builds, sign artifacts, verify provenance</td></tr><tr><td>Vulnerable base image</td><td>Container inherits outdated OS packages</td><td>Maintain approved base images and rebuild regularly</td></tr><tr><td>Abandoned project</td><td>Dependency no longer receives fixes</td><td>Track maintenance status and replacement plans</td></tr></tbody></table>
+<p>Software composition analysis tools help identify dependencies and known vulnerabilities. They are useful but imperfect. A reported vulnerable dependency may not be reachable in the application. Conversely, a tool may miss a dependency loaded dynamically or bundled in an unusual way. Security teams and developers should interpret findings together.</p>
+<p>Dependency governance should define how new dependencies are selected. Teams should consider maintenance activity, license, community health, release history, security policy, transitive dependency size, functionality overlap, and whether the dependency is necessary. Adding a package for a small convenience can introduce long-term security and maintenance obligations.</p>
+<p>Container images and build artifacts are part of the supply chain. A secure workflow should use trusted base images, rebuild when base images are updated, avoid secrets in image layers, scan images, sign artifacts where appropriate, and restrict what registries production systems can pull from.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Software supply chain security is not only about open-source risk. Internal build systems, CI/CD credentials, artifact repositories, signing keys, and deployment automation are also part of the trusted supply chain.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="secrets-management">Secrets Management</h2><a class="sl-anchor-link" href="#secrets-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Secrets Management”</span></a></div>
+<p>A secret is information that grants access or proves identity. Examples include passwords, API keys, private keys, OAuth client secrets, database credentials, encryption keys, signing keys, session secrets, webhook secrets, and cloud access tokens. Secrets are high-value targets because they can bypass other controls.</p>
+<p>Secrets should not be hardcoded in source code, committed to repositories, stored in container images, copied into tickets, printed in logs, placed in screenshots, or shared in chat messages. Once a secret enters a widely replicated system such as source control, it can be difficult to remove completely. The correct response is usually to rotate the secret, not merely delete the visible line.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Secret handling practice</th><th>Purpose</th></tr></thead><tbody><tr><td>Central secret store</td><td>Keep secrets outside source code and configuration files</td></tr><tr><td>Least privilege</td><td>Limit what each secret can access</td></tr><tr><td>Rotation</td><td>Replace secrets periodically or after suspected exposure</td></tr><tr><td>Short-lived credentials</td><td>Reduce harm if a credential is stolen</td></tr><tr><td>Environment separation</td><td>Prevent development credentials from accessing production</td></tr><tr><td>Secret scanning</td><td>Detect accidental commits or exposure</td></tr><tr><td>Access logging</td><td>Know who or what retrieved a secret</td></tr><tr><td>Automated injection</td><td>Provide secrets to workloads at runtime without developer copying</td></tr></tbody></table>
+<p>Secrets management also includes application design. A service should not need broad database administrator credentials if it only reads one schema. A CI job should not have permanent production deployment credentials if it can use short-lived identity federation. A user-facing application should not expose server-side API keys to browsers or mobile clients unless the key is intentionally public and scoped for that use.</p>
+<p>Key rotation must be designed. Rotating a database password may require updating applications, connection pools, scheduled jobs, backups, and monitoring tools. Systems should support overlapping old and new secrets during transition where appropriate. Emergency rotation procedures should be tested.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Deleting a secret from a repository does not make it safe. If a secret was committed, assume it may have been copied and rotate it.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="threat-modeling">Threat Modeling</h2><a class="sl-anchor-link" href="#threat-modeling"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Threat Modeling”</span></a></div>
+<p>Threat modeling is a structured way to identify what can go wrong in a system and what should be done about it. It helps teams reason about attacks before implementation choices become expensive to change. Threat modeling is not only for security teams; it works best when developers, architects, product owners, operations, and security specialists collaborate.</p>
+<p>A basic threat model asks four questions:</p>
+<ol>
+<li>What are we building?</li>
+<li>What can go wrong?</li>
+<li>What are we doing about it?</li>
+<li>Did we do a good job?</li>
+</ol>
+<p>The first question requires diagrams and context. Teams identify components, users, data stores, APIs, external dependencies, trust boundaries, and privileged operations. The second question identifies possible threats. The third maps threats to controls or design changes. The fourth checks whether the model is complete enough and whether actions were implemented.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Threat modeling element</th><th>Example</th></tr></thead><tbody><tr><td>Asset</td><td>Customer records, payment tokens, administrator function</td></tr><tr><td>Actor</td><td>Customer, support agent, attacker, third-party service</td></tr><tr><td>Entry point</td><td>Login page, API endpoint, webhook, file upload</td></tr><tr><td>Trust boundary</td><td>Browser to backend, tenant to tenant, app to database</td></tr><tr><td>Threat</td><td>User accesses another tenant’s data</td></tr><tr><td>Control</td><td>Object-level authorization and tenant isolation tests</td></tr><tr><td>Assumption</td><td>Identity provider correctly authenticates users</td></tr></tbody></table>
+<p>Frameworks such as STRIDE can help organize threats. STRIDE categories include spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege. The framework is not mandatory, but it helps teams avoid focusing only on one class of issue.</p>
+<p>Threat modeling should be lightweight enough to use. A short design review for a new API may produce more value than a large document that no one updates. High-risk systems deserve deeper models. Threat models should be revisited when architecture changes, trust boundaries move, new data is collected, or incidents reveal missed assumptions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-testing">Security Testing</h2><a class="sl-anchor-link" href="#security-testing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security Testing”</span></a></div>
+<p>Security testing verifies whether security controls work and whether vulnerabilities are present. Different testing methods find different issues. No single test type is sufficient.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Test type</th><th>What it can find</th><th>Limitation</th></tr></thead><tbody><tr><td>Static application security testing</td><td>Code patterns that may be vulnerable</td><td>Can produce false positives and miss runtime context</td></tr><tr><td>Dynamic application security testing</td><td>Runtime web or API vulnerabilities</td><td>May miss code paths or business logic flaws</td></tr><tr><td>Software composition analysis</td><td>Known vulnerable dependencies</td><td>May not know whether vulnerable code is reachable</td></tr><tr><td>Interactive testing</td><td>Runtime behavior with instrumentation</td><td>Requires integration with test environment</td></tr><tr><td>Fuzz testing</td><td>Crashes or unsafe behavior from malformed input</td><td>Needs harnesses and may be harder for business logic</td></tr><tr><td>Manual code review</td><td>Design and logic flaws</td><td>Depends on reviewer skill and time</td></tr><tr><td>Penetration testing</td><td>Realistic exploitation paths</td><td>Point-in-time and scope-limited</td></tr><tr><td>Abuse-case testing</td><td>Misuse of intended features</td><td>Requires understanding of business rules</td></tr></tbody></table>
+<p>Testing should be matched to risk. A public payment API needs deeper testing than a low-risk internal reporting page. Authentication, authorization, payment flows, data export, file upload, administrative functions, cryptography, and multi-tenant boundaries deserve special attention.</p>
+<p>Security tests should be integrated into development workflows where practical. Pull requests may run static analysis, dependency checks, secret scanning, and unit tests for authorization logic. Test environments may run dynamic scans or API tests. Release gates may require high-risk findings to be fixed or formally accepted.</p>
+<p>Manual testing remains important. Automated tools are weak at understanding business logic, intent, and complex authorization. A tool may not know that a support agent should see only assigned customers, or that a discount code must not be reusable. Human review and threat modeling help cover those gaps.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Security testing should find defects early, but excessive noisy tests can slow teams and encourage bypasses. Tests should be tuned, actionable, and risk-based.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="secure-cicd-pipelines">Secure CI/CD Pipelines</h2><a class="sl-anchor-link" href="#secure-cicd-pipelines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Secure CI/CD Pipelines”</span></a></div>
+<p>CI/CD pipelines build, test, package, scan, sign, and deploy software. Because they can modify production systems and artifacts, pipelines are part of the trusted computing base. A compromised pipeline can be as serious as a compromised production server.</p>
+<p>Pipeline security includes source control protection, branch rules, code review, build isolation, dependency control, secret protection, artifact integrity, environment separation, deployment approvals, logging, and least-privilege credentials. Pipeline accounts should not have broad permanent access unless absolutely necessary.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pipeline control</th><th>Purpose</th></tr></thead><tbody><tr><td>Protected branches</td><td>Prevent unreviewed changes from entering release paths</td></tr><tr><td>Required reviews</td><td>Add human oversight for sensitive changes</td></tr><tr><td>Secret scanning</td><td>Detect credentials before they reach repositories</td></tr><tr><td>Dependency scanning</td><td>Identify vulnerable or malicious components</td></tr><tr><td>Isolated builds</td><td>Reduce risk from untrusted code execution</td></tr><tr><td>Short-lived credentials</td><td>Limit damage if pipeline secrets are exposed</td></tr><tr><td>Artifact signing</td><td>Provide integrity and provenance for releases</td></tr><tr><td>Deployment approvals</td><td>Add control for high-risk production changes</td></tr><tr><td>Audit logs</td><td>Support investigation and compliance evidence</td></tr></tbody></table>
+<p>Pipelines should separate environments. A test job should not have production secrets. A pull request from an untrusted fork should not receive deployment credentials. Build scripts should not be able to publish production artifacts without controls. Production deployment should use a controlled identity with limited scope.</p>
+<p>Build reproducibility and provenance are increasingly important. A team should be able to answer which source commit, dependencies, build environment, tests, and approvals produced a given artifact. This supports incident response, rollback, vulnerability assessment, and audit.</p>
+<p>Secure pipelines should fail safely. If a required scan fails, the default should not be to deploy anyway. If an artifact cannot be verified, deployment should stop. Exceptions may exist, but they should be documented and approved.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="secure-code-review">Secure Code Review</h2><a class="sl-anchor-link" href="#secure-code-review"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Secure Code Review”</span></a></div>
+<p>Secure code review examines source code, configuration, infrastructure definitions, and deployment logic for security issues. It can be performed manually, with automated assistance, or both. Its value is highest when reviewers understand the security-sensitive parts of the change.</p>
+<p>Not every line of code requires the same level of security scrutiny. Reviewers should focus on authentication, authorization, session handling, input parsing, output rendering, database access, file handling, deserialization, cryptography, secrets, logging, administrative actions, tenant boundaries, payment logic, and changes to deployment pipelines.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Review focus</th><th>Questions to ask</th></tr></thead><tbody><tr><td>Authorization</td><td>Does every object access check the user’s permission?</td></tr><tr><td>Input handling</td><td>Are types, lengths, formats, and business rules validated?</td></tr><tr><td>Output handling</td><td>Is untrusted data encoded for the correct context?</td></tr><tr><td>Secrets</td><td>Are credentials absent from code, logs, and images?</td></tr><tr><td>Errors</td><td>Do error paths fail safely without exposing sensitive details?</td></tr><tr><td>Logging</td><td>Are security-relevant actions logged without logging secrets?</td></tr><tr><td>Dependencies</td><td>Are new packages necessary, maintained, and approved?</td></tr><tr><td>Cryptography</td><td>Is a standard library used correctly with safe parameters?</td></tr><tr><td>Pipeline changes</td><td>Could this change modify build, test, or deployment trust?</td></tr></tbody></table>
+<p>Secure code review should be constructive. The goal is to improve the system, not to shame developers. Review comments should be specific and actionable. “This is insecure” is less useful than “This endpoint checks that the user is logged in but does not verify that the invoice belongs to the user’s tenant.”</p>
+<p>Review should also catch missing tests. If code changes authorization logic, there should be tests for allowed and denied access. If code adds a parser, there should be tests for malformed input. If code changes secret handling, tests or deployment checks should verify that secrets are not logged or exposed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="software-bills-of-materials-and-software-provenance">Software Bills of Materials and Software Provenance</h2><a class="sl-anchor-link" href="#software-bills-of-materials-and-software-provenance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Software Bills of Materials and Software Provenance”</span></a></div>
+<p>A software bill of materials (SBOM) is a structured inventory of software components used in a product or application. It may include package names, versions, suppliers, licenses, hashes, dependency relationships, and other metadata. SBOMs support vulnerability response because teams can ask, “Where do we use this component?”</p>
+<p>SBOMs are not a complete security solution. They do not prove that software is safe, that components are configured securely, or that a vulnerability is exploitable. They are inventory evidence. Their value depends on accuracy, freshness, completeness, machine readability, and integration with vulnerability and asset management workflows.</p>
+<p>Common SBOM formats include CycloneDX and SPDX. Organizations may use one or both depending on tooling, regulatory needs, customer requirements, and supply chain workflows. Some ecosystems also use VEX, or Vulnerability Exploitability eXchange, to communicate whether a known vulnerability in a component is exploitable in a specific product context.</p>
+<p>Software provenance describes where software came from and how it was built. Provenance can include source repository, commit, build environment, build commands, builder identity, dependencies, artifact hash, signatures, and approvals. Provenance helps detect tampering and supports trust decisions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Purpose</th><th>Example question</th></tr></thead><tbody><tr><td>SBOM</td><td>Inventory of software components</td><td>Which products include this vulnerable library?</td></tr><tr><td>Dependency graph</td><td>Relationship among direct and transitive components</td><td>Is the vulnerable component direct or transitive?</td></tr><tr><td>Provenance</td><td>Evidence about origin and build process</td><td>Which commit and builder produced this artifact?</td></tr><tr><td>Artifact signing</td><td>Integrity and identity evidence for release artifacts</td><td>Has this package been altered since signing?</td></tr><tr><td>VEX</td><td>Context about exploitability of a vulnerability in a product</td><td>Is this CVE reachable in our use of the component?</td></tr></tbody></table>
+<p>SBOM and provenance work best when integrated into CI/CD and release processes. Generating an SBOM once during a manual audit is less useful than producing one for every release artifact and storing it with the artifact. During an incident or major vulnerability disclosure, this allows faster impact analysis.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> SBOMs can reveal internal technology choices and dependency versions. They should be shared according to policy and customer requirements, not posted carelessly when they expose unnecessary risk.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that application security means running a scanner before release. Scanners are useful, but secure software also requires secure design, threat modeling, code review, dependency governance, secrets management, and operational monitoring.</p>
+<p>Another misunderstanding is that input validation alone prevents injection. Validation helps, but injection is best prevented by separating data from commands, such as using parameterized queries and safe APIs, and by encoding output for the correct context.</p>
+<p>Some teams believe authentication is the same as authorization. A logged-in user is not automatically allowed to access every object or function. Many serious application flaws involve missing authorization checks after authentication succeeds.</p>
+<p>It is also common to assume open-source dependencies are either inherently unsafe or inherently safe. The real issue is governance: necessity, maintenance, vulnerability response, provenance, licensing, and monitoring.</p>
+<p>Finally, SBOMs are sometimes treated as proof of security. An SBOM is inventory, not assurance by itself. It becomes useful when connected to vulnerability management, provenance, testing, and response workflows.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Application security must align with delivery speed. Controls that are too slow, noisy, or unclear will be bypassed. Security checks should be integrated into developer workflows with actionable feedback.</p>
+<p>Production monitoring is part of application security. Applications should log security-relevant events such as login failures, privilege changes, password resets, administrative actions, access denials, token issuance, data exports, and configuration changes. Logs should avoid secrets and unnecessary personal data.</p>
+<p>Secrets, signing keys, and pipeline credentials are high-value assets. Their compromise can allow unauthorized access, malicious releases, or production changes. They require strong storage, least privilege, rotation, and monitoring.</p>
+<p>Security findings need ownership. If an application has no clear owner, vulnerabilities may remain unfixed. Service ownership should include code, dependencies, deployment, security, monitoring, and retirement.</p>
+<p>Application security also requires safe error handling. Error messages should help legitimate users and operators without revealing stack traces, credentials, internal paths, SQL statements, or sensitive business details to attackers.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Application security</td><td>Practices that protect software from misuse, vulnerabilities, and unsafe behavior.</td></tr><tr><td>Secure development lifecycle</td><td>Integration of security activities across requirements, design, coding, testing, delivery, operation, and retirement.</td></tr><tr><td>Trust boundary</td><td>A point where data, identity, control, or responsibility crosses between different trust contexts.</td></tr><tr><td>OWASP Top 10</td><td>A widely used awareness document describing major web application security risk categories.</td></tr><tr><td>Input validation</td><td>Checking whether input is acceptable for a specific purpose.</td></tr><tr><td>Output encoding</td><td>Transforming output so untrusted data is interpreted safely in a specific context.</td></tr><tr><td>Injection</td><td>A flaw where untrusted input changes the meaning of a command, query, or expression.</td></tr><tr><td>Authentication</td><td>Verification of identity.</td></tr><tr><td>Authorization</td><td>Decision about what an identity may access or do.</td></tr><tr><td>Session management</td><td>Maintaining authenticated state across requests or interactions.</td></tr><tr><td>Software composition analysis</td><td>Identification and assessment of third-party software dependencies.</td></tr><tr><td>Secret</td><td>Sensitive value that grants access or proves identity, such as a key or token.</td></tr><tr><td>Threat modeling</td><td>Structured analysis of what can go wrong and what controls are needed.</td></tr><tr><td>SAST</td><td>Static application security testing, which analyzes code without running it.</td></tr><tr><td>DAST</td><td>Dynamic application security testing, which tests a running application.</td></tr><tr><td>CI/CD pipeline</td><td>Automated workflow for building, testing, packaging, and deploying software.</td></tr><tr><td>SBOM</td><td>Software bill of materials, an inventory of software components.</td></tr><tr><td>Provenance</td><td>Evidence describing where software came from and how it was built.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a secure development lifecycle loop from requirements, design, implementation, testing, delivery, operation, and feedback. Include threat modeling, code review, dependency checks, and production monitoring at the appropriate points.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a web request crossing trust boundaries: browser, API gateway, application, authorization check, database, and log system. Highlight where input validation, authentication, authorization, and output encoding occur.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a software supply chain from source code and dependencies through build pipeline, artifact registry, signing, deployment, SBOM generation, and production monitoring.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why should security be integrated throughout the development lifecycle rather than tested only at the end?</li>
+<li>What is a trust boundary, and why does it matter in application design?</li>
+<li>What is the purpose of the OWASP Top 10, and what are its limits?</li>
+<li>How are input validation and output encoding different?</li>
+<li>Why do parameterized queries help prevent SQL injection?</li>
+<li>What is the difference between authentication and authorization?</li>
+<li>Why are object-level authorization checks important in APIs?</li>
+<li>Name three software supply chain risks.</li>
+<li>Why should secrets not be committed to source repositories?</li>
+<li>What are the four basic questions in threat modeling?</li>
+<li>How do SAST and DAST differ?</li>
+<li>Why should CI/CD pipelines be treated as trusted production infrastructure?</li>
+<li>What does an SBOM provide, and what does it not prove?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Threat model and review a small web application feature for common application security risks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a simple feature, such as user profile editing, file upload, invoice viewing, password reset, or API token creation.</li>
+<li>Draw the main components and trust boundaries involved in the feature.</li>
+<li>Identify the assets the feature must protect.</li>
+<li>Identify at least six threats, including one authentication risk, one authorization risk, one input handling risk, one logging risk, one dependency or supply chain risk, and one secrets risk.</li>
+<li>Propose a control or design change for each threat.</li>
+<li>Write five security-focused code review questions for the feature.</li>
+<li>Write three test cases that verify denied access or abuse conditions, not only successful use.</li>
+<li>Identify what should be logged in production and what should not be logged.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to connect secure design, threat modeling, authorization, input handling, testing, code review, and operational logging into a practical application security workflow.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Application and software security protects the systems that implement business logic, expose data, authenticate users, process transactions, and connect services. It is an engineering discipline that spans the full lifecycle, from requirements and design to implementation, testing, delivery, operation, and retirement.</p>
+<p>The OWASP Top 10 provides a useful awareness baseline for common web application risks, but it is not a complete security program. Teams also need threat modeling, secure coding standards, dependency governance, secrets management, testing, secure pipelines, and production visibility.</p>
+<p>Input validation, output encoding, authentication, authorization, and session management are core application security concepts. API security requires careful object-level and function-level authorization. Software supply chain security requires attention to dependencies, build systems, artifacts, signing, SBOMs, and provenance.</p>
+<p>Secure software results from repeatable practice. Good tools help, but the strongest programs combine design discipline, developer education, automated checks, human review, operational monitoring, and accountability for service ownership.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Security Operations and Incident Response</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Governance, Risk, Compliance, and Privacy</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

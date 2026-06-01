@@ -1,0 +1,1601 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Binary, Logic, and Data Representation | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Binary, Logic, and Data Representation"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part I — Foundations of Computing / Chapter 3</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#binary-numbers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Binary Numbers</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#counting-in-binary" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Counting in Binary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#binary-in-real-systems" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Binary in Real Systems</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hexadecimal-notation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hexadecimal Notation</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hex-prefixes-and-formatting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hex Prefixes and Formatting</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#where-hexadecimal-appears" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Where Hexadecimal Appears</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#bits-bytes-and-word-sizes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Bits, Bytes, and Word Sizes</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#common-units" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Common Units</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#nibbles-and-bytes" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Nibbles and Bytes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#word-sizes" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Word Sizes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#endianness" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Endianness</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#signed-and-unsigned-integers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Signed and Unsigned Integers</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#unsigned-integer-ranges" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Unsigned Integer Ranges</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#signed-integer-ranges" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Signed Integer Ranges</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#twos-complement" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Two’s Complement</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#integer-overflow" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Integer Overflow</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#floating-point-numbers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Floating-Point Numbers</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#approximation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Approximation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#rounding-and-comparison" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Rounding and Comparison</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#special-floating-point-values" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Special Floating-Point Values</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#floating-point-and-money" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Floating Point and Money</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#character-encoding-and-unicode" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Character Encoding and Unicode</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#unicode" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Unicode</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#utf-8" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">UTF-8</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#characters-are-not-always-simple" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Characters Are Not Always Simple</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#encoding-problems" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Encoding Problems</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#boolean-logic" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Boolean Logic</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#and" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">AND</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#or" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">OR</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#not" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">NOT</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#xor" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">XOR</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#boolean-logic-in-programs" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Boolean Logic in Programs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#boolean-logic-in-security-rules" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Boolean Logic in Security Rules</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#logic-gates-and-digital-circuits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Logic Gates and Digital Circuits</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#from-gates-to-circuits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">From Gates to Circuits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#combinational-and-sequential-logic" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Combinational and Sequential Logic</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#clocked-circuits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Clocked Circuits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#abstraction-in-hardware" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Abstraction in Hardware</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#representation-errors-and-precision-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Representation Errors and Precision Limits</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#integer-limits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Integer Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#floating-point-precision" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Floating-Point Precision</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#text-representation-limits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Text Representation Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#date-and-time-representation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Date and Time Representation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#image-audio-and-sensor-precision" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Image, Audio, and Sensor Precision</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lossless-and-lossy-representation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lossless and Lossy Representation</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-low-level-representation-still-matters" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Low-Level Representation Still Matters</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#correctness" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Correctness</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#performance" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Performance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#security" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#compatibility" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Compatibility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#troubleshooting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Troubleshooting</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-representation-in-security-and-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Representation in Security and Cryptography</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-example-one-byte-many-meanings" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Example: One Byte, Many Meanings</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-interpret-the-same-bits-in-different-ways" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Interpret the Same Bits in Different Ways</span> </a>  </li> </ul> </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#binary-numbers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Binary Numbers</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#counting-in-binary" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Counting in Binary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#binary-in-real-systems" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Binary in Real Systems</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hexadecimal-notation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hexadecimal Notation</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hex-prefixes-and-formatting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hex Prefixes and Formatting</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#where-hexadecimal-appears" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Where Hexadecimal Appears</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#bits-bytes-and-word-sizes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Bits, Bytes, and Word Sizes</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#common-units" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Common Units</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#nibbles-and-bytes" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Nibbles and Bytes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#word-sizes" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Word Sizes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#endianness" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Endianness</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#signed-and-unsigned-integers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Signed and Unsigned Integers</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#unsigned-integer-ranges" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Unsigned Integer Ranges</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#signed-integer-ranges" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Signed Integer Ranges</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#twos-complement" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Two’s Complement</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#integer-overflow" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Integer Overflow</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#floating-point-numbers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Floating-Point Numbers</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#approximation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Approximation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#rounding-and-comparison" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Rounding and Comparison</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#special-floating-point-values" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Special Floating-Point Values</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#floating-point-and-money" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Floating Point and Money</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#character-encoding-and-unicode" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Character Encoding and Unicode</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#unicode" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Unicode</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#utf-8" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">UTF-8</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#characters-are-not-always-simple" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Characters Are Not Always Simple</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#encoding-problems" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Encoding Problems</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#boolean-logic" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Boolean Logic</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#and" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">AND</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#or" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">OR</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#not" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">NOT</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#xor" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">XOR</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#boolean-logic-in-programs" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Boolean Logic in Programs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#boolean-logic-in-security-rules" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Boolean Logic in Security Rules</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#logic-gates-and-digital-circuits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Logic Gates and Digital Circuits</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#from-gates-to-circuits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">From Gates to Circuits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#combinational-and-sequential-logic" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Combinational and Sequential Logic</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#clocked-circuits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Clocked Circuits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#abstraction-in-hardware" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Abstraction in Hardware</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#representation-errors-and-precision-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Representation Errors and Precision Limits</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#integer-limits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Integer Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#floating-point-precision" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Floating-Point Precision</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#text-representation-limits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Text Representation Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#date-and-time-representation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Date and Time Representation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#image-audio-and-sensor-precision" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Image, Audio, and Sensor Precision</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lossless-and-lossy-representation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lossless and Lossy Representation</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-low-level-representation-still-matters" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Low-Level Representation Still Matters</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#correctness" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Correctness</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#performance" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Performance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#security" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#compatibility" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Compatibility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#troubleshooting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Troubleshooting</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-representation-in-security-and-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Representation in Security and Cryptography</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-example-one-byte-many-meanings" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Example: One Byte, Many Meanings</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-interpret-the-same-bits-in-different-ways" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Interpret the Same Bits in Different Ways</span> </a>  </li> </ul> </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-3--binary-logic-and-data-representation">Chapter 3 — Binary, Logic, and Data Representation</h1><a class="sl-anchor-link" href="#chapter-3--binary-logic-and-data-representation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 3 — Binary, Logic, and Data Representation”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Computers store and process information using physical states. At the electronic level, these states are commonly represented as high or low voltage, charged or discharged cells, magnetic orientations, or optical changes. At the logical level, modern digital systems usually interpret these states as binary values: <code dir="auto">0</code> and <code dir="auto">1</code>.</p>
+<p>This simple idea supports nearly everything computers do. Text, numbers, images, audio, programs, network packets, encryption keys, database records, and machine instructions are all represented as patterns of bits. The meaning of those bits depends on context. The same bit pattern might represent an integer, part of an image, a character, a memory address, an instruction, or encrypted data.</p>
+<p>This chapter introduces how computers represent information. It explains binary and hexadecimal notation, bits and bytes, integer formats, floating-point numbers, character encoding, Boolean logic, digital circuits, and the practical limits of representation. These ideas will appear repeatedly in later chapters on operating systems, programming, networking, storage, databases, cybersecurity, and troubleshooting.</p>
+<p>The goal is not to memorize every possible encoding format. The goal is to understand that computers do not store meaning directly. They store patterns. Software, hardware, standards, and human interpretation give those patterns meaning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="binary-numbers">Binary Numbers</h2><a class="sl-anchor-link" href="#binary-numbers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Binary Numbers”</span></a></div>
+<p>The decimal number system uses ten symbols: <code dir="auto">0</code> through <code dir="auto">9</code>. It is called base 10 because each digit position represents a power of 10. In the number <code dir="auto">472</code>, the digit <code dir="auto">4</code> represents four hundreds, <code dir="auto">7</code> represents seven tens, and <code dir="auto">2</code> represents two ones.</p>
+<p>Binary uses only two symbols: <code dir="auto">0</code> and <code dir="auto">1</code>. It is called base 2 because each digit position represents a power of 2.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Binary Position</th><th>Value</th></tr></thead><tbody><tr><td>2⁷</td><td>128</td></tr><tr><td>2⁶</td><td>64</td></tr><tr><td>2⁵</td><td>32</td></tr><tr><td>2⁴</td><td>16</td></tr><tr><td>2³</td><td>8</td></tr><tr><td>2²</td><td>4</td></tr><tr><td>2¹</td><td>2</td></tr><tr><td>2⁰</td><td>1</td></tr></tbody></table>
+<p>For example, the binary number <code dir="auto">1011</code> has four digit positions:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 × 8  = 8</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0 × 4  = 0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 × 2  = 2</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 × 1  = 1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Total  = 11</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="1 × 8  = 80 × 4  = 01 × 2  = 21 × 1  = 1Total  = 11"><div></div></button></div></figure></div>
+<p>So binary <code dir="auto">1011</code> equals decimal <code dir="auto">11</code>.</p>
+<p>A longer example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Binary: 11001010</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 × 128 = 128</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 × 64  = 64</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0 × 32  = 0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0 × 16  = 0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 × 8   = 8</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0 × 4   = 0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 × 2   = 2</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0 × 1   = 0</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Total = 202</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Binary: 110010101 × 128 = 1281 × 64  = 640 × 32  = 00 × 16  = 01 × 8   = 80 × 4   = 01 × 2   = 20 × 1   = 0Total = 202"><div></div></button></div></figure></div>
+<p>So binary <code dir="auto">11001010</code> equals decimal <code dir="auto">202</code>.</p>
+<p>Binary is useful because digital hardware can reliably distinguish between two states. Electronic circuits do not need to represent ten precise voltage levels for decimal digits. They can use thresholds: one range of voltages means <code dir="auto">0</code>, another range means <code dir="auto">1</code>. This makes digital systems more reliable in the presence of noise and minor variation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="counting-in-binary">Counting in Binary</h3><a class="sl-anchor-link" href="#counting-in-binary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Counting in Binary”</span></a></div>
+<p>Counting in binary follows the same idea as counting in decimal, but digits roll over after <code dir="auto">1</code> instead of after <code dir="auto">9</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Decimal</th><th>Binary</th></tr></thead><tbody><tr><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td></tr><tr><td>2</td><td>10</td></tr><tr><td>3</td><td>11</td></tr><tr><td>4</td><td>100</td></tr><tr><td>5</td><td>101</td></tr><tr><td>6</td><td>110</td></tr><tr><td>7</td><td>111</td></tr><tr><td>8</td><td>1000</td></tr><tr><td>9</td><td>1001</td></tr><tr><td>10</td><td>1010</td></tr><tr><td>11</td><td>1011</td></tr><tr><td>12</td><td>1100</td></tr><tr><td>13</td><td>1101</td></tr><tr><td>14</td><td>1110</td></tr><tr><td>15</td><td>1111</td></tr></tbody></table>
+<p>The pattern matters more than the notation. In decimal, after <code dir="auto">9</code>, a new position is added and the number becomes <code dir="auto">10</code>. In binary, after <code dir="auto">1</code>, a new position is added and the number becomes <code dir="auto">10</code>, which means decimal <code dir="auto">2</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="binary-in-real-systems">Binary in Real Systems</h3><a class="sl-anchor-link" href="#binary-in-real-systems"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Binary in Real Systems”</span></a></div>
+<p>Binary appears throughout computing, even when users do not see it directly. File permissions, network masks, CPU instructions, encryption keys, image pixels, and storage blocks all depend on binary representation.</p>
+<p>For example, an IPv4 address such as <code dir="auto">192.168.1.10</code> is usually written in decimal form for humans, but each part is stored as 8 bits:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Decimal</th><th>Binary</th></tr></thead><tbody><tr><td>192</td><td>11000000</td></tr><tr><td>168</td><td>10101000</td></tr><tr><td>1</td><td>00000001</td></tr><tr><td>10</td><td>00001010</td></tr></tbody></table>
+<p>The address is easier for people to read in dotted decimal form, but the underlying representation is binary.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="hexadecimal-notation">Hexadecimal Notation</h2><a class="sl-anchor-link" href="#hexadecimal-notation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hexadecimal Notation”</span></a></div>
+<p>Binary is natural for machines, but long binary numbers are difficult for humans to read. Hexadecimal notation, commonly shortened to <strong>hex</strong>, provides a compact way to represent binary values.</p>
+<p>Hexadecimal is base 16. It uses sixteen symbols:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0 1 2 3 4 5 6 7 8 9 A B C D E F</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="0 1 2 3 4 5 6 7 8 9 A B C D E F"><div></div></button></div></figure></div>
+<p>The letters represent values beyond 9.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hex Digit</th><th>Decimal Value</th><th>Binary Equivalent</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0000</td></tr><tr><td>1</td><td>1</td><td>0001</td></tr><tr><td>2</td><td>2</td><td>0010</td></tr><tr><td>3</td><td>3</td><td>0011</td></tr><tr><td>4</td><td>4</td><td>0100</td></tr><tr><td>5</td><td>5</td><td>0101</td></tr><tr><td>6</td><td>6</td><td>0110</td></tr><tr><td>7</td><td>7</td><td>0111</td></tr><tr><td>8</td><td>8</td><td>1000</td></tr><tr><td>9</td><td>9</td><td>1001</td></tr><tr><td>A</td><td>10</td><td>1010</td></tr><tr><td>B</td><td>11</td><td>1011</td></tr><tr><td>C</td><td>12</td><td>1100</td></tr><tr><td>D</td><td>13</td><td>1101</td></tr><tr><td>E</td><td>14</td><td>1110</td></tr><tr><td>F</td><td>15</td><td>1111</td></tr></tbody></table>
+<p>The reason hexadecimal is so common is that one hex digit maps exactly to four bits. This makes conversion between binary and hexadecimal straightforward.</p>
+<p>For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Binary:      1100 1010</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Hex:            C    A</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Result:          CA</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Binary:      1100 1010Hex:            C    AResult:          CA"><div></div></button></div></figure></div>
+<p>So binary <code dir="auto">11001010</code> can be written as hexadecimal <code dir="auto">CA</code>.</p>
+<p>Because one byte is eight bits, one byte can be represented by two hex digits. For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Binary: 1111 1111</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Hex:       F    F</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Decimal: 255</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Binary: 1111 1111Hex:       F    FDecimal: 255"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="hex-prefixes-and-formatting">Hex Prefixes and Formatting</h3><a class="sl-anchor-link" href="#hex-prefixes-and-formatting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hex Prefixes and Formatting”</span></a></div>
+<p>Different tools and languages use different conventions to show that a number is hexadecimal.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Notation</th><th>Meaning</th></tr></thead><tbody><tr><td><code dir="auto">0xFF</code></td><td>Common in C, C++, JavaScript, Python, many tools</td></tr><tr><td><code dir="auto">FFh</code></td><td>Common in some assembly-language traditions</td></tr><tr><td><code dir="auto">#FF0000</code></td><td>Common in web color notation</td></tr><tr><td><code dir="auto">\xFF</code></td><td>Common byte escape notation in some languages and tools</td></tr></tbody></table>
+<p>The value is the same; the notation tells the reader or tool how to interpret it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="where-hexadecimal-appears">Where Hexadecimal Appears</h3><a class="sl-anchor-link" href="#where-hexadecimal-appears"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Where Hexadecimal Appears”</span></a></div>
+<p>Hexadecimal appears in many practical settings.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Use Case</th><th>Example</th><th>Why Hex Is Used</th></tr></thead><tbody><tr><td>Memory addresses</td><td><code dir="auto">0x7FFE12A0</code></td><td>Compact representation of binary addresses</td></tr><tr><td>Color values</td><td><code dir="auto">#3366CC</code></td><td>Each color channel can be represented by one byte</td></tr><tr><td>MAC addresses</td><td><code dir="auto">A4:5E:60:C1:9B:2F</code></td><td>Six bytes are easier to read as hex pairs</td></tr><tr><td>File signatures</td><td><code dir="auto">50 4B 03 04</code></td><td>Binary file headers can be inspected as bytes</td></tr><tr><td>Machine code</td><td><code dir="auto">B8 01 00 00 00</code></td><td>Instructions are stored as bytes</td></tr><tr><td>Hashes</td><td><code dir="auto">9f86d081...</code></td><td>Long binary values become readable text</td></tr></tbody></table>
+<p>Hexadecimal does not change the data. It is a human-friendly notation for binary patterns.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="bits-bytes-and-word-sizes">Bits, Bytes, and Word Sizes</h2><a class="sl-anchor-link" href="#bits-bytes-and-word-sizes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Bits, Bytes, and Word Sizes”</span></a></div>
+<p>A <strong>bit</strong> is the smallest common unit of digital information. It can hold one of two values: <code dir="auto">0</code> or <code dir="auto">1</code>. The term comes from “binary digit.”</p>
+<p>A <strong>byte</strong> is usually eight bits. This is the standard meaning in modern computing. Older systems sometimes used different byte sizes, but eight-bit bytes are now the practical norm.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1 byte = 8 bits</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="1 byte = 8 bits"><div></div></button></div></figure></div>
+<p>Because a byte has eight bits, it can represent 256 different patterns:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">2⁸ = 256</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="2⁸ = 256"><div></div></button></div></figure></div>
+<p>Those 256 patterns can be interpreted in many ways. They may represent numbers from <code dir="auto">0</code> to <code dir="auto">255</code>, signed numbers from <code dir="auto">-128</code> to <code dir="auto">127</code>, characters in an encoding, color channel values, machine instructions, or raw file data.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="common-units">Common Units</h3><a class="sl-anchor-link" href="#common-units"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Units”</span></a></div>
+<p>Computing uses both decimal and binary-based units. This can cause confusion.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Unit</th><th>Decimal Meaning</th><th>Binary Meaning Often Seen in Practice</th></tr></thead><tbody><tr><td>Kilobyte / KB</td><td>1,000 bytes</td><td>Sometimes used informally for 1,024 bytes</td></tr><tr><td>Megabyte / MB</td><td>1,000,000 bytes</td><td>Sometimes used informally for 1,048,576 bytes</td></tr><tr><td>Gigabyte / GB</td><td>1,000,000,000 bytes</td><td>Sometimes used informally for 1,073,741,824 bytes</td></tr><tr><td>Kibibyte / KiB</td><td>Not applicable</td><td>1,024 bytes</td></tr><tr><td>Mebibyte / MiB</td><td>Not applicable</td><td>1,048,576 bytes</td></tr><tr><td>Gibibyte / GiB</td><td>Not applicable</td><td>1,073,741,824 bytes</td></tr></tbody></table>
+<p>Storage manufacturers often use decimal units: a 1 TB drive is marketed as one trillion bytes. Operating systems and technical tools may report capacity using binary units or a mixture of labels and calculations. This is one reason a drive may appear smaller than expected after installation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="nibbles-and-bytes">Nibbles and Bytes</h3><a class="sl-anchor-link" href="#nibbles-and-bytes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Nibbles and Bytes”</span></a></div>
+<p>A <strong>nibble</strong> is four bits. One hexadecimal digit represents one nibble. Two hex digits represent one byte.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Binary</th><th>Hex</th><th>Decimal</th></tr></thead><tbody><tr><td><code dir="auto">0000</code></td><td><code dir="auto">0</code></td><td>0</td></tr><tr><td><code dir="auto">1111</code></td><td><code dir="auto">F</code></td><td>15</td></tr><tr><td><code dir="auto">0000 1111</code></td><td><code dir="auto">0F</code></td><td>15</td></tr><tr><td><code dir="auto">1111 1111</code></td><td><code dir="auto">FF</code></td><td>255</td></tr></tbody></table>
+<p>Leading zeros are often meaningful when showing fixed-size binary data. The values <code dir="auto">1111</code> and <code dir="auto">00001111</code> represent the same numeric value, decimal <code dir="auto">15</code>, but the second form explicitly shows an eight-bit storage width.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="word-sizes">Word Sizes</h3><a class="sl-anchor-link" href="#word-sizes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Word Sizes”</span></a></div>
+<p>A <strong>word</strong> is a natural unit of data for a particular processor or architecture. Historically, word sizes have included 8, 16, 32, and 64 bits. In modern general-purpose computing, 32-bit and 64-bit architectures are especially important.</p>
+<p>A 64-bit processor generally has registers and address-related capabilities designed around 64-bit values. This does not mean every piece of data is 64 bits, nor does it mean every program automatically uses twice as much memory as a 32-bit program. It means the architecture can naturally operate on 64-bit quantities and use a 64-bit address model.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Size</th><th>Number of Bits</th><th>Number of Possible Patterns</th></tr></thead><tbody><tr><td>1 bit</td><td>1</td><td>2</td></tr><tr><td>1 nibble</td><td>4</td><td>16</td></tr><tr><td>1 byte</td><td>8</td><td>256</td></tr><tr><td>16-bit word</td><td>16</td><td>65,536</td></tr><tr><td>32-bit word</td><td>32</td><td>4,294,967,296</td></tr><tr><td>64-bit word</td><td>64</td><td>18,446,744,073,709,551,616</td></tr></tbody></table>
+<p>Word size affects performance, memory addressing, file formats, instruction sets, and compatibility. For example, a 32-bit operating system has practical limits on how much memory a single process can address directly. A 64-bit operating system can support much larger address spaces, although actual limits depend on hardware, operating system design, and configuration.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="endianness">Endianness</h3><a class="sl-anchor-link" href="#endianness"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Endianness”</span></a></div>
+<p>When a value uses more than one byte, the bytes must be stored in some order. <strong>Endianness</strong> describes that order.</p>
+<p>In <strong>big-endian</strong> order, the most significant byte comes first. In <strong>little-endian</strong> order, the least significant byte comes first.</p>
+<p>Consider the 32-bit hexadecimal value:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0x12345678</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="0x12345678"><div></div></button></div></figure></div>
+<p>Stored as four bytes:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Byte Order</th><th>Stored Bytes</th></tr></thead><tbody><tr><td>Big-endian</td><td><code dir="auto">12 34 56 78</code></td></tr><tr><td>Little-endian</td><td><code dir="auto">78 56 34 12</code></td></tr></tbody></table>
+<p>Endianness usually does not matter to users, but it matters in processor design, file formats, network protocols, binary parsing, debugging, and forensic analysis. Network protocols often define a standard byte order so different systems can communicate correctly.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="signed-and-unsigned-integers">Signed and Unsigned Integers</h2><a class="sl-anchor-link" href="#signed-and-unsigned-integers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Signed and Unsigned Integers”</span></a></div>
+<p>An <strong>integer</strong> is a whole number with no fractional part. Computers commonly store integers using fixed numbers of bits, such as 8, 16, 32, or 64 bits.</p>
+<p>An <strong>unsigned integer</strong> represents only non-negative values. With 8 bits, there are 256 possible patterns, so an unsigned 8-bit integer can represent values from <code dir="auto">0</code> to <code dir="auto">255</code>.</p>
+<p>A <strong>signed integer</strong> represents both negative and non-negative values. The same 256 patterns must be divided between negative and non-negative values. The most common modern representation is <strong>two’s complement</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="unsigned-integer-ranges">Unsigned Integer Ranges</h3><a class="sl-anchor-link" href="#unsigned-integer-ranges"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Unsigned Integer Ranges”</span></a></div>
+<p>For an unsigned integer with <code dir="auto">n</code> bits, the range is:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0 to 2ⁿ - 1</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="0 to 2ⁿ - 1"><div></div></button></div></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Size</th><th>Unsigned Range</th></tr></thead><tbody><tr><td>8-bit</td><td>0 to 255</td></tr><tr><td>16-bit</td><td>0 to 65,535</td></tr><tr><td>32-bit</td><td>0 to 4,294,967,295</td></tr><tr><td>64-bit</td><td>0 to 18,446,744,073,709,551,615</td></tr></tbody></table>
+<p>Unsigned integers are useful for counts, sizes, bit masks, addresses, and values that should never be negative. However, using unsigned values does not automatically prevent logic errors. If a calculation subtracts too much from an unsigned value, it may wrap around to a very large number.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="signed-integer-ranges">Signed Integer Ranges</h3><a class="sl-anchor-link" href="#signed-integer-ranges"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Signed Integer Ranges”</span></a></div>
+<p>In two’s complement, a signed integer with <code dir="auto">n</code> bits has this range:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">-2ⁿ⁻¹ to 2ⁿ⁻¹ - 1</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="-2ⁿ⁻¹ to 2ⁿ⁻¹ - 1"><div></div></button></div></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Size</th><th>Signed Range</th></tr></thead><tbody><tr><td>8-bit</td><td>-128 to 127</td></tr><tr><td>16-bit</td><td>-32,768 to 32,767</td></tr><tr><td>32-bit</td><td>-2,147,483,648 to 2,147,483,647</td></tr><tr><td>64-bit</td><td>-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807</td></tr></tbody></table>
+<p>Notice that the negative side has one additional value. For 8-bit signed integers, the range is <code dir="auto">-128</code> to <code dir="auto">127</code>, not <code dir="auto">-127</code> to <code dir="auto">127</code>. This asymmetry is a result of two’s complement representation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="twos-complement">Two’s Complement</h3><a class="sl-anchor-link" href="#twos-complement"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Two’s Complement”</span></a></div>
+<p>In two’s complement, the leftmost bit has a negative place value when interpreting the pattern as signed. For an 8-bit signed integer, the bit positions are:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Bit Position</th><th>Signed Place Value</th></tr></thead><tbody><tr><td>2⁷</td><td>-128</td></tr><tr><td>2⁶</td><td>64</td></tr><tr><td>2⁵</td><td>32</td></tr><tr><td>2⁴</td><td>16</td></tr><tr><td>2³</td><td>8</td></tr><tr><td>2²</td><td>4</td></tr><tr><td>2¹</td><td>2</td></tr><tr><td>2⁰</td><td>1</td></tr></tbody></table>
+<p>For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Binary: 11111111</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">-128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = -1</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Binary: 11111111-128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = -1"><div></div></button></div></figure></div>
+<p>So <code dir="auto">11111111</code> means:</p>
+<ul>
+<li>
+<p>unsigned 8-bit value: <code dir="auto">255</code></p>
+</li>
+<li>
+<p>signed 8-bit two’s complement value: <code dir="auto">-1</code></p>
+</li>
+</ul>
+<p>The bits did not change. The interpretation changed.</p>
+<p>Another example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Binary: 10000000</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">-128 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = -128</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Binary: 10000000-128 + 0 + 0 + 0 + 0 + 0 + 0 + 0 = -128"><div></div></button></div></figure></div>
+<p>So <code dir="auto">10000000</code> is signed <code dir="auto">-128</code>, but unsigned <code dir="auto">128</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="integer-overflow">Integer Overflow</h3><a class="sl-anchor-link" href="#integer-overflow"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Integer Overflow”</span></a></div>
+<p>An integer overflow occurs when a calculation produces a value outside the range that can be represented with the available bits.</p>
+<p>For an unsigned 8-bit integer:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">255 + 1</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="255 + 1"><div></div></button></div></figure></div>
+<p>The mathematical result is <code dir="auto">256</code>, but unsigned 8-bit integers can only represent <code dir="auto">0</code> through <code dir="auto">255</code>. In many low-level contexts, the value wraps around to <code dir="auto">0</code>.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">11111111</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">+00000001</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">---------</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">00000000   carry out is discarded</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="11111111+00000001---------00000000   carry out is discarded"><div></div></button></div></figure></div>
+<p>For signed integers, overflow behavior depends on the programming language, compiler, and runtime. Some languages define wraparound behavior for certain integer types. Others detect overflow and raise an error. Some low-level languages leave certain signed overflow cases undefined or implementation-dependent, which allows compiler optimizations but can surprise programmers.</p>
+<p>Integer overflow is not just a theoretical issue. It has caused real software defects and security vulnerabilities. If a program calculates a memory allocation size incorrectly, an overflow may cause it to allocate too little memory and then write beyond the allocated area. If a financial or inventory system overflows a counter, it may produce incorrect business data.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="floating-point-numbers">Floating-Point Numbers</h2><a class="sl-anchor-link" href="#floating-point-numbers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Floating-Point Numbers”</span></a></div>
+<p>Integers are not enough for all computing tasks. Many programs need to represent fractional values, very large values, or very small values. Examples include scientific measurements, graphics coordinates, machine learning weights, audio samples, and statistical calculations.</p>
+<p>Computers commonly represent such values using <strong>floating-point numbers</strong>. Floating-point representation is similar in spirit to scientific notation.</p>
+<p>In decimal scientific notation, a number such as:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">6,020,000,000,000,000,000,000,000</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="6,020,000,000,000,000,000,000,000"><div></div></button></div></figure></div>
+<p>can be written as:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">6.02 × 10²³</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="6.02 × 10²³"><div></div></button></div></figure></div>
+<p>Floating-point numbers use a similar structure, but typically in binary. A floating-point value includes:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Component</th><th>Purpose</th></tr></thead><tbody><tr><td>Sign</td><td>Indicates positive or negative</td></tr><tr><td>Exponent</td><td>Scales the value by a power</td></tr><tr><td>Fraction or significand</td><td>Stores the significant digits</td></tr></tbody></table>
+<p>Most modern systems use formats based on the IEEE 754 standard, especially 32-bit single precision and 64-bit double precision.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Format</th><th>Common Name</th><th>Approximate Decimal Precision</th><th>Typical Use</th></tr></thead><tbody><tr><td>32-bit floating point</td><td>Single precision</td><td>About 7 decimal digits</td><td>Graphics, machine learning, memory-sensitive numerical work</td></tr><tr><td>64-bit floating point</td><td>Double precision</td><td>About 15–17 decimal digits</td><td>General scientific computing, many programming languages’ default decimal-like number type</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="approximation">Approximation</h3><a class="sl-anchor-link" href="#approximation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Approximation”</span></a></div>
+<p>Floating-point numbers cannot represent every decimal fraction exactly. This is because they are usually based on binary fractions. Just as <code dir="auto">1/3</code> cannot be represented exactly as a finite decimal value, many decimal fractions cannot be represented exactly as finite binary floating-point values.</p>
+<p>For example, decimal <code dir="auto">0.1</code> does not have an exact finite binary floating-point representation in common formats. The stored value is very close to <code dir="auto">0.1</code>, but not exactly equal.</p>
+<p>This leads to surprising results in many languages:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0.1 + 0.2</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="0.1 + 0.2"><div></div></button></div></figure></div>
+<p>may produce a value like:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">0.30000000000000004</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="0.30000000000000004"><div></div></button></div></figure></div>
+<p>This does not mean the computer “cannot do math.” It means the values are represented approximately, and the tiny representation errors become visible when printed with enough precision.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="rounding-and-comparison">Rounding and Comparison</h3><a class="sl-anchor-link" href="#rounding-and-comparison"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Rounding and Comparison”</span></a></div>
+<p>Because floating-point values are approximate, comparing them for exact equality can be unsafe in many numerical programs.</p>
+<p>Instead of writing logic that expects two calculated floating-point values to be exactly equal, programs often compare whether the values are close enough within a tolerance.</p>
+<p>Conceptually:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">If the difference between a and b is very small, treat them as equal.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="If the difference between a and b is very small, treat them as equal."><div></div></button></div></figure></div>
+<p>The appropriate tolerance depends on the problem. A physics simulation, financial report, graphics engine, and navigation system may all require different precision strategies.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="special-floating-point-values">Special Floating-Point Values</h3><a class="sl-anchor-link" href="#special-floating-point-values"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Special Floating-Point Values”</span></a></div>
+<p>IEEE-style floating-point systems include special values.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td>Positive infinity</td><td>Result of some overflow or division operations</td></tr><tr><td>Negative infinity</td><td>Negative counterpart to positive infinity</td></tr><tr><td>NaN</td><td>“Not a Number,” often produced by invalid operations</td></tr><tr><td>Positive zero and negative zero</td><td>Distinct representations that usually compare as equal</td></tr><tr><td>Subnormal numbers</td><td>Very small values represented with reduced precision</td></tr></tbody></table>
+<p><code dir="auto">NaN</code> values are especially important because they propagate through many calculations. If an invalid operation produces <code dir="auto">NaN</code>, later calculations may also become <code dir="auto">NaN</code>. This can help expose numerical problems, but it can also make debugging difficult if the original source is not identified.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="floating-point-and-money">Floating Point and Money</h3><a class="sl-anchor-link" href="#floating-point-and-money"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Floating Point and Money”</span></a></div>
+<p>Floating-point numbers are often the wrong choice for money. Financial calculations usually require exact decimal behavior, controlled rounding rules, and auditability. Many systems represent money using integer minor units, such as cents, or use decimal fixed-point types designed for financial arithmetic.</p>
+<p>For example, instead of storing <code dir="auto">$19.99</code> as a binary floating-point number, a system might store <code dir="auto">1999</code> cents as an integer. This avoids many rounding surprises.</p>
+<p>Floating point is powerful, but it must be used with an understanding of approximation.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="character-encoding-and-unicode">Character Encoding and Unicode</h2><a class="sl-anchor-link" href="#character-encoding-and-unicode"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Character Encoding and Unicode”</span></a></div>
+<p>Computers store text as numbers. A <strong>character encoding</strong> defines how characters are mapped to numeric values and how those values are represented as bytes.</p>
+<p>Early computing systems often used limited character sets. The American Standard Code for Information Interchange, known as <strong>ASCII</strong>, became one of the most influential. ASCII defines numeric values for English letters, digits, punctuation, control characters, and a few other symbols.</p>
+<p>For example:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Character</th><th>ASCII Decimal</th><th>Hex</th></tr></thead><tbody><tr><td><code dir="auto">A</code></td><td>65</td><td><code dir="auto">41</code></td></tr><tr><td><code dir="auto">B</code></td><td>66</td><td><code dir="auto">42</code></td></tr><tr><td><code dir="auto">a</code></td><td>97</td><td><code dir="auto">61</code></td></tr><tr><td><code dir="auto">0</code></td><td>48</td><td><code dir="auto">30</code></td></tr><tr><td>Space</td><td>32</td><td><code dir="auto">20</code></td></tr></tbody></table>
+<p>ASCII is a 7-bit encoding, which means it defines 128 values. That is enough for basic English text but not enough for the world’s writing systems, accents, symbols, emojis, and technical notation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="unicode">Unicode</h3><a class="sl-anchor-link" href="#unicode"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Unicode”</span></a></div>
+<p><strong>Unicode</strong> is a standard that assigns code points to characters from many writing systems and symbol sets. A <strong>code point</strong> is a numeric identifier for a character or symbol. Unicode code points are commonly written in a form such as:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">U+0041</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="U+0041"><div></div></button></div></figure></div>
+<p>This code point represents the Latin capital letter <code dir="auto">A</code>.</p>
+<p>Unicode separates the idea of a character’s identity from the way it is encoded as bytes. The most common Unicode encoding on modern systems is <strong>UTF-8</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="utf-8">UTF-8</h3><a class="sl-anchor-link" href="#utf-8"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “UTF-8”</span></a></div>
+<p>UTF-8 is a variable-length encoding. It represents characters using one to four bytes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Character Type</th><th>UTF-8 Size</th></tr></thead><tbody><tr><td>Basic ASCII characters</td><td>1 byte</td></tr><tr><td>Many European accented characters</td><td>2 bytes</td></tr><tr><td>Many Asian characters</td><td>3 bytes</td></tr><tr><td>Many emojis and less common symbols</td><td>4 bytes</td></tr></tbody></table>
+<p>UTF-8 has an important compatibility property: ordinary ASCII text is valid UTF-8 and uses the same byte values. This helped UTF-8 become widely adopted across the web, operating systems, programming languages, databases, and file formats.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="characters-are-not-always-simple">Characters Are Not Always Simple</h3><a class="sl-anchor-link" href="#characters-are-not-always-simple"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Characters Are Not Always Simple”</span></a></div>
+<p>Text representation is more complex than it first appears.</p>
+<p>A visible character on screen may be made from more than one Unicode code point. For example, a letter plus an accent may be represented as one precomposed character or as a base letter followed by a combining mark. Some emojis use multiple code points joined into a single visible symbol. Skin tone modifiers, flags, family emojis, and complex scripts can involve sequences of code points.</p>
+<p>This means that “number of characters” is not always the same as:</p>
+<ul>
+<li>
+<p>number of bytes,</p>
+</li>
+<li>
+<p>number of Unicode code points,</p>
+</li>
+<li>
+<p>number of visible symbols,</p>
+</li>
+<li>
+<p>number of cursor positions,</p>
+</li>
+<li>
+<p>display width on screen.</p>
+</li>
+</ul>
+<p>Text processing software must handle these distinctions carefully.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="encoding-problems">Encoding Problems</h3><a class="sl-anchor-link" href="#encoding-problems"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Encoding Problems”</span></a></div>
+<p>Encoding mistakes produce corrupted-looking text, sometimes called mojibake. This happens when bytes written using one encoding are read using another.</p>
+<p>For example, a UTF-8 encoded character may appear incorrectly if interpreted as an older single-byte encoding. In logs, databases, web applications, and file transfers, mismatched encodings can cause unreadable text, failed searches, broken imports, or data loss.</p>
+<p>Modern systems should usually use Unicode, and UTF-8 is often the safest default. However, legacy systems, older databases, regional encodings, and file imports may still require careful handling.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="boolean-logic">Boolean Logic</h2><a class="sl-anchor-link" href="#boolean-logic"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Boolean Logic”</span></a></div>
+<p>Computers make decisions using logic. <strong>Boolean logic</strong> is a system of logic based on two truth values: true and false. In digital systems, these are often represented as <code dir="auto">1</code> and <code dir="auto">0</code>.</p>
+<p>Boolean logic appears in programming conditions, database queries, search filters, access rules, circuits, and security policies.</p>
+<p>The basic Boolean operations are <strong>AND</strong>, <strong>OR</strong>, and <strong>NOT</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="and">AND</h3><a class="sl-anchor-link" href="#and"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “AND”</span></a></div>
+<p>AND is true only when both inputs are true.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>A</th><th>B</th><th>A AND B</th></tr></thead><tbody><tr><td>false</td><td>false</td><td>false</td></tr><tr><td>false</td><td>true</td><td>false</td></tr><tr><td>true</td><td>false</td><td>false</td></tr><tr><td>true</td><td>true</td><td>true</td></tr></tbody></table>
+<p>Example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User is authenticated AND user has permission</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User is authenticated AND user has permission"><div></div></button></div></figure></div>
+<p>Both conditions must be true before access is allowed.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="or">OR</h3><a class="sl-anchor-link" href="#or"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “OR”</span></a></div>
+<p>OR is true when at least one input is true.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>A</th><th>B</th><th>A OR B</th></tr></thead><tbody><tr><td>false</td><td>false</td><td>false</td></tr><tr><td>false</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>true</td></tr><tr><td>true</td><td>true</td><td>true</td></tr></tbody></table>
+<p>Example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User is a manager OR user is a system administrator</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User is a manager OR user is a system administrator"><div></div></button></div></figure></div>
+<p>Either condition may be enough to allow an action.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="not">NOT</h3><a class="sl-anchor-link" href="#not"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “NOT”</span></a></div>
+<p>NOT reverses a truth value.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>A</th><th>NOT A</th></tr></thead><tbody><tr><td>false</td><td>true</td></tr><tr><td>true</td><td>false</td></tr></tbody></table>
+<p>Example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">NOT account_disabled</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="NOT account_disabled"><div></div></button></div></figure></div>
+<p>This condition is true when the account is not disabled.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="xor">XOR</h3><a class="sl-anchor-link" href="#xor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “XOR”</span></a></div>
+<p>Another common operation is <strong>exclusive OR</strong>, or <strong>XOR</strong>. XOR is true when the inputs are different.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>A</th><th>B</th><th>A XOR B</th></tr></thead><tbody><tr><td>false</td><td>false</td><td>false</td></tr><tr><td>false</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>true</td></tr><tr><td>true</td><td>true</td><td>false</td></tr></tbody></table>
+<p>XOR appears in error detection, cryptography, checksums, bit manipulation, and digital circuits.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="boolean-logic-in-programs">Boolean Logic in Programs</h3><a class="sl-anchor-link" href="#boolean-logic-in-programs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Boolean Logic in Programs”</span></a></div>
+<p>A program might use Boolean logic like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">if user_is_authenticated AND account_is_active:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">allow_login</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">else:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">deny_login</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="if user_is_authenticated AND account_is_active:    allow_loginelse:    deny_login"><div></div></button></div></figure></div>
+<p>Boolean expressions can become complex. Parentheses and operator precedence matter.</p>
+<p>These two expressions are not always equivalent:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">A OR B AND C</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">(A OR B) AND C</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="A OR B AND C(A OR B) AND C"><div></div></button></div></figure></div>
+<p>Many programming languages evaluate AND before OR, but relying on memory of precedence rules can make code harder to read. Parentheses clarify intent.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="boolean-logic-in-security-rules">Boolean Logic in Security Rules</h3><a class="sl-anchor-link" href="#boolean-logic-in-security-rules"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Boolean Logic in Security Rules”</span></a></div>
+<p>Access control decisions often use Boolean logic. For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Allow access if:</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">(user is in Finance group AND device is compliant)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">OR</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">(user has emergency access role AND approval is active)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Allow access if:(user is in Finance group AND device is compliant)OR(user has emergency access role AND approval is active)"><div></div></button></div></figure></div>
+<p>A small mistake in logical grouping can create a serious security issue. If the rule is written incorrectly, it may allow access too broadly or deny legitimate users.</p>
+<p>Boolean logic is simple in principle, but real policies can become difficult to reason about when many conditions interact.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="logic-gates-and-digital-circuits">Logic Gates and Digital Circuits</h2><a class="sl-anchor-link" href="#logic-gates-and-digital-circuits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Logic Gates and Digital Circuits”</span></a></div>
+<p>Boolean logic can be implemented physically using electronic circuits called <strong>logic gates</strong>. A logic gate takes one or more binary inputs and produces a binary output.</p>
+<p>The main gates correspond to Boolean operations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Gate</th><th>Inputs</th><th>Output Behavior</th></tr></thead><tbody><tr><td>AND</td><td>Two or more</td><td>Output is 1 only if all inputs are 1</td></tr><tr><td>OR</td><td>Two or more</td><td>Output is 1 if at least one input is 1</td></tr><tr><td>NOT</td><td>One</td><td>Output is the opposite of the input</td></tr><tr><td>NAND</td><td>Two or more</td><td>Opposite of AND</td></tr><tr><td>NOR</td><td>Two or more</td><td>Opposite of OR</td></tr><tr><td>XOR</td><td>Two</td><td>Output is 1 if inputs differ</td></tr><tr><td>XNOR</td><td>Two</td><td>Output is 1 if inputs match</td></tr></tbody></table>
+<p>A NOT gate is also called an inverter.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="from-gates-to-circuits">From Gates to Circuits</h3><a class="sl-anchor-link" href="#from-gates-to-circuits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “From Gates to Circuits”</span></a></div>
+<p>Logic gates can be combined to create circuits that perform more complex tasks. For example, gates can be arranged to add binary numbers. A <strong>half adder</strong> adds two single-bit inputs and produces a sum bit and a carry bit. A <strong>full adder</strong> also accepts a carry input from a previous bit position. By connecting adders together, hardware can add multi-bit numbers.</p>
+<p>This is the foundation of arithmetic in processors. Modern CPUs are vastly more complex than simple textbook adders, but they are still built from digital logic that manipulates binary values.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="combinational-and-sequential-logic">Combinational and Sequential Logic</h3><a class="sl-anchor-link" href="#combinational-and-sequential-logic"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Combinational and Sequential Logic”</span></a></div>
+<p>Digital circuits are often grouped into two broad categories.</p>
+<p><strong>Combinational logic</strong> produces outputs based only on current inputs. For example, an AND gate always produces its output from the current input values.</p>
+<p><strong>Sequential logic</strong> depends on current inputs and stored state. Memory elements such as flip-flops and registers allow circuits to remember previous values. Processors require sequential logic because execution depends on state: registers, instruction position, cache contents, and control signals.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Circuit Type</th><th>Depends On</th><th>Example</th></tr></thead><tbody><tr><td>Combinational logic</td><td>Current inputs only</td><td>Arithmetic operation, comparison, multiplexer</td></tr><tr><td>Sequential logic</td><td>Current inputs and stored state</td><td>Register, counter, memory cell, processor pipeline stage</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="clocked-circuits">Clocked Circuits</h3><a class="sl-anchor-link" href="#clocked-circuits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Clocked Circuits”</span></a></div>
+<p>Many digital circuits are coordinated by a clock signal. The clock helps determine when state changes occur. This coordination allows complex circuits to move through stages predictably.</p>
+<p>A CPU clock does not mean every operation completes in exactly one cycle. Some operations may take multiple cycles, and modern processors overlap many operations. The clock provides timing coordination, not a simple one-instruction-per-tick guarantee.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="abstraction-in-hardware">Abstraction in Hardware</h3><a class="sl-anchor-link" href="#abstraction-in-hardware"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Abstraction in Hardware”</span></a></div>
+<p>A processor designer does not reason only in terms of individual transistors for every feature. Hardware design uses layers of abstraction: transistors form gates, gates form circuits, circuits form functional units, functional units form processors and memory systems.</p>
+<p>This mirrors abstraction in software. Programmers usually do not think about logic gates when writing a web application. However, understanding that software ultimately runs on physical digital circuits helps explain why representation, timing, memory, and limits matter.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="representation-errors-and-precision-limits">Representation Errors and Precision Limits</h2><a class="sl-anchor-link" href="#representation-errors-and-precision-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Representation Errors and Precision Limits”</span></a></div>
+<p>Computers are precise in the sense that they follow defined rules, but their representations are limited. A fixed number of bits can represent only a fixed number of patterns. Errors arise when a real-world value, mathematical result, or human concept does not fit cleanly into the available representation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="integer-limits">Integer Limits</h3><a class="sl-anchor-link" href="#integer-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Integer Limits”</span></a></div>
+<p>An 8-bit unsigned integer can represent 256 values. It cannot represent 256 as a value if the range is <code dir="auto">0</code> to <code dir="auto">255</code>. A 32-bit signed integer cannot represent values larger than <code dir="auto">2,147,483,647</code>.</p>
+<p>This has practical consequences. Systems have failed when counters, dates, file sizes, memory offsets, or identifiers exceeded the expected range.</p>
+<p>One well-known class of problem involves time representation. If a system stores time as the number of seconds since a reference date using a fixed-size signed integer, it will eventually run out of range. The exact failure depends on the size and interpretation of the value.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="floating-point-precision">Floating-Point Precision</h3><a class="sl-anchor-link" href="#floating-point-precision"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Floating-Point Precision”</span></a></div>
+<p>Floating-point numbers have limited precision. They can represent a wide range of values, but not all values exactly. Very large and very small values can also behave differently because precision is distributed across a wide range.</p>
+<p>For example, at very large magnitudes, adding a small value may have no effect because the small value is below the precision available at that scale.</p>
+<p>Conceptually:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">large_value + tiny_value = large_value</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="large_value + tiny_value = large_value"><div></div></button></div></figure></div>
+<p>This can be correct according to floating-point rules even though it surprises beginners.</p>
+<p>Numerical computing requires attention to rounding, cancellation, overflow, underflow, and algorithm design. A mathematically correct formula may be numerically unstable when implemented with finite precision.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="text-representation-limits">Text Representation Limits</h3><a class="sl-anchor-link" href="#text-representation-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Text Representation Limits”</span></a></div>
+<p>Text is also subject to representation problems. A system designed only for ASCII may fail to store names with accents, non-Latin scripts, or emojis. A database column that limits text by bytes rather than visible characters may reject input unexpectedly. A program that assumes one character equals one byte will break on UTF-8 text outside basic ASCII.</p>
+<p>Text representation problems are not cosmetic. They can affect identity records, legal names, search, authentication, file paths, logs, and customer data.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="date-and-time-representation">Date and Time Representation</h3><a class="sl-anchor-link" href="#date-and-time-representation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Date and Time Representation”</span></a></div>
+<p>Dates and times are difficult because they combine numerical representation with human conventions. Time zones, daylight saving changes, leap years, leap seconds, calendar systems, and local formatting all create complexity.</p>
+<p>A timestamp stored as a simple number may be unambiguous, but displaying it to a user requires interpretation. A local time such as “02:30” may occur twice or not at all during daylight saving transitions in some regions. Distributed systems often use Coordinated Universal Time (UTC) internally to reduce ambiguity, then convert to local time for display.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="image-audio-and-sensor-precision">Image, Audio, and Sensor Precision</h3><a class="sl-anchor-link" href="#image-audio-and-sensor-precision"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Image, Audio, and Sensor Precision”</span></a></div>
+<p>Images and audio are sampled representations of continuous signals. A digital image stores pixels. Digital audio stores samples over time. Sensors convert physical conditions into numeric measurements.</p>
+<p>These representations involve limits:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data Type</th><th>Representation Limit</th></tr></thead><tbody><tr><td>Image</td><td>Limited resolution, color depth, compression artifacts</td></tr><tr><td>Audio</td><td>Limited sample rate, bit depth, compression artifacts</td></tr><tr><td>Sensor data</td><td>Measurement error, calibration drift, sampling limits</td></tr><tr><td>Video</td><td>Frame rate, resolution, compression, synchronization issues</td></tr></tbody></table>
+<p>More bits can improve precision, but they also increase storage, bandwidth, processing cost, and sometimes power consumption. Engineering requires choosing representations that are good enough for the purpose.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="lossless-and-lossy-representation">Lossless and Lossy Representation</h3><a class="sl-anchor-link" href="#lossless-and-lossy-representation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Lossless and Lossy Representation”</span></a></div>
+<p>Some transformations preserve all original information. These are <strong>lossless</strong>. Others intentionally discard information to reduce size or simplify processing. These are <strong>lossy</strong>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Type</th><th>Description</th><th>Examples</th></tr></thead><tbody><tr><td>Lossless</td><td>Original data can be reconstructed exactly</td><td>ZIP compression, PNG images, FLAC audio</td></tr><tr><td>Lossy</td><td>Some information is discarded</td><td>JPEG images, MP3 audio, many video codecs</td></tr></tbody></table>
+<p>Lossy formats are not inherently bad. They are useful when reduced file size matters and the loss is acceptable to human perception or business requirements. They are inappropriate when exact reconstruction is required, such as source code, legal documents, executable files, cryptographic keys, or database backups.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-low-level-representation-still-matters">Why Low-Level Representation Still Matters</h2><a class="sl-anchor-link" href="#why-low-level-representation-still-matters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Low-Level Representation Still Matters”</span></a></div>
+<p>Many people work with high-level tools and rarely inspect binary data directly. Even so, low-level representation still matters because it affects correctness, performance, security, compatibility, and troubleshooting.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="correctness">Correctness</h3><a class="sl-anchor-link" href="#correctness"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Correctness”</span></a></div>
+<p>Representation determines what values a system can store and how operations behave. If a program stores age in an unsigned 8-bit integer, it can represent values from <code dir="auto">0</code> to <code dir="auto">255</code>. That may seem enough for human ages, but the choice still encodes an assumption. If a program stores money in floating point, small rounding errors may become unacceptable. If a system stores identifiers in a type that is too small, it may fail as usage grows.</p>
+<p>Correct systems require appropriate representations.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="performance">Performance</h3><a class="sl-anchor-link" href="#performance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Performance”</span></a></div>
+<p>Data layout affects performance. CPUs process data faster when memory access patterns work well with caches. Compact data structures can improve cache locality. Poorly chosen representations can waste memory and reduce throughput.</p>
+<p>For example, a system processing millions of records may perform differently depending on whether records are stored as compact numeric fields, verbose text, nested objects, or scattered references. The visible application behavior may be the same, but the performance characteristics can be very different.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="security">Security</h3><a class="sl-anchor-link" href="#security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security”</span></a></div>
+<p>Security depends heavily on representation. Cryptographic keys are byte sequences with precise lengths and formats. Hashes, tokens, certificates, file signatures, and network packets must be parsed correctly. Attackers often exploit mismatches between how different components interpret the same data.</p>
+<p>Examples include:</p>
+<ul>
+<li>
+<p>integer overflow in size calculations,</p>
+</li>
+<li>
+<p>text encoding confusion in input validation,</p>
+</li>
+<li>
+<p>malformed binary files that exploit parser bugs,</p>
+</li>
+<li>
+<p>incorrect handling of Unicode in usernames or domain names,</p>
+</li>
+<li>
+<p>truncation of strings or identifiers,</p>
+</li>
+<li>
+<p>unsafe assumptions about null bytes or control characters.</p>
+</li>
+</ul>
+<p>A system may appear secure at the user-interface level while mishandling data at a lower level.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="compatibility">Compatibility</h3><a class="sl-anchor-link" href="#compatibility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Compatibility”</span></a></div>
+<p>Different systems must agree on representation. A file format defines how bytes should be interpreted. A network protocol defines field sizes, byte order, encodings, and message structure. A database schema defines column types and constraints. An API defines JSON fields, number formats, strings, dates, and identifiers.</p>
+<p>When systems disagree, data may be corrupted or rejected. Common compatibility problems include mismatched encodings, different date formats, integer size differences, endianness assumptions, and inconsistent handling of null or missing values.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="troubleshooting">Troubleshooting</h3><a class="sl-anchor-link" href="#troubleshooting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Troubleshooting”</span></a></div>
+<p>Low-level representation is often visible during troubleshooting. Logs may show hexadecimal error codes. Network tools may display packet bytes. File recovery tools may inspect headers. Debuggers may show memory addresses. Security analysts may examine hashes, tokens, encoded payloads, or binary malware samples.</p>
+<p>A basic understanding of binary, hex, encodings, and numeric limits allows technical professionals to interpret these clues.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-representation-in-security-and-cryptography">Data Representation in Security and Cryptography</h2><a class="sl-anchor-link" href="#data-representation-in-security-and-cryptography"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Representation in Security and Cryptography”</span></a></div>
+<p>Security often depends on exact data representation. A cryptographic hash, digital signature, certificate, token, or encrypted message is not based on an abstract idea of a value; it is based on specific bytes. If two systems represent the same apparent information differently, they may compute different hashes, reject signatures, misread permissions, or create subtle vulnerabilities.</p>
+<p>Encoding and normalization are common sources of security problems. A username, URL, file path, or domain name may have multiple textual forms that look similar to a person but differ at the byte level. Unicode characters may appear visually alike while having different code points. Line endings, whitespace, case sensitivity, percent-encoding, and character normalization can affect whether two values are considered equal.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Representation issue</th><th>Security relevance</th></tr></thead><tbody><tr><td>Integer overflow</td><td>Can change sizes, counters, indexes, or authorization decisions</td></tr><tr><td>Text encoding</td><td>Can affect usernames, file paths, URLs, and validation rules</td></tr><tr><td>Serialization format</td><td>Can affect what is signed, parsed, logged, or transmitted</td></tr><tr><td>Canonicalization</td><td>Ensures data has one agreed form before comparison or signing</td></tr><tr><td>Binary parsing</td><td>Mistakes can lead to crashes, memory corruption, or bypasses</td></tr></tbody></table>
+<p>Cryptography is especially sensitive to representation. A digital signature verifies that exact bytes were signed by a private key. If a message is transformed before verification, the signature may fail. If a system signs one representation but later interprets another, an attacker may exploit the gap. This is why secure systems define formats, encodings, and parsing rules carefully.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Validation should generally happen after data has been decoded and normalized into the representation the application will actually use. Validating one representation and processing another can create bypasses.</p>
+</blockquote>
+<p>Low-level representation also matters in incident response and forensics. Logs, packet captures, memory dumps, and file headers are all byte sequences interpreted through formats. A defender who understands representation can better recognize corrupted data, encoded payloads, suspicious binary structures, and misleading text.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="practical-example-one-byte-many-meanings">Practical Example: One Byte, Many Meanings</h3><a class="sl-anchor-link" href="#practical-example-one-byte-many-meanings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Practical Example: One Byte, Many Meanings”</span></a></div>
+<p>Consider the byte:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">01000001</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="01000001"><div></div></button></div></figure></div>
+<p>The decimal value of this byte is <code dir="auto">65</code>. In hexadecimal, it is <code dir="auto">0x41</code>.</p>
+<p>Depending on context, the same byte could mean several things.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Context</th><th>Interpretation</th></tr></thead><tbody><tr><td>Unsigned integer</td><td>65</td></tr><tr><td>Signed 8-bit integer</td><td>65</td></tr><tr><td>ASCII or UTF-8 text</td><td><code dir="auto">A</code></td></tr><tr><td>Pixel color channel</td><td>A medium-low intensity value</td></tr><tr><td>Machine instruction</td><td>Possibly part of an instruction, depending on CPU architecture</td></tr><tr><td>File data</td><td>A byte whose meaning depends on the file format</td></tr><tr><td>Network packet</td><td>A field value whose meaning depends on the protocol</td></tr></tbody></table>
+<p>The byte itself does not contain the concept of “A” or “65.” Those meanings come from the rules used to interpret it.</p>
+<p>This is one of the most important ideas in computing: data representation is contextual.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that binary numbers are fundamentally different from decimal numbers. They are not. Binary and decimal are different notations for representing quantities. The quantity eleven can be written as decimal <code dir="auto">11</code>, binary <code dir="auto">1011</code>, or hexadecimal <code dir="auto">B</code>.</p>
+<p>Another misunderstanding is that a byte always represents a character. A byte is just eight bits. It may represent a character, but it may also represent part of a number, image, instruction, encrypted value, file header, or network message.</p>
+<p>Some beginners assume that signed and unsigned integers use different bits. They usually do not. The same bit pattern can be interpreted as signed or unsigned depending on the type and context.</p>
+<p>Floating-point arithmetic is also often misunderstood. Results such as <code dir="auto">0.1 + 0.2</code> displaying as <code dir="auto">0.30000000000000004</code> are not random errors. They are consequences of representing decimal fractions in binary floating-point formats with finite precision.</p>
+<p>Another common mistake is assuming that one character equals one byte. This may be true for basic ASCII text in UTF-8, but it is not true for Unicode text in general. Many characters require multiple bytes, and some visible symbols involve multiple code points.</p>
+<p>It is also incorrect to assume that hexadecimal is a different kind of data. Hex is a notation. It is a compact way for humans to write binary values.</p>
+<p>Finally, beginners sometimes believe that high-level programming eliminates the need to understand representation. High-level tools reduce how often people must think about bits, but representation issues still appear in bugs, performance limits, security vulnerabilities, file formats, databases, APIs, and interoperability problems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Representation errors can become operational incidents or security vulnerabilities.</p>
+<p>Integer overflow can cause incorrect calculations, memory corruption, or bypassed validation. If a program checks that a requested length is acceptable but the length calculation overflows later, the program may allocate too little memory and write too much data.</p>
+<p>Encoding mismatches can affect authentication, logging, and input validation. A username, file path, URL, or domain name may be interpreted differently by different system components. Attackers can sometimes exploit these differences to bypass filters or confuse audit trails.</p>
+<p>Floating-point rounding can create financial, scientific, or operational errors when exact decimal behavior is required. Financial systems should use integer minor units or decimal types with defined rounding rules rather than binary floating point for money.</p>
+<p>Truncation is another common problem. If one system allows a 100-character identifier and another stores only 64 characters, two distinct identifiers may become identical after truncation. This can cause data corruption, account confusion, or security defects.</p>
+<p>Operational teams should also understand representation when reading logs and diagnostics. Error codes, memory addresses, file signatures, hashes, and packet captures often appear in hexadecimal. Text encoding problems may reveal themselves as corrupted characters. Time representation errors may appear as incorrect time zones, impossible timestamps, or inconsistent ordering across systems.</p>
+<p>Safe system design requires explicit choices:</p>
+<ul>
+<li>
+<p>Choose data types large enough for expected growth.</p>
+</li>
+<li>
+<p>Use appropriate numeric types for the domain.</p>
+</li>
+<li>
+<p>Define character encodings clearly.</p>
+</li>
+<li>
+<p>Validate input after decoding it correctly.</p>
+</li>
+<li>
+<p>Avoid ambiguous date and time formats.</p>
+</li>
+<li>
+<p>Preserve exact data where exact reconstruction is required.</p>
+</li>
+<li>
+<p>Test boundary values, not just ordinary values.</p>
+</li>
+</ul>
+<p>Boundary testing is especially important. Values such as <code dir="auto">0</code>, <code dir="auto">1</code>, <code dir="auto">-1</code>, maximum integer values, empty strings, very long strings, non-ASCII text, invalid bytes, leap days, and time zone transitions often reveal representation bugs.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Binary</td><td>Base-2 number system using the symbols <code dir="auto">0</code> and <code dir="auto">1</code>.</td></tr><tr><td>Bit</td><td>A binary digit; the smallest common unit of digital information.</td></tr><tr><td>Byte</td><td>A group of eight bits in modern computing.</td></tr><tr><td>Nibble</td><td>A group of four bits.</td></tr><tr><td>Hexadecimal</td><td>Base-16 notation often used as a compact representation of binary data.</td></tr><tr><td>Word</td><td>A natural unit of data for a processor or architecture.</td></tr><tr><td>Endianness</td><td>The byte order used to store multi-byte values.</td></tr><tr><td>Integer</td><td>A whole number without a fractional part.</td></tr><tr><td>Unsigned integer</td><td>An integer representation that includes only non-negative values.</td></tr><tr><td>Signed integer</td><td>An integer representation that includes negative and non-negative values.</td></tr><tr><td>Two’s complement</td><td>The most common modern representation for signed binary integers.</td></tr><tr><td>Overflow</td><td>A condition where a value exceeds the range available in its representation.</td></tr><tr><td>Floating point</td><td>A numeric representation that stores approximate real-number values using sign, exponent, and fraction.</td></tr><tr><td>Precision</td><td>The amount of detail or number of significant digits a representation can preserve.</td></tr><tr><td>NaN</td><td>“Not a Number,” a special floating-point value representing an invalid or undefined result.</td></tr><tr><td>Character encoding</td><td>A rule for representing characters as numeric values and bytes.</td></tr><tr><td>ASCII</td><td>An early and influential character encoding for basic English text and control characters.</td></tr><tr><td>Unicode</td><td>A standard assigning code points to characters and symbols from many writing systems.</td></tr><tr><td>UTF-8</td><td>A variable-length Unicode encoding widely used in modern systems.</td></tr><tr><td>Boolean logic</td><td>Logic based on true and false values.</td></tr><tr><td>Logic gate</td><td>A digital circuit that performs a Boolean operation.</td></tr><tr><td>Lossless</td><td>A representation or compression method that preserves all original information.</td></tr><tr><td>Lossy</td><td>A representation or compression method that discards some information.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>A useful diagram for this chapter would show the same byte interpreted in multiple ways: as an unsigned integer, signed integer, ASCII character, hex value, and part of a file. This would reinforce that meaning depends on context.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>A second diagram should show the relationship between bits, nibbles, bytes, and hexadecimal digits. The visual should group eight bits into two four-bit nibbles and map each nibble to one hex digit.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>A third diagram could show a simplified floating-point layout with sign, exponent, and fraction fields. It should avoid excessive mathematical detail but make clear that floating-point values are stored in parts rather than as ordinary decimal strings.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>A fourth diagram could show basic logic gates with truth tables: AND, OR, NOT, and XOR. This would help connect Boolean logic to hardware circuits.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Computers represent information as patterns of bits. Binary is base 2 and uses the symbols <code dir="auto">0</code> and <code dir="auto">1</code>. Hexadecimal is base 16 and provides a compact way for humans to read and write binary values. One hex digit corresponds to four bits, and two hex digits correspond to one byte.</p>
+<p>A byte is eight bits, but a byte has no single fixed meaning. The same bit pattern can represent a number, character, instruction, color value, file byte, or protocol field depending on context. Word sizes, byte order, and data type choices affect compatibility and performance.</p>
+<p>Unsigned integers represent non-negative values. Signed integers represent both negative and non-negative values, commonly using two’s complement. Fixed-size integers have limited ranges, so overflow can occur when calculations exceed those ranges.</p>
+<p>Floating-point numbers represent fractional, very large, and very small values approximately. They are essential for many scientific, graphics, engineering, and machine learning tasks, but they are not exact decimal numbers. Financial systems usually require integer or decimal representations instead.</p>
+<p>Text is represented using character encodings. ASCII is historically important but limited. Unicode provides a broad standard for representing characters and symbols across languages, while UTF-8 is the most common modern encoding. Text processing is complicated by variable-length characters, combining marks, and visible symbols that may involve multiple code points.</p>
+<p>Boolean logic provides the foundation for decision-making in programs and digital circuits. Logic gates implement Boolean operations physically, and combinations of gates form the circuits used in processors and memory systems.</p>
+<p>Low-level representation still matters because it affects correctness, security, performance, interoperability, and troubleshooting. High-level tools hide many details, but they do not eliminate the underlying constraints.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>
+<p>What is the difference between binary and decimal notation?</p>
+</li>
+<li>
+<p>Convert binary <code dir="auto">1010</code> to decimal.</p>
+</li>
+<li>
+<p>Why is hexadecimal commonly used when working with binary data?</p>
+</li>
+<li>
+<p>How many bits are in a byte?</p>
+</li>
+<li>
+<p>How many possible patterns can one byte represent?</p>
+</li>
+<li>
+<p>What is the difference between an unsigned 8-bit integer and a signed 8-bit integer?</p>
+</li>
+<li>
+<p>Why does an 8-bit signed two’s complement integer range from <code dir="auto">-128</code> to <code dir="auto">127</code> instead of <code dir="auto">-127</code> to <code dir="auto">127</code>?</p>
+</li>
+<li>
+<p>What is integer overflow?</p>
+</li>
+<li>
+<p>Why can the same bit pattern represent different values in different contexts?</p>
+</li>
+<li>
+<p>Why are floating-point numbers approximate?</p>
+</li>
+<li>
+<p>Why are binary floating-point numbers usually a poor choice for storing money?</p>
+</li>
+<li>
+<p>What is the difference between ASCII and Unicode?</p>
+</li>
+<li>
+<p>Why is UTF-8 described as a variable-length encoding?</p>
+</li>
+<li>
+<p>Why is “one character equals one byte” an unsafe assumption?</p>
+</li>
+<li>
+<p>What does the Boolean AND operation require in order to produce true?</p>
+</li>
+<li>
+<p>How does XOR differ from OR?</p>
+</li>
+<li>
+<p>What is a logic gate?</p>
+</li>
+<li>
+<p>What is endianness, and where might it matter?</p>
+</li>
+<li>
+<p>Give an example of a representation error that could affect security.</p>
+</li>
+<li>
+<p>Why does low-level representation still matter when using high-level programming languages?</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="lab-interpret-the-same-bits-in-different-ways">Lab: Interpret the Same Bits in Different Ways</h3><a class="sl-anchor-link" href="#lab-interpret-the-same-bits-in-different-ways"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Lab: Interpret the Same Bits in Different Ways”</span></a></div>
+<p>Use the byte value:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">01000001</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="01000001"><div></div></button></div></figure></div>
+<p>Complete the following tasks:</p>
+<ol>
+<li>
+<p>Convert the binary value to decimal.</p>
+</li>
+<li>
+<p>Convert the binary value to hexadecimal.</p>
+</li>
+<li>
+<p>Interpret the value as an unsigned 8-bit integer.</p>
+</li>
+<li>
+<p>Interpret the value as a signed 8-bit two’s complement integer.</p>
+</li>
+<li>
+<p>Interpret the value as an ASCII or UTF-8 character.</p>
+</li>
+<li>
+<p>Explain why all of these interpretations can be valid.</p>
+</li>
+<li>
+<p>Choose another byte value, such as <code dir="auto">11111111</code>, and repeat the process.</p>
+</li>
+<li>
+<p>Identify which interpretations change and which stay the same.</p>
+</li>
+</ol>
+<p>For an optional extension, inspect a small text file using a hex viewer or command-line tool. Find the byte values for several letters, spaces, and punctuation marks. Then add a non-ASCII character, such as <code dir="auto">é</code> or <code dir="auto">ø</code>, and observe how the byte representation changes in UTF-8.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">How Computers Execute Instructions</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Operating Systems</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

@@ -1,0 +1,946 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Storage and Data Protection | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Storage and Data Protection"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part II — Hardware and Physical Infrastructure / Chapter 9</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hard-disk-drives-and-solid-state-drives" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hard Disk Drives and Solid-State Drives</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#storage-performance-characteristics" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Storage Performance Characteristics</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#direct-attached-network-attached-and-storage-area-networks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Direct-Attached, Network-Attached, and Storage Area Networks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#redundant-array-of-independent-disks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Redundant Array of Independent Disks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#snapshots-clones-and-replication" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Snapshots, Clones, and Replication</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#backup-concepts-and-backup-architectures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Backup Concepts and Backup Architectures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#archiving-retention-and-legal-holds" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Archiving, Retention, and Legal Holds</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#deduplication-and-compression" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Deduplication and Compression</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#recovery-validation-and-restoration-testing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Recovery Validation and Restoration Testing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-storage-failure-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Storage Failure Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#immutable-backups-and-ransomware-resilient-recovery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Immutable Backups and Ransomware-Resilient Recovery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#encryption-and-key-management-for-stored-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Encryption and Key Management for Stored Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hard-disk-drives-and-solid-state-drives" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hard Disk Drives and Solid-State Drives</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#storage-performance-characteristics" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Storage Performance Characteristics</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#direct-attached-network-attached-and-storage-area-networks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Direct-Attached, Network-Attached, and Storage Area Networks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#redundant-array-of-independent-disks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Redundant Array of Independent Disks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#snapshots-clones-and-replication" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Snapshots, Clones, and Replication</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#backup-concepts-and-backup-architectures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Backup Concepts and Backup Architectures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#archiving-retention-and-legal-holds" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Archiving, Retention, and Legal Holds</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#deduplication-and-compression" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Deduplication and Compression</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#recovery-validation-and-restoration-testing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Recovery Validation and Restoration Testing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-storage-failure-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Storage Failure Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#immutable-backups-and-ransomware-resilient-recovery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Immutable Backups and Ransomware-Resilient Recovery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#encryption-and-key-management-for-stored-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Encryption and Key Management for Stored Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-9--storage-and-data-protection">Chapter 9 — Storage and Data Protection</h1><a class="sl-anchor-link" href="#chapter-9--storage-and-data-protection"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 9 — Storage and Data Protection”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Storage is where digital information survives after a program stops running or a device loses power. Memory gives a computer fast temporary working space, but storage keeps operating systems, applications, logs, documents, databases, virtual machines, backups, archives, and configuration files available over time. In a personal computer, storage may appear as a single drive. In an enterprise environment, storage is usually a layered system involving physical media, controllers, file systems, networks, replication, backup software, retention policies, monitoring, and recovery procedures.</p>
+<p>The phrase data protection is broader than simply “having storage.” It includes the methods used to keep data available, correct, recoverable, confidential, and usable after failure or error. A disk may be fast but not redundant. A storage array may be redundant but not backed up. A backup may exist but be unusable because no one tested restoration. A replica may keep a service running after a hardware failure but also replicate accidental deletion. These distinctions matter because many storage incidents are not caused by a single broken device; they are caused by mistaken assumptions about what each layer protects.</p>
+<p>This chapter builds on earlier hardware and infrastructure chapters by focusing on how data is stored and protected in practice. It introduces storage media, performance characteristics, storage access models, Redundant Array of Independent Disks (RAID), snapshots, clones, replication, backup architecture, archiving, retention, deduplication, compression, recovery testing, and common failure patterns. The goal is to give the reader a practical mental model: storage design is not only about capacity, but also about performance, resilience, recoverability, security, operations, and cost.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="hard-disk-drives-and-solid-state-drives">Hard Disk Drives and Solid-State Drives</h2><a class="sl-anchor-link" href="#hard-disk-drives-and-solid-state-drives"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hard Disk Drives and Solid-State Drives”</span></a></div>
+<p>Most modern storage systems use either hard disk drives (HDDs), solid-state drives (SSDs), or a combination of both. A hard disk drive stores data magnetically on rotating platters. A mechanical arm moves read/write heads across the surface of the platters to access data. A solid-state drive stores data in flash memory chips and has no moving parts. Both technologies provide persistent storage, but they behave differently in performance, reliability, cost, endurance, and operational planning.</p>
+<p>Hard disk drives remain common where large capacity at relatively low cost is more important than very low latency. They are widely used for bulk file storage, backup repositories, archive tiers, surveillance storage, and capacity-focused storage arrays. HDDs can provide strong sequential throughput when reading or writing large continuous blocks of data, but they perform poorly on small random operations because the drive must physically reposition its heads and wait for the platter to rotate to the correct location.</p>
+<p>Solid-state drives provide much lower access latency because they do not wait for mechanical movement. They are well suited for operating systems, virtual machines, databases, high-traffic applications, indexing systems, and workloads that perform many small random reads and writes. SSDs are commonly connected through Serial ATA (SATA), Serial Attached SCSI (SAS), or Non-Volatile Memory Express (NVMe). NVMe uses the PCI Express bus and was designed to take better advantage of flash storage performance than older storage interfaces.</p>
+<p>The difference between HDDs and SSDs is not only speed. HDDs are sensitive to vibration, shock, and mechanical wear. SSDs are sensitive to flash endurance, controller behavior, heat, firmware quality, and write amplification. Flash cells can only be written a finite number of times, so SSD controllers use wear leveling to distribute writes across the device. Enterprise SSDs are often designed with power-loss protection, higher endurance ratings, and stronger firmware validation than consumer SSDs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Device Type</th><th>How It Stores Data</th><th>Strengths</th><th>Limitations</th><th>Typical Uses</th></tr></thead><tbody><tr><td>Hard disk drive (HDD)</td><td>Magnetic data on spinning platters</td><td>High capacity, lower cost per unit of capacity, mature technology</td><td>Higher latency, mechanical failure risk, weaker random I/O performance</td><td>Bulk storage, backup repositories, archive storage, capacity tiers</td></tr><tr><td>SATA SSD</td><td>Flash memory over SATA interface</td><td>Low latency compared with HDDs, broad compatibility</td><td>Limited by SATA interface performance, endurance varies by model</td><td>Desktop storage, boot drives, general-purpose server storage</td></tr><tr><td>SAS SSD</td><td>Flash memory over enterprise SAS interface</td><td>Enterprise features, dual-port options in some systems, strong reliability focus</td><td>Requires compatible controllers, generally higher cost</td><td>Enterprise arrays, servers, shared storage platforms</td></tr><tr><td>NVMe SSD</td><td>Flash memory over PCI Express using NVMe protocol</td><td>Very low latency, high IOPS, high throughput</td><td>Can require careful thermal and workload planning, may cost more</td><td>Databases, virtualization, high-performance application storage</td></tr><tr><td>Hybrid or tiered storage</td><td>Combination of HDD and SSD tiers</td><td>Balances capacity and performance</td><td>Requires tiering policy, cache sizing, and monitoring</td><td>File services, virtual environments, mixed enterprise workloads</td></tr></tbody></table>
+<p>A useful way to compare storage media is to think about time. A human may not notice whether a document opens in a few milliseconds or a few dozen milliseconds. A database server processing thousands of transactions per second will notice immediately. The difference between storage technologies becomes more significant as workloads become more concurrent, latency-sensitive, or write-intensive.</p>
+<p>Capacity planning also differs between storage types. HDD capacity is often planned around usable terabytes, rebuild times, and failure domains. SSD capacity planning must also consider endurance, spare capacity, garbage collection, and sustained performance under write pressure. A storage device that performs well in a short benchmark may behave differently during sustained production load, especially when nearly full or when many write operations occur at once.</p>
+<p>A practical example is a small virtual server host running ten virtual machines. If those virtual machines run on a single large HDD, each operating system competes for random I/O. Even if the drive has enough capacity, the machines may feel slow because the disk spends time seeking between unrelated reads and writes. Moving the same workload to enterprise SSDs may improve responsiveness more than adding CPU or memory, because the bottleneck was storage latency rather than compute capacity.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="storage-performance-characteristics">Storage Performance Characteristics</h2><a class="sl-anchor-link" href="#storage-performance-characteristics"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Storage Performance Characteristics”</span></a></div>
+<p>Storage performance is often described using capacity, throughput, input/output operations per second, latency, and durability. Capacity is the amount of data that can be stored. Throughput is the rate at which data can be read or written, usually measured in megabytes or gigabytes per second. Input/output operations per second (IOPS) describes how many individual read or write operations the storage can handle. Latency is the time required for a single operation to complete. Durability describes the likelihood that stored data remains intact over time.</p>
+<p>These measurements are related but not interchangeable. A storage system can have high throughput but poor small-block random performance. It can have excellent latency for cached reads but weaker sustained write performance. It can provide many IOPS during short bursts but slow down during garbage collection, rebuilds, snapshots, or backup windows. Meaningful performance analysis depends on the actual workload, not a single headline number.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Metric</th><th>What It Measures</th><th>Why It Matters</th><th>Example Question</th></tr></thead><tbody><tr><td>Capacity</td><td>How much data can be stored</td><td>Determines whether the system can hold current and future data</td><td>Will this file share support three years of growth?</td></tr><tr><td>Throughput</td><td>How much data can move per second</td><td>Important for large sequential reads and writes</td><td>Can this system stream large backup jobs fast enough?</td></tr><tr><td>IOPS</td><td>How many operations can complete per second</td><td>Important for databases, virtualization, and many small files</td><td>Can this platform support many virtual machines at once?</td></tr><tr><td>Latency</td><td>How long an individual operation takes</td><td>Important for interactive applications and transaction systems</td><td>How quickly does the database receive each committed write?</td></tr><tr><td>Queue depth</td><td>How many operations are waiting or in flight</td><td>Reveals pressure and concurrency behavior</td><td>Are requests backing up under load?</td></tr><tr><td>Endurance</td><td>How much writing a device can tolerate over time</td><td>Important for SSD lifespan and write-heavy workloads</td><td>Will this drive survive the expected database workload?</td></tr><tr><td>Availability</td><td>Whether storage is accessible when needed</td><td>Important for service continuity</td><td>Can the application keep running if a controller or path fails?</td></tr><tr><td>Durability</td><td>Whether stored data remains intact</td><td>Important for long-term correctness and recovery</td><td>Can the system detect and repair silent corruption?</td></tr></tbody></table>
+<p>Random and sequential access patterns are central to storage design. Sequential I/O reads or writes data in a continuous stream, such as reading a large video file or writing a backup image. Random I/O accesses many small locations across the storage device, such as a database updating indexes or many virtual machines booting simultaneously. HDDs handle sequential operations much better than random operations because mechanical movement is expensive. SSDs handle random operations more efficiently, but they still have limits based on controller design, interface speed, endurance, and thermal behavior.</p>
+<p>Read and write workloads also differ. Reads can often be cached safely because returning a previously stored block does not change the data. Writes are more complex because the system must ensure that new data is actually stored in a recoverable state. Some storage systems acknowledge writes only after data reaches protected media. Others may use write-back cache to acknowledge writes quickly and commit them to disk later. Write-back cache can improve performance, but it must be protected by batteries, flash-backed cache, or other safeguards; otherwise, power loss can cause data loss or corruption.</p>
+<p>Block size affects performance measurements. A system that can perform many small 4 KB operations may not have the same throughput as a system optimized for 1 MB operations. Likewise, a system designed for large streaming writes may not perform well under thousands of tiny database updates. Benchmark results should state operation size, read/write ratio, queue depth, test duration, cache state, and whether the workload is random or sequential.</p>
+<p>The amount of free space can affect performance. File systems, SSDs, and storage arrays often need working space for metadata, snapshots, wear leveling, garbage collection, deduplication, compression, and rebuild operations. A storage system that is 95 percent full may not behave like the same system at 60 percent full. Capacity alerts should be configured early enough to allow response before the system becomes unstable or difficult to clean up.</p>
+<p>Performance must be evaluated across the full path. A slow application may be limited by the drive, the storage controller, the file system, the host bus adapter, the network, the storage protocol, the hypervisor, encryption overhead, backup activity, antivirus scanning, or application behavior. Storage troubleshooting therefore requires a path-based approach rather than assuming that “the disk is slow.”</p>
+<p>A practical example is a file server used by a design team. Users report that opening project folders is slow. The storage array shows acceptable throughput, but monitoring reveals high latency during metadata lookups because the workload involves many small files rather than large sequential reads. Adding more raw capacity would not solve the problem. The better options might include faster metadata storage, file system tuning, SSD caching, reorganizing project data, or moving the workload to a platform better suited for small-file access.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="direct-attached-network-attached-and-storage-area-networks">Direct-Attached, Network-Attached, and Storage Area Networks</h2><a class="sl-anchor-link" href="#direct-attached-network-attached-and-storage-area-networks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Direct-Attached, Network-Attached, and Storage Area Networks”</span></a></div>
+<p>Enterprise storage is commonly described by how hosts access it. Direct-attached storage (DAS) is connected directly to one server or workstation. Network-attached storage (NAS) provides file storage over a network. A storage area network (SAN) provides block storage over a dedicated or logically separated storage network. These models are often combined in real environments, but the distinction helps explain how operating systems and applications interact with storage.</p>
+<p>Direct-attached storage is the simplest model. A server may contain internal drives, locally attached external shelves, or PCIe-attached SSDs. The operating system sees the storage as local disks or volumes. DAS can be fast and straightforward, especially when the workload belongs to one host. Its limitation is sharing and resilience. If storage is tightly bound to one server, another server may not be able to access it when that server fails unless the design includes clustering or shared external enclosures.</p>
+<p>Network-attached storage presents file shares to clients. Users and servers access files using protocols such as Server Message Block (SMB) or Network File System (NFS). The NAS device or file server owns the file system and manages permissions, locking, directory structure, quotas, snapshots, and sometimes antivirus integration. Clients do not usually see raw disks; they see shared folders or mounted file systems. NAS is common for home directories, department shares, media repositories, engineering files, and application file storage.</p>
+<p>A storage area network presents block devices to servers over a storage fabric. The server treats the remote storage as if it were a local disk, then creates file systems, volumes, or database storage on top of it. SANs commonly use Fibre Channel, Internet Small Computer Systems Interface (iSCSI), or newer approaches such as NVMe over Fabrics in specialized environments. SANs are common in virtualization clusters, database systems, and enterprise storage platforms where multiple hosts need controlled access to high-performance shared block storage.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Access Model</th><th>What the Host Sees</th><th>Common Protocols or Interfaces</th><th>Strengths</th><th>Common Risks</th></tr></thead><tbody><tr><td>Direct-attached storage</td><td>Local disks or volumes</td><td>SATA, SAS, NVMe, PCIe, external SAS</td><td>Simple, low overhead, good local performance</td><td>Tied to one host unless clustered; local failure can affect access</td></tr><tr><td>Network-attached storage</td><td>Files and folders over a network</td><td>SMB, NFS</td><td>Easy file sharing, centralized permissions, useful snapshots</td><td>Network dependency, permission complexity, small-file performance issues</td></tr><tr><td>Storage area network</td><td>Remote block devices that appear like disks</td><td>Fibre Channel, iSCSI, NVMe over Fabrics</td><td>High-performance shared block storage, useful for clusters</td><td>Configuration complexity, zoning or masking errors, multipath issues</td></tr><tr><td>Object storage</td><td>Objects in buckets or containers accessed by API</td><td>S3-compatible APIs, vendor-specific APIs</td><td>Massive scale, metadata, cloud-native access patterns</td><td>Different application model; not a normal file system or block disk</td></tr></tbody></table>
+<p>Object storage is not one of the primary headings in this chapter, but it is worth recognizing because it appears often in cloud and backup systems. Object storage stores data as objects with metadata in buckets or containers and is accessed through APIs rather than traditional file shares or block volumes. It is useful for large-scale unstructured data, backups, logs, media, and cloud-native applications. However, applications designed for local file systems or block disks may not work with object storage without adaptation.</p>
+<p>Block and file storage differ in responsibility. With block storage, the host operating system is responsible for the file system. If two uncoordinated hosts write to the same block device at the same time, they can corrupt the file system unless a cluster-aware file system or application manages access. With file storage, the NAS system coordinates file-level access and presents a shared namespace. This makes file sharing easier but can introduce its own permission, locking, and performance considerations.</p>
+<p>Multipathing is common in enterprise storage. A server may have multiple physical or logical paths to the same storage system through separate network adapters, switches, controllers, or fabrics. Multipath software helps the operating system use the correct paths and survive path failure. Without proper configuration, a host may lose storage access when one cable, switch, controller, or interface fails even though an alternate path exists.</p>
+<p>Storage networks must be designed carefully. Mixing ordinary user traffic and storage traffic without proper capacity planning can create unpredictable performance. For iSCSI or NAS, network congestion, packet loss, misconfigured jumbo frames, insufficient switch buffering, or incorrect quality-of-service settings can affect storage behavior. For Fibre Channel, zoning and logical unit masking control which hosts can see which storage volumes. A mistake can expose the wrong volume to the wrong server or prevent a host from seeing its disks.</p>
+<p>A practical example is a virtualization cluster. Each physical host runs many virtual machines. The hosts need access to shared storage so that virtual machines can move between hosts or restart if a host fails. A SAN can present shared block volumes to the cluster, while a NAS system can present shared datastores through NFS or SMB depending on the platform. Both designs can work, but they require correct network paths, access controls, monitoring, and backup integration.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="redundant-array-of-independent-disks">Redundant Array of Independent Disks</h2><a class="sl-anchor-link" href="#redundant-array-of-independent-disks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Redundant Array of Independent Disks”</span></a></div>
+<p>Redundant Array of Independent Disks (RAID) combines multiple physical drives into one or more logical storage units. RAID can improve availability, performance, or both, depending on the level used. It is not a backup system. RAID protects against some physical drive failures. It does not protect against accidental deletion, ransomware encryption, file corruption, application bugs, administrator mistakes, theft, fire, or a storage array failure that affects all drives at once.</p>
+<p>RAID may be implemented in hardware, software, operating systems, storage arrays, or distributed storage platforms. Hardware RAID uses a controller to manage the array. Software RAID uses the operating system or storage software. Modern storage platforms may use RAID-like parity, mirroring, erasure coding, or replication across nodes. The implementation details vary, but the core idea is that data and redundancy information are distributed across multiple devices.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>RAID Level or Pattern</th><th>Basic Idea</th><th>Minimum Drives</th><th>Strengths</th><th>Limitations</th></tr></thead><tbody><tr><td>RAID 0</td><td>Stripes data across drives without redundancy</td><td>2</td><td>Improves performance and combines capacity</td><td>Any drive failure can destroy the array; not suitable for protected data by itself</td></tr><tr><td>RAID 1</td><td>Mirrors data across drives</td><td>2</td><td>Simple redundancy, good read performance, fast recovery from single-drive failure</td><td>Capacity efficiency is low because data is duplicated</td></tr><tr><td>RAID 5</td><td>Stripes data with single distributed parity</td><td>3</td><td>Better capacity efficiency than mirroring, can survive one drive failure</td><td>Write penalty; vulnerable during rebuild if another drive fails or unreadable data is encountered</td></tr><tr><td>RAID 6</td><td>Stripes data with dual distributed parity</td><td>4</td><td>Can survive two drive failures, better protection for larger arrays than RAID 5</td><td>Higher write penalty; rebuilds still create risk and performance impact</td></tr><tr><td>RAID 10</td><td>Mirrors pairs of drives and stripes across mirrors</td><td>4</td><td>Strong performance, good rebuild behavior, can survive some multiple-drive failures</td><td>Capacity efficiency is usually 50 percent; failure tolerance depends on which drives fail</td></tr><tr><td>Hot spare</td><td>Unused drive reserved for automatic rebuild</td><td>Varies</td><td>Can shorten time before rebuild begins</td><td>Does not remove rebuild risk; must be monitored and replaced when used</td></tr></tbody></table>
+<p>Striping divides data across drives. This can improve performance because multiple drives can work on the same workload. Mirroring writes the same data to more than one drive. This improves availability because one copy can remain available if another drive fails. Parity stores calculated redundancy information that can be used to reconstruct missing data after a drive failure. Parity improves capacity efficiency compared with mirroring but can add write overhead and make rebuilds more stressful.</p>
+<p>RAID rebuild is the process of reconstructing redundancy after a drive failure. During a rebuild, the array reads surviving drives and writes replacement data to a new or spare drive. Rebuilds can take a long time on large drives or busy arrays. During that time, performance may degrade, and the array may be exposed to additional risk. A second failure in the wrong place, unreadable sectors, controller failure, or administrative error can turn a degraded array into data loss.</p>
+<p>RAID does not guarantee data integrity by itself. Some storage systems include checksums, scrubbing, patrol reads, and self-healing mechanisms to detect and correct latent errors. Without such mechanisms, silent corruption may remain unnoticed until data is read or until a rebuild needs unread data. File systems and storage platforms that validate data checksums can improve confidence, but they must be configured, monitored, and understood.</p>
+<p>The correct RAID choice depends on workload, capacity, rebuild time, failure tolerance, cost, and recovery requirements. RAID 1 or RAID 10 may be appropriate for performance-sensitive workloads with smaller capacity needs. RAID 6 or similar dual-parity designs may be appropriate for capacity-focused arrays where the write penalty is acceptable. RAID 0 should be used only when data loss is acceptable or when another protection layer fully covers the risk.</p>
+<p>RAID also interacts with SSD behavior. SSDs can fail differently from HDDs, and many drives in the same batch may have similar wear patterns. Enterprise SSD arrays may use controller-level wear monitoring, spare capacity, and data placement algorithms. A parity design that was acceptable for small HDDs may not be ideal for high-capacity drives or write-intensive SSD workloads. The design should be evaluated for the actual media and workload.</p>
+<p>A common enterprise practice is to combine RAID with other protection layers. For example, a storage array may use RAID 6 internally, take frequent snapshots, replicate important volumes to another site, and send backup copies to immutable storage. Each layer addresses a different risk. RAID helps survive a drive failure. Snapshots help roll back recent changes. Replication helps maintain service after a system or site failure. Backups provide recoverable copies outside the primary storage system.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="snapshots-clones-and-replication">Snapshots, Clones, and Replication</h2><a class="sl-anchor-link" href="#snapshots-clones-and-replication"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Snapshots, Clones, and Replication”</span></a></div>
+<p>Snapshots, clones, and replication are often confused because all three involve additional copies or views of data. A snapshot is a point-in-time representation of data. A clone is a usable copy that may be created from a snapshot or existing volume. Replication copies data to another location or system. These technologies can support operational recovery, testing, migration, and resilience, but they do not automatically replace backups.</p>
+<p>A snapshot records the state of data at a specific point in time. Many snapshot systems avoid copying all data immediately. Instead, they track changed blocks after the snapshot is taken. Copy-on-write and redirect-on-write are common design patterns. In a copy-on-write system, original data is preserved before it is overwritten. In a redirect-on-write system, new writes are redirected to new locations while the snapshot references the old state. The exact implementation differs by storage platform.</p>
+<p>Snapshots can be crash-consistent or application-consistent. A crash-consistent snapshot is similar to the state of a system after sudden power loss: the disk image is captured at a point in time, but applications may not have flushed all in-memory data cleanly. An application-consistent snapshot coordinates with the application, database, or operating system so pending writes are flushed and the captured state is more suitable for recovery. Application-consistent snapshots are especially important for databases, messaging systems, and transactional applications.</p>
+<p>A clone is a copy that can be used independently. A full clone copies all data. A linked or thin clone may depend on an existing snapshot or base image and store only changes separately. Clones are useful for testing patches, creating development environments, analyzing incidents, or rapidly provisioning similar systems. The operational risk is dependency: if a linked clone depends on a parent snapshot, deleting or corrupting the parent may break the clone.</p>
+<p>Replication copies data from one system to another. Synchronous replication acknowledges a write only after it is committed at both the primary and secondary locations. This can provide very low data loss between replicas but requires low latency and reliable connectivity. Asynchronous replication acknowledges the primary write first and sends changes later. This can work over longer distances but creates a recovery point gap because recent writes may not yet be replicated when failure occurs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Technique</th><th>Purpose</th><th>Typical Strength</th><th>Key Limitation</th></tr></thead><tbody><tr><td>Snapshot</td><td>Point-in-time recovery on the same or related storage platform</td><td>Fast rollback and short-term recovery</td><td>Often depends on the original storage system; can be deleted or encrypted if not protected</td></tr><tr><td>Clone</td><td>Usable copy for testing, recovery, or provisioning</td><td>Rapid creation of working environments</td><td>May consume capacity or depend on parent data depending on clone type</td></tr><tr><td>Synchronous replication</td><td>Keeps a near-identical secondary copy with minimal data loss</td><td>Low recovery point objective for supported distances</td><td>Sensitive to latency; may extend failures or corruption to the replica</td></tr><tr><td>Asynchronous replication</td><td>Copies changes to another system after primary writes complete</td><td>Works over longer distances and weaker links</td><td>Can lose recent changes if primary fails before replication catches up</td></tr><tr><td>Backup copy</td><td>Independent recoverable copy managed by backup policy</td><td>Supports recovery from deletion, corruption, ransomware, or site loss if isolated</td><td>Requires scheduling, catalog integrity, storage capacity, and restore testing</td></tr></tbody></table>
+<p>Snapshots are useful for operational mistakes. If a user deletes a file or an administrator applies a problematic update, a recent snapshot may allow fast rollback. However, snapshots stored on the same primary storage system are vulnerable to storage system failure, administrative compromise, ransomware with storage access, or snapshot schedule misconfiguration. They are a recovery convenience, not a full data protection strategy by themselves.</p>
+<p>Replication improves availability and disaster recovery options, but it can replicate bad events. If ransomware encrypts files on the primary storage and replication copies those changes, the secondary copy may also contain encrypted data. If an administrator deletes a database and the deletion replicates, both sites may lose the active copy. Replication should therefore be combined with snapshots, retention controls, immutable backups, and operational approval processes.</p>
+<p>Replication also has architectural consequences. Synchronous replication can protect against data loss but may increase application latency because each write depends on both sites. Asynchronous replication can reduce latency but accepts some possible data loss. Choosing between them requires clear recovery point objectives, recovery time objectives, distance constraints, network design, application behavior, and cost analysis.</p>
+<p>A practical example is a file share used by a finance department. Hourly snapshots allow recovery of accidentally modified spreadsheets. Asynchronous replication copies the file share to a secondary site every few minutes. Nightly backups copy the data to a backup repository with a separate retention schedule. If a single user overwrites a file, a snapshot may be fastest. If the storage array fails, replication may restore service. If ransomware compromises both primary and replica, the organization may need clean backup copies from before the attack.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="backup-concepts-and-backup-architectures">Backup Concepts and Backup Architectures</h2><a class="sl-anchor-link" href="#backup-concepts-and-backup-architectures"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Backup Concepts and Backup Architectures”</span></a></div>
+<p>A backup is a recoverable copy of data kept according to a policy. The purpose of backup is not merely to make another copy; it is to make recovery possible after defined failure scenarios. A sound backup strategy considers what must be protected, how often it changes, how quickly it must be restored, how long copies must be retained, where copies are stored, who can access them, how they are encrypted, and how restoration is tested.</p>
+<p>Two fundamental recovery measurements are Recovery Point Objective (RPO) and Recovery Time Objective (RTO). Recovery Point Objective describes the maximum acceptable amount of data loss measured in time. If a system has an RPO of four hours, the organization accepts that up to four hours of recent changes could be lost after a failure. Recovery Time Objective describes how quickly service should be restored. If a system has an RTO of eight hours, the recovery process should be designed and tested to bring it back within that timeframe.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Backup Type</th><th>How It Works</th><th>Strengths</th><th>Limitations</th></tr></thead><tbody><tr><td>Full backup</td><td>Copies all selected data</td><td>Simple recovery model; complete restore point</td><td>Consumes more time and capacity</td></tr><tr><td>Incremental backup</td><td>Copies changes since the most recent backup of any type</td><td>Efficient for daily protection</td><td>Restore may depend on several backup points or synthetic reconstruction</td></tr><tr><td>Differential backup</td><td>Copies changes since the most recent full backup</td><td>Simpler restore chain than many incrementals</td><td>Grows larger until the next full backup</td></tr><tr><td>Synthetic full backup</td><td>Builds a new full backup from previous full and incremental data, usually on the backup system</td><td>Reduces load on production systems</td><td>Depends on backup repository health and catalog correctness</td></tr><tr><td>Image-level backup</td><td>Captures a whole machine, volume, or disk image</td><td>Useful for bare-metal or virtual machine recovery</td><td>May require application-aware processing for consistent databases</td></tr><tr><td>File-level backup</td><td>Protects selected files and folders</td><td>Flexible for user data and document recovery</td><td>May miss system state or application dependencies</td></tr><tr><td>Application-aware backup</td><td>Coordinates with applications such as databases or mail systems</td><td>Improves consistency and supported recovery options</td><td>Requires integration, permissions, and application knowledge</td></tr></tbody></table>
+<p>A backup architecture includes production systems, backup agents or APIs, a backup server or control plane, a catalog, backup storage, retention policy, security controls, monitoring, and restore procedures. The catalog is especially important because it records what was backed up, when, where it is stored, and how it can be restored. Losing the catalog can make recovery much harder even if backup data still exists.</p>
+<p>The 3-2-1 backup principle is a common starting point: keep at least three copies of important data, on two different types of storage or systems, with one copy offsite. Modern ransomware risk often extends this idea by adding immutable or offline copies. An immutable backup cannot be changed or deleted during its retention period by ordinary administrative actions. An offline or air-gapped copy is disconnected from the production environment, reducing the chance that the same compromise can destroy both production and backup data.</p>
+<p>Backup scope must be explicit. Protecting a virtual machine disk may not be enough if the application also depends on external databases, encryption keys, identity services, network configuration, certificates, licenses, secrets, or object storage. A restored server that cannot authenticate users or decrypt its data is not a successful recovery. Backup planning must identify dependencies rather than backing up isolated machines without context.</p>
+<p>Backup frequency should match business requirements. A file archive that changes monthly does not need the same schedule as a transaction database. A development environment may have lower recovery requirements than a payroll system. Overprotecting low-value systems wastes capacity and administration effort. Underprotecting critical systems creates business risk. Backup policy should be tied to data classification, business impact, and operational dependency.</p>
+<p>Backup storage must be protected. Attackers increasingly target backups because they understand that backups determine whether an organization can recover without paying ransom or rebuilding from scratch. Backup systems should use strong authentication, role-based access control, separate administrative accounts, network segmentation, encryption, immutable retention where appropriate, and monitoring for unusual deletion or policy changes.</p>
+<p>Backup operations create load. Large backup jobs can consume network bandwidth, storage I/O, CPU, memory, and application resources. Backup windows should be planned so they do not disrupt production workloads. In environments that run continuously, backup designs may use incremental forever strategies, storage snapshots, change block tracking, application log backups, replication to backup repositories, or throttling to reduce impact.</p>
+<p>A practical example is an organization running a customer database. The database uses hourly transaction log backups, nightly image-level backups of the database server, storage snapshots every fifteen minutes for short-term rollback, and daily copies to immutable backup storage. The application team documents how to restore the database server, apply transaction logs, restore application configuration, verify application login, and confirm that downstream reporting jobs resume. The backup design is not a single product setting; it is an operational process.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="archiving-retention-and-legal-holds">Archiving, Retention, and Legal Holds</h2><a class="sl-anchor-link" href="#archiving-retention-and-legal-holds"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Archiving, Retention, and Legal Holds”</span></a></div>
+<p>Archiving is the practice of preserving data for long-term reference, compliance, historical value, or business need. It differs from backup. Backup is primarily about recovery after loss or failure. Archive is primarily about keeping selected records for a defined period, often with search, classification, immutability, and deletion controls. A backup repository should not automatically become an archive simply because it contains old data.</p>
+<p>Retention defines how long data should be kept. Retention may be driven by business requirements, legal obligations, regulatory standards, contractual commitments, internal policy, or operational usefulness. Keeping data too briefly can create compliance and business risk. Keeping data too long can increase storage cost, privacy risk, discovery burden, and exposure during breaches. A mature retention policy identifies data types, owners, retention periods, disposal methods, and exceptions.</p>
+<p>A legal hold suspends normal deletion or modification for relevant data because of litigation, investigation, audit, or regulatory inquiry. When a legal hold applies, ordinary retention schedules may no longer allow deletion until the hold is released. Legal holds require coordination among legal, compliance, IT, security, records management, and business owners. They must be precise enough to preserve relevant records without freezing unnecessary data indefinitely.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Primary Purpose</th><th>Typical Owner or Stakeholder</th><th>Common Mistake</th></tr></thead><tbody><tr><td>Backup</td><td>Recover data or systems after failure, deletion, or corruption</td><td>IT operations, infrastructure, application owners</td><td>Using backup retention as a substitute for records policy</td></tr><tr><td>Archive</td><td>Preserve selected data for long-term reference or compliance</td><td>Records management, compliance, business owners, IT</td><td>Assuming archived data does not need security controls</td></tr><tr><td>Retention</td><td>Define how long data is kept and when it is disposed</td><td>Legal, compliance, privacy, business owners, IT</td><td>Keeping everything forever to avoid making decisions</td></tr><tr><td>Legal hold</td><td>Prevent deletion of relevant records during a legal or investigative matter</td><td>Legal department with IT and records teams</td><td>Applying holds too broadly or failing to document release</td></tr><tr><td>Disposition</td><td>Delete or destroy data at the end of its required life</td><td>Records management, privacy, IT, data owners</td><td>Leaving expired data in forgotten systems</td></tr></tbody></table>
+<p>Archives often require metadata. A file name alone may not be enough to prove what a record is, when it was created, who owned it, whether it was modified, and why it was retained. Good archive systems preserve searchable metadata, access history, integrity checks, and retention classification. In regulated environments, archives may use write-once-read-many (WORM) or immutable storage controls to prevent unauthorized alteration.</p>
+<p>Retention policies must consider privacy. Personal data should not be kept indefinitely without a valid purpose. Some privacy regulations and internal privacy programs require data minimization, meaning organizations should collect and retain only what they need for defined purposes. This creates tension with the instinct to keep all data forever. Good governance balances legal preservation, business value, operational recovery, security risk, and privacy obligations.</p>
+<p>Archiving can also improve operational storage. Moving inactive data out of high-performance primary storage can reduce cost and simplify backup. However, archival storage is often slower to search and restore. Before moving data to an archive tier, teams should understand retrieval time, retrieval cost, metadata quality, access controls, and whether applications can tolerate the changed location.</p>
+<p>A practical example is employee email. Backup may protect mailboxes so they can be recovered after system failure. Retention policy may require certain business communications to be retained for a defined period. Legal hold may preserve mailboxes related to an investigation. Archive search may support eDiscovery. These are related but distinct functions, and treating them as one generic “email backup” can lead to mistakes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="deduplication-and-compression">Deduplication and Compression</h2><a class="sl-anchor-link" href="#deduplication-and-compression"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Deduplication and Compression”</span></a></div>
+<p>Deduplication and compression reduce the amount of storage consumed by data. Compression encodes data more efficiently by reducing repeated patterns within a file or block. Deduplication identifies duplicate chunks of data and stores only one physical copy, with references from each logical copy. Both techniques can reduce cost and improve storage efficiency, especially in backup systems and virtualized environments where many systems contain similar operating system files.</p>
+<p>Compression works best when data contains repeated patterns. Text files, logs, database exports, and some virtual machine images may compress well. Already compressed or encrypted data may not compress much because the patterns have already been removed or obscured. Examples include many video formats, compressed archives, and encrypted files. Compressing incompressible data can waste CPU without saving meaningful capacity.</p>
+<p>Deduplication can be file-level, block-level, or variable-length chunk-based. File-level deduplication stores one copy of identical files. Block-level deduplication stores one copy of identical fixed-size blocks. Variable-length deduplication divides data based on content patterns, which can be effective when data shifts within files. Backup platforms often use deduplication because repeated full backups may contain large amounts of unchanged data.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Efficiency Technique</th><th>Basic Method</th><th>Works Well For</th><th>Works Poorly For</th><th>Operational Concern</th></tr></thead><tbody><tr><td>Compression</td><td>Encodes repeated patterns more efficiently</td><td>Logs, text, database dumps, some file data</td><td>Already compressed or encrypted files</td><td>CPU overhead and variable savings</td></tr><tr><td>File-level deduplication</td><td>Stores one copy of identical files</td><td>Shared software packages, duplicate documents</td><td>Files with small changes that make them nonidentical</td><td>Metadata tracking and restore behavior</td></tr><tr><td>Fixed-block deduplication</td><td>Stores one copy of identical fixed-size blocks</td><td>Virtual machine images, repeated backup data</td><td>Data shifts that change block alignment</td><td>Index size and memory requirements</td></tr><tr><td>Variable-length deduplication</td><td>Stores one copy of content-defined chunks</td><td>Backup repositories and changing files</td><td>Highly unique or encrypted data</td><td>Processing overhead and repository design</td></tr><tr><td>Thin provisioning</td><td>Allocates physical capacity only as data is written</td><td>Virtual volumes and flexible storage pools</td><td>Poorly monitored environments</td><td>Oversubscription and sudden out-of-space events</td></tr></tbody></table>
+<p>Deduplication and compression can make capacity reporting confusing. A system may show logical capacity, physical capacity, provisioned capacity, used capacity, and savings ratio. Logical capacity is what users or applications think they are using. Physical capacity is what the storage system actually consumes. A high deduplication ratio can be useful, but it should not lead teams to ignore physical capacity, metadata overhead, snapshot growth, or restore performance.</p>
+<p>Encryption affects deduplication and compression. Proper encryption makes data look random, which usually prevents effective compression and deduplication after encryption. Some systems compress or deduplicate before encrypting data at rest. Others perform encryption before storage efficiency processing, reducing savings. Security and efficiency must be designed together, not assumed independently.</p>
+<p>Deduplication can also affect failure domains. If many logical backups depend on one deduplicated block, corruption of that block may affect many restore points. Enterprise backup systems address this with checksums, verification, replication, and repair processes, but administrators must still monitor repository health. Storage efficiency does not remove the need for integrity validation.</p>
+<p>A practical example is a backup repository protecting one hundred similar Windows servers. Without deduplication, each backup may store many identical operating system files. With deduplication, the repository stores common chunks once and references them across many restore points. This can greatly reduce physical storage use. However, if the deduplication index becomes unavailable or corrupted, restore operations may be affected. The repository itself must therefore be backed up, monitored, and protected.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="recovery-validation-and-restoration-testing">Recovery Validation and Restoration Testing</h2><a class="sl-anchor-link" href="#recovery-validation-and-restoration-testing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Recovery Validation and Restoration Testing”</span></a></div>
+<p>A backup has limited value until restoration has been proven. Recovery validation is the process of confirming that protected data can actually be restored and used. Restoration testing is the practical exercise of recovering files, applications, databases, virtual machines, or whole environments from protected copies. These activities reveal gaps that normal backup success reports do not show.</p>
+<p>Backup software may report that a job completed successfully, but that only confirms that a backup operation met the software’s criteria. It does not guarantee that the application will start, the database will be consistent, the encryption keys are available, the network dependencies exist, the restore permissions work, or users can complete business processes after recovery. Successful backup and successful recovery are related but not the same.</p>
+<p>Recovery testing should be planned according to criticality. Low-risk file shares may need periodic sample file restores. Critical applications may need full recovery rehearsals into isolated test environments. Regulated systems may require documented evidence of restoration testing. Disaster recovery plans may require coordinated exercises involving infrastructure, application, security, networking, identity, communications, and business teams.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Validation Activity</th><th>What It Confirms</th><th>Example Evidence</th></tr></thead><tbody><tr><td>File restore test</td><td>Individual files can be located and restored</td><td>Restored file path, checksum, owner confirmation, timestamp</td></tr><tr><td>Virtual machine restore test</td><td>A virtual machine can boot from backup</td><td>Boot screenshot, network isolation notes, application service status</td></tr><tr><td>Database recovery test</td><td>Database backups and logs produce a consistent database</td><td>Database consistency check, transaction point recovered, application login test</td></tr><tr><td>Application recovery test</td><td>The service works after restoring all dependencies</td><td>User workflow test, integration validation, monitoring status</td></tr><tr><td>Bare-metal restore test</td><td>A system can be rebuilt onto new hardware or equivalent platform</td><td>Recovery duration, driver issues, boot validation, documented steps</td></tr><tr><td>Disaster recovery exercise</td><td>A broader service can run from alternate infrastructure</td><td>Timeline, decisions, issues, RTO/RPO comparison, lessons learned</td></tr></tbody></table>
+<p>Recovery Point Objective and Recovery Time Objective must be tested rather than assumed. A system may have backups every hour, suggesting a one-hour RPO, but if transaction logs are missing or replication lag is misunderstood, actual data loss may be greater. A team may estimate a four-hour RTO, but if restore throughput, approval delays, DNS changes, firewall rules, or identity dependencies add time, actual recovery may take much longer.</p>
+<p>Testing should include people and permissions. During a real incident, the usual administrator may be unavailable, credentials may be locked, identity systems may be down, or emergency access procedures may be required. Recovery plans should specify who can authorize restore, who can access backup systems, where credentials or break-glass accounts are stored, how actions are logged, and how sensitive restored data is protected.</p>
+<p>Isolated recovery environments are useful. Restoring a compromised server directly into production can reintroduce malware or overwrite good data. Restoring a database over the active copy can cause additional loss if the wrong restore point is selected. Test restores should often occur in a controlled network segment where teams can inspect data, verify integrity, and confirm application behavior before production cutover.</p>
+<p>Recovery validation should be recorded. Useful records include date, scope, restore point, systems restored, steps performed, time required, issues found, data validation results, people involved, and corrective actions. These records support audits, improve runbooks, and help teams estimate real recovery capability. A failed test is not necessarily a failure of the team; it is valuable evidence that assumptions need correction before a real crisis.</p>
+<p>A practical example is a payroll system. The backup dashboard shows successful nightly backups. During a test restore, the application server starts, but payroll cannot run because the database encryption key was stored only on the original server and was not included in the recovery documentation. The test reveals a critical dependency that backup job status alone would not show. The fix may involve documented key escrow, secure backup of certificates and keys, and updated recovery procedures.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-storage-failure-patterns">Common Storage Failure Patterns</h2><a class="sl-anchor-link" href="#common-storage-failure-patterns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Storage Failure Patterns”</span></a></div>
+<p>Storage failures are not limited to drives breaking. Real incidents often involve layers: media, controllers, firmware, networks, file systems, permissions, snapshots, backup repositories, replication policies, human actions, and security events. Understanding common patterns helps teams design better protection and troubleshoot more effectively.</p>
+<p>Physical media failure is the most familiar pattern. HDDs can develop bad sectors, mechanical problems, motor failures, or head crashes. SSDs can experience controller failure, flash wear, firmware defects, or sudden device failure. Monitoring technologies can sometimes provide warning, but not every failure is predicted. A design that depends on receiving early warning before replacement is weaker than one that assumes sudden failure can occur.</p>
+<p>Controller and enclosure failures can affect multiple drives at once. A RAID controller, disk shelf, backplane, expander, storage processor, or firmware component may fail in ways that disrupt access to many drives even though the drives themselves are healthy. This is why redundancy must be considered at the enclosure, controller, path, and system level rather than only at the disk level.</p>
+<p>Silent data corruption is especially dangerous because the system may not immediately notice that data has changed incorrectly. Causes can include media errors, firmware bugs, memory errors, software defects, controller issues, or transmission problems. Checksums, scrubbing, end-to-end data integrity features, error-correcting memory, and tested backups help reduce the risk, but no single mechanism eliminates it entirely.</p>
+<p>Capacity exhaustion is a common operational failure. File systems, databases, snapshot reserves, backup repositories, and storage pools can fill unexpectedly. Once capacity is exhausted, applications may crash, databases may stop, snapshots may fail, backups may stop, or systems may become difficult to administer. Capacity monitoring should include trend analysis and alert thresholds that leave enough time for action.</p>
+<p>Performance saturation can look like failure even when no component is broken. A storage system under heavy random write load may respond so slowly that applications time out. Backup jobs, antivirus scans, reporting queries, rebuilds, snapshot consolidation, or user activity can create load spikes. Good monitoring tracks latency, queue depth, throughput, IOPS, cache behavior, and workload source rather than only capacity.</p>
+<p>Human error remains one of the most common storage risks. Administrators may delete the wrong volume, present storage to the wrong host, misconfigure replication, remove the wrong drive, overwrite good data during restore, or apply a retention policy incorrectly. Storage systems should use change control, role separation, confirmation steps, snapshots, restricted permissions, and clear naming to reduce this risk.</p>
+<p>Ransomware and malicious deletion have changed backup architecture. Attackers may try to encrypt primary data, delete snapshots, disable backup jobs, erase backup repositories, or steal data before encryption. Protection requires more than traditional redundancy. It requires identity security, monitoring, immutable copies, network isolation, least privilege, tested restore procedures, and incident response planning.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Failure Pattern</th><th>Typical Symptom</th><th>Useful Protection or Response</th></tr></thead><tbody><tr><td>Single drive failure</td><td>Array degraded, alerts from controller or storage platform</td><td>RAID, hot spares, monitoring, timely replacement</td></tr><tr><td>Multiple drive or rebuild failure</td><td>Array offline or data unavailable during recovery</td><td>Appropriate RAID level, tested backups, smaller failure domains, monitoring</td></tr><tr><td>Controller or enclosure failure</td><td>Many drives or volumes unavailable at once</td><td>Redundant controllers, multipathing, support contracts, tested failover</td></tr><tr><td>Silent corruption</td><td>Files unreadable or incorrect without obvious deletion</td><td>Checksums, scrubbing, ECC memory, backup validation</td></tr><tr><td>Capacity exhaustion</td><td>Applications fail writes, snapshots stop, backup jobs fail</td><td>Capacity alerts, forecasting, quotas, cleanup procedures</td></tr><tr><td>Performance saturation</td><td>Slow applications, timeouts, high latency</td><td>Performance monitoring, workload isolation, capacity planning</td></tr><tr><td>Administrative mistake</td><td>Wrong data deleted, overwritten, or exposed</td><td>Change control, role-based access, snapshots, backup restores</td></tr><tr><td>Ransomware or malicious deletion</td><td>Mass file changes, encrypted data, deleted snapshots</td><td>Immutable backups, segmentation, monitoring, incident response</td></tr></tbody></table>
+<p>A practical example is a storage pool with frequent snapshots. The team assumes snapshots are protecting the file share, but snapshot growth consumes the reserved space during a period of heavy file changes. New snapshots fail silently because alerts are misconfigured. Weeks later, a user requests recovery of a folder, but the required snapshot does not exist. The technical issue is capacity; the operational issue is missing monitoring and validation.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="immutable-backups-and-ransomware-resilient-recovery">Immutable Backups and Ransomware-Resilient Recovery</h2><a class="sl-anchor-link" href="#immutable-backups-and-ransomware-resilient-recovery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Immutable Backups and Ransomware-Resilient Recovery”</span></a></div>
+<p>Ransomware changes the requirements for backup design. A backup that is always online, writable by the same administrators, and reachable from the same compromised environment may be encrypted or deleted along with production data. <strong>Immutable backups</strong> reduce this risk by preventing backup data from being modified or deleted for a defined retention period.</p>
+<p>Immutability can be implemented in different ways, such as object storage retention locks, write-once media, backup appliances with protected retention, restricted administrative roles, or logically isolated recovery environments. The important point is that ordinary production access should not be enough to destroy all recovery points.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Backup property</th><th>Why it matters during ransomware recovery</th></tr></thead><tbody><tr><td>Isolation</td><td>Reduces the chance that attackers can reach the backups</td></tr><tr><td>Immutability</td><td>Prevents backup deletion or modification during the retention window</td></tr><tr><td>Multiple recovery points</td><td>Allows recovery to a point before encryption or corruption began</td></tr><tr><td>Restore testing</td><td>Confirms that protected backups can actually be used</td></tr><tr><td>Clean-room recovery</td><td>Allows systems to be rebuilt in a controlled environment before reconnecting</td></tr></tbody></table>
+<p>Ransomware-resilient recovery also requires identity controls, monitoring, and practiced procedures. If attackers compromise backup administrator accounts, change retention settings, or wait until backups contain encrypted data, recovery becomes harder. Backup systems should be monitored as critical security infrastructure, not treated as passive storage.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Immutable backup does not mean infinite backup. Retention periods, legal requirements, storage capacity, restore speed, and administrative break-glass procedures still need careful design.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="encryption-and-key-management-for-stored-data">Encryption and Key Management for Stored Data</h2><a class="sl-anchor-link" href="#encryption-and-key-management-for-stored-data"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Encryption and Key Management for Stored Data”</span></a></div>
+<p>Encrypting stored data protects confidentiality if storage media, devices, snapshots, or backups are lost or accessed without authorization. Encryption may be applied at several layers: full-disk encryption, file-level encryption, database encryption, application-level encryption, storage array encryption, or cloud provider key management services.</p>
+<p>Encryption is only as reliable as its key management. If keys are exposed, attackers may decrypt the data. If keys are lost, authorized users may also lose access permanently. This is why enterprise storage encryption usually involves key rotation, separation of duties, recovery procedures, audit logs, and careful control over who can use or administer keys.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Key management concern</th><th>Practical impact</th></tr></thead><tbody><tr><td>Key storage</td><td>Determines where encryption keys are protected</td></tr><tr><td>Access control</td><td>Limits who or what can use keys to decrypt data</td></tr><tr><td>Rotation</td><td>Reduces long-term exposure from old or compromised keys</td></tr><tr><td>Backup of keys</td><td>Prevents accidental permanent data loss</td></tr><tr><td>Revocation or deletion</td><td>Can make data unreadable, intentionally or accidentally</td></tr></tbody></table>
+<p>Encryption also interacts with backup, deduplication, compression, and search. Data encrypted before it reaches a storage system may not compress or deduplicate well. Data encrypted only by the storage system may still be visible to applications and administrators with access above that layer. The correct design depends on the threat model and operational requirements.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Storage systems often hold an organization’s most sensitive information. Protecting storage requires controls for confidentiality, integrity, availability, and recoverability. Encryption at rest can protect data if drives are stolen or retired improperly, but it does not protect against an attacker who compromises an authorized account and reads data through the storage system. Access control, monitoring, key management, and administrative separation are equally important.</p>
+<p>Encryption requires careful key management. If encryption keys are lost, data may become unrecoverable. If keys are stored with the encrypted data without protection, encryption may provide little value. Key management should define where keys are stored, who can access them, how they are backed up, how they are rotated, how emergency access works, and how key use is audited.</p>
+<p>Access to storage administration should be limited. Storage administrators can create volumes, delete snapshots, change replication, expose data to hosts, alter retention, and sometimes erase large amounts of information. Privileged access should use multi-factor authentication where supported, separate administrative roles, named accounts rather than shared accounts, logging, and periodic review. Backup administration should be separated from ordinary server administration when practical.</p>
+<p>Data disposal is part of storage security. Retired drives, storage arrays, backup tapes, and removable media may contain sensitive data. Secure disposal may involve cryptographic erasure, secure wiping, physical destruction, certified recycling, or documented chain of custody depending on media type and policy. SSDs require special attention because wear leveling can make traditional overwrite methods unreliable; vendor-supported secure erase or cryptographic erase is often more appropriate.</p>
+<p>Monitoring should include storage health, capacity, performance, snapshot status, replication lag, backup success, backup immutability status, unusual file change rates, administrative actions, and restore test results. Storage alerts should be actionable. An alert that says “warning” without identifying the affected pool, controller, host, volume, or risk is less useful than one that clearly states the condition and recommended response.</p>
+<p>Change management is essential because storage changes can affect many systems at once. Expanding a volume, changing a LUN mapping, adjusting retention, replacing a failed drive, upgrading firmware, modifying replication, or deleting old snapshots can have unexpected consequences. Changes should identify affected services, rollback options, backup status, maintenance windows, and validation steps.</p>
+<p>Documentation should describe storage dependencies in business terms. A storage volume named <code dir="auto">VOL0047</code> may be meaningful to the array but not to an incident commander. Records should map storage pools, volumes, file shares, exports, LUNs, datastores, replication relationships, backup policies, owning teams, applications, sensitivity, RPO, RTO, and support contacts. Good documentation reduces recovery time and prevents dangerous assumptions.</p>
+<p>A final operational concern is cost. Storage cost includes hardware, software licenses, support contracts, data center power and cooling, network capacity, backup storage, archive storage, cloud retrieval charges, administrative labor, monitoring, and recovery testing. Low-cost storage can become expensive if it performs poorly, fails often, lacks support, or cannot meet recovery requirements. High-performance storage can also be wasteful if used for inactive data that belongs in a lower-cost tier.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that RAID is backup. RAID can keep a system running after certain drive failures, but it does not restore yesterday’s clean copy after ransomware, accidental deletion, application corruption, or a bad administrative change.</p>
+<p>Another misunderstanding is that replication is always safer than backup. Replication can reduce downtime after infrastructure failure, but it may also copy corruption, deletion, or malicious changes. A replica is valuable, but it is not automatically a historical recovery point.</p>
+<p>Some people assume that snapshots are independent copies. Many snapshots depend on the original storage system and changed-block metadata. If the underlying storage fails or the snapshot chain is damaged, the snapshot may not be usable. Snapshots are useful, but their dependency model must be understood.</p>
+<p>It is also common to equate capacity with performance. A storage system can have many terabytes free and still be too slow for a workload. Performance depends on media, workload pattern, controller design, network path, cache behavior, concurrency, and software overhead.</p>
+<p>Another misconception is that a successful backup job proves recoverability. It proves that the backup software completed a task. Recoverability requires restoration testing, application validation, dependency checks, permissions, keys, and documented procedures.</p>
+<p>Some teams believe that archiving old data is the same as keeping backups for a long time. Archives require retention, search, legal hold, metadata, integrity, and controlled disposal. Long backup retention may help in some cases, but it is not a complete records-management strategy.</p>
+<p>A final misunderstanding is that storage is purely an infrastructure concern. Application design, database behavior, user permissions, security controls, compliance requirements, and business recovery priorities all shape storage architecture. Storage decisions should involve infrastructure, application, security, compliance, and business stakeholders when data is important.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Archive</td><td>A long-term preservation system or process for selected data, usually tied to retention, compliance, or historical value.</td></tr><tr><td>Asynchronous replication</td><td>Replication that sends changes to another system after primary writes complete, allowing some possible data loss if failure occurs before synchronization.</td></tr><tr><td>Backup</td><td>A recoverable copy of data kept according to policy for use after loss, corruption, deletion, or failure.</td></tr><tr><td>Block storage</td><td>Storage presented as raw block devices or volumes that hosts format and manage with file systems or applications.</td></tr><tr><td>Clone</td><td>A usable copy of data or a volume, often created from a snapshot or base image.</td></tr><tr><td>Compression</td><td>A storage efficiency technique that reduces data size by encoding repeated patterns more efficiently.</td></tr><tr><td>Deduplication</td><td>A storage efficiency technique that stores one physical copy of duplicated chunks and references it from multiple logical copies.</td></tr><tr><td>Direct-attached storage (DAS)</td><td>Storage connected directly to a single server or workstation.</td></tr><tr><td>File storage</td><td>Storage presented as files and folders through a shared file system, commonly using SMB or NFS.</td></tr><tr><td>Input/output operations per second (IOPS)</td><td>A measure of how many read or write operations storage can complete per second.</td></tr><tr><td>Latency</td><td>The time required for a storage operation to complete.</td></tr><tr><td>Legal hold</td><td>A process that suspends normal deletion or modification of relevant data because of litigation, investigation, audit, or regulatory need.</td></tr><tr><td>Multipathing</td><td>A configuration that provides multiple paths between a host and storage to improve availability and sometimes performance.</td></tr><tr><td>Network-attached storage (NAS)</td><td>File-level storage provided over a network.</td></tr><tr><td>Recovery Point Objective (RPO)</td><td>The maximum acceptable amount of data loss measured in time.</td></tr><tr><td>Recovery Time Objective (RTO)</td><td>The target time within which a system or service should be restored after disruption.</td></tr><tr><td>Redundant Array of Independent Disks (RAID)</td><td>A method of combining multiple drives to improve redundancy, performance, or both.</td></tr><tr><td>Snapshot</td><td>A point-in-time representation of data, often implemented efficiently by tracking changed blocks.</td></tr><tr><td>Storage area network (SAN)</td><td>A dedicated or logically separated network that provides block storage to servers.</td></tr><tr><td>Synchronous replication</td><td>Replication that commits writes to both primary and secondary locations before acknowledging completion.</td></tr><tr><td>Throughput</td><td>The amount of data that can be transferred per unit of time.</td></tr><tr><td>Write-back cache</td><td>A cache method that acknowledges writes before they are fully committed to final storage media, requiring protection against power loss.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 1: Storage access models. Show one server using local direct-attached storage, several clients accessing a NAS file share over a normal network, and several servers accessing block volumes through a SAN fabric. Label which layer owns the file system in each model.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 2: RAID patterns. Show simple visual layouts for RAID 1, RAID 5, RAID 6, and RAID 10 using a small set of drives. The diagram should show data blocks, mirrored blocks, and parity blocks without implying that parity is a second full copy of every file.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 3: Snapshot and replication timeline. Show a primary volume with snapshots at several points in time, asynchronous replication to a secondary site, and a backup copy with longer retention. Highlight how deletion or ransomware may affect each layer differently.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 4: Backup architecture. Show production systems, backup agents or APIs, backup server, catalog, primary backup repository, immutable or offline copy, and restore target. Include arrows for backup flow and restore flow.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 5: Recovery validation workflow. Show the sequence from selecting restore point, restoring into an isolated environment, validating system integrity, testing application function, documenting evidence, and approving production recovery.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Storage systems preserve data, but data protection requires more than devices with enough capacity. HDDs, SSDs, and NVMe devices differ in latency, throughput, endurance, cost, and failure behavior. Storage performance depends on workload patterns, queue depth, latency, IOPS, throughput, free space, caching, and the full path between application and media.</p>
+<p>Direct-attached storage, network-attached storage, and storage area networks present storage in different ways and place different responsibilities on hosts, networks, and storage platforms. RAID can improve resilience against some drive failures, but it must not be confused with backup. Snapshots, clones, and replication provide useful operational recovery and availability options, but each has dependencies and limitations.</p>
+<p>Backups are designed for recovery after defined failure scenarios. Good backup architecture considers RPO, RTO, backup type, retention, isolation, security, catalog health, and restore testing. Archives, retention schedules, and legal holds serve governance and records-management purposes that differ from operational backup. Deduplication and compression can reduce storage cost, but they introduce reporting, integrity, and restore considerations.</p>
+<p>The most reliable storage strategies use layers. They combine suitable media, redundancy, monitoring, snapshots, replication, backup, archive policy, access control, encryption, documentation, and tested recovery procedures. The measure of success is not whether data was copied; it is whether the right data can be restored securely, correctly, and quickly enough for the organization’s needs.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>
+<p>Why is RAID not considered a backup, even when it uses redundant drives?</p>
+</li>
+<li>
+<p>How do HDDs and SSDs differ in the way they handle random I/O?</p>
+</li>
+<li>
+<p>What is the difference between throughput, IOPS, and latency?</p>
+</li>
+<li>
+<p>Why can a storage system with plenty of free capacity still perform poorly?</p>
+</li>
+<li>
+<p>How does direct-attached storage differ from network-attached storage and storage area networks?</p>
+</li>
+<li>
+<p>What risks exist during a RAID rebuild?</p>
+</li>
+<li>
+<p>What is the difference between a crash-consistent snapshot and an application-consistent snapshot?</p>
+</li>
+<li>
+<p>Why can replication copy both good changes and bad changes?</p>
+</li>
+<li>
+<p>How do Recovery Point Objective and Recovery Time Objective influence backup design?</p>
+</li>
+<li>
+<p>Why should backup systems be protected with strong security controls?</p>
+</li>
+<li>
+<p>How is archiving different from long-term backup retention?</p>
+</li>
+<li>
+<p>Why do deduplication and compression often work poorly on encrypted data?</p>
+</li>
+<li>
+<p>What kinds of evidence might prove that a restore test was successful?</p>
+</li>
+<li>
+<p>Name three common storage failure patterns that do not involve a single failed drive.</p>
+</li>
+<li>
+<p>Why should storage documentation map technical volumes to business applications?</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<p>Design a storage and data protection plan for a small organization with the following systems: a file share for employees, a payroll application with a database, a virtualization host running five internal servers, and an archive of financial records that must be retained for seven years.</p>
+<ol>
+<li>
+<p>Identify which data sets require high availability, which require long-term retention, and which require rapid restore.</p>
+</li>
+<li>
+<p>Choose suitable storage models for each workload, such as local storage, NAS, SAN, or cloud/object storage.</p>
+</li>
+<li>
+<p>Define an RPO and RTO for each workload and explain why each value is reasonable.</p>
+</li>
+<li>
+<p>Propose a backup schedule using full, incremental, differential, or application-aware backups where appropriate.</p>
+</li>
+<li>
+<p>Decide where snapshots, replication, immutable backup, or offline copies would be useful.</p>
+</li>
+<li>
+<p>Define one restore test for each workload and list the evidence that would prove the test succeeded.</p>
+</li>
+<li>
+<p>Identify at least five security controls for the backup and storage environment.</p>
+</li>
+<li>
+<p>Document at least three failure scenarios and explain which protection layer would address each one.</p>
+</li>
+</ol>
+<p>The deliverable should be a short design document with one tab-separated table mapping workload, storage model, protection method, RPO, RTO, retention period, and restore test. The exercise is not about choosing a specific vendor product. It is about matching storage and protection methods to business requirements and failure scenarios.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Data Centers and Physical Operations</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Networking Fundamentals</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

@@ -1,0 +1,1186 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Web Technologies | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-24-web-technologies/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Web Technologies"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-24-web-technologies/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IV — Software Development and Applications / Chapter 24</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#how-websites-and-web-applications-work" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">How Websites and Web Applications Work</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#urls-dns-and-browser-requests" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">URLs, DNS, and Browser Requests</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#http-in-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">HTTP in Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#html-structure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">HTML Structure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#css-styling-and-layout" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">CSS Styling and Layout</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#javascript-in-the-browser" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">JavaScript in the Browser</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#backend-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Backend Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sessions-cookies-and-browser-storage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sessions, Cookies, and Browser Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#web-frameworks-performance-and-accessibility" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Web Frameworks, Performance, and Accessibility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#mobile-web-and-progressive-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Mobile Web and Progressive Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#usability-basics-for-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Usability Basics for Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#how-websites-and-web-applications-work" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">How Websites and Web Applications Work</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#urls-dns-and-browser-requests" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">URLs, DNS, and Browser Requests</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#http-in-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">HTTP in Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#html-structure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">HTML Structure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#css-styling-and-layout" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">CSS Styling and Layout</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#javascript-in-the-browser" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">JavaScript in the Browser</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#backend-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Backend Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sessions-cookies-and-browser-storage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sessions, Cookies, and Browser Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#web-frameworks-performance-and-accessibility" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Web Frameworks, Performance, and Accessibility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#mobile-web-and-progressive-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Mobile Web and Progressive Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#usability-basics-for-web-applications" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Usability Basics for Web Applications</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-24--web-technologies">Chapter 24 — Web Technologies</h1><a class="sl-anchor-link" href="#chapter-24--web-technologies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 24 — Web Technologies”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>The web is one of the most important application platforms in modern computing. A web browser can display documents, run interactive applications, communicate with APIs, store local state, play media, perform cryptographic checks, support accessibility tools, and enforce security boundaries. Users may think of the web as “websites,” but modern web technology includes many layers: network protocols, naming systems, document formats, programming languages, browser engines, server applications, content delivery systems, identity flows, and operational controls.</p>
+<p>Earlier chapters introduced the foundations that make the web possible. Networking chapters explained addressing, routing, DNS, HTTP, and secure communication. Software chapters introduced programming, data formats, application architecture, databases, APIs, and integration. This chapter brings those topics together by explaining how web pages and web applications are delivered, rendered, executed, secured, and operated.</p>
+<p>The goal is not to teach full web development. Professional web development includes many specialized topics: design systems, browser compatibility, build pipelines, automated testing, server-side frameworks, API design, security testing, deployment automation, observability, and performance engineering. This chapter instead builds a practical mental model of the web so that later topics such as cloud platforms, application security, identity, monitoring, and architecture make more sense.</p>
+<p>A useful starting point is this: a browser is not just a document viewer, and a website is not just a file. A web application is often a distributed system. The browser, DNS resolver, network path, web server, backend application, API services, databases, authentication providers, caches, and monitoring systems all contribute to what the user experiences as a single page.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-websites-and-web-applications-work">How Websites and Web Applications Work</h2><a class="sl-anchor-link" href="#how-websites-and-web-applications-work"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “How Websites and Web Applications Work”</span></a></div>
+<p>A website is a collection of resources delivered over the web. These resources commonly include HyperText Markup Language (HTML), Cascading Style Sheets (CSS), JavaScript, images, fonts, media files, data files, and API responses. A browser requests these resources, interprets them, and presents an interactive experience to the user.</p>
+<p>At the simplest level, a static website can be a set of files served by a web server. The server returns the same file whenever the same URL is requested. A documentation site, personal website, product page, or public reference page may work this way. Static does not mean unimportant or unsophisticated. A static site can be fast, secure, searchable, and professionally designed. It simply means that the server does not generate a unique response for each user request through application logic.</p>
+<p>A web application goes further. It responds to user input, changes based on user identity or data, communicates with backend services, stores information, and often integrates with other systems. Online banking, webmail, learning platforms, collaboration tools, dashboards, customer portals, and e-commerce systems are web applications. They may use the same basic web technologies as a static website, but their behavior depends on application logic, data storage, identity, authorization, and operational infrastructure.</p>
+<p>The distinction can be summarized this way.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Web System Type</th><th>Typical Behavior</th><th>Common Examples</th><th>Main Operational Concern</th></tr></thead><tbody><tr><td>Static website</td><td>Serves prebuilt files with little or no server-side logic</td><td>Documentation site, marketing page, public reference site</td><td>Content publishing, caching, availability, link integrity</td></tr><tr><td>Server-rendered web application</td><td>Server generates HTML based on data, identity, or request context</td><td>Traditional business application, internal portal</td><td>Backend reliability, database access, authentication, secure templates</td></tr><tr><td>Single-page application</td><td>Browser loads an application shell and uses JavaScript to update the page through APIs</td><td>Rich dashboards, collaboration tools, interactive tools</td><td>API design, browser performance, client-side state, security boundaries</td></tr><tr><td>Hybrid application</td><td>Combines static pages, server rendering, client-side rendering, and APIs</td><td>Modern commerce site, SaaS platform, learning system</td><td>Consistent architecture, caching strategy, observability, deployment complexity</td></tr></tbody></table>
+<p>A browser does several jobs when it loads a page. It resolves the site name to an IP address, connects to the server, negotiates security when HTTPS is used, sends an HTTP request, receives a response, parses HTML, requests additional resources, applies CSS, runs JavaScript, builds internal representations of the page, displays the result, and responds to user input.</p>
+<p>A simplified page load looks like this.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User enters URL</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser resolves domain name through DNS</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser opens network connection to the server</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser negotiates HTTPS when required</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser sends HTTP request</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server returns HTML response</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser parses HTML and discovers linked resources</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser requests CSS, JavaScript, images, fonts, and data</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser renders the page and runs allowed scripts</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User interacts with the page</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User enters URL  ↓Browser resolves domain name through DNS  ↓Browser opens network connection to the server  ↓Browser negotiates HTTPS when required  ↓Browser sends HTTP request  ↓Server returns HTML response  ↓Browser parses HTML and discovers linked resources  ↓Browser requests CSS, JavaScript, images, fonts, and data  ↓Browser renders the page and runs allowed scripts  ↓User interacts with the page"><div></div></button></div></figure></div>
+<p>This flow may appear linear, but real browsers perform many operations in parallel. They can open multiple connections, reuse existing connections, cache resources, delay some scripts, preload resources, and prioritize content that affects the visible page. Web performance depends heavily on these details.</p>
+<p>Web applications also vary in where work happens. Some work happens in the browser. Some happens on the server. Some happens in databases, message queues, identity systems, caches, object storage, search engines, or third-party APIs. The division of responsibility affects performance, security, accessibility, and maintainability.</p>
+<p>For example, a product search page might work in several ways. A simple site might send a form to the server and receive a new HTML page with results. A richer application might use JavaScript to call a search API and update only part of the page. A large platform might send the search request to a backend service that queries a search index, checks user permissions, logs analytics, applies ranking logic, and returns structured JSON to the browser.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Responsibility</th><th>Often Handled By</th><th>Example</th></tr></thead><tbody><tr><td>Page structure</td><td>HTML from server or static files</td><td>Product list markup, headings, forms</td></tr><tr><td>Visual presentation</td><td>CSS</td><td>Layout, spacing, typography, responsive design</td></tr><tr><td>Interactivity</td><td>JavaScript in the browser</td><td>Expanding menus, form validation, dynamic search</td></tr><tr><td>Business logic</td><td>Backend application</td><td>Pricing rules, account limits, order validation</td></tr><tr><td>Persistent data</td><td>Database or storage system</td><td>Users, orders, inventory, documents</td></tr><tr><td>Identity</td><td>Application and identity provider</td><td>Login, session validation, access checks</td></tr><tr><td>Delivery optimization</td><td>Web server, CDN, cache</td><td>Static assets, compressed responses, regional delivery</td></tr></tbody></table>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A web application is not automatically “frontend only” because it runs in a browser. Most useful web applications depend on backend services, storage, identity, monitoring, and operational processes that the user does not see.</p>
+</blockquote>
+<p>The web is successful partly because its core standards are interoperable. A site can be served from one vendor’s infrastructure, accessed through another organization’s network, displayed in different browsers, and linked from other sites. That interoperability depends on shared standards and careful implementation. When a web application ignores standards, it may become fragile, inaccessible, insecure, or difficult to operate across different devices and environments.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="urls-dns-and-browser-requests">URLs, DNS, and Browser Requests</h2><a class="sl-anchor-link" href="#urls-dns-and-browser-requests"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “URLs, DNS, and Browser Requests”</span></a></div>
+<p>A Uniform Resource Locator (URL) identifies where a web resource is located and how it should be requested. Users often call a URL a web address. A URL can point to a document, image, script, API endpoint, download, media file, or application route.</p>
+<p>A typical URL has several parts.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">https://www.example.com:443/products/list?page=2#reviews</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="https://www.example.com:443/products/list?page=2#reviews"><div></div></button></div></figure></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>URL Part</th><th>Example</th><th>Purpose</th></tr></thead><tbody><tr><td>Scheme</td><td><code dir="auto">https</code></td><td>Describes the protocol or access method</td></tr><tr><td>Hostname</td><td><code dir="auto">www.example.com</code></td><td>Names the server or service to contact</td></tr><tr><td>Port</td><td><code dir="auto">443</code></td><td>Identifies the network service on the host; often omitted when default</td></tr><tr><td>Path</td><td><code dir="auto">/products/list</code></td><td>Identifies the resource or route on the server</td></tr><tr><td>Query string</td><td><code dir="auto">?page=2</code></td><td>Provides additional parameters to the server or application</td></tr><tr><td>Fragment</td><td><code dir="auto">#reviews</code></td><td>Identifies a location or state within the client-side document</td></tr></tbody></table>
+<p>The scheme tells the browser what protocol to use. For ordinary web pages, the scheme is usually <code dir="auto">https</code>. Older <code dir="auto">http</code> URLs do not provide the same protection against eavesdropping and tampering. HTTPS uses Transport Layer Security (TLS) to protect communication between the browser and the server, although it does not by itself prove that the application is safe or that the server will handle data responsibly.</p>
+<p>The hostname is a human-readable name. Browsers and operating systems need an IP address to communicate over the network, so the hostname must be resolved through the Domain Name System (DNS). DNS resolution may involve the browser cache, operating system cache, local resolver, recursive resolver, authoritative name servers, and DNS records for the domain.</p>
+<p>A simplified DNS and request flow looks like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser needs www.example.com</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser or operating system checks local cache</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Resolver asks DNS for the address if needed</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">DNS returns an IP address</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser connects to that address</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Browser sends an HTTP request with the hostname included</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Browser needs www.example.com  ↓Browser or operating system checks local cache  ↓Resolver asks DNS for the address if needed  ↓DNS returns an IP address  ↓Browser connects to that address  ↓Browser sends an HTTP request with the hostname included"><div></div></button></div></figure></div>
+<p>The hostname matters even after the IP address is found. Many websites and applications share the same IP addresses through virtual hosting, load balancers, reverse proxies, or content delivery networks. The HTTP request includes the host information so the receiving system knows which site the browser intended to reach.</p>
+<p>The path identifies a resource or route. In older static sites, the path often matched a file on disk. For example, <code dir="auto">/about.html</code> might correspond to a file named <code dir="auto">about.html</code>. In modern web applications, paths often represent application routes rather than physical files. A route such as <code dir="auto">/orders/12345</code> may cause the backend application to retrieve order data from a database, check permissions, render a page, and return a response.</p>
+<p>The query string provides name-value parameters. For example, <code dir="auto">?page=2&#x26;sort=price</code> may ask the server or client-side application to show the second page of results sorted by price. Query strings are visible in URLs and may be stored in browser history, server logs, analytics tools, proxies, and bookmarks. Sensitive data such as passwords, access tokens, or personal identifiers should not be placed casually in query strings.</p>
+<p>The fragment begins with <code dir="auto">#</code> and is handled mainly by the browser. It can scroll to a specific element on a page or represent client-side application state. The fragment is not usually sent to the server in the HTTP request. This distinction matters when troubleshooting why a backend service does not see a value that appears in the visible URL.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>URL Element</th><th align="right">Usually Sent to Server</th><th>Common Risk</th></tr></thead><tbody><tr><td>Scheme</td><td align="right">Yes, as part of connection behavior</td><td>Wrong scheme may expose traffic or cause redirects</td></tr><tr><td>Hostname</td><td align="right">Yes, through connection and HTTP headers</td><td>Misconfigured DNS can route users incorrectly</td></tr><tr><td>Path</td><td align="right">Yes</td><td>Unsafely interpreted paths can cause access or routing problems</td></tr><tr><td>Query string</td><td align="right">Yes</td><td>Sensitive data can appear in logs and history</td></tr><tr><td>Fragment</td><td align="right">No, normally browser-side only</td><td>Client-side state may not be visible to backend troubleshooting tools</td></tr></tbody></table>
+<p>Browsers also apply URL encoding rules. Some characters have special meaning in URLs, so they may be percent-encoded. For example, a space may appear as <code dir="auto">%20</code>. Applications must decode and validate URL components carefully. A value that appears harmless in the browser may be interpreted differently by a server, framework, proxy, or database if parsing rules are inconsistent.</p>
+<p>When a browser makes a request, it does not only send the URL. It sends an HTTP request containing a method, path, protocol version, headers, and sometimes a body. Headers can describe the browser, accepted content types, cookies, cache behavior, origin information, language preferences, and authentication data. Some headers are added by the browser, some by JavaScript requests, and some by proxies or infrastructure along the path.</p>
+<p>A simplified HTTP request might look like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">GET</span><span style="--0:#D6DEEB;--1:#403F53"> /products?page=2 </span><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Host</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">www.example.com</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Accept</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">text/html</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">User-Agent</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">ExampleBrowser/1.0</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Cookie</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">session_id=abc123</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="GET /products?page=2 HTTP/1.1Host: www.example.comAccept: text/htmlUser-Agent: ExampleBrowser/1.0Cookie: session_id=abc123"><div></div></button></div></figure></div>
+<p>The browser request path often includes more than one server-side component. A request may arrive at a content delivery network, then a reverse proxy, then a load balancer, then a web server, then an application server, then a database. Each component may add headers, enforce rules, terminate TLS, cache responses, route traffic, or log events.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When a web request fails, identify where it fails: DNS resolution, network connectivity, TLS negotiation, HTTP request handling, application routing, authentication, authorization, backend dependency, or browser-side execution. “The website is down” is a symptom, not a diagnosis.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="http-in-web-applications">HTTP in Web Applications</h2><a class="sl-anchor-link" href="#http-in-web-applications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “HTTP in Web Applications”</span></a></div>
+<p>Hypertext Transfer Protocol (HTTP) is the application-layer protocol used by browsers and web servers to exchange requests and responses. A browser sends an HTTP request. A server returns an HTTP response. The response may contain HTML, JSON, CSS, JavaScript, an image, a redirect, an error message, or no body at all.</p>
+<p>HTTP is request-response oriented. The client asks for something; the server responds. This pattern is simple and scalable, but it also means the server does not automatically remember every previous request unless the application creates a state mechanism such as a session, token, or stored record.</p>
+<p>An HTTP request usually includes a method. The method communicates the general intent of the request.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>HTTP Method</th><th>Typical Meaning</th><th>Common Web Use</th></tr></thead><tbody><tr><td><code dir="auto">GET</code></td><td>Retrieve a resource</td><td>Load a page, fetch a list, download an image</td></tr><tr><td><code dir="auto">POST</code></td><td>Submit data for processing</td><td>Submit a form, create an order, send a login request</td></tr><tr><td><code dir="auto">PUT</code></td><td>Replace or create a resource at a known location</td><td>Update an API resource</td></tr><tr><td><code dir="auto">PATCH</code></td><td>Apply a partial update</td><td>Change selected fields through an API</td></tr><tr><td><code dir="auto">DELETE</code></td><td>Request removal of a resource</td><td>Delete an item through an API</td></tr><tr><td><code dir="auto">HEAD</code></td><td>Retrieve headers without the response body</td><td>Check metadata or cache state</td></tr><tr><td><code dir="auto">OPTIONS</code></td><td>Ask what communication options are available</td><td>Cross-origin and API capability checks</td></tr></tbody></table>
+<p>These meanings are conventions defined by the protocol and by application design. A poorly designed application can misuse methods, but doing so makes caching, security controls, monitoring, and integration harder. For example, using <code dir="auto">GET</code> for a destructive operation is dangerous because browsers, crawlers, caches, or preview tools may follow <code dir="auto">GET</code> links automatically.</p>
+<p>HTTP responses include status codes. A status code is a three-digit value that summarizes the outcome.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status Code Range</th><th>Meaning</th><th>Examples</th></tr></thead><tbody><tr><td><code dir="auto">1xx</code></td><td>Informational</td><td>Protocol-level progress or switching behavior</td></tr><tr><td><code dir="auto">2xx</code></td><td>Success</td><td><code dir="auto">200 OK</code>, <code dir="auto">201 Created</code>, <code dir="auto">204 No Content</code></td></tr><tr><td><code dir="auto">3xx</code></td><td>Redirection</td><td><code dir="auto">301 Moved Permanently</code>, <code dir="auto">302 Found</code>, <code dir="auto">304 Not Modified</code></td></tr><tr><td><code dir="auto">4xx</code></td><td>Client-side request problem</td><td><code dir="auto">400 Bad Request</code>, <code dir="auto">401 Unauthorized</code>, <code dir="auto">403 Forbidden</code>, <code dir="auto">404 Not Found</code></td></tr><tr><td><code dir="auto">5xx</code></td><td>Server-side problem</td><td><code dir="auto">500 Internal Server Error</code>, <code dir="auto">502 Bad Gateway</code>, <code dir="auto">503 Service Unavailable</code></td></tr></tbody></table>
+<p>The distinction between <code dir="auto">401</code> and <code dir="auto">403</code> is useful. A <code dir="auto">401 Unauthorized</code> response usually means authentication is required or failed. A <code dir="auto">403 Forbidden</code> response usually means the client is known but not allowed to access the resource. A <code dir="auto">404 Not Found</code> may mean the resource does not exist, but some applications also return <code dir="auto">404</code> intentionally to avoid revealing whether a protected resource exists.</p>
+<p>HTTP headers provide metadata about requests and responses. They can describe content type, caching rules, cookies, authentication, compression, security policy, origin, language, and more.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Header</th><th>Common Purpose</th></tr></thead><tbody><tr><td><code dir="auto">Content-Type</code></td><td>Tells the client how to interpret the response body, such as <code dir="auto">text/html</code> or <code dir="auto">application/json</code></td></tr><tr><td><code dir="auto">Accept</code></td><td>Tells the server what content types the client can handle</td></tr><tr><td><code dir="auto">Cookie</code></td><td>Sends stored cookie values from browser to server</td></tr><tr><td><code dir="auto">Set-Cookie</code></td><td>Instructs the browser to store or update a cookie</td></tr><tr><td><code dir="auto">Cache-Control</code></td><td>Defines caching behavior for browsers and intermediaries</td></tr><tr><td><code dir="auto">Authorization</code></td><td>Sends credentials or tokens for protected requests</td></tr><tr><td><code dir="auto">Location</code></td><td>Identifies redirect targets or newly created resource locations</td></tr><tr><td><code dir="auto">Content-Encoding</code></td><td>Indicates compression such as <code dir="auto">gzip</code> or <code dir="auto">br</code></td></tr></tbody></table>
+<p>A simplified HTTP response for a web page might look like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">200</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">OK</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Type</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">text/html; charset=utf-8</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Cache-Control</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">no-cache</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Set-Cookie</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">session_id=abc123; HttpOnly; Secure; SameSite=Lax</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">&#x3C;!doctype html></span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">html</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">lang</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">en</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">head</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">title</span><span style="--0:#7FDBCA">></span></span><span style="--0:#D6DEEB;--1:#403F53">Example</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">title</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">head</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">body</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">h1</span><span style="--0:#7FDBCA">></span></span><span style="--0:#D6DEEB;--1:#403F53">Hello</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">h1</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">body</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">html</span><span style="--0:#7FDBCA">></span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="HTTP/1.1 200 OKContent-Type: text/html; charset=utf-8Cache-Control: no-cacheSet-Cookie: session_id=abc123; HttpOnly; Secure; SameSite=Lax<!doctype html><html lang=&#x22;en&#x22;>  <head>    <title>Example</title>  </head>  <body>    <h1>Hello</h1>  </body></html>"><div></div></button></div></figure></div>
+<p>The body is interpreted based on the response metadata and browser rules. If the server says the response is HTML, the browser parses it as a document. If the response is JSON, JavaScript may parse it as structured data. If the response is an image, the browser decodes it for display.</p>
+<p>Caching is a major part of web performance. Browsers and intermediary systems can store responses so that repeated requests do not always require full server processing. Static assets such as images, fonts, CSS, and JavaScript bundles are often cached aggressively when they have versioned names. User-specific HTML or API responses usually require more careful caching because they may contain private or changing data.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Resource Type</th><th>Typical Caching Approach</th><th>Risk if Misconfigured</th></tr></thead><tbody><tr><td>Versioned CSS or JavaScript file</td><td>Long cache duration</td><td>Users may receive stale code if filenames are not changed after updates</td></tr><tr><td>Public image</td><td>Long cache duration</td><td>Updated image may not appear immediately</td></tr><tr><td>User account page</td><td>Little or no shared caching</td><td>Private information may be exposed if cached incorrectly</td></tr><tr><td>API response</td><td>Depends on data sensitivity and freshness</td><td>Stale or unauthorized data may be shown</td></tr><tr><td>Redirect</td><td>Sometimes cached</td><td>Users may be sent to old locations after routing changes</td></tr></tbody></table>
+<p>HTTP is stateless at the protocol level, but web applications often need continuity. A shopping cart, login session, form draft, or dashboard preference requires state. Applications implement state through cookies, server-side sessions, browser storage, tokens, databases, and application logic. The protocol itself does not automatically know that two requests belong to the same human unless the application provides a way to connect them.</p>
+<p>Security depends heavily on correct HTTP behavior. HTTPS should be used for modern web applications, especially when accounts, personal data, administrative interfaces, payment information, or sensitive business data are involved. Security headers can reduce certain browser-based risks. Cookie flags can reduce exposure of session identifiers. Correct method use, validation, authorization checks, and error handling are all part of secure web design.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> HTTPS protects communication in transit, but it does not make a web application safe by itself. The application must still validate input, enforce authorization, protect sessions, manage secrets, avoid leaking data, and handle errors safely.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="html-structure">HTML Structure</h2><a class="sl-anchor-link" href="#html-structure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “HTML Structure”</span></a></div>
+<p>HyperText Markup Language (HTML) defines the structure and meaning of web documents. HTML is not a programming language in the usual sense. It does not express loops, calculations, or complex control flow. Instead, it marks up content: headings, paragraphs, links, images, forms, tables, lists, sections, and metadata.</p>
+<p>A minimal HTML document looks like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="html"><code><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;!</span><span style="--0:#CAECE6">doctype</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">html</span><span style="--0:#7FDBCA;--1:#8844AE">></span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">html</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">lang</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">en</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">head</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">meta</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">charset</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">utf-8</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">title</span><span style="--0:#7FDBCA">></span></span><span style="--0:#D6DEEB;--1:#403F53">Example Page</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">title</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">head</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">body</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">h1</span><span style="--0:#7FDBCA">></span></span><span style="--0:#D6DEEB;--1:#403F53">Example Page</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">h1</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">p</span><span style="--0:#7FDBCA">></span></span><span style="--0:#D6DEEB;--1:#403F53">This is a simple HTML document.</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">p</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">body</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">html</span><span style="--0:#7FDBCA">></span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="<!doctype html><html lang=&#x22;en&#x22;>  <head>    <meta charset=&#x22;utf-8&#x22;>    <title>Example Page</title>  </head>  <body>    <h1>Example Page</h1>    <p>This is a simple HTML document.</p>  </body></html>"><div></div></button></div></figure></div>
+<p>The <code dir="auto">&#x3C;!doctype html></code> declaration tells the browser to use standards-oriented rendering behavior. The <code dir="auto">html</code> element is the root element. The <code dir="auto">head</code> contains metadata that is not normally displayed as page content. The <code dir="auto">body</code> contains the visible document content and interactive elements.</p>
+<p>HTML elements are usually written with opening and closing tags. The element name describes the type of content or structure. Some elements also include attributes.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="html"><code><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">a</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">href</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">/chapters/networking</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53">Read the networking chapter</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">a</span><span style="--0:#7FDBCA">></span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="<a href=&#x22;/chapters/networking&#x22;>Read the networking chapter</a>"><div></div></button></div></figure></div>
+<p>In this example, <code dir="auto">a</code> is the anchor element, <code dir="auto">href</code> is an attribute, and the text between the tags is the link text. Good link text describes the destination. “Read the networking chapter” is more useful than “click here,” especially for accessibility tools and search indexing.</p>
+<p>Semantic HTML uses elements according to their meaning rather than only their visual appearance. For example, a page should use heading elements for headings, paragraph elements for paragraphs, list elements for lists, table elements for tabular data, and form elements for forms. CSS can change appearance, but HTML should still describe structure.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Semantic Element</th><th>Typical Purpose</th><th>Why It Matters</th></tr></thead><tbody><tr><td><code dir="auto">header</code></td><td>Introductory area for a page or section</td><td>Helps organize page regions</td></tr><tr><td><code dir="auto">nav</code></td><td>Navigation links</td><td>Helps assistive technologies identify navigation</td></tr><tr><td><code dir="auto">main</code></td><td>Main page content</td><td>Helps users skip repeated interface elements</td></tr><tr><td><code dir="auto">section</code></td><td>Thematic grouping of content</td><td>Gives structure to longer documents</td></tr><tr><td><code dir="auto">article</code></td><td>Self-contained piece of content</td><td>Useful for posts, lessons, or entries</td></tr><tr><td><code dir="auto">footer</code></td><td>Closing or supporting information</td><td>Organizes metadata and secondary links</td></tr><tr><td><code dir="auto">button</code></td><td>User action control</td><td>Provides correct keyboard and accessibility behavior</td></tr><tr><td><code dir="auto">label</code></td><td>Describes a form control</td><td>Helps users and assistive technologies understand inputs</td></tr></tbody></table>
+<p>HTML headings are especially important. They create document structure for users, assistive technologies, search indexing, and navigation. A page should normally have one main heading and a logical sequence of lower-level headings. Skipping heading levels for visual effect can make the document harder to navigate.</p>
+<p>Forms allow users to submit information. A form may contain text inputs, checkboxes, radio buttons, select controls, buttons, and validation messages. Forms must be designed carefully because they often handle user identity, personal data, payment information, search terms, support tickets, or administrative actions.</p>
+<p>A simple form might look like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="html"><code><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">form</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">method</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">post</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">action</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">/support/tickets</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">label</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">for</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">summary</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53">Issue summary</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">label</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">input</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">id</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">summary</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">name</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">summary</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">type</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">text</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">required</span><span style="--0:#7FDBCA;--1:#8844AE">></span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">label</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">for</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">details</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53">Details</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">label</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">textarea</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">id</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">details</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">name</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">details</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">>&#x3C;/</span><span style="--0:#CAECE6">textarea</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">button</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">type</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">submit</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53">Create ticket</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">button</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">form</span><span style="--0:#7FDBCA">></span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="<form method=&#x22;post&#x22; action=&#x22;/support/tickets&#x22;>  <label for=&#x22;summary&#x22;>Issue summary</label>  <input id=&#x22;summary&#x22; name=&#x22;summary&#x22; type=&#x22;text&#x22; required>  <label for=&#x22;details&#x22;>Details</label>  <textarea id=&#x22;details&#x22; name=&#x22;details&#x22;></textarea>  <button type=&#x22;submit&#x22;>Create ticket</button></form>"><div></div></button></div></figure></div>
+<p>The <code dir="auto">label</code> elements are not decorative. They connect visible text to form controls. This helps screen readers, improves click behavior, and makes forms easier to use. The <code dir="auto">required</code> attribute can help with basic browser-side validation, but server-side validation is still required because client-side checks can be bypassed.</p>
+<p>The browser builds an internal representation of the HTML document called the Document Object Model (DOM). JavaScript can inspect and modify the DOM, allowing pages to update without a full reload. CSS also uses the document structure to select and style elements.</p>
+<p>HTML is forgiving in some ways. Browsers try to display pages even when markup contains errors. That flexibility helped the web grow, but it can hide problems. Invalid or poorly structured HTML may render differently across browsers, confuse assistive technologies, break scripts, or make styling harder. Professional web development includes validation, testing, and attention to semantics.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> HTML is not just a visual layout format. Good HTML describes the meaning and structure of content. CSS controls presentation, and JavaScript controls behavior.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="css-styling-and-layout">CSS Styling and Layout</h2><a class="sl-anchor-link" href="#css-styling-and-layout"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CSS Styling and Layout”</span></a></div>
+<p>Cascading Style Sheets (CSS) define how HTML content is presented. CSS controls typography, colors, spacing, borders, layout, responsive behavior, animations, and many other visual details. It allows content structure and visual presentation to remain separate. The same HTML document can look different depending on the CSS applied to it.</p>
+<p>A simple CSS rule looks like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#FF6D6D;--1:#984E4D">p</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">line-height</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1.5</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">max-width</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">70</span><span style="--0:#FFEB95">ch</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="p {  line-height: 1.5;  max-width: 70ch;}"><div></div></button></div></figure></div>
+<p>The selector <code dir="auto">p</code> targets paragraph elements. The declarations inside braces set properties. In this case, paragraphs receive a line height and maximum line length.</p>
+<p>CSS can be included in several ways. It can be linked as an external stylesheet, embedded in a page, or applied inline on individual elements. External stylesheets are usually preferred for maintainable sites because they can be cached, versioned, reviewed, and reused across many pages.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="html"><code><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">link</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">rel</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">stylesheet</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE"> </span><span style="--0:#C5E478;--1:#3B61B0">href</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">/assets/site.css</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="<link rel=&#x22;stylesheet&#x22; href=&#x22;/assets/site.css&#x22;>"><div></div></button></div></figure></div>
+<p>The word “cascading” refers to how CSS resolves competing rules. Multiple rules can apply to the same element. The browser decides which declaration wins based on origin, importance, specificity, order, inheritance, and default browser styles. This makes CSS powerful, but it can also make debugging difficult when styles come from many places.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>CSS Concept</th><th>Meaning</th><th>Practical Effect</th></tr></thead><tbody><tr><td>Selector</td><td>Identifies which elements a rule applies to</td><td>Targets headings, classes, links, or form controls</td></tr><tr><td>Property</td><td>Names a visual or layout characteristic</td><td><code dir="auto">color</code>, <code dir="auto">margin</code>, <code dir="auto">display</code>, <code dir="auto">font-size</code></td></tr><tr><td>Cascade</td><td>Resolves competing style declarations</td><td>Later or more specific rules may override earlier ones</td></tr><tr><td>Inheritance</td><td>Allows some properties to pass from parent to child</td><td>Text color and font often inherit</td></tr><tr><td>Specificity</td><td>Measures how targeted a selector is</td><td>More specific selectors often win conflicts</td></tr><tr><td>Box model</td><td>Describes content, padding, border, and margin</td><td>Determines element size and spacing</td></tr></tbody></table>
+<p>The box model is one of the most important CSS concepts. Each element is treated as a rectangular box with content, padding, border, and margin. Content is the inner area. Padding is space inside the border. Border surrounds the element. Margin is space outside the border.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">margin</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">border</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">padding</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">      </span></span><span style="--0:#d6deeb;--1:#403f53">content</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="margin  border    padding      content"><div></div></button></div></figure></div>
+<p>Layout determines how boxes are placed on the page. Older web layouts often relied on tables, floats, or positioning tricks. Modern CSS provides layout systems such as Flexbox and Grid. Flexbox is useful for one-dimensional layouts, such as aligning items in a row or column. Grid is useful for two-dimensional layouts with rows and columns.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">.card-list</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">display</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6D6D;--1:#984E4D">grid</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">gap</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">1</span><span style="--0:#FFEB95">rem</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">grid-template-columns</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">repeat</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#FF6D6D;--1:#984E4D">auto-fit</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">minmax</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--1:#AA0982"><span style="--0:#F78C6C">16</span><span style="--0:#FFEB95">rem</span></span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--1:#AA0982"><span style="--0:#F78C6C">1</span><span style="--0:#FFEB95">fr</span></span><span style="--0:#D6DEEB;--1:#403F53">));</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code=".card-list {  display: grid;  gap: 1rem;  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));}"><div></div></button></div></figure></div>
+<p>This example creates a responsive grid of cards. The exact number of columns adapts to available space. A beginner does not need to memorize the syntax immediately, but the idea is important: modern CSS can express layout behavior directly instead of relying on fragile workarounds.</p>
+<p>Responsive design means that a page adapts to different screen sizes, input methods, and device capabilities. A page may show multiple columns on a wide desktop display, fewer columns on a tablet, and a single column on a phone. Responsive design usually uses flexible units, media queries, fluid images, and layout systems that adapt to available space.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">.content</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">max-width</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">72</span><span style="--0:#FFEB95">rem</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">margin</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6D6D;--1:#984E4D">auto</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">padding</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">1</span><span style="--0:#FFEB95">rem</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">@media</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#80CBC4;--1:#096E72">max-width</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">48</span><span style="--0:#FFEB95">rem</span></span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">.content</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#80CBC4;--1:#096E72">padding</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">0.75</span><span style="--0:#FFEB95">rem</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code=".content {  max-width: 72rem;  margin: 0 auto;  padding: 1rem;}@media (max-width: 48rem) {  .content {    padding: 0.75rem;  }}"><div></div></button></div></figure></div>
+<p>CSS also affects accessibility. Low contrast text, tiny font sizes, unclear focus indicators, hidden labels, hover-only interactions, and motion-heavy interfaces can make applications difficult or impossible for some users. Good styling supports readability, keyboard navigation, responsive zoom, visible focus, and clear state indicators.</p>
+<p>Design systems often define reusable tokens for colors, spacing, typography, borders, and component behavior. A token such as <code dir="auto">--color-primary</code> or <code dir="auto">--space-3</code> allows teams to standardize visual decisions. This is especially useful in large applications where many screens and developers must remain consistent.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="css"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">:root</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--color-text</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">1f2937</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--color-border</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">#</span><span style="--0:#FFEB95">d1d5db</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">--space-3</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">0.75</span><span style="--0:#FFEB95">rem</span></span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">.panel</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">color</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--color-text</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">border</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--1:#AA0982"><span style="--0:#F78C6C">1</span><span style="--0:#FFEB95">px</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#FF6D6D;--1:#984E4D">solid</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--color-border</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#80CBC4;--1:#096E72">padding</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#C5E478;--1:#3B61B0">var</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">--space-3</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code=":root {  --color-text: #1f2937;  --color-border: #d1d5db;  --space-3: 0.75rem;}.panel {  color: var(--color-text);  border: 1px solid var(--color-border);  padding: var(--space-3);}"><div></div></button></div></figure></div>
+<p>CSS can fail in ways that are operationally significant. A broken stylesheet can make a site unreadable. A layout issue can hide a submit button. A color-only error state may be invisible to some users. A large stylesheet can delay rendering. Styling should therefore be tested as part of the application, not treated as cosmetic work separate from correctness.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="javascript-in-the-browser">JavaScript in the Browser</h2><a class="sl-anchor-link" href="#javascript-in-the-browser"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “JavaScript in the Browser”</span></a></div>
+<p>JavaScript is the primary programming language built into web browsers. It allows pages to respond to user actions, modify content, validate forms, call APIs, update the interface without reloading the whole page, store local state, and coordinate complex client-side behavior.</p>
+<p>JavaScript runs inside a browser-controlled environment. This environment provides access to web APIs such as the DOM, events, timers, network requests, storage, media, graphics, and accessibility-related behavior. It also imposes security restrictions. Browser JavaScript should not be able to read arbitrary local files, inspect other websites’ private data, or control the operating system freely.</p>
+<p>A simple JavaScript example can update part of a page when a button is clicked.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="html"><code><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">button</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">id</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">count-button</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53">Add one</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">button</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">p</span><span style="--0:#7FDBCA"> </span></span><span style="--0:#C5E478;--1:#3B61B0">id</span><span style="--0:#7FDBCA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">count-output</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#7FDBCA;--1:#8844AE">></span><span style="--0:#D6DEEB;--1:#403F53">Count: 0</span><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">p</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;</span><span style="--0:#CAECE6">script</span><span style="--0:#7FDBCA">></span></span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">let </span><span style="--0:#D7DBE0;--1:#403F53">count</span><span style="--0:#C792EA;--1:#8844AE"> = </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">const </span><span style="--0:#82AAFF;--1:#3B61B0">button</span><span style="--0:#C792EA;--1:#8844AE"> = </span><span style="--0:#7FDBCA;--1:#096E72">document</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">querySelector</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">#count-button</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">const </span><span style="--0:#82AAFF;--1:#3B61B0">output</span><span style="--0:#C792EA;--1:#8844AE"> = </span><span style="--0:#7FDBCA;--1:#096E72">document</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">querySelector</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">#count-output</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">button</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">addEventListener</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">click</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">()</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">=></span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--1:#403F53">    </span></span><span style="--0:#D7DBE0;--1:#403F53">count</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">+=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">output</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#7FDBCA;--1:#096E72">textContent</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D6DEEB;--1:#403F53">`</span><span style="--0:#ECC48D;--1:#3B61B0">Count: </span><span style="--0:#E2817F;--1:#B23834">${</span><span style="--0:#D7DBE0;--1:#403F53">count</span><span style="--0:#E2817F;--1:#B23834">}</span><span style="--0:#D6DEEB;--1:#403F53">`</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">});</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#7FDBCA">&#x3C;/</span><span style="--0:#CAECE6">script</span><span style="--0:#7FDBCA">></span></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="<button id=&#x22;count-button&#x22;>Add one</button><p id=&#x22;count-output&#x22;>Count: 0</p><script>  let count = 0;  const button = document.querySelector(&#x22;#count-button&#x22;);  const output = document.querySelector(&#x22;#count-output&#x22;);  button.addEventListener(&#x22;click&#x22;, () => {    count += 1;    output.textContent = &#x60;Count: ${count}&#x60;;  });</script>"><div></div></button></div></figure></div>
+<p>The browser parses the HTML, creates DOM nodes, and then JavaScript attaches behavior to those nodes. When the user clicks the button, an event fires. The event listener updates a variable and changes the text content of the paragraph.</p>
+<p>Events are central to browser programming. A user can click, type, scroll, submit a form, resize a window, focus an input, drag a file, or touch a screen. The browser can also fire events when a page loads, a network request completes, a timer expires, or a media element changes state.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Browser Event Type</th><th>Example Use</th></tr></thead><tbody><tr><td>Mouse or pointer event</td><td>Open a menu, select an item, drag an object</td></tr><tr><td>Keyboard event</td><td>Support shortcuts or interactive controls</td></tr><tr><td>Form event</td><td>Validate input before submission</td></tr><tr><td>Load event</td><td>Initialize behavior after resources are ready</td></tr><tr><td>Network result</td><td>Update the page after an API response</td></tr><tr><td>Visibility event</td><td>Pause expensive work when the tab is not visible</td></tr></tbody></table>
+<p>Modern web applications often communicate with APIs from the browser. The <code dir="auto">fetch()</code> function is commonly used to make HTTP requests from JavaScript.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="javascript"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">async</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">function</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">loadProfile</span><span style="--0:#D9F5DD;--1:#111111">()</span><span style="--0:#D6DEEB;--1:#403F53"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">const </span><span style="--0:#82AAFF;--1:#3B61B0">response</span><span style="--0:#C792EA;--1:#8844AE"> = await </span><span style="--0:#82AAFF;--1:#3B61B0">fetch</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">/api/profile</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#889FB2;--1:#4D667B">,</span><span style="--0:#C792EA;--1:#8844AE"> {</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">    </span></span><span style="--0:#C792EA;--1:#8844AE">method: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">GET</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#889FB2;--1:#4D667B">,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">    </span></span><span style="--0:#C792EA;--1:#8844AE">headers: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Accept</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C792EA;--1:#8844AE">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">application/json</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">    </span></span><span style="--0:#C792EA;--1:#8844AE">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#C792EA;--1:#8844AE">  </span></span><span style="--0:#C792EA;--1:#8844AE">}</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> (</span><span style="--0:#C792EA;--1:#8844AE">!</span><span style="--0:#7FDBCA;--1:#096E72">response</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#7FDBCA;--1:#096E72">ok</span><span style="--0:#D6DEEB;--1:#403F53">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">throw</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">new</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">Error</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D6DEEB;--1:#403F53">`</span><span style="--0:#ECC48D;--1:#3B61B0">Request failed: </span><span style="--0:#E2817F;--1:#B23834">${</span><span style="--0:#7FDBCA;--1:#096E72">response</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#7FDBCA;--1:#096E72">status</span><span style="--0:#E2817F;--1:#B23834">}</span><span style="--0:#D6DEEB;--1:#403F53">`</span><span style="--0:#D6DEEB;--1:#403F53">);</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">await</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">response</span><span style="--0:#C792EA;--1:#8844AE">.</span><span style="--0:#82AAFF;--1:#3B61B0">json</span><span style="--0:#D6DEEB;--1:#403F53">();</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="async function loadProfile() {  const response = await fetch(&#x22;/api/profile&#x22;, {    method: &#x22;GET&#x22;,    headers: {      &#x22;Accept&#x22;: &#x22;application/json&#x22;    }  });  if (!response.ok) {    throw new Error(&#x60;Request failed: ${response.status}&#x60;);  }  return await response.json();}"><div></div></button></div></figure></div>
+<p>This example sends a request, checks whether the response indicates success, and parses the response body as JSON. In a real application, the code would also need careful error handling, user feedback, authorization behavior, retry decisions, and logging where appropriate.</p>
+<p>JavaScript uses asynchronous programming because web applications often wait for events, timers, network responses, file operations, or user input. Blocking the browser while waiting would freeze the interface. Asynchronous programming allows the browser to keep responding while work continues.</p>
+<p>Client-side JavaScript can improve user experience, but it also creates risks. If a page depends entirely on JavaScript for basic navigation or content, it may be harder for search tools, accessibility tools, or low-powered devices. If the JavaScript bundle is large, page load can be slow. If authorization checks are performed only in the browser, they are not secure. A user can inspect and modify client-side code. Server-side authorization is always required for protected actions.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Client-side validation improves usability, but it is not a security boundary. Any request that reaches the server must be validated and authorized on the server, even if the browser already checked it.</p>
+</blockquote>
+<p>The browser security model includes the same-origin policy. A web page is generally restricted from reading sensitive data from a different origin unless the other origin explicitly allows it through controlled mechanisms such as Cross-Origin Resource Sharing (CORS). An origin is defined by scheme, hostname, and port. For example, <code dir="auto">https://app.example.com</code> and <code dir="auto">https://api.example.com</code> are different origins because the hostnames differ.</p>
+<p>CORS is often misunderstood. It is a browser-enforced sharing mechanism, not a general server-to-server firewall. A backend service can still receive requests from many clients. CORS controls whether browser JavaScript from one origin is allowed to read responses from another origin under the browser’s rules.</p>
+<p>JavaScript also interacts with the build and dependency ecosystem. Many modern applications use packages, bundlers, compilers, type checkers, minifiers, and test tools. These tools can improve maintainability and performance, but they also introduce supply chain risk. A vulnerable or malicious dependency can affect the application. Dependency management and software supply chain security therefore matter for web development just as they matter for backend software.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="backend-web-applications">Backend Web Applications</h2><a class="sl-anchor-link" href="#backend-web-applications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Backend Web Applications”</span></a></div>
+<p>A backend web application runs on servers or server-side platforms. It receives requests, applies application logic, interacts with databases and other services, enforces security rules, and returns responses. The response may be a full HTML page, a partial HTML fragment, a JSON API response, a file download, a redirect, or an error.</p>
+<p>Backend applications are written in many languages and frameworks. Examples include JavaScript or TypeScript with Node.js, Python with frameworks such as Django or Flask, Ruby on Rails, Java with Spring, C# with ASP.NET, PHP, Go, Rust, and many others. The specific tools vary, but the responsibilities are similar.</p>
+<p>A typical backend request flow looks like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">HTTP request arrives</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Web server or reverse proxy receives connection</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application router matches the request path and method</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Middleware performs common work such as logging or authentication</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Handler or controller executes business logic</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application reads or writes data through services or databases</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Response is generated</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server returns HTTP response to the client</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="HTTP request arrives  ↓Web server or reverse proxy receives connection  ↓Application router matches the request path and method  ↓Middleware performs common work such as logging or authentication  ↓Handler or controller executes business logic  ↓Application reads or writes data through services or databases  ↓Response is generated  ↓Server returns HTTP response to the client"><div></div></button></div></figure></div>
+<p>Routing maps requests to code. A route might say that <code dir="auto">GET /products</code> lists products, while <code dir="auto">POST /orders</code> creates an order. In a server-rendered application, the route may return HTML. In an API-oriented application, it may return JSON.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Backend Responsibility</th><th>Example</th></tr></thead><tbody><tr><td>Routing</td><td>Match <code dir="auto">GET /accounts/42</code> to account-display logic</td></tr><tr><td>Authentication</td><td>Determine which user or service made the request</td></tr><tr><td>Authorization</td><td>Decide whether that identity may perform the action</td></tr><tr><td>Validation</td><td>Check that submitted data is complete and safe</td></tr><tr><td>Business logic</td><td>Apply rules such as pricing, eligibility, or workflow state</td></tr><tr><td>Persistence</td><td>Read and write data in databases or storage systems</td></tr><tr><td>Integration</td><td>Call external APIs, queues, identity services, or payment systems</td></tr><tr><td>Response generation</td><td>Return HTML, JSON, redirects, files, or errors</td></tr></tbody></table>
+<p>Backend applications often use middleware. Middleware is code that runs before or after route-specific logic. It may log requests, attach a request ID, parse JSON bodies, check authentication, enforce rate limits, add security headers, compress responses, or handle errors. Middleware is powerful because it centralizes common behavior, but it can also hide important logic if not documented and tested.</p>
+<p>Server-side rendering means the backend generates HTML before sending it to the browser. This can produce pages that load useful content quickly and work well with search indexing and accessibility tools. Client-side rendering means the browser receives a JavaScript application that fetches data and builds much of the interface locally. Many modern systems combine both approaches.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Rendering Approach</th><th>How It Works</th><th>Strengths</th><th>Common Risks</th></tr></thead><tbody><tr><td>Static rendering</td><td>HTML is generated ahead of time</td><td>Fast, cacheable, simple hosting</td><td>Less suitable for user-specific dynamic data</td></tr><tr><td>Server-side rendering</td><td>Server generates HTML per request or per data state</td><td>Good initial content, centralized logic</td><td>Backend load and caching complexity</td></tr><tr><td>Client-side rendering</td><td>Browser JavaScript builds interface after loading data</td><td>Rich interactivity, app-like behavior</td><td>Larger JavaScript cost, blank states, accessibility risk if poorly built</td></tr><tr><td>Hybrid rendering</td><td>Combines static, server, and client rendering</td><td>Flexible architecture</td><td>More moving parts and deployment complexity</td></tr></tbody></table>
+<p>Backend applications usually depend on databases. A user request may read a profile, write an order, update a permission, create a support ticket, or query a report. Database access must be designed carefully. Slow queries can make pages slow. Missing transactions can corrupt business data. Poor validation can allow injection attacks. Weak authorization can expose records to the wrong users.</p>
+<p>Backend applications also call other services. A checkout flow might call an inventory service, payment provider, fraud detection service, tax calculation service, email service, and order database. Each dependency can fail, slow down, return invalid data, or change behavior. Resilient backend design includes timeouts, retries where safe, circuit breakers where appropriate, idempotency for repeated requests, clear error handling, and monitoring.</p>
+<p>Authentication and authorization belong on the backend. The browser may display or hide interface elements based on the user’s role, but the server must enforce the actual decision. A hidden button is not a security control. A user can send HTTP requests directly with developer tools, scripts, or API clients.</p>
+<p>Backend applications should also avoid leaking unnecessary details in error messages. During development, a stack trace can help diagnose a bug. In production, detailed stack traces may reveal file paths, library versions, SQL queries, environment variables, or internal architecture. Production errors should be logged for operators while returning safe, actionable messages to users.</p>
+<p>Operationally, backend applications need deployment, configuration, logging, metrics, tracing, health checks, scaling, backup-aware data design, and incident response. A web application is not complete when it works on a developer’s machine. It must be supportable in the environment where users depend on it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sessions-cookies-and-browser-storage">Sessions, Cookies, and Browser Storage</h2><a class="sl-anchor-link" href="#sessions-cookies-and-browser-storage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sessions, Cookies, and Browser Storage”</span></a></div>
+<p>HTTP does not automatically preserve application state between requests. If a user logs in and then opens a profile page, the application needs a way to recognize that the second request belongs to the same authenticated user. Sessions, cookies, and browser storage are common mechanisms for maintaining state across interactions.</p>
+<p>A cookie is a small name-value item that a server can ask the browser to store. The browser sends matching cookies back to the server on later requests. Cookies are commonly used for session identifiers, user preferences, consent settings, analytics identifiers, and security mechanisms.</p>
+<p>A server sets a cookie using the <code dir="auto">Set-Cookie</code> response header.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Set-Cookie</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">session_id=abc123; HttpOnly; Secure; SameSite=Lax; Path=/</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Set-Cookie: session_id=abc123; HttpOnly; Secure; SameSite=Lax; Path=/"><div></div></button></div></figure></div>
+<p>On later matching requests, the browser sends the cookie.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Cookie</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">session_id=abc123</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Cookie: session_id=abc123"><div></div></button></div></figure></div>
+<p>A session often uses a cookie that contains a random session identifier. The actual session data is stored on the server, associated with that identifier. For example, the server may store that session <code dir="auto">abc123</code> belongs to user 42 and was authenticated at a particular time. The cookie does not need to contain the user’s full profile or permissions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Cookie Attribute</th><th>Purpose</th></tr></thead><tbody><tr><td><code dir="auto">HttpOnly</code></td><td>Prevents browser JavaScript from reading the cookie directly</td></tr><tr><td><code dir="auto">Secure</code></td><td>Sends the cookie only over HTTPS connections</td></tr><tr><td><code dir="auto">SameSite</code></td><td>Controls when cookies are sent with cross-site requests</td></tr><tr><td><code dir="auto">Path</code></td><td>Limits cookie scope to a path prefix</td></tr><tr><td><code dir="auto">Domain</code></td><td>Controls which hosts can receive the cookie</td></tr><tr><td><code dir="auto">Expires</code> or <code dir="auto">Max-Age</code></td><td>Controls persistence duration</td></tr></tbody></table>
+<p>Cookie configuration has security consequences. Session cookies should usually use <code dir="auto">HttpOnly</code> and <code dir="auto">Secure</code>. <code dir="auto">SameSite</code> can reduce some cross-site request risks, though it must be configured according to application needs. Cookie scope should be as narrow as practical. Sensitive data should not be stored directly in ordinary cookies unless it is protected appropriately and the design is well understood.</p>
+<p>Browser storage is different from cookies. Web Storage provides <code dir="auto">localStorage</code> and <code dir="auto">sessionStorage</code>. <code dir="auto">localStorage</code> persists across browser sessions until cleared. <code dir="auto">sessionStorage</code> is limited to a browser tab or session. IndexedDB provides a more capable browser database for structured client-side data. Cache storage is used by service workers and progressive web application patterns to store responses and assets.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Mechanism</th><th>Typical Use</th><th align="right">Sent Automatically with Requests</th><th>Common Caution</th></tr></thead><tbody><tr><td>Cookie</td><td>Sessions, preferences, security tokens in some designs</td><td align="right">Yes, when scope matches</td><td>Can expose or leak state if configured poorly</td></tr><tr><td><code dir="auto">localStorage</code></td><td>Client-side preferences or non-sensitive state</td><td align="right">No</td><td>JavaScript can read it, so XSS can expose values</td></tr><tr><td><code dir="auto">sessionStorage</code></td><td>Temporary tab-specific state</td><td align="right">No</td><td>Lost when the session ends</td></tr><tr><td>IndexedDB</td><td>Larger structured client-side data</td><td align="right">No</td><td>Requires lifecycle and privacy consideration</td></tr><tr><td>Cache storage</td><td>Offline or performance caching</td><td align="right">No, but controlled by service worker logic</td><td>Stale or private data can be cached incorrectly</td></tr></tbody></table>
+<p>A common mistake is to treat browser storage as secure simply because it is not visible on the page. Browser storage is controlled by the browser and accessible to scripts from the same origin according to browser rules. If an attacker can run malicious JavaScript in the page through cross-site scripting (XSS), values in <code dir="auto">localStorage</code> may be exposed. This is one reason session design and XSS prevention are closely related.</p>
+<p>Sessions also require lifecycle rules. Applications should define when sessions expire, what happens after logout, whether sessions are invalidated after password changes, how concurrent sessions are handled, and how suspicious activity is detected. Administrative sessions often require stricter controls than ordinary low-risk sessions.</p>
+<p>Cross-site request forgery (CSRF) is a risk when browsers automatically send cookies with requests. An attacker may trick a logged-in user’s browser into sending a request to a site where the user has an active session. Defenses include <code dir="auto">SameSite</code> cookies, CSRF tokens, careful method use, reauthentication for sensitive actions, and server-side origin checks where appropriate.</p>
+<p>Browser storage can also support offline behavior. A web application may store drafts locally, cache static assets, or allow limited work during connectivity loss. Offline support is useful, but it complicates synchronization, conflict handling, privacy, and data retention. A draft stored on a shared computer may expose information to the next user if the application does not manage local data carefully.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Do not store long-lived secrets in browser storage without a clear threat model. Browser-side storage improves usability and offline behavior, but it is not equivalent to a secure server-side secret store.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="web-frameworks-performance-and-accessibility">Web Frameworks, Performance, and Accessibility</h2><a class="sl-anchor-link" href="#web-frameworks-performance-and-accessibility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Web Frameworks, Performance, and Accessibility”</span></a></div>
+<p>A web framework provides structure and reusable tools for building web applications. Frameworks may handle routing, templates, forms, database access, middleware, authentication integration, input validation, testing, build pipelines, component rendering, state management, or API development. The framework shapes how developers organize code and how the application behaves in production.</p>
+<p>Frameworks exist on both the frontend and backend. A backend framework may route HTTP requests, interact with databases, and render pages. A frontend framework may organize browser-side components, manage state, update the DOM efficiently, and coordinate API calls. Some frameworks span both sides, combining server rendering, client hydration, routing, build tooling, and deployment patterns.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Framework Area</th><th>Typical Features</th><th>Example Responsibility</th></tr></thead><tbody><tr><td>Backend web framework</td><td>Routing, middleware, templates, database integration</td><td>Handle <code dir="auto">POST /orders</code> and save an order</td></tr><tr><td>Frontend framework</td><td>Components, state management, client-side routing</td><td>Update a dashboard without full page reload</td></tr><tr><td>Full-stack framework</td><td>Server rendering, API routes, build tooling, deployment conventions</td><td>Combine page rendering and backend endpoints</td></tr><tr><td>CSS framework or design system</td><td>Reusable styles and components</td><td>Provide consistent buttons, forms, tables, and layouts</td></tr><tr><td>Static site generator</td><td>Converts content into static HTML</td><td>Build documentation or a local textbook viewer</td></tr></tbody></table>
+<p>Frameworks can improve productivity and consistency, but they are not substitutes for understanding the web. A developer still needs to understand HTTP, HTML, CSS, JavaScript, accessibility, security, and data flow. Framework abstractions are useful when they clarify common patterns. They become harmful when teams use them without understanding the behavior they generate.</p>
+<p>Performance is a major web concern because users experience delay directly. Performance is not only about server speed. It includes DNS resolution, network latency, TLS negotiation, server processing, database queries, response size, compression, caching, JavaScript execution, CSS complexity, image optimization, font loading, and browser rendering.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Performance Factor</th><th>Why It Matters</th><th>Typical Improvement</th></tr></thead><tbody><tr><td>Latency</td><td>Delays every round trip between browser and server</td><td>Reduce unnecessary requests, use nearby delivery, cache effectively</td></tr><tr><td>Response size</td><td>Larger files take longer to transfer and parse</td><td>Compress, minify, remove unused code, optimize images</td></tr><tr><td>Render-blocking resources</td><td>Some CSS and scripts delay visible content</td><td>Prioritize critical resources and defer noncritical scripts</td></tr><tr><td>JavaScript execution</td><td>Large scripts can block interaction</td><td>Split code, reduce dependencies, avoid unnecessary work</td></tr><tr><td>Backend processing</td><td>Slow server logic delays responses</td><td>Improve queries, caching, algorithms, and dependency calls</td></tr><tr><td>Third-party scripts</td><td>External code can slow or break pages</td><td>Limit, monitor, and load carefully</td></tr></tbody></table>
+<p>Performance should be measured from the user’s perspective. A server may respond quickly in a data center while users far away experience slow loading due to network distance, large files, or client-side work. A page may appear visually loaded but remain unresponsive while JavaScript runs. A dashboard may load quickly for a test account but slowly for a customer with years of data.</p>
+<p>Accessibility means designing web content and applications so people with different abilities, devices, and assistive technologies can use them. Accessibility is not a separate feature added at the end. It depends on semantic HTML, keyboard navigation, readable text, sufficient contrast, visible focus indicators, form labels, alternative text for meaningful images, clear error messages, and interfaces that do not rely only on color, hover, sound, or fine motor control.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Accessibility Practice</th><th>Why It Matters</th></tr></thead><tbody><tr><td>Use semantic HTML</td><td>Helps screen readers and browser tools understand structure</td></tr><tr><td>Provide labels for form controls</td><td>Helps users know what input is expected</td></tr><tr><td>Support keyboard navigation</td><td>Helps users who cannot or do not use a mouse</td></tr><tr><td>Maintain visible focus indicators</td><td>Shows keyboard users where they are</td></tr><tr><td>Use sufficient contrast</td><td>Improves readability for many users</td></tr><tr><td>Provide meaningful alt text</td><td>Makes important images understandable without sight</td></tr><tr><td>Avoid color-only state</td><td>Helps users with color vision differences or monochrome displays</td></tr><tr><td>Write clear error messages</td><td>Helps users correct problems efficiently</td></tr></tbody></table>
+<p>Accessibility also benefits users without permanent disabilities. Keyboard shortcuts help power users. Captions help people in noisy environments. Clear forms help everyone. Responsive layouts help users on small screens. Good contrast helps users in bright sunlight. Accessible design is often simply good design.</p>
+<p>Security and accessibility can interact. For example, a login process with a CAPTCHA may block automated abuse but also make access difficult for some users. A session timeout may protect data but can harm users filling out long forms. A secure design should consider usability and accessibility while still protecting the system.</p>
+<p>Web applications also require operational observability. Teams need logs, metrics, traces, uptime checks, error reporting, frontend performance data, and user-impact monitoring. A web application can fail in the browser, in the network, in the backend, in a database, in a cache, in an identity provider, or in a third-party service. Observability helps teams understand where the failure occurs and how many users are affected.</p>
+<p>A practical web application review should ask several questions:</p>
+<ul>
+<li>Does the page have meaningful structure without relying entirely on JavaScript?</li>
+<li>Are forms labeled and validated both client-side and server-side?</li>
+<li>Are sensitive actions protected by authentication and authorization?</li>
+<li>Are cookies configured with appropriate security attributes?</li>
+<li>Are large scripts, images, fonts, and third-party resources controlled?</li>
+<li>Does the application provide useful errors without exposing internals?</li>
+<li>Can users navigate important workflows with a keyboard?</li>
+<li>Are logs, metrics, and error reports sufficient for troubleshooting?</li>
+</ul>
+<p>Good web engineering balances user experience, security, maintainability, performance, and accessibility. A visually polished application that is slow, inaccessible, or insecure is not well engineered. A technically correct application that users cannot understand or complete is also incomplete.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="mobile-web-and-progressive-web-applications">Mobile Web and Progressive Web Applications</h2><a class="sl-anchor-link" href="#mobile-web-and-progressive-web-applications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Mobile Web and Progressive Web Applications”</span></a></div>
+<p>Many users access web applications from phones and tablets rather than desktop computers. Mobile web design is not only a matter of making pages smaller. Mobile devices have different screen sizes, input methods, network conditions, battery constraints, sensors, and user expectations. A page that works on a large monitor with a mouse may be frustrating or unusable on a small touch screen.</p>
+<p>A <strong>progressive web application (PWA)</strong> uses web technologies to provide app-like behavior where supported. PWAs may include offline caching, installability, push notifications, background synchronization, and responsive layouts. They still run through the browser platform and must respect browser security and permission models.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Mobile web concern</th><th>Practical implication</th></tr></thead><tbody><tr><td>Responsive layout</td><td>Content adapts to different screen sizes and orientations</td></tr><tr><td>Touch input</td><td>Buttons, forms, and menus must work without a mouse</td></tr><tr><td>Network variability</td><td>Applications should handle slow or intermittent connections</td></tr><tr><td>Battery and performance</td><td>Heavy scripts and large assets can harm user experience</td></tr><tr><td>Offline behavior</td><td>Cached content and queued actions may be useful but must be correct</td></tr></tbody></table>
+<p>Mobile web and native mobile applications overlap but are not the same. Native apps can access platform APIs more directly and are distributed through app stores. Web applications are easier to update centrally and can reach users across platforms. Later chapters cover mobile and cross-platform applications as a broader topic.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="usability-basics-for-web-applications">Usability Basics for Web Applications</h2><a class="sl-anchor-link" href="#usability-basics-for-web-applications"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Usability Basics for Web Applications”</span></a></div>
+<p>A web application can be technically correct and still difficult to use. Usability concerns include navigation, readability, form design, feedback, error messages, loading states, keyboard support, and predictable behavior. These details affect productivity, accessibility, support costs, and user trust.</p>
+<p>Good web usability starts with clear tasks. Users should understand where they are, what they can do, what will happen next, and how to recover from mistakes. Forms should label fields clearly, validate input at the right time, and explain errors in language users can act on. Dangerous actions should be hard to trigger accidentally and easy to understand before confirmation.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Usability issue</th><th>Example failure</th></tr></thead><tbody><tr><td>Hidden state</td><td>User cannot tell whether changes were saved</td></tr><tr><td>Poor error message</td><td>User sees <code dir="auto">invalid input</code> without guidance</td></tr><tr><td>Inaccessible control</td><td>Keyboard or screen reader users cannot complete a task</td></tr><tr><td>Slow feedback</td><td>User submits repeatedly because no progress is shown</td></tr><tr><td>Confusing navigation</td><td>User cannot find the next step in a workflow</td></tr></tbody></table>
+<p>Usability is connected to security. Users who cannot understand a workflow may choose unsafe shortcuts, ignore warnings, reuse weak passwords, or ask administrators for excessive access. Clear, accessible design supports both human productivity and safer system behavior.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>One common misunderstanding is that HTML, CSS, and JavaScript are interchangeable parts of “web code.” They have different roles. HTML describes structure and meaning. CSS describes presentation. JavaScript describes behavior. Modern tools may combine them in component files or build systems, but the underlying responsibilities remain different.</p>
+<p>Another misunderstanding is that the browser directly reads files from the server’s filesystem. Sometimes a path maps to a file, especially on static sites. In many web applications, a path maps to application logic. The URL <code dir="auto">/orders/123</code> may not be a folder named <code dir="auto">orders</code> containing a file named <code dir="auto">123</code>. It may be a route that checks permissions, queries a database, and renders a response.</p>
+<p>It is also common to think that client-side validation secures an application. Client-side validation helps users catch mistakes earlier, but it can be bypassed. Server-side validation and authorization are required for any request that affects data, accounts, permissions, payments, or system state.</p>
+<p>A fourth misunderstanding is that a page is fast if the server responds quickly. Server response time is only one part of the user experience. DNS, TLS, network latency, asset size, caching, browser parsing, JavaScript execution, rendering, fonts, images, and third-party scripts can all affect perceived speed.</p>
+<p>Another misunderstanding is that accessibility is only relevant for screen reader users. Accessibility includes keyboard use, readable text, sufficient contrast, error clarity, reduced reliance on precise pointer movement, captions, responsive design, and support for many kinds of user needs. It improves usability broadly.</p>
+<p>Beginners also sometimes assume that frameworks remove the need to understand web fundamentals. Frameworks automate patterns, but they do not remove the underlying browser, HTTP, security, accessibility, and performance behaviors. When something breaks, the team still needs to reason about the platform underneath the framework.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Web applications are frequent targets because they are exposed to users, networks, browsers, APIs, and automated traffic. A secure web application needs more than HTTPS. It requires input validation, output encoding, authentication, authorization, session protection, dependency management, logging, monitoring, secure deployment, and careful handling of sensitive data.</p>
+<p>Input from users, URLs, forms, headers, cookies, files, and APIs should be treated as untrusted. Validation checks whether input has the expected type, format, length, range, and business meaning. Output encoding ensures that data displayed in HTML, JavaScript, CSS, URLs, or logs is represented safely for that context. These practices help reduce injection and cross-site scripting risks.</p>
+<p>Authentication identifies who is making a request. Authorization decides what that identity may do. These checks must happen on the server for protected operations. Browser-side checks may improve usability, but they cannot enforce security against a user who sends requests directly.</p>
+<p>Session management is especially important. Session identifiers should be difficult to guess, transmitted over HTTPS, protected by appropriate cookie attributes, rotated when needed, expired after reasonable periods, and invalidated on logout or high-risk account changes. Administrative sessions often require stricter controls than ordinary sessions.</p>
+<p>Dependencies are another major risk. Web applications often use many packages, libraries, build tools, browser scripts, and third-party services. Teams should track dependencies, apply security updates, avoid unnecessary packages, review high-risk changes, and understand what code runs in the browser. A small dependency can affect a large application if it is included in a shared build path.</p>
+<p>Operational concerns include deployment safety, rollback capability, configuration management, monitoring, error reporting, backup, incident response, and performance capacity. A web application may depend on databases, queues, object storage, identity providers, email services, payment providers, CDNs, and DNS. These dependencies should be documented and monitored.</p>
+<p>Observability should cover both frontend and backend behavior. Backend logs may show server errors, but they may not show browser-side JavaScript failures, slow rendering, or resource loading problems. Frontend error reporting and performance telemetry can help identify issues that occur only in certain browsers, devices, regions, or user workflows.</p>
+<p>Privacy matters because web applications often collect personal data, behavioral data, device data, location-related information, cookies, and analytics events. Applications should collect only what they need, protect it appropriately, disclose usage as required, and respect retention and consent requirements. Technical design choices can create privacy risk even when the user interface appears ordinary.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A web application should have a documented path for deployment, rollback, monitoring, and incident response before it becomes business-critical. A site that can be published but not safely operated is not production-ready.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Browser</td><td>A client application that requests web resources, renders pages, runs allowed scripts, and enforces browser security rules.</td></tr><tr><td>Website</td><td>A collection of web resources such as pages, images, scripts, stylesheets, and data available through URLs.</td></tr><tr><td>Web application</td><td>A web-based system that provides interactive behavior, user-specific state, backend logic, and often persistent data.</td></tr><tr><td>URL</td><td>A web address that identifies a resource and includes parts such as scheme, hostname, path, query string, and fragment.</td></tr><tr><td>HTTP</td><td>The request-response protocol used by browsers, servers, APIs, and many web services.</td></tr><tr><td>HTTPS</td><td>HTTP protected by TLS to provide encrypted and authenticated communication between client and server.</td></tr><tr><td>HTML</td><td>The markup language used to define the structure and meaning of web documents.</td></tr><tr><td>CSS</td><td>The stylesheet language used to define presentation, layout, and visual behavior for web documents.</td></tr><tr><td>JavaScript</td><td>The primary programming language used in browsers to add behavior, interactivity, and API communication.</td></tr><tr><td>DOM</td><td>The Document Object Model, the browser’s internal representation of a web document that scripts can inspect and modify.</td></tr><tr><td>Cookie</td><td>A small item stored by the browser and sent with matching HTTP requests, commonly used for sessions and preferences.</td></tr><tr><td>Session</td><td>Application state that links multiple requests to the same user or interaction context.</td></tr><tr><td>Browser storage</td><td>Client-side storage mechanisms such as <code dir="auto">localStorage</code>, <code dir="auto">sessionStorage</code>, IndexedDB, and cache storage.</td></tr><tr><td>Backend</td><td>The server-side application logic and services that process requests, enforce rules, and interact with data stores.</td></tr><tr><td>Web framework</td><td>A software framework that provides reusable structure and tools for building web applications.</td></tr><tr><td>Accessibility</td><td>The practice of making web content and applications usable by people with diverse abilities, devices, and assistive technologies.</td></tr><tr><td>Responsive design</td><td>Web design that adapts to different screen sizes, input methods, and device capabilities.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the full browser request path from URL entry to DNS resolution, TLS connection, HTTP request, server response, asset loading, DOM construction, CSS application, JavaScript execution, and final rendering. The purpose is to help readers see that a page load involves multiple coordinated layers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a layered web application with browser, CDN or reverse proxy, web server, backend application, API services, database, identity provider, cache, queue, and monitoring system. The purpose is to connect visible web behavior to hidden backend dependencies.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the relationship between HTML, CSS, JavaScript, and the DOM. HTML provides structure, CSS provides presentation, JavaScript modifies behavior and state, and the browser combines them into the rendered page.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is the difference between a static website and a web application?</li>
+<li>What are the main parts of a URL, and what role does each part play?</li>
+<li>Why does a browser need DNS before it can request many websites?</li>
+<li>What is the difference between an HTTP request and an HTTP response?</li>
+<li>Why should destructive operations not normally be performed through <code dir="auto">GET</code> requests?</li>
+<li>How do HTML, CSS, and JavaScript differ in responsibility?</li>
+<li>What is semantic HTML, and why does it matter for accessibility and maintainability?</li>
+<li>Why is client-side validation not enough to secure an application?</li>
+<li>What is the purpose of a cookie in session-based web applications?</li>
+<li>How does browser storage differ from cookies?</li>
+<li>Name three factors that can make a web page slow even when the backend server is healthy.</li>
+<li>Why should web accessibility be treated as a core engineering concern rather than a final visual polish step?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Analyze a familiar website or internal web application as a layered web system rather than as a single page.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Open a website that does not require sensitive personal or financial activity for the exercise.</li>
+<li>Identify the visible page structure: headings, navigation, forms, links, images, and interactive elements.</li>
+<li>Use the browser’s developer tools to inspect at least five network requests made during page load.</li>
+<li>For each selected request, record the URL, method, status code, content type, and whether the response appears to be HTML, CSS, JavaScript, image data, or JSON.</li>
+<li>Identify at least two resources that could be cached and one resource that should probably not be shared publicly through caching.</li>
+<li>Disable JavaScript temporarily if practical, or imagine the page without JavaScript, and note which features would still work and which would fail.</li>
+<li>Inspect one form or interactive control and determine whether it has a visible label, keyboard access, and clear error behavior.</li>
+<li>Write a short paragraph explaining which parts of the web stack were visible from the browser and which backend components you can infer but not directly see.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to describe a web page as a combination of URL routing, HTTP requests, HTML structure, CSS styling, JavaScript behavior, backend services, browser storage, performance considerations, and accessibility requirements.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Web technologies combine networking, protocols, document formats, programming, application architecture, data storage, security, and user interface design. A browser requests resources, interprets HTML, applies CSS, runs JavaScript, enforces security rules, manages local state, and presents the result to the user. A web application often depends on backend services, databases, identity systems, caches, APIs, and operational monitoring.</p>
+<p>URLs identify resources and routes. DNS resolves human-readable names to network addresses. HTTP carries requests and responses between clients and servers. HTML structures content, CSS controls presentation, and JavaScript adds behavior and API communication. Backend applications process requests, enforce business rules, interact with data stores, and return responses.</p>
+<p>Sessions, cookies, and browser storage allow web applications to preserve state across interactions, but they must be designed carefully. Security requires server-side validation and authorization, safe session handling, secure dependencies, and careful data protection. Performance depends on the entire path from browser to backend and back, not only server speed. Accessibility is a foundational quality of web systems, not an optional enhancement.</p>
+<p>Understanding web technologies prepares the reader for later chapters on virtualization, cloud platforms, containers, cybersecurity, identity, application security, monitoring, and architecture. The web is not a single technology. It is a layered platform where many computing concepts meet.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">APIs and System Integration</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Virtualization</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

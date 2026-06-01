@@ -1,0 +1,901 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Data Analytics and Processing | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Data Analytics and Processing"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VIII — Data, Artificial Intelligence, and Automation / Chapter 47</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#structured-and-unstructured-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Structured and Unstructured Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-collection-and-ingestion" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Collection and Ingestion</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#extract-transform-load-and-elt-processes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Extract, Transform, Load, and ELT Processes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-pipelines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Pipelines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-quality-and-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Quality and Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reporting-dashboards-and-visualization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reporting, Dashboards, and Visualization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#operational-and-analytical-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Operational and Analytical Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#big-data-and-distributed-processing-concepts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Big Data and Distributed Processing Concepts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-streaming-and-stream-processing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event Streaming and Stream Processing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#search-and-information-retrieval-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Search and Information Retrieval Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#structured-and-unstructured-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Structured and Unstructured Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-collection-and-ingestion" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Collection and Ingestion</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#extract-transform-load-and-elt-processes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Extract, Transform, Load, and ELT Processes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-pipelines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Pipelines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-quality-and-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Quality and Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reporting-dashboards-and-visualization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reporting, Dashboards, and Visualization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#operational-and-analytical-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Operational and Analytical Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#big-data-and-distributed-processing-concepts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Big Data and Distributed Processing Concepts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-streaming-and-stream-processing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event Streaming and Stream Processing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#search-and-information-retrieval-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Search and Information Retrieval Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-47--data-analytics-and-processing">Chapter 47 — Data Analytics and Processing</h1><a class="sl-anchor-link" href="#chapter-47--data-analytics-and-processing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 47 — Data Analytics and Processing”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Modern organizations produce data whenever people, applications, devices, and systems do work. A customer places an order. A web server records a request. A manufacturing sensor reports temperature. A payment system records a transaction. A support tool stores a ticket. A security platform records an alert. A mobile application sends telemetry. Individually, these records may be small. Together, they can help people understand operations, detect problems, measure performance, forecast demand, improve services, and make decisions.</p>
+<p>Data analytics is the practice of using data to answer questions, explain behavior, monitor performance, and support decisions. Data processing is the work required to collect, clean, transform, combine, store, index, and prepare data so it can be analyzed or used by other systems. Analytics depends on processing because raw data is rarely ready for meaningful use the moment it is created.</p>
+<p>A useful data system must bridge two worlds. On one side are operational systems: applications, databases, devices, logs, queues, APIs, and business processes that create data while doing everyday work. On the other side are analytical uses: reports, dashboards, investigations, forecasts, audits, experiments, machine learning models, search applications, and executive metrics. The data engineering work between those worlds determines whether the final answers are trustworthy, timely, secure, and understandable.</p>
+<p>This chapter introduces the core ideas behind data analytics and processing. It explains structured and unstructured data, data collection and ingestion, Extract-Transform-Load (ETL) and Extract-Load-Transform (ELT), data pipelines, data quality, reporting, operational and analytical data stores, distributed processing, event streaming, stream processing, and search systems. Later chapters build on these foundations when discussing data governance, artificial intelligence, automation, and production AI systems.</p>
+<p>A recurring theme is that data work is not only a technical problem. It is also a problem of meaning. A field named <code dir="auto">customer_id</code> may be easy to store, but difficult to interpret if systems disagree about what counts as a customer. A dashboard may be technically accurate but misleading if the metric is poorly defined. A data lake may hold petabytes of files but provide little value if no one knows where the data came from or whether it is safe to use. Good data systems combine storage and processing with ownership, context, quality controls, security, and operational discipline.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="structured-and-unstructured-data">Structured and Unstructured Data</h2><a class="sl-anchor-link" href="#structured-and-unstructured-data"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Structured and Unstructured Data”</span></a></div>
+<p>Data is often described as <strong>structured</strong>, <strong>semi-structured</strong>, or <strong>unstructured</strong>. These categories describe how predictably the data is organized, not whether the data is useful. A highly structured table can be full of errors, and an unstructured document can contain valuable business information.</p>
+<p><strong>Structured data</strong> follows a defined schema. A schema describes fields, data types, relationships, constraints, and sometimes allowed values. Relational database tables are the most familiar example. A sales order table may have columns such as <code dir="auto">order_id</code>, <code dir="auto">customer_id</code>, <code dir="auto">order_date</code>, <code dir="auto">status</code>, and <code dir="auto">total_amount</code>. Because the structure is known, software can query, validate, join, aggregate, and report on the data consistently.</p>
+<p><strong>Semi-structured data</strong> has recognizable organization but may not fit neatly into fixed relational tables. Examples include JavaScript Object Notation (JSON), Extensible Markup Language (XML), YAML files, event records, many log formats, and messages from APIs. Semi-structured data often contains nested fields or optional fields. It may be easy to collect but harder to validate and analyze consistently unless schemas or contracts are defined.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"event_type"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">order_submitted</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"event_time"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">2026-05-26T10:15:42Z</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"customer"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"id"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">C-1042</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"segment"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">business</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"items"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{ </span><span style="--0:#7FDBCA;--1:#096E72">"sku"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">A100</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">"quantity"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> },</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{ </span><span style="--0:#7FDBCA;--1:#096E72">"sku"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">B225</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">"quantity"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{  &#x22;event_type&#x22;: &#x22;order_submitted&#x22;,  &#x22;event_time&#x22;: &#x22;2026-05-26T10:15:42Z&#x22;,  &#x22;customer&#x22;: {    &#x22;id&#x22;: &#x22;C-1042&#x22;,    &#x22;segment&#x22;: &#x22;business&#x22;  },  &#x22;items&#x22;: [    { &#x22;sku&#x22;: &#x22;A100&#x22;, &#x22;quantity&#x22;: 2 },    { &#x22;sku&#x22;: &#x22;B225&#x22;, &#x22;quantity&#x22;: 1 }  ]}"><div></div></button></div></figure></div>
+<p>This example has structure, but it is not a simple flat row. The <code dir="auto">customer</code> field is nested, and <code dir="auto">items</code> is a list. Analytics systems can still process it, but they must decide how to preserve, flatten, or model those nested relationships.</p>
+<p><strong>Unstructured data</strong> does not follow a fixed tabular format. Examples include documents, email messages, chat transcripts, images, audio recordings, video files, scanned forms, presentations, and free-text notes. Unstructured data still has properties. It may have metadata such as author, creation time, file type, location, language, source system, and access permissions. It may also be processed into structured features, such as extracted text, detected entities, labels, embeddings, or searchable tokens.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data type</th><th>Typical examples</th><th>Strengths</th><th>Practical challenge</th></tr></thead><tbody><tr><td>Structured</td><td>Relational tables, spreadsheets with stable columns, dimensional models</td><td>Easy to validate, join, aggregate, and query</td><td>Schema changes require coordination</td></tr><tr><td>Semi-structured</td><td>JSON events, XML documents, application logs, API payloads</td><td>Flexible and common in integration</td><td>Optional and nested fields complicate analysis</td></tr><tr><td>Unstructured</td><td>Documents, images, audio, video, free text</td><td>Captures rich human and real-world information</td><td>Requires indexing, extraction, classification, or machine learning for many uses</td></tr></tbody></table>
+<p>The boundary between these categories is not always sharp. A log line may be plain text, but if it consistently includes timestamp, service name, severity, request ID, and message fields, it behaves partly like structured data. A document may be unstructured in its body text but structured in its metadata. A data lake may store structured tables, semi-structured events, and unstructured files side by side.</p>
+<p>Structured data is often preferred for reporting because it supports repeatable queries. However, modern analytics increasingly uses multiple data types together. Customer support analysis may combine ticket fields, chat transcripts, product metadata, and account history. Security analytics may combine structured alerts, semi-structured logs, and unstructured investigation notes. Product analytics may combine application events, feature flags, user feedback, and operational metrics.</p>
+<p>A key design decision is whether structure is enforced before data is stored or applied later when data is read. <strong>Schema-on-write</strong> validates and shapes data before it enters the target store. This is common in relational systems and traditional warehouses. <strong>Schema-on-read</strong> stores data more flexibly and applies interpretation when queried. This is common in many data lake patterns. Schema-on-read can increase flexibility, but it can also postpone quality and meaning problems until analysts try to use the data.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Unstructured data is not the same as useless data. It may require different processing methods, but documents, images, logs, and transcripts can contain important operational, legal, customer, and technical information.</p>
+</blockquote>
+<p>Data formats also matter. A comma-separated values (CSV) file is easy to inspect but may be ambiguous about types, escaping, character encoding, and schema. JSON is flexible but can be inefficient for large analytical scans. Columnar formats such as Parquet or ORC are often used for analytical storage because they can store typed columns efficiently and read only the columns needed for a query. The right format depends on the use case, tooling, size, update pattern, and governance requirements.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-collection-and-ingestion">Data Collection and Ingestion</h2><a class="sl-anchor-link" href="#data-collection-and-ingestion"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Collection and Ingestion”</span></a></div>
+<p><strong>Data ingestion</strong> is the process of bringing data from source systems into a place where it can be stored, processed, analyzed, searched, or shared. Sources may include databases, application logs, files, APIs, message queues, event streams, sensors, SaaS platforms, spreadsheets, surveys, and manually uploaded documents. Ingestion is the first operational boundary in many data systems, and mistakes here can affect every downstream use.</p>
+<p>Data collection starts with purpose. A team should know why data is being collected, who owns it, what questions it should support, how sensitive it is, how long it should be retained, and what quality is required. Collecting every possible field can create cost, privacy, security, and governance problems. Collecting too little can make later analysis impossible. Good data collection balances usefulness with minimization and control.</p>
+<p>Ingestion patterns vary by timing and source behavior. Batch ingestion moves data on a schedule, such as hourly, nightly, or weekly. Streaming ingestion moves data continuously or near-continuously as events occur. Micro-batch ingestion processes small batches at frequent intervals. Change data capture (CDC) tracks changes from a database, often by reading transaction logs or change tables, so downstream systems can receive inserts, updates, and deletes without repeatedly copying the entire database.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Ingestion pattern</th><th>How it works</th><th>Common use</th><th>Main concern</th></tr></thead><tbody><tr><td>Batch ingestion</td><td>Moves data in scheduled groups</td><td>Nightly warehouse loads, file imports, periodic extracts</td><td>Data may be stale between runs</td></tr><tr><td>Streaming ingestion</td><td>Receives records continuously</td><td>Telemetry, events, monitoring, fraud signals</td><td>Requires handling ordering, duplicates, and late data</td></tr><tr><td>Micro-batch ingestion</td><td>Processes frequent small batches</td><td>Near-real-time dashboards, incremental loads</td><td>Adds scheduling and state-management complexity</td></tr><tr><td>Change data capture</td><td>Captures database changes incrementally</td><td>Replicating operational changes into analytics</td><td>Requires careful handling of updates, deletes, schema changes, and replay</td></tr><tr><td>Manual upload</td><td>A person uploads files or spreadsheets</td><td>Small business workflows, ad hoc analysis</td><td>High risk of inconsistent format and weak validation</td></tr></tbody></table>
+<p>A common ingestion architecture uses a landing area. Data first arrives in a controlled location before heavy transformation occurs. The landing area may preserve the original data as received, record metadata about source and arrival time, and support replay if later processing fails. Preserving raw data can be valuable, but raw storage must still be secured and governed because raw data may contain sensitive information.</p>
+<p>Ingestion should record metadata. At minimum, a useful ingestion process often records the source system, ingestion time, file or message identifier, schema version, processing status, error details, and ownership. Without this metadata, teams may struggle to explain where a dataset came from, why a value changed, or whether a pipeline missed records.</p>
+<p>Data validation at ingestion catches obvious problems early. Validation may check required fields, data types, value ranges, duplicate records, file structure, schema version, record counts, checksums, timestamps, and referential integrity. Not all validation must happen at ingestion, but serious format errors and unsafe data should not flow silently into analytical systems.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Source system</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Ingestion connector</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Landing area</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Validation and metadata capture</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Raw storage</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Transformation and curated datasets</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Source system  ↓Ingestion connector  ↓Landing area  ↓Validation and metadata capture  ↓Raw storage  ↓Transformation and curated datasets"><div></div></button></div></figure></div>
+<p>Ingestion also needs idempotency. An idempotent ingestion process can safely run more than once without duplicating or corrupting data. This matters because jobs fail, networks disconnect, APIs time out, and operators rerun processes. Common techniques include stable source identifiers, deduplication keys, checkpointing, transaction boundaries, and explicit load manifests.</p>
+<p>APIs introduce additional constraints. A SaaS platform may limit request rates, return paginated results, expose only recent changes, or change response fields over time. File-based ingestion may need to handle missing files, duplicate files, late-arriving files, or files with the wrong encoding. Sensor ingestion may need to handle clock drift, intermittent connectivity, device replacement, and noisy measurements.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Ingestion is not complete when data arrives. The system should also know whether the load was complete, whether records were rejected, whether the schema changed, and whether downstream users can safely rely on the result.</p>
+</blockquote>
+<p>Security matters from the beginning. Ingestion connectors often require credentials with access to source systems. Those credentials should be scoped narrowly, stored securely, rotated when needed, and monitored. Data in transit may require encryption. Sensitive fields may need masking, tokenization, or exclusion before data is made widely available. Collection should also respect legal, contractual, and privacy constraints.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="extract-transform-load-and-elt-processes">Extract, Transform, Load, and ELT Processes</h2><a class="sl-anchor-link" href="#extract-transform-load-and-elt-processes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Extract, Transform, Load, and ELT Processes”</span></a></div>
+<p>Extract-Transform-Load (ETL) and Extract-Load-Transform (ELT) are two common patterns for moving and preparing data. Both begin by extracting data from source systems. The difference is where and when transformation occurs.</p>
+<p>In a traditional <strong>ETL</strong> process, data is extracted from a source, transformed in an intermediate processing layer, and then loaded into the target system. Transformation may include cleaning, filtering, joining, standardizing, deduplicating, aggregating, enriching, and converting data types. ETL became common when target warehouses were expensive or less flexible, and teams wanted to load only curated, modeled data.</p>
+<p>In an <strong>ELT</strong> process, data is extracted and loaded into a target data platform before many transformations occur. The target platform may be a data warehouse, data lakehouse, or analytical database with enough processing power to transform data after loading. ELT is common in modern cloud data platforms because storage is relatively inexpensive, compute can be scaled, and analysts may benefit from access to raw and intermediate data under governance controls.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pattern</th><th>Order</th><th>Strengths</th><th>Risks</th></tr></thead><tbody><tr><td>ETL</td><td>Extract, transform, then load</td><td>Strong control before data reaches the target; useful for strict schemas and smaller curated datasets</td><td>Raw detail may be discarded too early; transformations can be harder to inspect later</td></tr><tr><td>ELT</td><td>Extract, load, then transform</td><td>Preserves raw data and uses target compute for transformations; supports flexible reuse</td><td>Can create messy raw zones and uncontrolled access if governance is weak</td></tr></tbody></table>
+<p>Neither pattern is automatically better. ETL may be appropriate when sensitive data must be filtered before it reaches a shared environment, when source data must be strongly validated, or when a target system requires a strict shape. ELT may be appropriate when teams need replayability, exploration, and scalable transformation near the analytical store. Many real systems combine both patterns.</p>
+<p>Transformation is where raw records become meaningful datasets. Some transformations are technical: converting strings into dates, normalizing time zones, parsing nested JSON, standardizing encodings, or merging files. Other transformations are business-oriented: defining active customers, calculating monthly recurring revenue, classifying support tickets, or mapping product codes to product families. Business transformations require clear definitions and ownership, not only code.</p>
+<p>A simple transformation might turn raw order records into a daily sales summary:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sql"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">SELECT</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">CAST</span><span style="--0:#D6DEEB;--1:#403F53">(order_timestamp </span><span style="--0:#C792EA;--1:#8844AE">AS</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">DATE</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">AS</span><span style="--0:#D6DEEB;--1:#403F53"> order_date,</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">region,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">COUNT</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#7FDBCA;--1:#096E72">*</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">AS</span><span style="--0:#D6DEEB;--1:#403F53"> order_count,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">SUM</span><span style="--0:#D6DEEB;--1:#403F53">(order_total) </span><span style="--0:#C792EA;--1:#8844AE">AS</span><span style="--0:#D6DEEB;--1:#403F53"> gross_sales</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">FROM</span><span style="--0:#D6DEEB;--1:#403F53"> raw_orders</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">WHERE</span><span style="--0:#D6DEEB;--1:#403F53"> order_status </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">submitted</span><span style="--0:#D9F5DD;--1:#111111">'</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">GROUP BY</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">CAST</span><span style="--0:#D6DEEB;--1:#403F53">(order_timestamp </span><span style="--0:#C792EA;--1:#8844AE">AS</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">DATE</span><span style="--0:#D6DEEB;--1:#403F53">),</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">region;</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="SELECT  CAST(order_timestamp AS DATE) AS order_date,  region,  COUNT(*) AS order_count,  SUM(order_total) AS gross_salesFROM raw_ordersWHERE order_status = &#x27;submitted&#x27;GROUP BY  CAST(order_timestamp AS DATE),  region;"><div></div></button></div></figure></div>
+<p>This query looks straightforward, but it already contains business assumptions. It counts only orders with status <code dir="auto">submitted</code>. It uses <code dir="auto">order_timestamp</code> rather than payment time or shipment time. It sums <code dir="auto">order_total</code> before considering refunds, taxes, discounts, or currency conversion. A reliable metric requires agreement on these assumptions.</p>
+<p>Transformations often move data through layers. Names vary by organization, but a common model separates raw, cleaned, and curated data. Raw data preserves source detail. Cleaned data applies basic validation, standardization, and deduplication. Curated data is modeled for business use, such as reporting tables, dimensional models, feature datasets, or approved metrics.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Source[Source systems] --> Raw[Raw data]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Raw --> Cleaned[Cleaned and standardized data]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Cleaned --> Curated[Curated analytical datasets]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Curated --> Reports[Reports and dashboards]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Curated --> Models[Models and advanced analytics]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  Source[Source systems] --> Raw[Raw data]  Raw --> Cleaned[Cleaned and standardized data]  Cleaned --> Curated[Curated analytical datasets]  Curated --> Reports[Reports and dashboards]  Curated --> Models[Models and advanced analytics]"><div></div></button></div></figure></div>
+<p>ETL and ELT processes must also manage schema changes. A source system may add a field, rename a field, change a data type, introduce new allowed values, or remove a field. If downstream pipelines assume the old structure, reports may fail or silently produce wrong results. Strong data contracts, schema validation, versioning, and monitoring reduce this risk.</p>
+<p>Incremental processing is usually preferable to reprocessing everything every time, but it is harder to design. An incremental job must know what changed since the last successful run. It must handle late-arriving records, updates, deletes, duplicates, and reruns. A full reload is simpler but may be too slow, expensive, or disruptive for large datasets.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Loading raw data before transformation improves replay and exploration, but it also increases responsibility. Raw zones need access control, retention rules, cataloging, and cost management, not just storage capacity.</p>
+</blockquote>
+<p>Transformation code should be treated as production logic when people rely on its outputs. It should be version-controlled, reviewed, tested, documented, monitored, and connected to ownership. A broken transformation can mislead a decision as seriously as a broken application can fail a user request.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-pipelines">Data Pipelines</h2><a class="sl-anchor-link" href="#data-pipelines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Pipelines”</span></a></div>
+<p>A <strong>data pipeline</strong> is an organized sequence of steps that moves data from sources to useful outputs. A pipeline may ingest files, validate schemas, transform records, join datasets, update tables, publish metrics, refresh dashboards, train models, or populate search indexes. Some pipelines are simple scheduled jobs. Others are complex graphs of dependent tasks running across many systems.</p>
+<p>Pipelines exist because data work is repetitive and dependency-driven. A dashboard should not refresh before the table it reads has been updated. A customer summary should not build until orders, payments, refunds, and account data have arrived. A machine learning feature dataset should not publish if required fields are missing. A search index should not switch to a new version until indexing completes and validation passes.</p>
+<p>Many pipeline systems model tasks as a directed acyclic graph (DAG). In a DAG, nodes represent tasks and arrows represent dependencies. “Acyclic” means the graph does not loop back on itself. This matters because a scheduler must know which tasks can run first, which can run in parallel, and which must wait.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">ExtractOrders[Extract orders] --> ValidateOrders[Validate orders]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">ExtractCustomers[Extract customers] --> ValidateCustomers[Validate customers]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">ValidateOrders --> BuildSales[Build sales model]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">ValidateCustomers --> BuildSales</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">BuildSales --> PublishMetrics[Publish metrics]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">PublishMetrics --> RefreshDashboard[Refresh dashboard]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  ExtractOrders[Extract orders] --> ValidateOrders[Validate orders]  ExtractCustomers[Extract customers] --> ValidateCustomers[Validate customers]  ValidateOrders --> BuildSales[Build sales model]  ValidateCustomers --> BuildSales  BuildSales --> PublishMetrics[Publish metrics]  PublishMetrics --> RefreshDashboard[Refresh dashboard]"><div></div></button></div></figure></div>
+<p>A pipeline is more than a diagram. It needs scheduling, orchestration, retries, logging, alerting, error handling, state tracking, access control, and documentation. It should answer practical operational questions: Did the job run? Did it process the expected amount of data? Which version of the code ran? Which input files were used? What failed? Who owns the fix? Can the job be safely rerun?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pipeline concern</th><th>Why it matters</th><th>Example control</th></tr></thead><tbody><tr><td>Scheduling</td><td>Data must arrive at the right time</td><td>Run after source export completes, not merely at midnight</td></tr><tr><td>Dependencies</td><td>Later tasks rely on earlier outputs</td><td>Use explicit task dependencies instead of manual ordering</td></tr><tr><td>Retries</td><td>Temporary failures occur</td><td>Retry network errors but avoid unsafe repeated writes</td></tr><tr><td>Idempotency</td><td>Jobs may be rerun</td><td>Use stable load identifiers and deduplication keys</td></tr><tr><td>Observability</td><td>Failures must be visible</td><td>Emit logs, metrics, run status, and record counts</td></tr><tr><td>Backfills</td><td>Historical data may need reprocessing</td><td>Support controlled reprocessing by date range or version</td></tr><tr><td>Ownership</td><td>Someone must respond to failures</td><td>Assign data product or pipeline owners</td></tr></tbody></table>
+<p>Backfilling is an important pipeline capability. A backfill reprocesses historical data, often because logic changed, a source system corrected data, or a pipeline failed for several days. Backfills can be risky because they may overwrite trusted tables, consume large amounts of compute, or change metrics that people have already reported. Good pipelines make backfills explicit, reviewable, and observable.</p>
+<p>Pipeline failures can produce obvious or subtle harm. An obvious failure occurs when a job stops and a dashboard does not refresh. A subtle failure occurs when a job succeeds technically but processes incomplete data, duplicates records, drops a field, or applies the wrong business rule. The second kind is often more dangerous because users may trust incorrect results.</p>
+<p>Testing data pipelines requires more than testing code syntax. Useful tests may check schema shape, row counts, uniqueness, referential integrity, allowed values, freshness, null rates, statistical ranges, and reconciliation against source totals. For example, if a daily load usually processes 100,000 to 130,000 records and suddenly processes 200 records without explanation, the pipeline should raise an alert even if the code did not crash.</p>
+<p>Pipelines also need environment strategy. Development, test, and production data environments may differ in size, sensitivity, and refresh timing. Testing a transformation against five sample rows does not prove it will work on billions of rows, but using production data everywhere may create privacy and security risk. Teams need realistic test data, safe anonymization, and controlled access.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When a report looks wrong, trace upstream. Check source freshness, ingestion status, transformation run history, schema changes, rejected records, and metric definitions before assuming the visualization layer is at fault.</p>
+</blockquote>
+<p>Data pipelines are production systems. They may not serve interactive users directly, but their outputs can drive executive decisions, financial reporting, customer communication, machine learning models, security detections, and operational alerts. They deserve the same engineering attention as other important software systems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-quality-and-governance">Data Quality and Governance</h2><a class="sl-anchor-link" href="#data-quality-and-governance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Quality and Governance”</span></a></div>
+<p><strong>Data quality</strong> describes whether data is fit for its intended use. A dataset can be high quality for one purpose and unsuitable for another. A daily sales total may be good enough for trend analysis but not precise enough for audited financial statements. A customer address may be sufficient for marketing segmentation but not valid for shipping. Quality must be evaluated relative to use, risk, and required confidence.</p>
+<p>Common data quality dimensions include accuracy, completeness, consistency, timeliness, validity, uniqueness, and integrity. These dimensions help teams describe problems precisely instead of saying “the data is bad.”</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Quality dimension</th><th>Meaning</th><th>Example problem</th></tr></thead><tbody><tr><td>Accuracy</td><td>Data correctly represents the real-world value</td><td>A customer birth date is entered incorrectly</td></tr><tr><td>Completeness</td><td>Required data is present</td><td>Orders are missing shipping country</td></tr><tr><td>Consistency</td><td>Values agree across systems or records</td><td>One system says an account is active while another says closed</td></tr><tr><td>Timeliness</td><td>Data is current enough for the use case</td><td>A dashboard refreshes two days late</td></tr><tr><td>Validity</td><td>Values follow expected rules</td><td>A percentage field contains <code dir="auto">142</code> where only <code dir="auto">0</code> to <code dir="auto">100</code> is valid</td></tr><tr><td>Uniqueness</td><td>Records are not duplicated unexpectedly</td><td>The same customer appears three times with different identifiers</td></tr><tr><td>Integrity</td><td>Relationships remain meaningful</td><td>An order references a customer ID that does not exist</td></tr></tbody></table>
+<p>Quality controls should exist at several points: source systems, ingestion, transformation, curated datasets, reporting, and consumption. Source systems should validate inputs where possible. Ingestion should catch schema and completeness errors. Transformations should test assumptions. Curated datasets should publish quality indicators. Reports should show freshness and definitions. Users should have a way to report suspected errors.</p>
+<p>Data quality is closely related to governance. <strong>Data governance</strong> defines ownership, decision rights, policies, definitions, controls, and accountability for data. Governance helps answer questions such as: Who owns this dataset? What does this field mean? Who is allowed to access it? How long should it be retained? Which dataset is the trusted source? Which quality rules apply? What lineage explains how this value was produced?</p>
+<p>This chapter introduces governance because analytics cannot be reliable without it. Chapter 48 covers data governance, metadata, and stewardship in more depth.</p>
+<p>Governance is often misunderstood as bureaucracy. In practice, governance exists because data crosses system and organizational boundaries. A finance team, marketing team, operations team, and product team may all use the word “customer,” but they may mean different things. Without governance, dashboards can disagree, access may be over-granted, retention may be inconsistent, and analysts may spend most of their time arguing about definitions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Governance concept</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Data owner</td><td>Accountable for data meaning and appropriate use</td><td>Sales operations owns the definition of qualified opportunity</td></tr><tr><td>Data steward</td><td>Helps maintain definitions, quality, and metadata</td><td>A steward documents allowed values and quality rules</td></tr><tr><td>Data catalog</td><td>Inventory of datasets and metadata</td><td>Users find source, owner, freshness, and sensitivity</td></tr><tr><td>Data lineage</td><td>Shows where data came from and how it changed</td><td>A metric traces back to source tables and transformations</td></tr><tr><td>Data classification</td><td>Labels data sensitivity and handling requirements</td><td>Public, internal, confidential, regulated personal data</td></tr><tr><td>Retention policy</td><td>Defines how long data is kept</td><td>Delete certain event records after a defined period</td></tr></tbody></table>
+<p>Quality and governance must be practical. A small internal dataset may not need an elaborate stewardship process. A customer identity dataset, financial metric, medical record feed, or security event pipeline may require much stronger controls. The level of formality should match the risk and importance of the data.</p>
+<p>Metrics need governance too. A metric such as “active user,” “revenue,” “conversion,” “churn,” or “incident response time” may appear simple, but the definition can involve filters, time windows, exclusions, currencies, user states, or business rules. If different teams implement the same metric differently, dashboards become negotiation tools rather than decision tools.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Data quality is not achieved by moving data into a warehouse. Warehouses can centralize and organize data, but they can also centralize errors if source quality, transformations, definitions, and ownership are weak.</p>
+</blockquote>
+<p>Good data quality programs focus on the most important data first. Trying to perfect every field in every dataset is rarely practical. Teams should identify critical data elements, define acceptable thresholds, monitor quality over time, and tie quality issues to business impact.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="reporting-dashboards-and-visualization">Reporting, Dashboards, and Visualization</h2><a class="sl-anchor-link" href="#reporting-dashboards-and-visualization"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Reporting, Dashboards, and Visualization”</span></a></div>
+<p>Reporting and visualization turn data into information that people can interpret. A report may provide a fixed view of business activity, such as monthly sales by region. A dashboard may show a set of metrics that update regularly, such as service health, customer activity, revenue trends, or support backlog. A visualization may help reveal patterns, comparisons, distributions, relationships, or outliers.</p>
+<p>Good reporting begins with a question. “Show me the data” is not precise enough. A better request might ask: Are orders increasing in the northern region? Which products have the highest return rate? Is the service meeting its latency objective? Which marketing campaign produced qualified leads? How many incidents exceeded the response target? The question determines the data, metric definition, aggregation, time window, and visualization.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Visualization type</th><th>Useful for</th><th>Example</th></tr></thead><tbody><tr><td>Table</td><td>Precise values and detailed records</td><td>Open invoices with customer and due date</td></tr><tr><td>Line chart</td><td>Trends over time</td><td>Daily active users for the last 90 days</td></tr><tr><td>Bar chart</td><td>Comparing categories</td><td>Tickets by support queue</td></tr><tr><td>Stacked bar chart</td><td>Part-to-whole comparison across categories</td><td>Revenue by region and product family</td></tr><tr><td>Scatter plot</td><td>Relationship between two numeric variables</td><td>Order value compared with delivery time</td></tr><tr><td>Histogram</td><td>Distribution of values</td><td>Response times grouped into ranges</td></tr><tr><td>Heat map</td><td>Patterns across two dimensions</td><td>Incidents by hour and day of week</td></tr></tbody></table>
+<p>Visualization choices can mislead if used carelessly. A truncated axis can exaggerate change. A pie chart with many categories can be hard to read. A stacked chart can hide small but important changes. A dashboard that lacks definitions can cause users to misinterpret metrics. A chart without time context may confuse seasonality with growth or decline.</p>
+<p>Dashboards serve different purposes. An executive dashboard may show a small number of high-level indicators. An operational dashboard may show current status, backlog, failures, and alerts. An analytical dashboard may support exploration through filters and drill-downs. A compliance dashboard may show evidence of control performance. A product dashboard may track adoption, usage, retention, and feature behavior.</p>
+<p>A well-designed dashboard usually includes context. It should show the time range, data freshness, metric definitions, filters, units, ownership, and where to report issues. Without freshness information, users may not know whether a dashboard reflects current conditions or stale data. Without definitions, different viewers may interpret the same chart differently.</p>
+<p>A semantic layer can help standardize metrics. A semantic layer defines business concepts, measures, dimensions, and relationships so multiple reports can use consistent logic. For example, the semantic layer may define net revenue, active account, region, product family, and fiscal period. This reduces the risk that every dashboard implements its own version of the same metric.</p>
+<p>Reporting also has access-control implications. A dashboard may combine data from several systems. A user who can view the dashboard may see information they could not access in the source systems. Security must be designed at the dataset, report, row, column, and sharing levels as appropriate. Export features can also create risk because users may download sensitive data into spreadsheets, email attachments, or unmanaged storage.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Dashboards are useful for repeated questions, but they are not a substitute for analysis. A dashboard can show that a metric changed; further investigation may be needed to explain why.</p>
+</blockquote>
+<p>The best visualizations reduce cognitive load. They make the important comparison clear, avoid unnecessary decoration, label units, and support the decision at hand. Visual design is not merely aesthetic; it affects whether readers understand the data correctly.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="operational-and-analytical-data">Operational and Analytical Data</h2><a class="sl-anchor-link" href="#operational-and-analytical-data"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Operational and Analytical Data”</span></a></div>
+<p>Operational and analytical systems have different primary goals. <strong>Operational systems</strong> support day-to-day transactions and business processes. <strong>Analytical systems</strong> support reporting, exploration, aggregation, historical analysis, and decision-making. Confusing these workloads can create performance, reliability, and data-modeling problems.</p>
+<p>Online transaction processing (OLTP) systems are optimized for many small, reliable transactions. Examples include order entry, account updates, inventory changes, booking systems, and payment processing. OLTP systems often use normalized relational models to reduce duplication and preserve integrity. They need fast reads and writes for individual records, strong consistency where required, and careful transaction handling.</p>
+<p>Online analytical processing (OLAP) systems are optimized for analytical queries across large amounts of data. Examples include sales trend analysis, customer segmentation, operational reporting, forecasting, and performance analysis. OLAP systems often use denormalized, dimensional, or columnar models that make aggregations efficient. They may scan large datasets, group by many dimensions, and calculate historical metrics.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Characteristic</th><th>Operational data system</th><th>Analytical data system</th></tr></thead><tbody><tr><td>Primary purpose</td><td>Run business processes</td><td>Support analysis and decisions</td></tr><tr><td>Common workload</td><td>Many small transactions</td><td>Fewer large scans and aggregations</td></tr><tr><td>Data model</td><td>Often normalized</td><td>Often dimensional, denormalized, or columnar</td></tr><tr><td>Time focus</td><td>Current state and recent transactions</td><td>Historical trends and snapshots</td></tr><tr><td>Users</td><td>Applications and operational staff</td><td>Analysts, managers, data scientists, reporting tools</td></tr><tr><td>Example</td><td>Order management database</td><td>Sales data warehouse</td></tr></tbody></table>
+<p>Running heavy analytical queries directly against production operational databases can cause harm. A dashboard that scans millions of rows may slow an application that customers use to place orders. Analysts may unintentionally lock tables, consume resources, or expose sensitive operational data. For this reason, organizations often copy, replicate, or transform operational data into analytical stores.</p>
+<p>Analytical systems use several common architectures. A <strong>data warehouse</strong> stores curated, structured data designed for reporting and analysis. A <strong>data mart</strong> is a smaller analytical store focused on a department or subject area. A <strong>data lake</strong> stores large amounts of raw or varied data, often in files or object storage. A <strong>lakehouse</strong> attempts to combine data lake flexibility with warehouse-like management, schema, and query capabilities. The exact implementation varies by platform and organization.</p>
+<p>Dimensional modeling is a common analytical design approach. It organizes data into facts and dimensions. A fact table stores measurable events, such as sales, shipments, clicks, or payments. Dimension tables describe context, such as customer, product, time, region, or channel. A star schema places a fact table at the center with dimensions around it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Model element</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Fact</td><td>A measurable event or observation</td><td>One line item sold, one page view, one payment</td></tr><tr><td>Measure</td><td>Numeric value that can be aggregated</td><td>Quantity, revenue, duration, cost</td></tr><tr><td>Dimension</td><td>Descriptive context for analysis</td><td>Customer, product, date, region, campaign</td></tr><tr><td>Grain</td><td>The level of detail represented by each row</td><td>One row per order line, one row per customer per day</td></tr></tbody></table>
+<p>Grain is especially important. If a fact table has one row per order line, it cannot be treated the same as a table with one row per order. Aggregations will be wrong if users do not understand the grain. Many analytics errors come from joining tables at incompatible levels of detail.</p>
+<p>Operational systems and analytical systems also differ in how they handle history. An operational customer record may show the current address. An analytical system may need to know what the address was at the time of an order. Slowly changing dimension techniques, snapshots, effective dates, and event histories help analytical systems preserve time context.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Analytical data is not merely a copy of operational data. It is often reorganized, enriched, historized, and modeled so different questions can be answered efficiently and consistently.</p>
+</blockquote>
+<p>A strong data architecture respects both needs. Operational systems should remain reliable for transactions. Analytical systems should receive data through controlled pipelines and present models designed for analysis. The connection between them should be observable, secure, and governed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="big-data-and-distributed-processing-concepts">Big Data and Distributed Processing Concepts</h2><a class="sl-anchor-link" href="#big-data-and-distributed-processing-concepts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Big Data and Distributed Processing Concepts”</span></a></div>
+<p>The term <strong>big data</strong> refers to data whose scale, speed, or complexity exceeds what a single traditional system can conveniently store, process, or analyze. The common “three Vs” are volume, velocity, and variety: large amounts of data, fast-arriving data, and many forms of data. Some discussions add veracity, meaning trustworthiness, and value, meaning useful outcomes. These labels are helpful, but the practical issue is simpler: one machine or one database may not be enough.</p>
+<p>Distributed processing divides work across multiple machines. Instead of loading all data into one server, a distributed system partitions data and runs tasks in parallel. This can make large jobs possible, but it also introduces coordination, network transfer, failure handling, and operational complexity. Distributed systems are powerful because they scale horizontally, but they are not automatically faster or simpler.</p>
+<p>A basic distributed processing workflow may look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Large dataset</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Partition into chunks</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Process chunks in parallel across workers</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Shuffle or exchange data if needed</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Combine partial results</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Write final output</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Large dataset  ↓Partition into chunks  ↓Process chunks in parallel across workers  ↓Shuffle or exchange data if needed  ↓Combine partial results  ↓Write final output"><div></div></button></div></figure></div>
+<p>Partitioning is central. Data may be partitioned by date, customer, region, hash value, or another key. Good partitioning reduces unnecessary scanning and helps parallel processing. Poor partitioning can create skew, where some workers receive much more data than others. If one worker processes a huge partition while others finish quickly, the overall job waits.</p>
+<p>Shuffling is often expensive. A shuffle occurs when data must move across workers, such as when grouping by a key that does not match the current partitioning. For example, calculating total sales by customer may require records for the same customer to be brought together. Network movement, serialization, sorting, and intermediate storage can dominate processing time.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Distributed concept</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>Partition</td><td>A subset of data processed or stored separately</td><td>Choose keys that support common queries and avoid skew</td></tr><tr><td>Parallelism</td><td>Running work at the same time on multiple workers</td><td>More workers help only if work can be divided effectively</td></tr><tr><td>Shuffle</td><td>Moving data between workers for grouping, joining, or sorting</td><td>Often one of the most expensive parts of a job</td></tr><tr><td>Data locality</td><td>Processing data near where it is stored</td><td>Reduces network transfer when possible</td></tr><tr><td>Fault tolerance</td><td>Continuing or recovering when a worker fails</td><td>Requires checkpoints, retries, and recomputation strategies</td></tr><tr><td>Cluster</td><td>Group of machines working together</td><td>Needs scheduling, monitoring, capacity, and cost control</td></tr></tbody></table>
+<p>Big data systems often use columnar storage and compressed file formats to improve analytical performance. If a query needs only three columns from a table with two hundred columns, a columnar format can avoid reading unnecessary data. Compression reduces storage and I/O, but it requires CPU to compress and decompress. The best format depends on query patterns, update patterns, tooling, and data size.</p>
+<p>Distributed processing frameworks may use batch processing, interactive query engines, or stream processing engines. Batch jobs process bounded datasets, such as all records from yesterday. Interactive query engines support analyst queries over large datasets. Stream processors handle unbounded data that continues to arrive. Many platforms combine these approaches.</p>
+<p>Big data also changes operational concerns. A small data error can become a large data error quickly. A poorly written query can scan terabytes and create significant cost. A broad access grant can expose vast amounts of sensitive data. A job that works on a sample may fail at full scale because of memory pressure, skew, or unexpected values.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Distributed processing can solve scale problems, but it introduces distributed-system problems. Use it when scale, performance, or resilience requirements justify the added complexity.</p>
+</blockquote>
+<p>For many organizations, the goal is not to “do big data” for its own sake. The goal is to process the amount and type of data needed for useful decisions or system behavior. A modest relational database may be the correct answer for some analytical workloads. A distributed lakehouse, stream processor, or search cluster may be appropriate for others.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="event-streaming-and-stream-processing">Event Streaming and Stream Processing</h2><a class="sl-anchor-link" href="#event-streaming-and-stream-processing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Event Streaming and Stream Processing”</span></a></div>
+<p>An <strong>event</strong> is a record that something happened. A customer signed in, an order was submitted, a payment failed, a device reported a temperature, a package changed location, a user clicked a button, or a security alert was generated. Event-driven systems preserve these occurrences as records that other systems can consume.</p>
+<p><strong>Event streaming</strong> is the practice of continuously publishing and consuming event records through a stream or log-like system. Producers write events to topics or streams. Consumers read events and perform work such as updating views, triggering workflows, detecting anomalies, refreshing metrics, or storing records for later analysis. Event streaming is useful when multiple systems need to react to the same facts without tight point-to-point coupling.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Streaming role</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Producer</td><td>Application or device that publishes events</td><td>Checkout service publishes <code dir="auto">order_submitted</code></td></tr><tr><td>Topic or stream</td><td>Named sequence of related events</td><td><code dir="auto">orders</code>, <code dir="auto">payments</code>, <code dir="auto">device-telemetry</code></td></tr><tr><td>Consumer</td><td>Application or job that reads events</td><td>Analytics pipeline reads order events</td></tr><tr><td>Consumer group</td><td>Set of consumers sharing work</td><td>Several workers process partitions of a stream</td></tr><tr><td>Offset or checkpoint</td><td>Position in the stream</td><td>Consumer resumes after last processed record</td></tr></tbody></table>
+<p>Stream processing performs computations over data as it arrives. Instead of waiting for a nightly batch, a stream processor can update metrics continuously, detect patterns quickly, enrich events, join streams, or trigger alerts. Use cases include fraud detection, monitoring, personalization, logistics tracking, industrial telemetry, cybersecurity analytics, and near-real-time dashboards.</p>
+<p>Streaming introduces concepts that are less visible in batch processing. <strong>Event time</strong> is when something happened in the real world or source system. <strong>Processing time</strong> is when the stream processor handled the event. These may differ because of network delays, offline devices, retries, or clock differences. A late event may arrive after a time window has already been calculated.</p>
+<p>Windowing groups events for calculation. A tumbling window divides time into fixed non-overlapping intervals, such as each five-minute period. A sliding window overlaps, such as the last five minutes recalculated every minute. A session window groups events separated by gaps in activity, such as a user session that ends after 30 minutes of inactivity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Window type</th><th>Description</th><th>Example use</th></tr></thead><tbody><tr><td>Tumbling window</td><td>Fixed, non-overlapping time intervals</td><td>Orders per minute</td></tr><tr><td>Sliding window</td><td>Overlapping time intervals</td><td>Error rate over the last 15 minutes, updated every minute</td></tr><tr><td>Session window</td><td>Activity grouped until a period of inactivity</td><td>User browsing session or device activity burst</td></tr></tbody></table>
+<p>Delivery guarantees are important but easy to misunderstand. <strong>At-most-once</strong> processing may lose events but avoids duplicates. <strong>At-least-once</strong> processing avoids loss in many failures but may deliver duplicates. <strong>Exactly-once</strong> processing is a carefully defined end-to-end property that depends on the stream system, processing logic, state store, sinks, and transaction boundaries. It is not a magic setting that makes all downstream side effects safe.</p>
+<p>Because duplicates are common in real systems, consumers should often be idempotent. An idempotent consumer can process the same event more than once without producing an incorrect result. Techniques include event IDs, deduplication tables, upserts, conditional writes, and transactional output.</p>
+<p>Stream processing also requires state management. A processor calculating a rolling count, detecting a sequence, or joining events must remember previous information. That state must be stored, checkpointed, restored after failure, and sometimes expired. State makes stream processing powerful, but it also makes it operationally more complex.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Real-time processing is valuable only when the organization can act on the result. A fraud alert, machine failure prediction, or outage signal may need immediate processing. A monthly strategic report usually does not.</p>
+</blockquote>
+<p>Batch and streaming often coexist. A streaming system may provide fast but approximate or provisional metrics, while a batch system later reconciles authoritative results. This pattern is common because late data, corrections, and complex business rules may require reprocessing.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="search-and-information-retrieval-systems">Search and Information Retrieval Systems</h2><a class="sl-anchor-link" href="#search-and-information-retrieval-systems"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Search and Information Retrieval Systems”</span></a></div>
+<p>Search systems help users find relevant information. They are used for website search, document search, product catalogs, log investigation, knowledge bases, eDiscovery, security investigations, customer support, and application features. Search is related to databases, but it is not the same as ordinary querying.</p>
+<p>A relational database query usually asks for records matching precise conditions: orders where <code dir="auto">status = 'open'</code> and <code dir="auto">region = 'north'</code>. A search query often asks for relevance: documents about password reset failures, products similar to a phrase, tickets mentioning a particular error, or logs related to a request ID. Search systems are designed to index content and return ranked results quickly.</p>
+<p>The core structure in many text search systems is an <strong>inverted index</strong>. Instead of scanning every document for a word, the system stores a mapping from terms to the documents that contain them. When a user searches, the system can quickly find candidate documents and rank them.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Term: "backup"   → Documents: 12, 48, 81, 144</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Term: "restore"  → Documents: 48, 81, 120</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Term: "ransomware" → Documents: 81, 122</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Term: &#x22;backup&#x22;   → Documents: 12, 48, 81, 144Term: &#x22;restore&#x22;  → Documents: 48, 81, 120Term: &#x22;ransomware&#x22; → Documents: 81, 122"><div></div></button></div></figure></div>
+<p>Search indexing usually includes text processing. Tokenization splits text into searchable terms. Normalization may lower-case text or remove punctuation. Stemming or lemmatization may relate word forms, such as “running” and “run.” Stop-word handling may ignore common words. Language detection, synonyms, spelling correction, and field weighting may improve results for some use cases.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Search concept</th><th>Meaning</th><th>Practical example</th></tr></thead><tbody><tr><td>Document</td><td>Unit being indexed</td><td>Web page, support ticket, product, log event, file</td></tr><tr><td>Token</td><td>Searchable piece of text</td><td>Words or terms extracted from a document</td></tr><tr><td>Inverted index</td><td>Mapping from terms to documents</td><td>Quickly find documents containing <code dir="auto">timeout</code></td></tr><tr><td>Relevance ranking</td><td>Ordering results by likely usefulness</td><td>Put exact title matches above weak body matches</td></tr><tr><td>Facet</td><td>Structured filter over search results</td><td>Filter by author, date, product, status, or region</td></tr><tr><td>Analyzer</td><td>Text-processing rules for indexing and querying</td><td>Language-specific tokenization and normalization</td></tr></tbody></table>
+<p>Search systems often combine structured filters with full-text relevance. A user might search for “certificate expired” and then filter to production incidents from the last 30 days. A product search might combine text matching, category filters, price ranges, stock status, popularity, and personalization. A log search might combine message text with fields such as service name, severity, timestamp, and trace ID.</p>
+<p>Search quality depends on content quality and metadata. A document with a vague title, missing tags, and outdated content may be hard to find even with a good search engine. A knowledge base search improves when documents have clear titles, consistent terminology, ownership, last-reviewed dates, and links to related topics.</p>
+<p>Security trimming is essential in enterprise search. A search system should not show results to users who are not allowed to access the underlying content. This is harder than it sounds because search indexes copy content from source systems. If permissions change in the source system, the index must update or enforce those permissions at query time. Otherwise, search can become an unintended data leak.</p>
+<p>Modern search may also include vector search or semantic retrieval. Instead of matching only exact words, semantic methods represent text as numeric vectors that can capture similarity in meaning. This can help find relevant documents when users do not know the exact wording. However, semantic search does not remove the need for permissions, metadata, quality, evaluation, and source reliability. Later chapters on artificial intelligence and production AI systems build on this idea.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Search is not just a database <code dir="auto">LIKE</code> query at larger scale. Search systems use indexing, text analysis, ranking, filters, relevance tuning, and permission handling to return useful results quickly.</p>
+</blockquote>
+<p>Information retrieval is the broader field concerned with representing, indexing, ranking, and evaluating information access. In practical systems, retrieval quality is measured by whether users find what they need, not merely whether the system returns many results. Useful search design includes query logs, relevance evaluation, feedback, content governance, and user interface design.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that more data automatically leads to better decisions. More data can help when it is relevant, trustworthy, and usable. It can also increase cost, noise, privacy exposure, and confusion. A smaller well-defined dataset may support better decisions than a large poorly governed collection.</p>
+<p>Another misunderstanding is that analytics systems contain objective truth. Analytics systems contain data shaped by source systems, definitions, transformations, filters, quality rules, and human decisions. A chart may be mathematically correct and still answer the wrong question if the underlying metric is poorly defined.</p>
+<p>It is also common to believe that real-time data is always better than batch data. Real-time processing is valuable when decisions or actions must happen quickly. It is unnecessary or wasteful when the business process operates daily, weekly, or monthly. Real-time pipelines can be more complex and harder to correct than batch pipelines.</p>
+<p>Some beginners assume that a data lake solves data integration by storing everything in one place. A data lake without cataloging, quality controls, security, lifecycle management, and ownership can become a dumping ground. Storage centralization is not the same as understanding.</p>
+<p>Another misconception is that dashboards replace analysis. Dashboards are effective for monitoring known metrics and repeated questions. They are weaker for discovering causes, evaluating unusual situations, or answering questions that were not anticipated when the dashboard was designed.</p>
+<p>A further misunderstanding is that unstructured data cannot be analyzed. Unstructured data often requires additional processing, such as text extraction, indexing, classification, or machine learning, but it can be highly valuable when handled appropriately.</p>
+<p>Finally, search is sometimes treated as a simple feature rather than a data system. Search requires indexing, metadata, ranking, permissions, freshness, evaluation, and operational monitoring. Poor search can hide important information even when the information technically exists.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Data analytics systems often concentrate information from many sources. That concentration creates value, but it also creates risk. A warehouse, lake, dashboard platform, search index, or pipeline service account may expose more data than any single source system if access controls are weak.</p>
+<p>Access should follow least privilege. Analysts, engineers, applications, and service accounts should have only the access required for their work. Sensitive fields may require masking, tokenization, row-level security, column-level security, or separate restricted datasets. Administrative access to data platforms should be limited, audited, and reviewed.</p>
+<p>Data classification matters because not all data requires the same handling. Public product documentation, internal operational metrics, confidential financial reports, regulated personal data, authentication logs, and security investigation records should not be treated identically. Classification helps determine access, encryption, retention, sharing, and monitoring requirements.</p>
+<p>Privacy must be considered during collection and processing. Teams should collect data for defined purposes, minimize unnecessary personal information, protect identifiers, respect consent and legal obligations where applicable, and avoid retaining data longer than needed. Combining datasets can create new sensitivity. A dataset that seems harmless alone may become identifying when joined with another dataset.</p>
+<p>Pipelines need secure credentials and controlled execution. Ingestion jobs may read production databases, APIs, file stores, or SaaS applications. Transformation jobs may write trusted tables. Search indexing jobs may copy sensitive documents. Pipeline credentials should be scoped, stored securely, rotated or short-lived where practical, and monitored for unusual activity.</p>
+<p>Operational monitoring should cover freshness, volume, errors, latency, cost, schema changes, rejected records, and quality thresholds. A data platform that is technically available but serving stale or incomplete data is still failing its users. Alerts should identify the affected dataset, business impact, owner, and likely cause when possible.</p>
+<p>Backups and recovery apply to data platforms too. Losing a warehouse, catalog, pipeline repository, metadata store, or search index can disrupt analytics and operations. Some data can be rebuilt from sources, but rebuilds may take time and may not be possible if source retention is short. Recovery planning should include raw data, curated data, metadata, code, configuration, access policies, and documentation.</p>
+<p>Cost management is an operational concern in modern data systems. Large scans, inefficient transformations, excessive dashboard refreshes, duplicate datasets, unbounded log retention, and abandoned experimental tables can create significant expense. Tags, ownership, quotas, lifecycle policies, query review, and usage monitoring help control cost.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Analytical copies are still sensitive data. Moving data out of a production application into a warehouse, lake, dashboard, notebook, spreadsheet, or search index does not remove confidentiality, privacy, retention, or access-control obligations.</p>
+</blockquote>
+<p>Data operations should include incident response. A data incident may involve incorrect metrics, leaked data, unauthorized access, corrupted transformations, broken ingestion, or incorrect model inputs. Response requires both technical investigation and communication with affected users who may have relied on the data.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Analytics</td><td>The practice of using data to answer questions, identify patterns, measure performance, and support decisions.</td></tr><tr><td>Batch processing</td><td>Processing data in scheduled or bounded groups rather than continuously.</td></tr><tr><td>Change data capture</td><td>A method for capturing inserts, updates, and deletes from a source database so downstream systems can process changes incrementally.</td></tr><tr><td>Data catalog</td><td>An inventory of datasets and metadata that helps users find, understand, and govern data.</td></tr><tr><td>Data governance</td><td>The policies, ownership, definitions, controls, and accountability used to manage data responsibly.</td></tr><tr><td>Data ingestion</td><td>The process of bringing data from source systems into a storage, processing, analytics, or search environment.</td></tr><tr><td>Data lake</td><td>A storage environment that can hold large amounts of raw or varied data, often in files or object storage.</td></tr><tr><td>Data pipeline</td><td>An organized sequence of steps that moves, validates, transforms, and publishes data.</td></tr><tr><td>Data quality</td><td>The degree to which data is fit for a particular use, considering accuracy, completeness, consistency, timeliness, validity, uniqueness, and integrity.</td></tr><tr><td>Data warehouse</td><td>A curated analytical data store designed for reporting, aggregation, and decision support.</td></tr><tr><td>Directed acyclic graph</td><td>A dependency graph with no loops, commonly used to represent pipeline tasks and execution order.</td></tr><tr><td>ELT</td><td>Extract-Load-Transform, a pattern where data is loaded before many transformations occur.</td></tr><tr><td>ETL</td><td>Extract-Transform-Load, a pattern where data is transformed before being loaded into the target system.</td></tr><tr><td>Event</td><td>A record that something happened at a point in time, such as an order submission or device reading.</td></tr><tr><td>Event streaming</td><td>Continuously publishing and consuming event records through streams or topics.</td></tr><tr><td>Fact table</td><td>An analytical table containing measurable events or observations.</td></tr><tr><td>Inverted index</td><td>A search structure that maps terms to the documents or records that contain them.</td></tr><tr><td>OLAP</td><td>Online analytical processing, optimized for analysis, aggregation, and reporting.</td></tr><tr><td>OLTP</td><td>Online transaction processing, optimized for reliable day-to-day transactions.</td></tr><tr><td>Partitioning</td><td>Dividing data into subsets so it can be stored, queried, or processed more efficiently.</td></tr><tr><td>Schema</td><td>A definition of data structure, including fields, data types, relationships, and constraints.</td></tr><tr><td>Stream processing</td><td>Processing records continuously or near-continuously as they arrive.</td></tr><tr><td>Structured data</td><td>Data organized according to a defined schema, such as relational tables.</td></tr><tr><td>Unstructured data</td><td>Data that does not follow a fixed tabular schema, such as documents, images, audio, video, or free text.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show data moving from operational systems, files, APIs, devices, and event streams into an ingestion layer, raw storage, transformation layer, curated datasets, dashboards, search indexes, and machine learning uses. The purpose is to show the end-to-end flow from source to consumption.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the difference between ETL and ELT as two side-by-side flows. ETL should transform before loading into the target; ELT should load raw data into the target and transform afterward.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a simple star schema with a sales fact table connected to date, customer, product, and region dimensions. Include the term “grain” near the fact table.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show stream processing with producers writing events to topics, consumers reading from topics, windowed processing, state storage, and outputs to dashboards or alerting systems.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is the difference between structured, semi-structured, and unstructured data?</li>
+<li>Why is schema design important for analytics?</li>
+<li>How does batch ingestion differ from streaming ingestion?</li>
+<li>What problem does change data capture help solve?</li>
+<li>How are ETL and ELT different, and why might an organization choose one over the other?</li>
+<li>Why should data pipelines be treated as production systems?</li>
+<li>Give three examples of data quality dimensions and explain why they matter.</li>
+<li>Why can two dashboards show different values for the same business metric?</li>
+<li>How do operational and analytical data systems differ in workload and design?</li>
+<li>Why can distributed processing be powerful but operationally complex?</li>
+<li>What is the difference between event time and processing time in stream processing?</li>
+<li>Why is idempotency important for ingestion and event consumers?</li>
+<li>What is an inverted index, and why is it useful for search?</li>
+<li>Why must search systems enforce permissions carefully?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a small analytics workflow that collects data, validates it, transforms it, and prepares it for reporting while considering quality, governance, and operational concerns.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a simple scenario, such as online orders, help desk tickets, website visits, classroom attendance, or device telemetry.</li>
+<li>Identify at least three source data elements and classify them as structured, semi-structured, or unstructured.</li>
+<li>Define an ingestion pattern for the data: batch, streaming, micro-batch, manual upload, or change data capture.</li>
+<li>Describe a raw dataset and a curated dataset for the scenario.</li>
+<li>Write three data quality checks that should run before the curated dataset is published.</li>
+<li>Define two metrics that a dashboard would show, including the metric definition and time window.</li>
+<li>Identify one access-control or privacy concern in the dataset.</li>
+<li>Sketch a simple pipeline DAG showing extraction, validation, transformation, publication, and dashboard refresh.</li>
+<li>Identify one failure mode and explain how the team would detect and recover from it.</li>
+<li>Write a short paragraph explaining whether batch or streaming processing is more appropriate for the scenario.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain how raw data becomes useful analytical information, distinguish ingestion and transformation patterns, define basic data quality checks, and connect analytics design to security, governance, and operations.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Data analytics uses data to answer questions, measure behavior, and support decisions. Data processing prepares that data by collecting, validating, transforming, storing, indexing, and publishing it. The value of analytics depends not only on storage and tools, but also on meaning, quality, ownership, security, and operational reliability.</p>
+<p>Structured data follows a defined schema, semi-structured data has flexible organization, and unstructured data requires additional interpretation or indexing. Modern analytics systems often use all three. Data ingestion brings information from source systems into analytical environments through batch, streaming, micro-batch, change data capture, file imports, APIs, and other patterns.</p>
+<p>ETL transforms data before loading it into a target system, while ELT loads data first and transforms it afterward. Both approaches are useful in different circumstances. Data pipelines coordinate extraction, validation, transformation, publishing, and refresh work through scheduled or event-driven processes. Reliable pipelines need observability, idempotency, ownership, testing, and recovery practices.</p>
+<p>Data quality determines whether data is fit for a specific purpose. Governance provides the ownership, definitions, policies, metadata, access controls, and accountability needed for trustworthy data use. Reporting and dashboards turn data into visible information, but they require clear metric definitions, freshness indicators, appropriate visualization choices, and secure sharing.</p>
+<p>Operational systems are optimized for transactions, while analytical systems are optimized for large-scale queries, aggregation, and historical analysis. Big data and distributed processing address scale by dividing storage and computation across many machines, but they introduce complexity around partitioning, shuffling, failure handling, and cost.</p>
+<p>Event streaming and stream processing support continuous data movement and near-real-time computation. Search and information retrieval systems make documents, logs, products, and other information findable through indexing, ranking, filtering, and permission-aware retrieval. Together, these concepts form the foundation for the data governance, artificial intelligence, automation, and production AI topics that follow.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Business Continuity and Disaster Recovery</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Data Governance, Metadata, and Data Stewardship</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Embedded Systems and the Internet of Things | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Embedded Systems and the Internet of Things"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VIII — Data, Artificial Intelligence, and Automation / Chapter 52</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#microcontrollers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Microcontrollers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sensors-and-actuators" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sensors and Actuators</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#real-time-and-embedded-operating-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Real-Time and Embedded Operating Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#edge-computing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Edge Computing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#consumer-and-industrial-iot" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Consumer and Industrial IoT</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#iot-communication-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">IoT Communication Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#iot-security-and-device-lifecycle-risks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">IoT Security and Device Lifecycle Risks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#microcontrollers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Microcontrollers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sensors-and-actuators" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sensors and Actuators</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#real-time-and-embedded-operating-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Real-Time and Embedded Operating Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#edge-computing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Edge Computing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#consumer-and-industrial-iot" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Consumer and Industrial IoT</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#iot-communication-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">IoT Communication Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#iot-security-and-device-lifecycle-risks" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">IoT Security and Device Lifecycle Risks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-52--embedded-systems-and-the-internet-of-things">Chapter 52 — Embedded Systems and the Internet of Things</h1><a class="sl-anchor-link" href="#chapter-52--embedded-systems-and-the-internet-of-things"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 52 — Embedded Systems and the Internet of Things”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Many computers do not look like general-purpose computers. They do not have a keyboard, monitor, desktop operating system, or visible file system. They are built into cars, thermostats, medical devices, factory machines, door locks, cameras, elevators, payment terminals, routers, appliances, agricultural equipment, and energy systems. These systems run software, process input, make decisions, communicate with other systems, and control physical behavior. They are called <strong>embedded systems</strong> because the computing function is embedded inside a larger product or machine.</p>
+<p>An embedded system is designed around a specific purpose. A laptop is expected to run many different applications. A microcontroller inside a washing machine is expected to read sensors, control valves and motors, enforce timing rules, react to button presses, and handle faults safely. A router forwards network traffic. A medical infusion pump controls dosage delivery. A smart thermostat measures temperature, applies control logic, and communicates with a cloud service or phone application. The software matters, but it exists as part of a physical and operational system.</p>
+<p>The <strong>Internet of Things</strong>, usually shortened to <strong>IoT</strong>, extends embedded systems by connecting devices to networks, cloud platforms, mobile applications, analytics systems, and other devices. IoT is not one technology. It is a pattern: physical devices collect data, communicate over networks, receive commands, update software, and become part of larger digital services. IoT can involve a single smart home sensor or thousands of industrial devices spread across buildings, vehicles, factories, utilities, or cities.</p>
+<p>Embedded and IoT systems connect software with the physical world. This makes them powerful and risky. A bug in a desktop application may lose data or frustrate a user. A bug in an embedded controller may overheat equipment, stop a production line, drain a battery, unlock a door, misreport a measurement, or create a safety hazard. Security failures also have different consequences. A compromised IoT camera may expose private video, join a botnet, or become a path into a network. A compromised industrial controller may affect physical operations.</p>
+<p>This chapter introduces the foundations needed to understand embedded systems and IoT. It explains microcontrollers, sensors, actuators, real-time behavior, embedded operating systems, edge computing, consumer and industrial IoT, communication patterns, and device lifecycle risk. The goal is not to teach electronics design in one chapter. The goal is to build a practical mental model for how small computing systems sense, decide, act, communicate, and remain secure over time.</p>
+<p>A useful starting point is this: embedded systems are computers constrained by purpose, power, cost, timing, physical environment, and safety. IoT adds connectivity, which increases usefulness but also expands operational and security responsibility.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="microcontrollers">Microcontrollers</h2><a class="sl-anchor-link" href="#microcontrollers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Microcontrollers”</span></a></div>
+<p>A <strong>microcontroller</strong> is a small computer built onto a single integrated circuit. It typically contains a processor core, memory, and hardware peripherals used to interact with the physical world. A microcontroller may include flash memory for program storage, static random-access memory for working data, timers, analog-to-digital converters, communication interfaces, input/output pins, watchdog timers, and power-management features. It is designed to control devices rather than to run a full desktop-style computing environment.</p>
+<p>Microcontrollers are different from the general-purpose processors used in laptops and servers. A laptop processor expects external memory, storage, complex firmware, an operating system, and many layers of software. A microcontroller can often start executing firmware directly from internal flash memory shortly after power is applied. Many microcontroller systems run one application for the life of the device.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Component</th><th>Role in a microcontroller system</th><th>Practical concern</th></tr></thead><tbody><tr><td>CPU core</td><td>Executes firmware instructions</td><td>Architecture, clock speed, interrupt handling, power use</td></tr><tr><td>Flash memory</td><td>Stores firmware when power is off</td><td>Capacity, update method, write endurance</td></tr><tr><td>SRAM</td><td>Holds active working data</td><td>Very limited compared with general-purpose computers</td></tr><tr><td>GPIO pins</td><td>Read or drive digital signals</td><td>Voltage levels, electrical limits, pin multiplexing</td></tr><tr><td>ADC</td><td>Converts analog voltage into digital values</td><td>Resolution, noise, reference voltage, sampling rate</td></tr><tr><td>Timer</td><td>Measures time or generates periodic events</td><td>Precision, overflow, interrupt frequency</td></tr><tr><td>Communication peripheral</td><td>Connects to sensors, actuators, or networks</td><td>Protocol support, bus speed, driver quality</td></tr><tr><td>Watchdog timer</td><td>Resets the device if software stops responding</td><td>Correct timeout and recovery behavior</td></tr><tr><td>Power management</td><td>Reduces energy use</td><td>Sleep modes, wake sources, startup time</td></tr></tbody></table>
+<p>Microcontrollers are common because they are small, inexpensive, power-efficient, and suitable for direct hardware control. A toy, remote sensor, electric toothbrush, smoke alarm, badge reader, smart light switch, engine controller, or irrigation controller may not need a large processor. It may need predictable behavior, low cost, long battery life, and reliable control of simple inputs and outputs.</p>
+<p>Many microcontroller programs are called <strong>firmware</strong>. Firmware is software stored on or near the device hardware that controls the device’s behavior. In a simple device, firmware may be the only software running. In a more complex embedded product, firmware may coexist with a bootloader, real-time operating system, wireless stack, application logic, and diagnostic interface.</p>
+<p>A basic microcontroller program often follows an initialization-and-loop pattern. The firmware configures pins, timers, communication interfaces, interrupts, and application state. It then runs a loop that reads inputs, updates logic, controls outputs, and handles communication. The details vary by architecture and software framework, but the pattern is common.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="c"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">int</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">main</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">void</span><span style="--0:#D6DEEB;--1:#403F53">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#82AAFF;--1:#3B61B0">configure_clock()</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#82AAFF;--1:#3B61B0">configure_gpio()</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#82AAFF;--1:#3B61B0">configure_timer()</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">while</span><span style="--0:#D6DEEB;--1:#403F53"> (</span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#82AAFF;--1:#3B61B0">read_inputs()</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#82AAFF;--1:#3B61B0">update_control_logic()</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#82AAFF;--1:#3B61B0">write_outputs()</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#82AAFF;--1:#3B61B0">service_communication()</span><span style="--0:#D6DEEB;--1:#403F53">;</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="int main(void) {    configure_clock();    configure_gpio();    configure_timer();    while (1) {        read_inputs();        update_control_logic();        write_outputs();        service_communication();    }}"><div></div></button></div></figure></div>
+<p>This example is conceptual, not a complete program for a specific board. Real firmware must handle timing, interrupts, error conditions, electrical characteristics, memory limits, and hardware documentation.</p>
+<p>Microcontrollers interact with hardware through <strong>registers</strong> and peripheral drivers. A register is a small memory-mapped control or status location inside the chip. Writing a specific bit might enable a timer, configure a pin as output, start an analog conversion, or clear an interrupt. Modern development frameworks often hide direct register manipulation behind libraries, but embedded developers still need to understand that software is ultimately configuring hardware state.</p>
+<p>A common beginner surprise is how little memory many microcontrollers have. A small microcontroller may have kilobytes of RAM, not gigabytes. This affects software design. Large libraries, dynamic memory allocation, long strings, excessive buffering, and verbose logging may not fit. A desktop application can often allocate more memory when needed. A microcontroller may simply fail, reset, corrupt state, or behave unpredictably if memory is exhausted.</p>
+<p>Power use is another central constraint. Battery-powered devices may spend most of their time asleep, waking only to take a measurement, transmit data, or respond to an event. Firmware may need to shut down peripherals, lower clock speeds, use interrupts instead of polling, batch transmissions, or choose low-power communication technologies. A small design mistake can reduce battery life from months to days.</p>
+<p>Microcontrollers also have electrical limits. A general-purpose input/output pin may tolerate only certain voltage and current levels. Connecting the wrong voltage can damage the chip. Driving a motor, relay, solenoid, heater, or high-current LED usually requires driver circuitry. Embedded software and hardware design are tightly connected because software commands can create electrical effects.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A microcontroller is not merely a small version of a laptop CPU. It is usually a complete control-oriented computer with integrated memory and peripherals, designed around constraints such as cost, power, timing, and direct hardware interaction.</p>
+</blockquote>
+<p>Microcontrollers are often developed using evaluation boards or development kits. These boards expose pins, provide USB programming interfaces, include example peripherals, and make learning easier. Production devices may use the same microcontroller in a custom circuit board with only the components needed for the final product.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sensors-and-actuators">Sensors and Actuators</h2><a class="sl-anchor-link" href="#sensors-and-actuators"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sensors and Actuators”</span></a></div>
+<p>Embedded systems interact with the world through <strong>sensors</strong> and <strong>actuators</strong>. A sensor measures a physical condition and converts it into a signal that software can interpret. An actuator receives a control signal and causes a physical effect. Together, sensors and actuators allow computing systems to observe and influence their environment.</p>
+<p>Sensors can measure temperature, pressure, humidity, light, motion, acceleration, rotation, distance, current, voltage, flow, gas concentration, position, vibration, sound, proximity, or many other physical properties. The measurement may be represented as an analog voltage, a digital value on a communication bus, a pulse frequency, a resistance change, or a more complex data structure.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Sensor type</th><th>What it measures</th><th>Example use</th></tr></thead><tbody><tr><td>Temperature sensor</td><td>Heat level</td><td>Thermostat, battery protection, industrial process monitoring</td></tr><tr><td>Accelerometer</td><td>Acceleration and movement</td><td>Phones, vehicles, wearables, vibration monitoring</td></tr><tr><td>Gyroscope</td><td>Rotation rate</td><td>Drones, robotics, mobile devices</td></tr><tr><td>Light sensor</td><td>Brightness or color</td><td>Automatic lighting, displays, cameras</td></tr><tr><td>Pressure sensor</td><td>Air, liquid, or mechanical pressure</td><td>Weather stations, pumps, medical devices</td></tr><tr><td>Proximity sensor</td><td>Nearby object presence</td><td>Door sensors, touchless controls, factory counting</td></tr><tr><td>Current sensor</td><td>Electrical current</td><td>Energy monitoring, motor protection, fault detection</td></tr><tr><td>GPS receiver</td><td>Location and time from satellite signals</td><td>Fleet tracking, navigation, asset tracking</td></tr></tbody></table>
+<p>Analog sensors require conversion before software can use them. An <strong>analog-to-digital converter</strong> (ADC) samples a voltage and returns a number. The quality of that number depends on ADC resolution, reference voltage, electrical noise, wiring, sensor accuracy, sampling rate, and calibration. A 12-bit ADC can represent 4096 distinct levels, but that does not mean the measurement is accurate to 1 part in 4096. Measurement accuracy depends on the entire sensing system.</p>
+<p>Digital sensors may communicate through interfaces such as I²C, SPI, UART, 1-Wire, CAN, or other buses. A digital sensor may include internal calibration, filtering, and compensation. This can simplify software, but it does not remove the need to understand units, update rates, error codes, and operating conditions. A sensor may report a precise-looking number that is still wrong if it is installed poorly, exposed to the wrong environment, or used outside its rated range.</p>
+<p>Actuators convert software-controlled signals into physical action. Examples include motors, valves, relays, solenoids, heaters, pumps, speakers, displays, lights, locks, and robotic joints. Actuators often require more power than a microcontroller pin can provide, so they are controlled through drivers, transistors, motor controllers, relays, or power electronics.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Actuator type</th><th>Physical effect</th><th>Example use</th></tr></thead><tbody><tr><td>LED or display</td><td>Visual output</td><td>Status indicator, user interface, alarm</td></tr><tr><td>Relay</td><td>Electrically opens or closes a circuit</td><td>Switching lights, pumps, or appliances</td></tr><tr><td>Solenoid</td><td>Linear movement</td><td>Door locks, valves, latches</td></tr><tr><td>Motor</td><td>Rotation or movement</td><td>Fans, robots, pumps, conveyors</td></tr><tr><td>Servo</td><td>Controlled angular position</td><td>Robotics, camera mounts, model vehicles</td></tr><tr><td>Heater</td><td>Temperature increase</td><td>3D printer hot end, climate control, process equipment</td></tr><tr><td>Speaker or buzzer</td><td>Sound output</td><td>Alerts, feedback, alarms</td></tr></tbody></table>
+<p>Software often controls actuators using <strong>pulse-width modulation</strong> (PWM), digital outputs, analog outputs, or bus commands. PWM switches a signal on and off rapidly, varying the fraction of time the signal is on. This can dim LEDs, control motor speed, or approximate analog output when combined with appropriate circuitry. PWM is simple in concept, but the frequency, duty cycle, load, driver, and electrical characteristics matter.</p>
+<p>Embedded control systems often use feedback. A thermostat reads temperature from a sensor, compares it to a target, and controls heating or cooling. A motor controller reads speed or position, compares it to a desired value, and adjusts drive signals. Feedback makes control more accurate, but it also introduces stability concerns. A poorly tuned controller may oscillate, overshoot, respond too slowly, or stress mechanical components.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Sensor measurement</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Control logic compares actual state with desired state</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Actuator command changes the physical system</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Physical system changes</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Sensor measurement updates</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Sensor measurement  ↓Control logic compares actual state with desired state  ↓Actuator command changes the physical system  ↓Physical system changes  ↓Sensor measurement updates"><div></div></button></div></figure></div>
+<p>Sensor data is not automatically trustworthy. Measurements may be noisy, delayed, saturated, miscalibrated, spoofed, or physically disconnected. A temperature sensor may read the air near a warm circuit board instead of the room. A pressure sensor tube may be blocked. A vibration sensor may loosen from its mounting. A camera may be blinded by light. Software should account for plausible sensor failures when the consequences matter.</p>
+<p>Actuator commands also need safeguards. A motor should not be driven beyond safe current limits. A heater should not remain on if the temperature sensor fails. A valve should fail to a safe state where possible. A door lock should handle power loss according to safety and security requirements. The correct behavior depends on the system: a fire exit, bank vault, refrigerator, factory valve, and medical device have different failure priorities.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> In embedded systems, bad data can come from the physical world, not only from malicious input or software bugs. Calibration, installation, environmental conditions, wear, and maintenance affect correctness.</p>
+</blockquote>
+<p>Sensors and actuators make embedded systems interdisciplinary. Software developers need enough hardware awareness to understand electrical limits, signal quality, timing, environmental ratings, and mechanical behavior. Hardware designers need to understand how firmware will read, filter, control, update, and diagnose the device. Reliable embedded products are designed across these boundaries.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="real-time-and-embedded-operating-systems">Real-Time and Embedded Operating Systems</h2><a class="sl-anchor-link" href="#real-time-and-embedded-operating-systems"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Real-Time and Embedded Operating Systems”</span></a></div>
+<p>A <strong>real-time system</strong> is a system where correctness depends not only on producing the right result but also on producing it within a required time. Real-time does not simply mean fast. A system that responds in one microsecond sometimes and one second at other times may be fast on average but unsuitable for a timing-critical task. Real-time systems care about predictable response within defined deadlines.</p>
+<p>Real-time requirements vary in severity. In a <strong>hard real-time</strong> system, missing a deadline can cause unacceptable failure, such as a safety-critical control system not responding in time. In a <strong>firm real-time</strong> system, a late result may be useless but not necessarily dangerous, such as a stale sensor sample in a control loop. In a <strong>soft real-time</strong> system, late results degrade quality but may be tolerable, such as audio glitches, video frames, or user-interface lag.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Real-time category</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Hard real-time</td><td>Missing a deadline can be catastrophic or unacceptable</td><td>Airbag control, safety interlock, certain medical or industrial controls</td></tr><tr><td>Firm real-time</td><td>A late result has little or no value</td><td>Sensor sample used for a specific control cycle</td></tr><tr><td>Soft real-time</td><td>Late results reduce quality but may be tolerated</td><td>Audio playback, video streaming, interactive display updates</td></tr></tbody></table>
+<p>Some embedded systems run without an operating system. This is often called <strong>bare-metal</strong> programming. The firmware controls the hardware directly, usually through initialization code, interrupts, and a main loop. Bare-metal designs can be small and predictable when the system is simple, but they can become difficult to manage as features grow.</p>
+<p>A simple bare-metal design may use a <strong>superloop</strong>, where the main program repeatedly checks and performs tasks. Interrupt service routines handle urgent events such as timer ticks, incoming data, or hardware signals. The challenge is ensuring that no part of the loop blocks too long and that interrupt handling remains short and reliable.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Initialize hardware</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Repeat forever:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">- read inputs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">- update state</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">- service communication</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">- control outputs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">- enter low-power wait if possible</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Initialize hardware  ↓Repeat forever:  - read inputs  - update state  - service communication  - control outputs  - enter low-power wait if possible"><div></div></button></div></figure></div>
+<p>A <strong>real-time operating system</strong> (RTOS) provides services for embedded systems that need structured concurrency and timing control. An RTOS may provide tasks or threads, priority-based scheduling, timers, queues, semaphores, mutexes, memory management, interrupt handling support, and device drivers. Compared with a general-purpose operating system, an RTOS is usually smaller and designed for predictable timing behavior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead><tbody><tr><td>Bare-metal loop</td><td>Small, direct, understandable for simple devices</td><td>Can become hard to structure as features grow</td></tr><tr><td>Interrupt-driven firmware</td><td>Responds quickly to hardware events</td><td>Poorly designed interrupts can cause timing problems</td></tr><tr><td>RTOS</td><td>Supports multiple tasks, timing, and synchronization</td><td>Requires careful priority, stack, and concurrency design</td></tr><tr><td>Embedded Linux</td><td>Rich networking, filesystems, drivers, and application support</td><td>Less deterministic without real-time tuning and more resource-intensive</td></tr></tbody></table>
+<p>An RTOS does not automatically make a system correct. Developers must assign priorities carefully, avoid blocking high-priority tasks, protect shared resources, size stacks, handle queues, and test timing under load. A high-priority task that never yields may starve lower-priority work. A low-priority task holding a lock needed by a high-priority task can cause priority inversion. A full queue may cause dropped messages or blocked tasks. Concurrency problems can be difficult to reproduce.</p>
+<p>Embedded Linux is common in devices that need networking, storage, graphical interfaces, complex protocols, containers, or large application frameworks. Routers, cameras, smart displays, gateways, industrial controllers, and consumer electronics may use embedded Linux. It provides capabilities similar to server or desktop Linux but packaged for a specific device. It also introduces patch management, user-space dependencies, kernel configuration, bootloader management, and security hardening concerns.</p>
+<p>The difference between an RTOS and embedded Linux is not simply “small versus large.” An RTOS is often chosen for deterministic timing and small-footprint control. Embedded Linux is often chosen for rich software capability. Some products use both: a microcontroller runs real-time motor control while a Linux-based processor handles networking, user interface, logging, or cloud communication.</p>
+<p>Timing behavior depends on more than the operating system. Interrupt latency, bus contention, memory access, clock configuration, sensor update rates, communication retries, power-saving modes, and task design all affect response. Real-time engineering requires measurement. A system should be tested under worst-case or realistic load, not only during a simple demonstration.</p>
+<p>Watchdog timers are common in embedded systems. A watchdog expects the software to periodically signal that it is still running correctly. If the software hangs or fails to signal in time, the watchdog can reset the device. Watchdogs are useful recovery mechanisms, but they should not hide recurring defects. A device that constantly resets may appear alive while failing its actual function.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Real-time systems are not defined by raw speed. They are defined by meeting timing requirements predictably enough for the system’s purpose.</p>
+</blockquote>
+<p>Embedded operating-system choices affect long-term maintenance. A bare-metal device may have fewer components to patch but may lack memory protection and update flexibility. An RTOS may provide structure but require careful task design. Embedded Linux may support modern networking and security tools but require ongoing updates for kernel and user-space vulnerabilities. The right choice depends on function, timing, cost, power, security, maintainability, and product lifetime.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="edge-computing">Edge Computing</h2><a class="sl-anchor-link" href="#edge-computing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Edge Computing”</span></a></div>
+<p><strong>Edge computing</strong> places computation closer to where data is created, used, or acted upon. In IoT contexts, the edge may be a sensor node, a gateway, an industrial controller, a vehicle, a retail device, a camera, a cellular base station, or a small server in a facility. The main idea is to process some data locally instead of sending everything to a distant cloud or data center.</p>
+<p>Edge computing exists because sending all data to a central service is not always practical or desirable. A camera may generate too much video to upload continuously. A factory controller may need millisecond response times that cannot depend on an internet connection. A medical device may need local operation during network failure. A remote sensor may have limited battery and bandwidth. A privacy-sensitive system may need to avoid sending raw data off-site.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Edge motivation</th><th>Practical meaning</th><th>Example</th></tr></thead><tbody><tr><td>Lower latency</td><td>Decisions can be made near the source</td><td>Machine vision rejects defective parts on a production line.</td></tr><tr><td>Reduced bandwidth</td><td>Only summaries or events are transmitted</td><td>A camera sends alerts instead of continuous video.</td></tr><tr><td>Offline resilience</td><td>Systems keep operating during network loss</td><td>A building controller continues local automation without cloud access.</td></tr><tr><td>Privacy and data minimization</td><td>Sensitive raw data can stay local</td><td>Audio or video is analyzed locally and only metadata is sent.</td></tr><tr><td>Cost control</td><td>Less data transfer and storage may be needed</td><td>Sensor readings are aggregated before cloud upload.</td></tr><tr><td>Local integration</td><td>Devices using local protocols can be bridged</td><td>A gateway connects industrial sensors to an analytics platform.</td></tr></tbody></table>
+<p>Edge computing does not eliminate cloud computing. In many systems, the edge handles immediate processing, filtering, buffering, local control, and protocol translation, while the cloud handles fleet management, long-term storage, analytics, dashboards, machine learning workflows, user accounts, and integration with business systems. The design question is not “edge or cloud,” but “which responsibilities belong where?”</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Typical responsibility</th><th>Constraint</th></tr></thead><tbody><tr><td>Device</td><td>Sensing, actuation, immediate control, basic filtering</td><td>Power, memory, cost, physical exposure</td></tr><tr><td>Edge gateway</td><td>Protocol translation, local aggregation, buffering, policy enforcement</td><td>Site reliability, patching, local network design</td></tr><tr><td>Regional or local edge server</td><td>Low-latency analytics, video processing, local applications</td><td>Capacity, hardware maintenance, physical security</td></tr><tr><td>Cloud platform</td><td>Fleet management, storage, analytics, dashboards, user access</td><td>Connectivity, cost, data governance, vendor dependency</td></tr></tbody></table>
+<p>An edge gateway is a common design element. It may collect data from local devices over Bluetooth, Zigbee, Thread, serial buses, industrial Ethernet, Modbus, CAN, or other protocols. It may normalize that data, apply local rules, buffer messages during outages, and forward selected data to a cloud platform over HTTPS, MQTT, or another protocol. Gateways are useful because many embedded devices are too constrained to speak directly to cloud services securely or reliably.</p>
+<p>Edge processing is also used for machine learning inference. A camera may run an object-detection model locally. A vibration sensor gateway may classify machine health from signal patterns. A vehicle may use onboard models for perception or driver assistance. Local inference can reduce latency and data transfer, but it introduces model-update, validation, monitoring, hardware acceleration, and safety concerns.</p>
+<p>Edge systems must handle unreliable connectivity. A device may be offline for minutes, hours, or days. A good design defines what happens when the network fails: which functions continue locally, what data is buffered, how conflicts are resolved when connectivity returns, how much storage is available, and when old data is discarded. Systems that assume permanent connectivity often fail in real deployments.</p>
+<p>Edge computing also creates operational responsibility outside the data center. Devices may be installed in homes, vehicles, factories, retail stores, farms, substations, ships, or remote outdoor locations. They may be exposed to heat, cold, moisture, dust, vibration, theft, power instability, and maintenance constraints. Remote management, secure update, inventory, monitoring, and recovery become essential.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Moving computation to the edge can improve latency and resilience, but it also increases the number of systems that must be secured, updated, monitored, and physically maintained.</p>
+</blockquote>
+<p>A practical example is a smart building system. Room sensors measure temperature, occupancy, light, and air quality. Local controllers adjust heating, ventilation, lighting, and shades. A building gateway aggregates data, applies schedules, and continues operating if the internet connection fails. A cloud platform provides dashboards, long-term analytics, energy reporting, and remote management. Each layer has a different role, failure mode, and security boundary.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="consumer-and-industrial-iot">Consumer and Industrial IoT</h2><a class="sl-anchor-link" href="#consumer-and-industrial-iot"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Consumer and Industrial IoT”</span></a></div>
+<p>IoT appears in both consumer and industrial environments, but the priorities and risks are different. <strong>Consumer IoT</strong> includes smart speakers, thermostats, cameras, doorbells, locks, appliances, wearables, health devices, toys, lighting systems, and home sensors. The buyer is often an individual or household. The device is expected to be easy to set up, integrate with mobile apps or smart home ecosystems, and work with minimal technical administration.</p>
+<p><strong>Industrial IoT</strong>, often called <strong>IIoT</strong>, connects sensors, controllers, machines, vehicles, production systems, utilities, energy infrastructure, logistics systems, and industrial monitoring platforms. It overlaps with operational technology (OT), supervisory control and data acquisition (SCADA), programmable logic controllers (PLCs), distributed control systems, historians, and industrial networks. The goal is often operational visibility, automation, efficiency, predictive maintenance, quality control, safety, or remote management.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dimension</th><th>Consumer IoT</th><th>Industrial IoT</th></tr></thead><tbody><tr><td>Primary environment</td><td>Homes, small offices, personal devices</td><td>Factories, utilities, transportation, healthcare, energy, logistics</td></tr><tr><td>Common priority</td><td>Ease of setup, convenience, integration, cost</td><td>Availability, safety, reliability, process continuity, asset life</td></tr><tr><td>Device lifetime</td><td>Often a few years, sometimes shorter</td><td>Often many years or decades</td></tr><tr><td>Administration</td><td>Consumer app or platform account</td><td>Engineering, operations, OT, IT, and vendor support teams</td></tr><tr><td>Failure impact</td><td>Privacy loss, inconvenience, home security issues</td><td>Production downtime, safety risk, environmental harm, financial loss</td></tr><tr><td>Update model</td><td>Cloud or app-driven updates when supported</td><td>Carefully tested updates, maintenance windows, vendor validation</td></tr><tr><td>Network design</td><td>Home Wi-Fi, smart home hubs, mobile app access</td><td>Segmented OT networks, gateways, industrial protocols, change control</td></tr></tbody></table>
+<p>Consumer IoT products compete heavily on usability and cost. A user may expect simple onboarding through a QR code, mobile app, voice assistant, or smart home hub. The product may integrate with ecosystems such as smart home platforms or vendor clouds. Because consumers rarely manage certificates, firewall rules, firmware packages, or vulnerability reports manually, secure defaults and automatic updates are especially important.</p>
+<p>Consumer IoT also creates privacy concerns. Cameras, microphones, location-aware devices, sleep trackers, baby monitors, smart TVs, and health wearables may collect sensitive information. Privacy risk is not limited to the device itself. Mobile applications, cloud services, analytics providers, third-party integrations, and account recovery processes can all expose personal data.</p>
+<p>Industrial IoT is shaped by operational constraints. A production line may run continuously. A power utility may require high availability. A remote pipeline sensor may be difficult to reach physically. A manufacturing controller may depend on vendor-certified configurations. An industrial device may communicate through legacy protocols that were originally designed for trusted local networks rather than internet-connected environments.</p>
+<p>Industrial systems often prioritize availability and safety differently from ordinary IT systems. In a corporate application, applying a security patch quickly may be the correct default. In an industrial control system, an untested patch may interrupt a process, violate certification, or create physical risk. This does not mean industrial systems should remain unpatched indefinitely. It means patching, segmentation, monitoring, compensating controls, and maintenance windows must be planned with process impact in mind.</p>
+<p>Consumer and industrial IoT also differ in ownership. A consumer may buy a device, connect it to a personal account, and forget about it. An enterprise should treat devices as managed assets. It should know what devices exist, who owns them, what networks they use, what data they process, how they are updated, when support ends, and how they will be retired.</p>
+<p>Some technologies bridge consumer and industrial contexts. Wi-Fi, Bluetooth Low Energy, cellular connectivity, MQTT, HTTPS, and cloud platforms appear in both. However, the surrounding assumptions differ. A smart light bulb and a remote industrial vibration sensor may both report telemetry, but their safety requirements, environmental ratings, maintenance model, and security governance are not the same.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> The phrase “smart device” should not reduce scrutiny. Adding connectivity to a physical product creates identity, update, privacy, monitoring, and lifecycle obligations that did not exist in the same way for an offline product.</p>
+</blockquote>
+<p>Interoperability is a continuing challenge. Consumers want devices from different vendors to work together. Industrial operators want equipment, gateways, analytics platforms, and control systems to exchange data reliably. Standards and ecosystems can help, but they do not eliminate integration work. Device capabilities, certification, firmware versions, cloud dependencies, data models, and local network conditions still affect real behavior.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="iot-communication-patterns">IoT Communication Patterns</h2><a class="sl-anchor-link" href="#iot-communication-patterns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “IoT Communication Patterns”</span></a></div>
+<p>IoT systems communicate in many ways. Some devices send measurements periodically. Some report events only when something changes. Some receive commands. Some synchronize state with a cloud service. Some communicate locally through a hub. Some form mesh networks. Some use gateways to translate between local field protocols and internet protocols. Understanding the communication pattern is more useful than memorizing protocol names.</p>
+<p>A common pattern is <strong>telemetry</strong>. A device measures something and sends data to another system. A temperature sensor may send readings every minute. A vehicle tracker may send location updates. A factory sensor may report vibration. Telemetry may be raw, filtered, aggregated, compressed, or event-driven. The design must consider sampling frequency, timestamp accuracy, buffering, data quality, loss tolerance, and cost.</p>
+<p>Another pattern is <strong>command and control</strong>. A remote system sends instructions to a device: unlock a door, change a thermostat setpoint, start a pump, dim a light, rotate a camera, or update a configuration. Command paths require stronger safety and authorization controls than simple telemetry. A forged or replayed command can have physical consequences.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Communication pattern</th><th>Description</th><th>Example concern</th></tr></thead><tbody><tr><td>Periodic telemetry</td><td>Device sends readings on a schedule</td><td>Battery life, bandwidth, clock accuracy</td></tr><tr><td>Event telemetry</td><td>Device sends data when state changes</td><td>Missed events, duplicate events, debouncing</td></tr><tr><td>Command and control</td><td>Service or user sends instructions to device</td><td>Authorization, replay protection, safe failure behavior</td></tr><tr><td>Request and response</td><td>Client asks device or service for current information</td><td>Latency, timeout handling, authentication</td></tr><tr><td>Publish and subscribe</td><td>Devices and services exchange messages through topics or broker</td><td>Topic authorization, message ordering, retained messages</td></tr><tr><td>Device twin or shadow</td><td>Cloud stores desired and reported device state</td><td>Conflict resolution, stale state, offline behavior</td></tr><tr><td>Local mesh</td><td>Devices relay messages among themselves</td><td>Routing, power use, interference, commissioning security</td></tr><tr><td>Firmware update</td><td>Device downloads and installs new software</td><td>Signature verification, rollback, power loss during update</td></tr></tbody></table>
+<p>Publish-and-subscribe messaging is common in IoT. Instead of each sender connecting directly to each receiver, devices publish messages to topics through a broker, and subscribers receive messages for topics they are authorized to consume. MQTT is a widely used publish-subscribe protocol in IoT because it is lightweight and works well in constrained or unreliable network scenarios.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Sensor[Temperature sensor] -->|publish telemetry| Broker[MQTT broker]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Broker --> Dashboard[Dashboard subscriber]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Broker --> Rules[Automation rule]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Rules -->|publish command| Broker</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Broker --> Thermostat[Thermostat subscriber]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  Sensor[Temperature sensor] -->|publish telemetry| Broker[MQTT broker]  Broker --> Dashboard[Dashboard subscriber]  Broker --> Rules[Automation rule]  Rules -->|publish command| Broker  Broker --> Thermostat[Thermostat subscriber]"><div></div></button></div></figure></div>
+<p>Publish-subscribe systems require careful topic design. A topic hierarchy such as <code dir="auto">building/2/floor/4/room/12/temperature</code> may help organize data, but authorization must ensure devices can publish and subscribe only where appropriate. A device should not be able to publish commands to another customer’s devices or subscribe to sensitive telemetry outside its scope.</p>
+<p>Request-response protocols are also used. HTTP is common when devices have enough resources and need to integrate with web services. CoAP, the Constrained Application Protocol, provides a web-like request-response model designed for constrained nodes and low-power or lossy networks. CoAP can be useful where full HTTP is too heavy, but protocol suitability depends on device capabilities, network conditions, security requirements, and ecosystem support.</p>
+<p>IoT communication involves several layers that beginners often conflate. A wireless technology such as Wi-Fi, Bluetooth Low Energy, Thread, Zigbee, LoRaWAN, or cellular describes how devices connect over a network or radio link. An application protocol such as MQTT, HTTP, CoAP, OPC UA, or a vendor-specific protocol describes how application messages are structured and exchanged. A product ecosystem such as a smart home platform may define onboarding, device models, authorization, and user experience on top of those technologies.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Technology or protocol</th><th>Common role</th><th>Typical use</th></tr></thead><tbody><tr><td>Wi-Fi</td><td>Local IP network connectivity</td><td>Cameras, appliances, smart speakers, gateways</td></tr><tr><td>Ethernet</td><td>Wired IP connectivity</td><td>Gateways, industrial devices, fixed equipment</td></tr><tr><td>Bluetooth Low Energy</td><td>Short-range low-power communication</td><td>Wearables, beacons, onboarding, nearby sensors</td></tr><tr><td>Zigbee</td><td>Low-power wireless mesh networking</td><td>Smart home sensors, lighting, automation devices</td></tr><tr><td>Thread</td><td>Low-power IPv6 mesh networking</td><td>Smart home and building devices</td></tr><tr><td>LoRaWAN</td><td>Long-range low-power wide-area networking</td><td>Agriculture, utilities, remote sensors</td></tr><tr><td>Cellular</td><td>Wide-area managed connectivity</td><td>Vehicles, asset tracking, remote equipment</td></tr><tr><td>MQTT</td><td>Lightweight publish-subscribe messaging</td><td>Telemetry, device events, command channels</td></tr><tr><td>HTTP or HTTPS</td><td>Web-style request-response communication</td><td>Device APIs, cloud integration, updates</td></tr><tr><td>CoAP</td><td>Constrained request-response protocol</td><td>Low-power or lossy constrained networks</td></tr><tr><td>OPC UA</td><td>Industrial data exchange and information modeling</td><td>Industrial automation and interoperability</td></tr><tr><td>CAN bus</td><td>Local control network</td><td>Vehicles, machinery, embedded controllers</td></tr></tbody></table>
+<p>Device provisioning is another important communication phase. A device must be introduced to its environment, assigned identity, configured for network access, associated with an owner or tenant, and connected to management services. Provisioning may use factory-installed credentials, certificates, QR codes, near-field communication, Bluetooth onboarding, physical buttons, claim codes, or a technician workflow. Poor provisioning can undermine all later security.</p>
+<p>Time synchronization matters in many IoT systems. Timestamps support ordering, diagnostics, billing, auditing, sensor fusion, and security checks. A device without a real-time clock may not know the correct time after power loss. Network Time Protocol or a cloud time source may be used when connectivity is available. For disconnected systems, time handling must be designed carefully.</p>
+<p>Firmware update communication is especially sensitive. Devices need a way to receive security fixes and reliability improvements, but update channels are high-value targets. A secure update design verifies authenticity and integrity, handles interrupted downloads, supports rollback or recovery where possible, records installed versions, and limits who can trigger updates. Updates should not depend on a single fragile assumption, such as uninterrupted power or permanent connectivity.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When an IoT device fails to communicate, separate the problem by layer: power, radio signal, local network, IP address, DNS, time, certificate validity, protocol authentication, topic or endpoint authorization, message format, and cloud service status.</p>
+</blockquote>
+<p>Communication design also affects cost. Cellular data, satellite links, cloud ingestion, log volume, and retained messages can all create ongoing cost. A device that sends verbose telemetry every second may work in a lab but become expensive at fleet scale. Efficient communication is a technical, operational, and financial design concern.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="iot-security-and-device-lifecycle-risks">IoT Security and Device Lifecycle Risks</h2><a class="sl-anchor-link" href="#iot-security-and-device-lifecycle-risks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “IoT Security and Device Lifecycle Risks”</span></a></div>
+<p>IoT security is difficult because devices combine software, hardware, networks, cloud services, mobile applications, user accounts, physical access, supply chains, and long product lifecycles. A weakness in any layer can expose the system. A device may be physically accessible to an attacker, installed on an untrusted network, managed by a cloud account, and expected to operate for years with minimal human attention.</p>
+<p>Security begins with device identity. Each managed device should have a way to identify itself uniquely and authenticate to management services. Shared default passwords, common certificates reused across many devices, or undocumented backdoor accounts create serious risk. Unique credentials, device certificates, hardware-backed keys, and secure provisioning processes are stronger patterns, though the exact mechanism depends on device capability and risk.</p>
+<p>Secure boot and firmware integrity are important in many embedded systems. <strong>Secure boot</strong> is a process where each stage of startup verifies the next stage before executing it. The goal is to prevent unauthorized firmware from running. This requires a root of trust, protected keys, verified bootloader behavior, and a recovery path for updates or failures. Secure boot is valuable, but it must be implemented correctly and supported across the product lifecycle.</p>
+<p>Software updates are one of the most important IoT security capabilities. Devices without update mechanisms may remain vulnerable for their entire lifetime. Devices with unsafe update mechanisms may be compromised through the update channel. A secure update process should verify signatures, protect transport, handle power loss, support version reporting, prevent unauthorized rollback where relevant, and provide a controlled way to recover failed updates.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Security area</th><th>Risk if weak</th><th>Better design pattern</th></tr></thead><tbody><tr><td>Device identity</td><td>Attackers impersonate devices or reuse shared credentials</td><td>Unique device identity and secure provisioning</td></tr><tr><td>Authentication</td><td>Unauthorized systems connect to device or cloud service</td><td>Mutual authentication where appropriate</td></tr><tr><td>Authorization</td><td>Devices or users perform actions outside their scope</td><td>Least privilege and topic or API-level access control</td></tr><tr><td>Secure boot</td><td>Modified firmware runs on device</td><td>Verified boot chain and protected keys</td></tr><tr><td>Software update</td><td>Vulnerabilities remain unpatched or malicious updates install</td><td>Signed updates, version tracking, rollback planning</td></tr><tr><td>Data protection</td><td>Sensitive telemetry, audio, video, or credentials leak</td><td>Encryption, minimization, retention limits, access control</td></tr><tr><td>Physical access</td><td>Attackers extract secrets or alter hardware</td><td>Tamper resistance, debug lockout, protected key storage</td></tr><tr><td>Lifecycle support</td><td>Unsupported devices remain deployed</td><td>Published support period and retirement planning</td></tr></tbody></table>
+<p>Physical access changes the threat model. Many IoT devices are placed in public, semi-public, or customer-controlled spaces. Attackers may be able to open the case, connect to debug pins, replace components, copy storage, interrupt power during updates, or observe radio traffic. Consumer devices cannot be made impossible to tamper with, but sensitive products should consider debug interface controls, secure key storage, tamper evidence, and minimizing secrets stored in easily extractable form.</p>
+<p>Debug and maintenance interfaces are frequent sources of risk. UART consoles, JTAG, SWD, USB service modes, web administration pages, undocumented APIs, and factory test tools are useful during development and manufacturing. If left exposed in production without proper controls, they can become attack paths. Production builds should intentionally disable, lock, protect, or monitor maintenance interfaces according to product requirements.</p>
+<p>Cloud services and mobile applications are part of IoT security. A smart lock, wearable, camera, or sensor platform may depend on account management, mobile app authorization, cloud APIs, notification services, and data storage. A vulnerability in the cloud API may allow device control even if the device firmware is strong. A weak mobile app may leak tokens. Poor account recovery may allow takeover. IoT security must cover the whole product system, not only the embedded device.</p>
+<p>Lifecycle risk is one of the most important IoT issues. Devices may outlive the vendor’s interest, the original cloud platform, the mobile app, the security assumptions, or the cryptographic algorithms used at launch. Enterprise buyers should ask how long the device will receive updates, how vulnerabilities are reported, how devices are inventoried, what happens if the vendor discontinues the service, and how the device can be securely decommissioned.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Design → Manufacturing → Provisioning → Deployment → Operation → Update → Ownership transfer → Retirement</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Design → Manufacturing → Provisioning → Deployment → Operation → Update → Ownership transfer → Retirement"><div></div></button></div></figure></div>
+<p>Each lifecycle stage has security concerns. Design determines whether secure update and unique identity are possible. Manufacturing injects credentials and tests hardware. Provisioning associates the device with an owner or system. Deployment places it on a network. Operation produces logs, telemetry, and maintenance events. Updates correct defects. Ownership transfer may require wiping data and credentials. Retirement requires removing accounts, keys, data, and network access.</p>
+<p>Privacy is also a lifecycle issue. IoT devices may collect data from private homes, workplaces, vehicles, bodies, machines, and public spaces. Some data is obviously sensitive, such as video, audio, location, health data, and access logs. Other data becomes sensitive when aggregated: energy usage may reveal occupancy patterns, motion sensors may reveal behavior, and industrial telemetry may reveal production volume. Data minimization, transparency, retention control, and access governance matter.</p>
+<p>Botnets demonstrate why insecure IoT devices can harm others. A compromised device may not be valuable because of its data, but because it has network access, computing capacity, and poor security. Large numbers of compromised cameras, routers, or recorders can be used for distributed denial-of-service attacks, proxy networks, spam, credential attacks, or scanning. IoT security is therefore both a device-owner issue and an internet ecosystem issue.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> An IoT device should be treated as a long-lived managed endpoint. It needs identity, inventory, update, monitoring, access control, vulnerability handling, and retirement planning.</p>
+</blockquote>
+<p>Device lifecycle risk is not solved by a single control. Secure boot does not replace update management. Encryption does not replace authorization. Network segmentation does not fix default credentials. Cloud authentication does not protect a device with exposed debug keys. A strong IoT security program uses layered controls across product design, deployment, operations, and end-of-life.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that embedded systems are simple because they are small. A small device may have less memory and processing power than a laptop, but it may have stricter timing, power, safety, and reliability constraints. Simplicity of hardware does not guarantee simplicity of engineering.</p>
+<p>Another misunderstanding is that IoT means every device talks directly to the public internet. Many IoT systems use gateways, local hubs, private networks, message brokers, cellular networks, or cloud-managed connections. Some devices never accept inbound internet connections but still participate in IoT through outbound telemetry or local network communication.</p>
+<p>It is also common to assume that real-time means fast. Real-time means meeting timing requirements. A slow system that always responds within a required one-second deadline may be acceptable. A fast system that occasionally pauses unpredictably may be unsuitable for a control loop.</p>
+<p>A fourth misunderstanding is that sensors provide truth. Sensors provide measurements, and measurements can be noisy, delayed, miscalibrated, spoofed, physically blocked, or used outside their intended range. Critical systems need validation, diagnostics, calibration, and failure handling.</p>
+<p>Beginners sometimes assume that cloud connectivity makes devices easier to manage automatically. Connectivity can support updates, monitoring, and analytics, but it also creates dependency on accounts, certificates, DNS, network availability, cloud APIs, vendor services, and security operations. Connected devices require more lifecycle management, not less.</p>
+<p>Another misunderstanding is that industrial IoT is just consumer IoT at larger scale. Industrial systems may involve safety, uptime, regulatory, environmental, and process-control requirements that change design priorities. A restart that is acceptable for a smart speaker may be unacceptable for a production controller.</p>
+<p>Finally, some teams treat device release as the end of engineering. For connected devices, release is the beginning of a long operational period. The device may need updates, vulnerability response, certificate rotation, cloud compatibility, customer support, data governance, and secure retirement for years.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Embedded and IoT systems should be designed with operations in mind. A device that works in a lab may fail in the field because of power instability, radio interference, enclosure heat, weak signal, physical tampering, battery aging, humidity, dust, vibration, or network outages. Field conditions are part of the system.</p>
+<p>Inventory is foundational. An organization should know which devices are deployed, where they are installed, which firmware version they run, which network they use, who owns them, what data they process, and when they leave support. Without inventory, patching, incident response, access review, and replacement planning become guesswork.</p>
+<p>Network segmentation is often necessary. IoT devices should not automatically share the same network trust level as user workstations, servers, payment systems, or administrative interfaces. Consumer smart devices, cameras, building controls, guest devices, and industrial controllers may each require separate network zones, firewall rules, and monitoring. Segmentation does not make devices secure by itself, but it limits exposure and lateral movement.</p>
+<p>Update management requires planning. Devices may have limited storage, unreliable connectivity, battery constraints, or strict uptime needs. Updates should be staged, tested, monitored, and recoverable. Enterprise environments should know whether updates are automatic, manual, vendor-managed, cloud-managed, or impossible. Devices that cannot be updated should be treated as higher-risk assets and isolated or replaced when appropriate.</p>
+<p>Credential and certificate management are long-term operational concerns. Certificates expire. Keys may need rotation. Cloud endpoints may change. Devices may be transferred between owners. A design that works during initial onboarding may fail years later if there is no process for renewing credentials or recovering devices that lose trust.</p>
+<p>Logging and telemetry should be useful but controlled. Devices should report enough status for troubleshooting and security monitoring: firmware version, update state, connectivity status, error codes, battery level where applicable, and significant security events. At the same time, logs should avoid unnecessary sensitive data and should be protected against tampering or unauthorized access.</p>
+<p>Remote access requires caution. Vendors and support teams may need to diagnose devices, but persistent remote administration paths can become security liabilities. Remote access should use strong authentication, authorization, logging, time limits, approval where needed, and clear ownership. Shared vendor accounts and unmanaged remote-access tools are especially risky.</p>
+<p>Safety must be considered separately from cybersecurity, even though the two interact. A secure command can still be unsafe if issued at the wrong time. A network failure can create physical consequences if a device assumes communication will always be available. Safety-related systems often require independent controls, fail-safe states, interlocks, and engineering review beyond ordinary IT security.</p>
+<p>Supply chain risk is also significant. Embedded products may use third-party chips, modules, firmware libraries, wireless stacks, bootloaders, open-source components, cloud SDKs, mobile app frameworks, and manufacturing tools. A vulnerability in a reused component may affect many products. Suppliers should provide update paths, vulnerability disclosure processes, component information, and support commitments appropriate to the product’s risk.</p>
+<p>Decommissioning should be planned before deployment. A retired device may still contain credentials, logs, personal data, Wi-Fi settings, certificates, keys, or configuration. Secure retirement may require wiping data, revoking certificates, removing cloud associations, deleting local accounts, removing network permissions, and disposing of hardware appropriately. For leased, resold, or transferred devices, ownership transfer must be handled deliberately.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Field devices are often hard to reach when they fail. Designs should include safe defaults, remote diagnostics, clear status reporting, recovery procedures, and physical maintenance plans.</p>
+</blockquote>
+<p>For industrial environments, IT and OT teams need shared governance. Security controls that are routine in enterprise IT may require adaptation in operational technology. Vulnerability scans, patching, authentication changes, network monitoring, and remote access can affect fragile or safety-sensitive systems if performed carelessly. Cross-functional planning reduces both cyber risk and operational risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Embedded system</td><td>A computing system built into a larger device or product to perform a specific function.</td></tr><tr><td>Internet of Things</td><td>A pattern in which physical devices are connected to networks, software platforms, and services for sensing, control, monitoring, or automation.</td></tr><tr><td>Microcontroller</td><td>A small computer on a chip that typically includes a processor core, memory, and hardware peripherals.</td></tr><tr><td>Firmware</td><td>Software stored on or near hardware that controls device behavior, often running directly on embedded hardware.</td></tr><tr><td>GPIO</td><td>General-purpose input/output pins used to read or drive digital signals.</td></tr><tr><td>ADC</td><td>Analog-to-digital converter, a component that converts analog voltage into digital values.</td></tr><tr><td>Sensor</td><td>A device that measures a physical condition and produces a signal that software can interpret.</td></tr><tr><td>Actuator</td><td>A device that converts a control signal into physical action.</td></tr><tr><td>PWM</td><td>Pulse-width modulation, a method of controlling output by varying the proportion of time a signal is on.</td></tr><tr><td>Real-time system</td><td>A system whose correctness depends on meeting timing requirements as well as producing correct results.</td></tr><tr><td>RTOS</td><td>Real-time operating system, an operating system designed to support predictable timing and embedded task scheduling.</td></tr><tr><td>Bare-metal programming</td><td>Embedded software that runs directly on hardware without a general-purpose operating system.</td></tr><tr><td>Interrupt</td><td>A hardware or software signal that causes the processor to temporarily suspend current work and handle an event.</td></tr><tr><td>Watchdog timer</td><td>A timer that can reset a system if software fails to signal that it is operating correctly.</td></tr><tr><td>Edge computing</td><td>Computation performed near where data is produced or used, rather than only in a central cloud or data center.</td></tr><tr><td>Gateway</td><td>A device or service that connects different networks, protocols, or device groups.</td></tr><tr><td>Telemetry</td><td>Measurements or status data sent from a device to another system.</td></tr><tr><td>Publish-subscribe</td><td>A communication model where senders publish messages to topics and subscribers receive messages for topics of interest.</td></tr><tr><td>MQTT</td><td>A lightweight publish-subscribe messaging protocol widely used in IoT systems.</td></tr><tr><td>CoAP</td><td>Constrained Application Protocol, a web-like protocol designed for constrained devices and networks.</td></tr><tr><td>Device twin</td><td>A digital representation of a device’s reported and desired state, often maintained by a cloud platform.</td></tr><tr><td>Secure boot</td><td>A startup process that verifies software before executing it to reduce the risk of unauthorized firmware.</td></tr><tr><td>Provisioning</td><td>The process of assigning identity, configuration, network access, ownership, or service association to a device.</td></tr><tr><td>Decommissioning</td><td>The process of safely retiring a device by removing access, data, credentials, and operational dependencies.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a microcontroller with CPU core, flash memory, SRAM, timers, GPIO, ADC, communication peripherals, power management, sensors, and actuators. The purpose is to show that a microcontroller is a complete control-oriented computer, not only a processor.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a feedback loop: sensor measurement, control logic, actuator command, physical system change, and updated sensor measurement. Include examples such as thermostat temperature control or motor speed control.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an IoT architecture with device, local network or field bus, gateway, edge processing, cloud platform, mobile app, analytics dashboard, and update service. The purpose is to show that IoT security and operations span more than the device.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an IoT device lifecycle from design, manufacturing, provisioning, deployment, operation, update, ownership transfer, and retirement. Add security concerns at each stage, such as credentials, firmware signing, monitoring, and data wiping.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>How is a microcontroller different from a general-purpose computer processor used in a laptop or server?</li>
+<li>Why is firmware especially important in embedded systems?</li>
+<li>What is the difference between a sensor and an actuator?</li>
+<li>Why does an ADC’s numeric resolution not automatically guarantee measurement accuracy?</li>
+<li>What does real-time mean in computing, and why is it not the same as fast?</li>
+<li>When might a bare-metal embedded design be appropriate, and when might an RTOS be useful?</li>
+<li>Why might a product use both a microcontroller and an embedded Linux processor?</li>
+<li>What are the main reasons to process data at the edge instead of sending all raw data to the cloud?</li>
+<li>How do consumer IoT and industrial IoT differ in priorities and risk?</li>
+<li>What is the difference between a wireless network technology and an application messaging protocol?</li>
+<li>Why is publish-subscribe messaging useful in IoT systems?</li>
+<li>Why are secure software updates critical for connected devices?</li>
+<li>What risks are introduced by exposed debug or maintenance interfaces?</li>
+<li>Why should IoT devices be treated as managed endpoints across their lifecycle?</li>
+<li>What should be considered when decommissioning or transferring ownership of an IoT device?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Analyze a simple embedded or IoT system by identifying its hardware inputs, outputs, communication paths, timing needs, and lifecycle risks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="safety-and-setup">Safety and Setup</h3><a class="sl-anchor-link" href="#safety-and-setup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safety and Setup”</span></a></div>
+<p>Use a documentation-only exercise, simulator, development board, or approved lab kit. Do not connect experimental circuits to mains power, vehicles, medical equipment, industrial machines, locks, alarms, or safety systems. If using a physical development board, follow the board manufacturer’s electrical limits and instructor guidance.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a simple system, such as a smart thermostat, soil moisture monitor, wearable step counter, room occupancy sensor, smart light, motorized blind, or industrial vibration sensor.</li>
+<li>Identify the microcontroller or processing element the system might use.</li>
+<li>List at least three sensors or inputs and explain what each one measures or detects.</li>
+<li>List at least two actuators or outputs and explain what physical effect each one creates.</li>
+<li>Identify whether the system has any real-time or timing-sensitive behavior.</li>
+<li>Decide which work should happen on the device, at an edge gateway, and in a cloud service.</li>
+<li>Sketch the communication pattern: telemetry, commands, local control, updates, and user access.</li>
+<li>Identify at least five security or lifecycle risks, including device identity, update, data protection, physical access, and retirement.</li>
+<li>Propose one operational control for each risk, such as inventory, network segmentation, signed updates, monitoring, or credential rotation.</li>
+<li>Write a short explanation of what should happen if the network connection is unavailable for one hour.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to describe how an embedded or IoT system senses the environment, performs control logic, communicates with other systems, and requires lifecycle security and operational management beyond initial deployment.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Embedded systems are computers built into larger products or machines to perform specific functions. They often operate under constraints that differ from general-purpose computing: limited memory, low power, timing requirements, environmental exposure, cost pressure, and direct interaction with physical hardware.</p>
+<p>Microcontrollers combine processing, memory, and hardware peripherals on a single chip. They run firmware that reads inputs, controls outputs, handles communication, and reacts to hardware events. Sensors measure physical conditions, while actuators create physical effects. Because sensors and actuators connect software to the real world, calibration, installation, electrical limits, timing, and failure handling matter.</p>
+<p>Real-time systems are defined by deadlines and predictable response, not by speed alone. Some embedded systems run bare-metal firmware, while others use a real-time operating system or embedded Linux. The operating model should match the system’s timing, complexity, power, security, and maintenance needs.</p>
+<p>IoT connects embedded devices to networks, gateways, cloud platforms, mobile applications, analytics systems, and other devices. Edge computing processes data closer to where it is created or used, improving latency, reducing bandwidth, supporting offline operation, and enabling local control. Consumer IoT and industrial IoT share some technologies but differ significantly in priorities, lifetimes, operational constraints, and risk.</p>
+<p>IoT communication includes telemetry, command and control, request-response, publish-subscribe messaging, device state synchronization, local mesh networking, provisioning, and firmware updates. Technologies such as Wi-Fi, Bluetooth Low Energy, Thread, Zigbee, cellular, MQTT, HTTP, CoAP, and industrial protocols each serve different layers and use cases.</p>
+<p>Security and lifecycle management are central to connected devices. IoT systems need unique device identity, secure provisioning, signed updates, protected credentials, data governance, network segmentation, monitoring, vulnerability response, and secure decommissioning. A connected device is not finished when it ships. It becomes a managed endpoint that must be supported throughout its operational life.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Automation and Scripting</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Operational Technology and Industrial Control Systems</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

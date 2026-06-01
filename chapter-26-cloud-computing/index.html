@@ -1,0 +1,1120 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cloud Computing | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-26-cloud-computing/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Cloud Computing"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-26-cloud-computing/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part V — Cloud, Virtualization, and Modern Platforms / Chapter 26</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-evolution-toward-cloud" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Evolution Toward Cloud</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-platform-and-software-as-a-service" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure, Platform, and Software as a Service</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#public-private-hybrid-and-multicloud-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Public, Private, Hybrid, and Multicloud Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#regions-availability-zones-and-global-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Regions, Availability Zones, and Global Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#compute-storage-and-network-services" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Compute, Storage, and Network Services</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identity-security-and-shared-responsibility" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identity, Security, and Shared Responsibility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cloud-cost-management-and-finops" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cloud Cost Management and FinOps</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#resilience-backup-and-disaster-recovery-in-cloud" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Resilience, Backup, and Disaster Recovery in Cloud</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#migration-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Migration Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#aws-microsoft-azure-and-google-cloud-concepts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AWS, Microsoft Azure, and Google Cloud Concepts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cloud-operating-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cloud Operating Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cloud-landing-zones-and-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cloud Landing Zones and Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sovereign-cloud-and-data-residency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sovereign Cloud and Data Residency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-evolution-toward-cloud" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Evolution Toward Cloud</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-platform-and-software-as-a-service" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure, Platform, and Software as a Service</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#public-private-hybrid-and-multicloud-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Public, Private, Hybrid, and Multicloud Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#regions-availability-zones-and-global-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Regions, Availability Zones, and Global Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#compute-storage-and-network-services" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Compute, Storage, and Network Services</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identity-security-and-shared-responsibility" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identity, Security, and Shared Responsibility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cloud-cost-management-and-finops" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cloud Cost Management and FinOps</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#resilience-backup-and-disaster-recovery-in-cloud" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Resilience, Backup, and Disaster Recovery in Cloud</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#migration-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Migration Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#aws-microsoft-azure-and-google-cloud-concepts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AWS, Microsoft Azure, and Google Cloud Concepts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cloud-operating-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cloud Operating Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cloud-landing-zones-and-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cloud Landing Zones and Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sovereign-cloud-and-data-residency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sovereign Cloud and Data Residency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-26--cloud-computing">Chapter 26 — Cloud Computing</h1><a class="sl-anchor-link" href="#chapter-26--cloud-computing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 26 — Cloud Computing”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Cloud computing is the delivery of computing capabilities as services. Instead of buying and operating every server, storage array, network device, data center room, and platform component directly, an organization can consume resources from a provider through self-service interfaces, APIs, identity controls, and usage-based billing. The physical infrastructure still exists, but the customer usually interacts with it through abstractions such as virtual machines, managed databases, object storage buckets, serverless functions, identity policies, and monitoring dashboards.</p>
+<p>Cloud computing builds on many concepts introduced earlier in the textbook. It depends on hardware, data centers, storage, networking, operating systems, virtualization, application architecture, APIs, identity, security, monitoring, backup, and operational practice. It does not replace those foundations. It packages many of them into services that can be provisioned, changed, automated, measured, and billed in new ways.</p>
+<p>The appeal of cloud computing is not only that someone else owns the data center. Cloud platforms changed how infrastructure is consumed. A developer or infrastructure engineer can create a virtual network, deploy a virtual machine, attach storage, configure a load balancer, create a database, or publish an application through a web console or an API. This makes experimentation and scaling faster than traditional procurement cycles, but it also creates new risks: uncontrolled spending, misconfigured access, exposed services, data residency concerns, weak governance, and overdependence on provider-specific services.</p>
+<p>A useful starting point is this: cloud computing is both a technology model and an operating model. The technology model provides elastic compute, storage, networking, identity, and managed services. The operating model defines how teams request, secure, monitor, pay for, and govern those services.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User or automation request</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Cloud control plane API</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Provider-managed infrastructure and services</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Customer workload, data, and configuration</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User or automation request  ↓Cloud control plane API  ↓Provider-managed infrastructure and services  ↓Customer workload, data, and configuration"><div></div></button></div></figure></div>
+<p>This chapter introduces cloud service models, deployment models, regions and availability zones, common cloud service categories, identity and shared responsibility, cost management, resilience, migration patterns, major provider concepts, and cloud operating models. Later chapters will build on these ideas when discussing containers, Kubernetes, DevOps, cybersecurity, monitoring, disaster recovery, and enterprise operations.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-evolution-toward-cloud">The Evolution Toward Cloud</h2><a class="sl-anchor-link" href="#the-evolution-toward-cloud"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The Evolution Toward Cloud”</span></a></div>
+<p>Cloud computing did not appear suddenly. It grew from earlier changes in computing: centralized mainframes, client-server systems, virtualization, large-scale internet services, data center automation, service-oriented architecture, and broadband connectivity. Each step moved computing from individually managed machines toward shared, network-accessible pools of capability.</p>
+<p>Traditional on-premises infrastructure required organizations to forecast demand, buy hardware, wait for delivery, prepare data center space, install equipment, configure networks, deploy operating systems, and maintain the environment over several years. This model provided control, but it also created delay and risk. If demand grew unexpectedly, capacity could run out. If demand was overestimated, expensive equipment sat underused. If a system needed global reach, the organization had to build or rent infrastructure in multiple locations.</p>
+<p>Virtualization improved this model by allowing many virtual machines to run on shared physical hosts. It increased hardware utilization and made provisioning faster, but the organization still had to purchase and operate the underlying servers, storage, networks, power, cooling, and data center space. Private virtualization platforms also required skilled staff, capacity planning, hardware refresh cycles, licensing management, and disaster recovery design.</p>
+<p>Cloud platforms extended the abstraction. Instead of provisioning a virtual machine only from a local virtualization cluster, a customer could request infrastructure from a provider that already operated large pools of compute, storage, networking, and platform services. The provider handled physical capacity, facility operations, hardware lifecycle, and many platform services. The customer still had to design, secure, configure, monitor, and pay for what was consumed.</p>
+<p>Several forces pushed organizations toward cloud adoption.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Driver</th><th>Practical Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Faster provisioning</td><td>Resources can often be created in minutes instead of weeks</td><td>A team creates a test environment without waiting for hardware procurement</td></tr><tr><td>Elasticity</td><td>Capacity can grow or shrink as demand changes</td><td>An online service adds capacity during seasonal peaks</td></tr><tr><td>Global reach</td><td>Services can be deployed closer to users in multiple geographic areas</td><td>A company hosts applications in regions near customers</td></tr><tr><td>Managed services</td><td>Providers operate selected platform components</td><td>A team uses a managed database instead of maintaining database servers</td></tr><tr><td>API-driven infrastructure</td><td>Infrastructure can be created and changed through code</td><td>A deployment pipeline creates networks, instances, and policies consistently</td></tr><tr><td>Usage-based billing</td><td>Cost is tied to measured consumption</td><td>Idle resources can be stopped or removed to reduce spend</td></tr><tr><td>Innovation access</td><td>New services can be adopted without building all underlying infrastructure</td><td>A team experiments with analytics, machine learning, or messaging services</td></tr></tbody></table>
+<p>Cloud adoption is also shaped by business and organizational pressures. A startup may choose cloud because it lacks capital for data centers and wants to move quickly. A large enterprise may use cloud to modernize applications, improve global availability, reduce data center footprint, or standardize infrastructure automation. A government or regulated organization may use cloud selectively while maintaining controls over sensitive workloads and data residency.</p>
+<p>The movement toward cloud does not mean every workload belongs in a public cloud platform. Some workloads remain on-premises because of latency, data sovereignty, licensing, cost predictability, specialized hardware, legacy dependencies, or operational control. Others run in colocation, managed hosting, private cloud, or hybrid environments. Mature cloud strategy is not “move everything.” It is “place each workload where its requirements can be met responsibly.”</p>
+<p>Cloud also changed expectations. Teams now expect infrastructure to be programmable, measurable, repeatable, and available on demand. This expectation influences even non-cloud environments. Private data centers increasingly adopt cloud-like practices such as self-service portals, infrastructure as code, policy automation, service catalogs, and metered capacity.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Cloud computing does not eliminate infrastructure. It changes who owns, operates, exposes, and pays for different layers of infrastructure.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="infrastructure-platform-and-software-as-a-service">Infrastructure, Platform, and Software as a Service</h2><a class="sl-anchor-link" href="#infrastructure-platform-and-software-as-a-service"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Infrastructure, Platform, and Software as a Service”</span></a></div>
+<p>Cloud services are often grouped into service models. The most common introductory categories are Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS). These categories describe how much responsibility remains with the customer and how much is handled by the provider.</p>
+<p>Infrastructure as a Service provides basic infrastructure building blocks. Customers create virtual machines, virtual disks, virtual networks, firewalls, load balancers, and related resources. The provider operates the physical data centers, hardware, and core cloud platform. The customer manages operating systems, applications, data, identity configuration, network rules, patching inside virtual machines, and workload security.</p>
+<p>Platform as a Service provides a higher-level application or data platform. Instead of managing a virtual machine and installing runtime software, the customer deploys code, data, or configuration to a managed platform. Examples include managed application hosting, managed databases, serverless functions, message queues, integration platforms, and data processing platforms. The provider handles more of the runtime, scaling, patching, and service operation, while the customer remains responsible for application logic, data, access configuration, and correct use of the service.</p>
+<p>Software as a Service provides a complete application consumed by users or organizations. Examples include email platforms, collaboration suites, customer relationship management systems, ticketing systems, accounting platforms, and human resources systems. The provider operates the application and infrastructure. The customer configures users, roles, data, policies, integrations, retention, and security settings.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Service Model</th><th>Customer Usually Manages</th><th>Provider Usually Manages</th><th>Typical Example</th></tr></thead><tbody><tr><td>IaaS</td><td>Operating system, applications, data, identity configuration, network rules, patching inside the VM</td><td>Physical infrastructure, virtualization platform, core availability of cloud services</td><td>Virtual machines and virtual networks</td></tr><tr><td>PaaS</td><td>Application code, data, access policies, configuration, usage patterns</td><td>Runtime platform, operating system, scaling mechanisms, service maintenance</td><td>Managed database, app service, serverless function</td></tr><tr><td>SaaS</td><td>Users, roles, data governance, configuration, integrations, retention choices</td><td>Application software, infrastructure, platform operation, service updates</td><td>Email, collaboration, CRM, ticketing system</td></tr></tbody></table>
+<p>These categories are helpful but not perfect. Many services do not fit neatly into one box. A managed Kubernetes service, for example, may manage the control plane but leave worker node configuration, networking, policies, container images, and application security to the customer. A managed database may handle patching and replication options but still require the customer to design schemas, indexes, access controls, backups, and performance settings. A SaaS platform may expose APIs, customization, workflow automation, and data export responsibilities that require serious governance.</p>
+<p>The service model affects operations. With IaaS, the customer often keeps many traditional server responsibilities. Someone must patch the guest operating system, configure host-based firewalls, manage agents, monitor disk space, rotate keys, and back up application data. With PaaS, some of these tasks move to the provider, but configuration becomes more important. A poorly configured managed database can still expose data, perform badly, or fail to meet recovery needs. With SaaS, infrastructure maintenance is mostly invisible to the customer, but identity, data classification, retention, audit logging, and access review remain customer responsibilities.</p>
+<p>Service models also affect troubleshooting. In an on-premises system, an administrator may inspect the operating system, network device, storage array, and hardware. In a cloud service, some layers may be inaccessible. The customer must use logs, metrics, traces, service health information, support cases, provider documentation, and application-level evidence. Cloud troubleshooting often requires understanding what is observable and controllable within the chosen service model.</p>
+<p>A simple example is hosting a business web application. In an IaaS design, the team might create virtual machines, install a web server, configure the operating system, attach storage, patch the system, and manage scaling. In a PaaS design, the team might deploy the application to a managed web app platform and configure scaling rules. In a SaaS design, the team might subscribe to an existing business application and configure workflows, users, and integrations. Each approach can be valid, but the responsibilities and tradeoffs differ.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Moving from IaaS to PaaS or SaaS can reduce operational burden, but it may also reduce low-level control and increase dependence on provider-specific behavior.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="public-private-hybrid-and-multicloud-models">Public, Private, Hybrid, and Multicloud Models</h2><a class="sl-anchor-link" href="#public-private-hybrid-and-multicloud-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Public, Private, Hybrid, and Multicloud Models”</span></a></div>
+<p>Cloud deployment models describe where cloud-like services run and how they are operated. The common terms are public cloud, private cloud, hybrid cloud, and multicloud. These terms are often used loosely, so it is useful to define them carefully.</p>
+<p>A public cloud is operated by a provider and shared across many customers through logically isolated accounts, projects, subscriptions, tenants, or similar boundaries. Customers do not control the provider’s physical infrastructure, but they control resources and configurations inside their authorized cloud environments. Public cloud is commonly used for web applications, data platforms, development environments, backup, disaster recovery, analytics, and global services.</p>
+<p>A private cloud is a cloud-like environment dedicated to one organization. It may run in the organization’s own data center, in a hosted facility, or on provider-managed hardware dedicated to that organization. A private cloud usually attempts to provide some combination of self-service provisioning, virtualization, automation, policy controls, and pooled capacity. Simply running virtual machines on a few hosts is not necessarily a private cloud unless it provides a cloud operating model.</p>
+<p>A hybrid cloud combines cloud and non-cloud environments into one architecture. This may include on-premises systems connected to public cloud, private cloud connected to SaaS platforms, or workloads that span data centers and cloud regions. Hybrid cloud is common when organizations have legacy systems, data residency needs, latency constraints, migration phases, or specialized infrastructure requirements.</p>
+<p>Multicloud means using services from more than one cloud provider. This may be deliberate, accidental, or inherited through acquisitions and departmental choices. A multicloud strategy can reduce dependence on one provider, meet regional or service-specific needs, or support different teams. It can also increase complexity because identity, networking, monitoring, security, governance, skills, and cost management must work across different platforms.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Model</th><th>Basic Meaning</th><th>Strengths</th><th>Common Risks</th></tr></thead><tbody><tr><td>Public cloud</td><td>Provider-operated cloud services shared across customers through logical isolation</td><td>Elasticity, global reach, large service catalogs, fast provisioning</td><td>Misconfiguration, cost sprawl, provider dependency, governance complexity</td></tr><tr><td>Private cloud</td><td>Cloud-like environment dedicated to one organization</td><td>Control, customization, possible regulatory fit, integration with existing systems</td><td>High operational burden, capacity planning, private cloud becoming ordinary virtualization</td></tr><tr><td>Hybrid cloud</td><td>Architecture spanning cloud and non-cloud environments</td><td>Gradual migration, workload placement flexibility, integration with existing systems</td><td>Network complexity, identity integration, inconsistent controls, data movement issues</td></tr><tr><td>Multicloud</td><td>Use of multiple cloud providers</td><td>Provider diversity, service choice, regional flexibility, negotiation leverage</td><td>Skill fragmentation, duplicated tooling, inconsistent security, difficult cost management</td></tr></tbody></table>
+<p>Hybrid and multicloud are not the same. A hybrid environment connects different types of environments, such as on-premises and public cloud. A multicloud environment uses multiple cloud providers. An organization may have one without the other, or both at the same time.</p>
+<p>Workload placement is the central design question. A latency-sensitive manufacturing control system may need to run near the factory floor. A global public website may fit well in public cloud. A regulated database may require strict location and encryption controls. A development environment may benefit from cloud elasticity. A legacy application may remain on-premises until it is modernized. Mature cloud design weighs technical, security, operational, legal, financial, and human factors.</p>
+<p>Connectivity is a major part of hybrid design. Cloud resources must communicate with users, on-premises systems, SaaS platforms, and sometimes other clouds. This may involve site-to-site virtual private networks, private connectivity circuits, dedicated interconnects, routing policies, DNS integration, firewalls, proxies, and identity federation. Poor connectivity design can create latency, outage, routing, or security problems.</p>
+<p>Governance becomes harder as environments multiply. If one team builds in one cloud and another team builds in a different cloud, each may use different identity models, tagging standards, network designs, encryption defaults, logging formats, and approval processes. Without governance, multicloud can become a collection of disconnected environments rather than a strategy.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Multicloud does not automatically make an application portable. Using several providers may increase resilience at the organization level, but an individual workload is portable only if it is designed, tested, and operated that way.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="regions-availability-zones-and-global-infrastructure">Regions, Availability Zones, and Global Infrastructure</h2><a class="sl-anchor-link" href="#regions-availability-zones-and-global-infrastructure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Regions, Availability Zones, and Global Infrastructure”</span></a></div>
+<p>Cloud platforms organize infrastructure geographically. Although naming varies by provider, the common concepts are regions, availability zones, edge locations, and global services. These concepts matter because they affect latency, availability, legal requirements, data residency, disaster recovery, cost, and service design.</p>
+<p>A region is a geographic area where a cloud provider operates infrastructure. A region may be associated with a city, country, or broader area. Customers choose regions when deploying many resources. The region determines where data and workloads are placed, subject to service-specific behavior and configuration.</p>
+<p>An availability zone is a physically separate location within or near a region, designed to reduce the chance that one facility failure affects all zones at once. A zone may represent one or more data center facilities with independent power, cooling, and networking characteristics. Providers differ in implementation, naming, and guarantees, but the design goal is similar: allow customers to build region-local resilience across separated failure domains.</p>
+<p>An edge location is infrastructure placed closer to users for functions such as content delivery, DNS resolution, traffic acceleration, security filtering, or low-latency processing. Content delivery networks use edge locations to cache content near users and reduce load on origin systems. Some providers also offer edge computing services for workloads that need to run closer to devices or users.</p>
+<p>Global services are services whose control plane or namespace is not tied neatly to one ordinary regional deployment. Identity services, global DNS, content delivery, or account management may behave differently from a regional virtual machine or database. This distinction matters for outage planning because a regional failure and a global control-plane issue have different consequences.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Infrastructure Concept</th><th>What It Means</th><th>Design Relevance</th></tr></thead><tbody><tr><td>Region</td><td>Geographic area where cloud resources can be deployed</td><td>Data location, latency, service availability, disaster recovery, compliance</td></tr><tr><td>Availability zone</td><td>Separated facility or group of facilities within a region</td><td>High availability within a region, failure-domain design</td></tr><tr><td>Edge location</td><td>Infrastructure closer to end users or devices</td><td>Caching, lower latency, traffic filtering, content delivery</td></tr><tr><td>Global service</td><td>Service that operates across or outside ordinary regional boundaries</td><td>Identity, DNS, control plane dependencies, outage planning</td></tr><tr><td>Control plane</td><td>APIs and management systems used to create or change resources</td><td>Provisioning, automation, configuration, administrative access</td></tr><tr><td>Data plane</td><td>The path that carries application traffic or service data</td><td>Application operation, customer traffic, workload behavior</td></tr></tbody></table>
+<p>A highly available cloud application often spans more than one availability zone. For example, an application may run instances in two or three zones behind a load balancer, use a database configured for zone redundancy, and store objects in a service designed for multiple facility failures. If one zone has a problem, the application may continue serving users from the remaining zones.</p>
+<p>Multi-region design is a higher level of resilience. It can protect against severe regional failures, but it introduces complexity. Data must be replicated or partitioned. Users must be routed to the right region. Identity and secrets must be available. Databases may need conflict resolution or failover procedures. Costs increase because capacity and data transfer exist in multiple places. Testing becomes essential because untested failover plans often fail when needed.</p>
+<p>Latency also depends on geography. If users in Europe access an application hosted only in a distant region, response times may be higher than if the application is hosted closer to them. However, putting every service in many regions is not always wise. More regions mean more deployment complexity, more data synchronization, more monitoring, more cost, and more governance. The right design depends on user distribution, workload type, recovery objectives, and operational maturity.</p>
+<p>Data residency and legal requirements also influence region choice. Some organizations must keep certain categories of data within specific jurisdictions or must understand where backups, logs, replicas, and support access occur. Region selection alone may not be enough. Teams must also understand service behavior, replication settings, support processes, encryption, identity, audit logging, and contractual terms.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Building across zones or regions is not just a checkbox. Applications must be designed, deployed, monitored, and tested to survive the failure domains they claim to tolerate.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="compute-storage-and-network-services">Compute, Storage, and Network Services</h2><a class="sl-anchor-link" href="#compute-storage-and-network-services"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Compute, Storage, and Network Services”</span></a></div>
+<p>Cloud platforms provide many services, but most infrastructure design begins with compute, storage, and networking. These are the cloud equivalents of servers, disks, file shares, storage arrays, switches, routers, firewalls, load balancers, and connectivity paths. The cloud versions are software-defined, API-driven, and integrated with identity and billing.</p>
+<p>Cloud compute services run workloads. The most familiar compute option is the virtual machine. A virtual machine provides a guest operating system running on provider-managed physical infrastructure. Customers choose instance size, operating system image, disk options, network placement, and access controls. Virtual machines remain important because they support many existing application patterns and migration scenarios.</p>
+<p>Other compute options include managed application platforms, containers, serverless functions, batch services, and specialized accelerator instances. Managed application platforms reduce operating system management. Containers package applications with dependencies and run them on container platforms. Serverless functions run code in response to events without requiring the customer to manage servers directly. Specialized compute provides GPUs, high-memory instances, high-performance networking, or other workload-specific capabilities.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Compute Model</th><th>Typical Use</th><th>Customer Focus</th><th>Operational Tradeoff</th></tr></thead><tbody><tr><td>Virtual machine</td><td>Existing applications, custom operating system needs, migration targets</td><td>OS configuration, patching, agents, application deployment</td><td>Flexible but requires more administration</td></tr><tr><td>Managed app platform</td><td>Web applications and APIs</td><td>Code, configuration, scaling rules, runtime settings</td><td>Less OS control, more provider-specific behavior</td></tr><tr><td>Containers</td><td>Portable application packaging and microservice platforms</td><td>Images, registries, orchestration, networking, secrets</td><td>Strong packaging model but adds platform complexity</td></tr><tr><td>Serverless function</td><td>Event-driven tasks, lightweight APIs, automation handlers</td><td>Function code, triggers, permissions, observability</td><td>Limited runtime control, cold starts, service constraints</td></tr><tr><td>Batch or job service</td><td>Scheduled or large-scale task execution</td><td>Job definitions, inputs, outputs, resource sizing</td><td>Useful for non-interactive work but requires data and retry design</td></tr><tr><td>Accelerator compute</td><td>Machine learning, rendering, scientific computing</td><td>GPU or accelerator compatibility, drivers, data movement</td><td>Expensive and requires workload fit</td></tr></tbody></table>
+<p>Cloud storage services usually fall into several categories: block storage, file storage, object storage, archive storage, and managed database storage. Block storage behaves like a disk attached to a compute resource. File storage provides shared file systems. Object storage stores data as objects in buckets or containers and is accessed through APIs. Archive storage provides lower-cost long-term retention with slower retrieval. Managed database storage is integrated with database services.</p>
+<p>Object storage is especially important in cloud environments. It is not a normal disk or traditional file share. It stores objects with metadata and unique keys. It is commonly used for backups, logs, media, data lakes, application assets, static websites, and integration workflows. Object storage can be highly durable and scalable, but applications must be designed for its access model.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Model</th><th>What It Resembles</th><th>Typical Use</th><th>Key Design Concern</th></tr></thead><tbody><tr><td>Block storage</td><td>Disk volume</td><td>VM disks, databases, file systems</td><td>Performance tier, backup, attachment, encryption</td></tr><tr><td>File storage</td><td>Shared file system</td><td>Shared application files, user directories, legacy workloads</td><td>Permissions, locking, throughput, protocol support</td></tr><tr><td>Object storage</td><td>API-accessed object repository</td><td>Backups, logs, media, data lakes, static assets</td><td>Bucket policy, lifecycle, versioning, access control</td></tr><tr><td>Archive storage</td><td>Low-cost long-term storage</td><td>Compliance retention, old backups, historical records</td><td>Retrieval time, retrieval cost, legal hold controls</td></tr><tr><td>Managed database storage</td><td>Storage behind a managed database</td><td>Transaction systems, analytics platforms</td><td>Backup policy, replication, scaling, performance</td></tr></tbody></table>
+<p>Cloud networking provides isolation, routing, filtering, and connectivity. A virtual private network or virtual cloud network creates a logical network boundary inside the provider environment. Subnets divide address space. Route tables control where traffic goes. Security groups, network security groups, firewall rules, and access control lists filter traffic. Load balancers distribute user requests. Gateways connect cloud networks to the internet, private circuits, or on-premises networks.</p>
+<p>Networking is often where cloud designs become operationally complex. A cloud network may need to support public-facing applications, private databases, administrative access, service endpoints, hybrid connectivity, DNS, logging, firewalls, and egress inspection. Default configurations may be convenient for learning but unsuitable for production.</p>
+<p>A basic cloud application might use the following pattern:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Users</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">DNS name</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Public load balancer</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application instances in private subnets</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Managed database in restricted subnets</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Logs and backups in object storage</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Users  ↓DNS name  ↓Public load balancer  ↓Application instances in private subnets  ↓Managed database in restricted subnets  ↓Logs and backups in object storage"><div></div></button></div></figure></div>
+<p>This simplified pattern hides many details: identity roles, encryption keys, monitoring agents, route tables, firewall rules, secrets management, patching, deployment automation, and cost controls. Cloud services are easier to create than physical infrastructure, but they still require design discipline.</p>
+<p>APIs are central to cloud operations. Nearly every cloud resource can be created, modified, queried, or deleted through APIs. Web consoles are usually interfaces on top of those APIs. Infrastructure as code tools use APIs to define environments in reusable files. Automation can improve consistency, but it can also create damage quickly if permissions, testing, and approvals are weak.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Cloud resources that are easy to create are also easy to expose accidentally. Public IP addresses, broad firewall rules, permissive bucket policies, weak identity permissions, and unmanaged secrets are common causes of cloud incidents.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="identity-security-and-shared-responsibility">Identity, Security, and Shared Responsibility</h2><a class="sl-anchor-link" href="#identity-security-and-shared-responsibility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Identity, Security, and Shared Responsibility”</span></a></div>
+<p>Identity is the control layer of cloud computing. In a traditional data center, physical network location often played a large role in trust. In cloud environments, resources are created and changed through APIs, so identity and authorization determine who or what can perform actions. A user, workload, service account, role, function, automation pipeline, or managed service may all need an identity.</p>
+<p>Cloud identity systems usually support users, groups, roles, policies, service principals or service accounts, temporary credentials, federated login, and audit logs. Human administrators may authenticate through enterprise identity providers using single sign-on and multi-factor authentication. Workloads may use assigned roles or managed identities so they can access storage, databases, queues, or secrets without embedding long-lived passwords.</p>
+<p>Authorization defines what an identity can do. A cloud policy may allow an identity to read objects from one storage bucket, start virtual machines in one project, write logs to a monitoring workspace, or administer a database. Fine-grained policies are powerful but can become difficult to manage. Broad administrative permissions are convenient but dangerous.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Identity Concept</th><th>Meaning</th><th>Practical Concern</th></tr></thead><tbody><tr><td>User</td><td>Human identity with access to cloud resources</td><td>Strong authentication, least privilege, access reviews</td></tr><tr><td>Group</td><td>Collection of users managed together</td><td>Role assignment, lifecycle management</td></tr><tr><td>Role</td><td>Set of permissions that can be assigned or assumed</td><td>Scope, privilege boundaries, temporary access</td></tr><tr><td>Service account or service principal</td><td>Non-human identity used by applications or automation</td><td>Secret handling, rotation, limited permissions</td></tr><tr><td>Managed identity</td><td>Provider-managed workload identity attached to a resource</td><td>Reduces secret storage but still requires correct authorization</td></tr><tr><td>Policy</td><td>Rule set defining allowed or denied actions</td><td>Complexity, inheritance, overbroad permissions</td></tr><tr><td>Federation</td><td>Trust relationship with an external identity provider</td><td>Centralized access, conditional access, offboarding</td></tr></tbody></table>
+<p>The shared responsibility model describes how security and operations responsibilities are divided between the cloud provider and the customer. The provider is generally responsible for the security of the cloud: physical data centers, hardware, core infrastructure, and managed service foundations. The customer is responsible for security in the cloud: data, identities, configurations, application logic, access control, network exposure, and correct use of services. The exact boundary depends on the service model.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Area</th><th>IaaS Responsibility Pattern</th><th>PaaS Responsibility Pattern</th><th>SaaS Responsibility Pattern</th></tr></thead><tbody><tr><td>Physical data center</td><td>Provider</td><td>Provider</td><td>Provider</td></tr><tr><td>Host hardware and core platform</td><td>Provider</td><td>Provider</td><td>Provider</td></tr><tr><td>Guest operating system</td><td>Customer</td><td>Usually provider</td><td>Provider</td></tr><tr><td>Application runtime</td><td>Customer</td><td>Shared or provider-managed</td><td>Provider</td></tr><tr><td>Application code and configuration</td><td>Customer</td><td>Customer</td><td>Provider and customer configuration choices</td></tr><tr><td>Data classification and handling</td><td>Customer</td><td>Customer</td><td>Customer</td></tr><tr><td>Identity and access configuration</td><td>Customer</td><td>Customer</td><td>Customer</td></tr><tr><td>Network exposure and policies</td><td>Customer</td><td>Customer within available controls</td><td>Customer configuration within SaaS controls</td></tr><tr><td>Monitoring and audit review</td><td>Customer and provider signals</td><td>Customer and provider signals</td><td>Customer and provider reports or logs</td></tr></tbody></table>
+<p>Shared responsibility is often misunderstood. It does not mean the provider handles all security. It also does not mean the customer is alone. Instead, each service has a boundary. The customer must understand that boundary before assuming a risk is covered.</p>
+<p>Common cloud security controls include multi-factor authentication, conditional access, least privilege roles, network segmentation, private endpoints, encryption at rest, encryption in transit, centralized logging, security posture management, vulnerability management, secret management, key management, backup protection, and policy-as-code. These controls must be implemented deliberately. Cloud platforms provide many security capabilities, but they are not always enabled or configured correctly by default for every workload.</p>
+<p>Cloud logging is especially important because many actions occur through APIs. Audit logs can show who created a resource, changed a policy, opened a firewall rule, deleted a backup, exported data, or assumed a privileged role. Without audit logs, investigations become difficult. Logs should be protected from alteration and retained long enough to support security, compliance, and operational needs.</p>
+<p>Data security requires more than turning on encryption. Teams must know what data is stored, where it resides, who can access it, how keys are managed, how backups are protected, how data is deleted, how logs may contain sensitive information, and how support access is controlled. Data copied into object storage, analytics platforms, logs, temporary files, or development environments may create exposure outside the original application.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> The shared responsibility model is not a slogan. It is a service-by-service responsibility boundary that must be understood during design, operation, and incident response.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="cloud-cost-management-and-finops">Cloud Cost Management and FinOps</h2><a class="sl-anchor-link" href="#cloud-cost-management-and-finops"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cloud Cost Management and FinOps”</span></a></div>
+<p>Cloud cost management is the discipline of understanding, controlling, and optimizing cloud spending. In traditional infrastructure, many costs are committed upfront through hardware purchases, software licenses, data center contracts, and support agreements. In cloud environments, many costs are variable and consumption-based. This creates flexibility, but it also means spending can grow quickly when resources are left running, data is moved inefficiently, or teams provision more than they need.</p>
+<p>FinOps, short for cloud financial operations, is a practice that brings finance, engineering, product, and operations teams together to manage cloud value. The goal is not simply to reduce spending. It is to make spending visible, accountable, and aligned with business outcomes. A system that costs more but supports critical revenue may be justified. A forgotten test environment running for months is waste.</p>
+<p>Cloud costs come from many sources. Compute instances may be charged by time, size, operating system, region, and purchasing model. Storage may be charged by capacity, operation count, performance tier, snapshots, retrieval, or retention. Network costs may include data transfer between regions, internet egress, private connectivity, load balancer processing, or gateway usage. Managed services may charge by request, throughput, events, messages, executions, users, or reserved capacity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Cost Driver</th><th>What Can Increase Cost</th><th>Example Control</th></tr></thead><tbody><tr><td>Compute runtime</td><td>Instances, containers, or jobs left running</td><td>Scheduling, autoscaling, rightsizing, shutdown policies</td></tr><tr><td>Compute size</td><td>Resources larger than workload requires</td><td>Performance measurement and rightsizing reviews</td></tr><tr><td>Storage capacity</td><td>Old snapshots, logs, unused disks, over-retention</td><td>Lifecycle policies, retention rules, cleanup automation</td></tr><tr><td>Storage operations</td><td>High request volumes or expensive retrieval patterns</td><td>Workload analysis, caching, service selection</td></tr><tr><td>Data transfer</td><td>Cross-region traffic or internet egress</td><td>Regional placement, CDN use, architecture review</td></tr><tr><td>Managed services</td><td>Request volume, throughput, provisioned capacity</td><td>Scaling policies, usage monitoring, service tier review</td></tr><tr><td>Licenses</td><td>Commercial OS, database, or marketplace software</td><td>License planning, bring-your-own-license review</td></tr><tr><td>Idle resources</td><td>Orphaned environments, unattached disks, unused addresses</td><td>Inventory, tagging, automated reports</td></tr></tbody></table>
+<p>Tagging is a basic cost-management practice. A tag is metadata attached to a resource, such as owner, environment, application, cost center, data classification, or lifecycle. Tags help allocate spending, identify orphaned resources, apply policies, and support reporting. Tagging must be consistent to be useful.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">owner</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">platform-team</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">application</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">customer-portal</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">environment</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">production</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">cost_center</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">digital-services</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">data_classification</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">confidential</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">lifecycle</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">long-lived</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="owner: &#x22;platform-team&#x22;application: &#x22;customer-portal&#x22;environment: &#x22;production&#x22;cost_center: &#x22;digital-services&#x22;data_classification: &#x22;confidential&#x22;lifecycle: &#x22;long-lived&#x22;"><div></div></button></div></figure></div>
+<p>This example is not a universal tag standard. It shows the type of metadata that helps cloud teams connect technical resources to accountability.</p>
+<p>Rightsizing means matching resource size to actual workload needs. A virtual machine with 32 virtual CPUs and 256 GiB of memory may be wasteful if it uses only a small fraction of that capacity. However, rightsizing should not be based only on average utilization. Peak demand, latency requirements, failover capacity, batch windows, and growth expectations matter. Removing too much capacity can create outages or performance problems.</p>
+<p>Reserved capacity, savings plans, committed-use discounts, or similar provider programs can lower costs for predictable workloads. These mechanisms exchange flexibility for lower unit cost. They should be used carefully because committing to the wrong size, region, service family, or duration can create waste.</p>
+<p>Autoscaling can improve both cost and reliability when workloads vary. It adds capacity during demand peaks and removes capacity when demand falls. Autoscaling works best when applications are stateless or designed for horizontal scaling, startup time is acceptable, health checks are accurate, and downstream systems can handle changes in load. Poorly designed autoscaling can cause instability, repeated scaling events, or surprise costs.</p>
+<p>Cloud cost management is also a governance issue. Engineers need visibility into the cost impact of design decisions. Finance teams need technical context to understand usage patterns. Product owners need to know the unit economics of serving customers. Security teams need to ensure cost controls do not undermine protection. Mature organizations treat cloud cost as an engineering signal, not just a monthly accounting problem.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A resource that costs little per hour can become expensive when multiplied across many environments, left running continuously, replicated across regions, or attached to high-volume data transfer.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="resilience-backup-and-disaster-recovery-in-cloud">Resilience, Backup, and Disaster Recovery in Cloud</h2><a class="sl-anchor-link" href="#resilience-backup-and-disaster-recovery-in-cloud"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Resilience, Backup, and Disaster Recovery in Cloud”</span></a></div>
+<p>Cloud platforms provide tools for resilience, but they do not automatically make applications resilient. A workload becomes resilient when it is designed, deployed, monitored, backed up, and tested to survive expected failure scenarios. Cloud regions, availability zones, managed services, replication options, snapshots, backups, infrastructure as code, and automation can all help, but only if they are used correctly.</p>
+<p>Resilience begins with identifying failure domains. A single virtual machine can fail. A disk can become unavailable. A subnet route can be misconfigured. A zone can experience an outage. A region can have a major incident. A provider control plane can become impaired. A customer administrator can delete a resource. A bad deployment can break the application. Ransomware can encrypt or delete data. Each scenario requires different protections.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Failure Scenario</th><th>Possible Protection</th><th>Important Limitation</th></tr></thead><tbody><tr><td>VM failure</td><td>Multiple instances behind a load balancer</td><td>Application must support multiple instances</td></tr><tr><td>Zone failure</td><td>Deploy across multiple availability zones</td><td>Database, storage, and routing must also be zone-aware</td></tr><tr><td>Region failure</td><td>Multi-region architecture or tested restore in another region</td><td>Higher complexity, data replication, cost, failover testing</td></tr><tr><td>Accidental deletion</td><td>Backups, soft delete, versioning, infrastructure as code</td><td>Retention and permissions must protect recovery copies</td></tr><tr><td>Ransomware or malicious admin action</td><td>Immutable backups, separate accounts, least privilege, monitoring</td><td>Requires isolation and tested recovery procedures</td></tr><tr><td>Bad deployment</td><td>Blue-green deployment, canary release, rollback plan</td><td>Rollback may not fix destructive data migrations</td></tr><tr><td>Provider service impairment</td><td>Service health monitoring, alternative paths, graceful degradation</td><td>Some dependencies may not have practical alternatives</td></tr></tbody></table>
+<p>Backup in cloud environments has the same purpose as backup elsewhere: provide recoverable copies of data and configuration after failure, corruption, deletion, or compromise. Cloud backups may use snapshots, managed backup services, object versioning, database backups, export jobs, or third-party backup platforms. Each method has different recovery behavior.</p>
+<p>Snapshots are common in cloud storage, but snapshots are not automatically complete backup strategies. A snapshot may be stored in the same account, region, service boundary, or permission domain as production. If an attacker gains administrative access, snapshots may be deleted unless protected. If a region has a major issue, a region-local snapshot may not be enough. Backup designs should consider isolation, immutability, retention, encryption, recovery testing, and administrative separation.</p>
+<p>Recovery Point Objective (RPO) and Recovery Time Objective (RTO) still apply. RPO defines how much data loss is acceptable. RTO defines how quickly service should be restored. Cloud platforms may offer rapid provisioning, but recovery still depends on data size, dependency order, DNS changes, secrets availability, identity access, automation quality, and human procedures.</p>
+<p>Disaster recovery in cloud may follow several patterns.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pattern</th><th>Description</th><th>Cost and Complexity</th></tr></thead><tbody><tr><td>Backup and restore</td><td>Data and configuration are restored into a new environment after failure</td><td>Lower ongoing cost, longer recovery time</td></tr><tr><td>Pilot light</td><td>Minimal core infrastructure remains ready, scaled up during recovery</td><td>Moderate cost, requires automation and testing</td></tr><tr><td>Warm standby</td><td>A smaller functioning environment runs in another location</td><td>Higher cost, faster recovery if maintained correctly</td></tr><tr><td>Active-active</td><td>Multiple environments serve traffic at the same time</td><td>Highest complexity, often highest cost, strongest continuity when well designed</td></tr></tbody></table>
+<p>Cloud resilience also requires configuration recovery. Restoring data is not enough if the virtual networks, identity roles, firewall rules, encryption keys, DNS records, secrets, and application settings are missing. Infrastructure as code can help recreate environments consistently. However, infrastructure code must be versioned, reviewed, protected, and tested like application code.</p>
+<p>Managed services can simplify resilience but not eliminate design decisions. A managed database may offer automated backups and high-availability options. The customer still chooses backup retention, replication settings, maintenance windows, access policies, schema design, and restoration procedures. A managed object storage service may offer high durability, but a permissive policy can expose data and a bad lifecycle rule can delete it.</p>
+<p>A practical example is an online ordering application. Running two application instances in different zones improves availability only if the load balancer health checks work, the database remains available, sessions are not tied to one instance, secrets are available in both zones, and deployments avoid breaking all instances at once. Cloud resilience is a system property, not a single service feature.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> During a cloud outage, distinguish between the application data plane, the provider control plane, identity services, DNS, network connectivity, and customer configuration changes. Different failures require different responses.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="migration-patterns">Migration Patterns</h2><a class="sl-anchor-link" href="#migration-patterns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Migration Patterns”</span></a></div>
+<p>Cloud migration is the process of moving applications, data, services, or operational capabilities into cloud environments. Migration is not a single technique. Different workloads require different strategies depending on age, architecture, risk, business value, dependencies, licensing, data volume, downtime tolerance, and team capability.</p>
+<p>A common framework describes migration patterns with terms such as rehost, replatform, refactor, repurchase, retire, and retain. The names vary, but the underlying decisions are stable: move as-is, make modest changes, redesign significantly, replace with SaaS, remove the workload, or keep it where it is.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pattern</th><th>Meaning</th><th>Example</th><th>Main Tradeoff</th></tr></thead><tbody><tr><td>Rehost</td><td>Move the workload with minimal change</td><td>Move a VM from a data center to a cloud VM</td><td>Faster migration but may preserve old problems</td></tr><tr><td>Replatform</td><td>Make limited changes to use a managed service or cloud feature</td><td>Move a self-managed database to a managed database service</td><td>Reduces operations but requires compatibility testing</td></tr><tr><td>Refactor</td><td>Redesign the application for cloud-native patterns</td><td>Break a monolith into services or event-driven components</td><td>Can improve scalability but is expensive and risky</td></tr><tr><td>Repurchase</td><td>Replace the application with SaaS</td><td>Replace an internal ticketing app with a SaaS platform</td><td>Reduces maintenance but changes process and vendor dependency</td></tr><tr><td>Retire</td><td>Decommission a system no longer needed</td><td>Remove an unused reporting server</td><td>Saves cost and reduces risk if dependencies are confirmed</td></tr><tr><td>Retain</td><td>Keep the workload outside the cloud for now</td><td>Keep a latency-sensitive factory system on-premises</td><td>Avoids unsuitable migration but requires ongoing support</td></tr></tbody></table>
+<p>Rehosting is often called lift and shift. It can be useful when a data center exit deadline is urgent or when an application is not ready for redesign. However, lift and shift does not automatically reduce cost or improve reliability. A poorly understood application may become more expensive in cloud if it uses oversized instances, inefficient storage, unnecessary data transfer, or licensing models that do not fit cloud consumption.</p>
+<p>Replatforming is a middle path. An application may remain largely the same while moving from self-managed infrastructure to a managed database, managed cache, managed load balancer, or managed application platform. This can reduce operational burden, but it requires testing. Differences in database versions, network latency, file system behavior, authentication, backup methods, or maintenance windows can affect the application.</p>
+<p>Refactoring is the most transformative pattern. It changes application architecture to use cloud-native services, horizontal scaling, managed queues, object storage, serverless functions, containers, or event-driven workflows. Refactoring can create long-term benefits, but it requires application expertise, testing, observability, security review, and careful change management.</p>
+<p>Migration planning should begin with discovery. Teams need to identify applications, owners, dependencies, data flows, users, authentication methods, storage needs, licensing, support windows, performance baselines, recovery requirements, and security constraints. Many failed migrations start with incomplete dependency knowledge. A server may appear standalone until teams discover that it relies on a hard-coded database name, shared file path, scheduled job, legacy identity provider, firewall rule, or external vendor connection.</p>
+<p>Data migration is often harder than compute migration. Moving terabytes or petabytes of data can take time, consume bandwidth, create consistency problems, and require validation. Databases may need replication, export/import, schema changes, cutover windows, rollback plans, and application coordination. File shares may contain old permissions, long paths, locked files, duplicate data, or sensitive content that was never classified.</p>
+<p>A migration should include operational readiness. Monitoring, alerting, backup, patching, access review, incident response, logging, cost reporting, asset inventory, and support ownership should be ready before production cutover. Moving a workload into cloud without an operating model simply moves confusion to a new platform.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> The safest migration is not always the most technically elegant. A phased approach with clear rollback, monitoring, and dependency validation may be better than a large redesign attempted during a hard deadline.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="aws-microsoft-azure-and-google-cloud-concepts">AWS, Microsoft Azure, and Google Cloud Concepts</h2><a class="sl-anchor-link" href="#aws-microsoft-azure-and-google-cloud-concepts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “AWS, Microsoft Azure, and Google Cloud Concepts”</span></a></div>
+<p>The major public cloud providers expose many similar concepts, but they use different names, management models, identity systems, and service boundaries. A foundational learner does not need to memorize every product. It is more useful to recognize the recurring patterns: resource containers, identity policies, regions, virtual networks, compute services, storage services, databases, monitoring, and billing.</p>
+<p>Amazon Web Services (AWS), Microsoft Azure, and Google Cloud are three major public cloud providers. Each offers infrastructure services, platform services, managed databases, analytics, artificial intelligence services, identity integration, networking, security tooling, monitoring, and marketplace ecosystems. The details change over time, so teams should verify current provider documentation when designing production systems.</p>
+<p>A basic mapping of high-level provider concepts is useful.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>AWS Example</th><th>Microsoft Azure Example</th><th>Google Cloud Example</th></tr></thead><tbody><tr><td>Top-level customer boundary</td><td>Account</td><td>Tenant and subscription</td><td>Organization and project</td></tr><tr><td>Resource grouping</td><td>Account, tags, sometimes resource groups through related services</td><td>Resource group</td><td>Project, folders, labels</td></tr><tr><td>Identity and access</td><td>IAM users, roles, groups, policies</td><td>Microsoft Entra ID, Azure role-based access control</td><td>Cloud IAM, service accounts, roles</td></tr><tr><td>Virtual network</td><td>Virtual Private Cloud (VPC)</td><td>Virtual network (VNet)</td><td>Virtual Private Cloud (VPC)</td></tr><tr><td>Virtual machine</td><td>EC2 instance</td><td>Azure Virtual Machine</td><td>Compute Engine virtual machine</td></tr><tr><td>Object storage</td><td>S3 bucket</td><td>Blob storage container</td><td>Cloud Storage bucket</td></tr><tr><td>Serverless function</td><td>Lambda</td><td>Azure Functions</td><td>Cloud Functions or Cloud Run functions</td></tr><tr><td>Managed Kubernetes</td><td>Elastic Kubernetes Service</td><td>Azure Kubernetes Service</td><td>Google Kubernetes Engine</td></tr><tr><td>Monitoring and logs</td><td>CloudWatch and related services</td><td>Azure Monitor and Log Analytics</td><td>Cloud Monitoring and Cloud Logging</td></tr></tbody></table>
+<p>This table is intentionally high-level. Provider services are not always exact equivalents. Two services that appear similar may differ in networking, identity integration, scaling behavior, regional availability, pricing, limits, logging, and operational model. Treat service comparison as a design activity, not a word-matching exercise.</p>
+<p>Account and resource hierarchy design matters. In AWS, accounts are often used as strong isolation boundaries, commonly organized under a broader organization. In Azure, subscriptions and resource groups are common management and billing boundaries within a tenant. In Google Cloud, projects are central resource containers, often organized under folders and an organization. These structures affect billing, policy inheritance, access control, logging, and blast radius.</p>
+<p>Identity integration is also provider-specific. Organizations often connect cloud access to an enterprise identity provider so users authenticate through single sign-on and multi-factor authentication. Workloads should use provider-native workload identity mechanisms where possible rather than long-lived embedded secrets. Administrative access should be separated by role, environment, and sensitivity.</p>
+<p>Networking concepts are similar but not identical. All three providers offer virtual networks, subnets, route controls, firewall rules or security groups, load balancers, private connectivity, DNS services, and VPN or dedicated connection options. However, defaults and boundaries differ. For example, whether a virtual network is regional or global, how firewall rules attach to resources, and how private service access is configured depend on the provider.</p>
+<p>Provider selection is rarely based on one service alone. Organizations consider existing skills, identity integration, regulatory needs, geographic availability, pricing, vendor relationships, data services, platform features, operational tooling, ecosystem, and strategic direction. A company deeply invested in Microsoft identity and collaboration tools may find Azure integration attractive. A team building with certain data or Kubernetes capabilities may prefer Google Cloud for some workloads. A team using mature infrastructure patterns and broad service catalogs may choose AWS. These are examples of considerations, not universal recommendations.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Provider-specific managed services can reduce operational effort and improve capability, but they may increase migration difficulty if the workload later needs to move elsewhere.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="cloud-operating-models">Cloud Operating Models</h2><a class="sl-anchor-link" href="#cloud-operating-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cloud Operating Models”</span></a></div>
+<p>A cloud operating model defines how an organization uses cloud services responsibly over time. It includes governance, identity, network architecture, security baselines, deployment standards, cost management, monitoring, incident response, backup, compliance, platform ownership, and developer enablement. Without an operating model, cloud environments can grow quickly but inconsistently.</p>
+<p>One of the first operating model decisions is how teams get cloud resources. In an unmanaged model, teams may create resources directly with little oversight. This can support speed but often leads to inconsistent security, unclear ownership, cost sprawl, and difficult incident response. In a heavily centralized model, a central infrastructure team controls nearly everything. This can improve consistency but may slow delivery. Many organizations aim for a platform model: central teams provide secure, reusable building blocks while application teams deploy within defined guardrails.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Operating Model Element</th><th>Purpose</th><th>Example Practice</th></tr></thead><tbody><tr><td>Account or subscription strategy</td><td>Isolate environments, teams, and workloads</td><td>Separate production, development, security, and shared-services boundaries</td></tr><tr><td>Landing zone</td><td>Provide a standardized starting environment</td><td>Baseline networking, identity, logging, policies, and security controls</td></tr><tr><td>Guardrails</td><td>Prevent or detect unsafe configurations</td><td>Deny public storage by default, require encryption, restrict regions</td></tr><tr><td>Service catalog</td><td>Offer approved patterns</td><td>Standard VM images, database tiers, network modules, deployment templates</td></tr><tr><td>Infrastructure as code</td><td>Make environments repeatable</td><td>Versioned templates for networks, policies, and applications</td></tr><tr><td>Central logging</td><td>Support operations and security investigations</td><td>Send audit, network, and application logs to protected storage</td></tr><tr><td>Cost allocation</td><td>Connect spend to owners and services</td><td>Required tags, budgets, reports, anomaly detection</td></tr><tr><td>Incident response</td><td>Define cloud-specific response procedures</td><td>Access break-glass accounts, preserve logs, isolate compromised resources</td></tr></tbody></table>
+<p>A landing zone is a common operating model concept. It is a prepared cloud environment that includes baseline identity, network, security, logging, monitoring, policy, and governance settings. The goal is to let teams start from a safe foundation rather than building every account or subscription from scratch.</p>
+<p>Cloud Centers of Excellence, platform teams, security teams, networking teams, and application teams may all participate in the operating model. A Cloud Center of Excellence often defines standards, reference architectures, training, and governance. A platform team may build reusable modules, deployment pipelines, and developer self-service. Security teams define controls and monitoring. Networking teams design connectivity. Application teams own workload behavior and business logic.</p>
+<p>Policy automation is important because manual review cannot keep pace with cloud change. Policies can prevent unsupported regions, require encryption, restrict public exposure, enforce tags, control allowed machine sizes, or detect insecure configurations. However, policy should not become arbitrary bureaucracy. Good guardrails explain the risk, provide approved alternatives, and allow exception handling when justified.</p>
+<p>Cloud operations require observability. Teams need metrics, logs, traces, service health information, cost signals, configuration history, security findings, and dependency maps. Monitoring should cover both the workload and the cloud platform dependencies. A green virtual machine metric does not prove the application is healthy. A healthy application metric does not prove backups are restorable.</p>
+<p>Cloud skills must also be maintained. Developers, operations engineers, security analysts, finance staff, architects, and support teams all need different levels of cloud understanding. Training should cover not only how to create resources, but also how to secure them, estimate costs, troubleshoot failures, read logs, request access, and clean up unused environments.</p>
+<p>A mature operating model balances speed and control. It allows teams to build without waiting for every low-risk decision to be manually approved, while enforcing strong controls around identity, network exposure, data protection, logging, cost, and production change. Cloud success is not measured by the number of services adopted. It is measured by whether cloud services help the organization deliver reliable, secure, cost-aware, and maintainable systems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cloud-landing-zones-and-governance">Cloud Landing Zones and Governance</h2><a class="sl-anchor-link" href="#cloud-landing-zones-and-governance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cloud Landing Zones and Governance”</span></a></div>
+<p>A cloud landing zone is a prepared environment for deploying cloud workloads. It usually includes account or subscription structure, identity integration, network patterns, security baselines, logging, tagging, cost controls, policy enforcement, and operational responsibilities. The goal is to give teams a safe and consistent starting point rather than letting every project invent its own cloud foundation.</p>
+<p>Landing zones are important because cloud services can be created quickly. Without governance, teams may create exposed storage, inconsistent networks, unmanaged identities, missing logs, unclear ownership, or uncontrolled spending. A landing zone provides guardrails while still allowing teams to build.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Landing zone element</th><th>Purpose</th></tr></thead><tbody><tr><td>Account or subscription structure</td><td>Separates environments, teams, billing, and blast radius</td></tr><tr><td>Identity and access model</td><td>Defines how users, services, and administrators authenticate and authorize</td></tr><tr><td>Network architecture</td><td>Provides connectivity, segmentation, and ingress/egress control</td></tr><tr><td>Logging and monitoring</td><td>Ensures activity and health data are available for operations and security</td></tr><tr><td>Tagging and cost controls</td><td>Supports ownership, reporting, and cost management</td></tr><tr><td>Policy enforcement</td><td>Prevents or flags unsafe configurations</td></tr></tbody></table>
+<p>Good governance is not the same as blocking all change. Effective cloud governance gives teams clear patterns, reusable templates, approved services, and automated checks. This approach supports speed while reducing avoidable risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sovereign-cloud-and-data-residency">Sovereign Cloud and Data Residency</h2><a class="sl-anchor-link" href="#sovereign-cloud-and-data-residency"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sovereign Cloud and Data Residency”</span></a></div>
+<p>Cloud computing is global, but legal, regulatory, and organizational requirements may restrict where data is stored, processed, administered, or accessed. <strong>Data residency</strong> concerns the geographic location where data is stored or processed. <strong>Data sovereignty</strong> concerns the legal and jurisdictional control that may apply to data, infrastructure, operations, or access.</p>
+<p>Sovereign cloud offerings and regional cloud controls are designed to address some of these concerns. They may provide regional isolation, local operational controls, restricted administrator access, customer-managed keys, compliance attestations, or contractual commitments. The exact meaning varies by provider, country, sector, and regulation.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concern</th><th>Example question</th></tr></thead><tbody><tr><td>Storage location</td><td>In which region is the data stored at rest?</td></tr><tr><td>Processing location</td><td>Where are workloads, backups, and analytics jobs executed?</td></tr><tr><td>Administrative access</td><td>Who can access the environment, and from which jurisdictions?</td></tr><tr><td>Legal access</td><td>Which laws may compel access to data or records?</td></tr><tr><td>Key control</td><td>Who controls encryption keys and recovery processes?</td></tr></tbody></table>
+<p>Organizations should not assume that choosing a region automatically solves sovereignty requirements. Backup locations, support access, telemetry, identity providers, third-party integrations, and disaster recovery plans may all affect the real data path. Legal, security, architecture, procurement, and operations teams often need to work together on these decisions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that cloud computing is automatically cheaper than owning infrastructure. Cloud can reduce upfront capital expense and improve elasticity, but careless use can become expensive. Idle resources, oversized instances, long data retention, cross-region traffic, and uncontrolled service growth can make cloud spending higher than expected.</p>
+<p>Another misunderstanding is that cloud automatically improves security. Major cloud providers invest heavily in security, but customers can still misconfigure storage, expose databases, grant excessive permissions, lose secrets, disable logs, or fail to patch guest operating systems. Security depends on both provider controls and customer configuration.</p>
+<p>A third misunderstanding is that cloud eliminates operations. Managed services reduce some operational tasks, but they introduce others. Teams must still manage identity, access reviews, monitoring, incident response, cost, data governance, backup settings, deployment pipelines, change management, and vendor dependencies.</p>
+<p>Some people assume that high availability is automatic because a service runs in cloud. A single virtual machine in one zone is still a single workload instance. A managed service may still require configuration for zone redundancy, backups, maintenance windows, scaling, and failover. Resilience must be designed and tested.</p>
+<p>Another misconception is that multicloud makes applications independent of providers. An organization can use several providers and still be deeply dependent on provider-specific services. Portability requires intentional architecture, data movement planning, abstraction choices, testing, and acceptance of tradeoffs.</p>
+<p>It is also easy to confuse SaaS administration with simple user management. SaaS platforms can contain sensitive data, external sharing settings, retention policies, audit logs, API integrations, privileged roles, and workflow automation. SaaS configuration is part of enterprise architecture and security, not merely account setup.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Cloud security begins with identity. Strong authentication, least privilege, conditional access, privileged access management, service account controls, and access review are foundational. A cloud administrator with excessive rights can alter networks, delete backups, create public endpoints, change logging, or access sensitive data. Human and workload identities must be governed carefully.</p>
+<p>Network exposure should be deliberate. Public IP addresses, inbound firewall rules, load balancers, service endpoints, and private connectivity all affect attack surface. Production systems should avoid unnecessary public exposure. Administrative access should use controlled paths such as bastion hosts, privileged access workstations, VPNs, zero trust access systems, or provider-native secure access services depending on the environment.</p>
+<p>Logging must be enabled and protected early. Cloud audit logs, network flow logs, identity logs, storage access logs, load balancer logs, application logs, and security findings should be retained according to risk and compliance needs. Logs should be protected from deletion by ordinary workload administrators where possible. A compromised administrator account should not be able to erase all evidence easily.</p>
+<p>Encryption should be planned at several layers: in transit, at rest, and sometimes in use. Key management decisions matter. Provider-managed keys may be operationally simple. Customer-managed keys may support stronger control or compliance needs but require lifecycle management, rotation, access control, and recovery planning. Losing access to encryption keys can be as damaging as losing the data.</p>
+<p>Backups and recovery need cloud-specific design. Backups should be protected from the same identities and automation that manage production. Immutable retention, separate accounts or projects, cross-region copies, and tested restore procedures may be appropriate for critical systems. A backup policy that exists only in a console screenshot is not enough.</p>
+<p>Operational readiness includes monitoring, patching, inventory, tagging, cost alerts, vulnerability management, configuration management, and incident response. Cloud resources can be created faster than traditional assets, so asset inventory must be automated. Unknown resources create cost, security, and support risk.</p>
+<p>Compliance and privacy require understanding data flows. Data may exist in primary databases, object storage, logs, backups, analytics copies, search indexes, support exports, and development environments. A privacy program must know where personal data is stored and how it is protected. A compliance program must understand evidence sources, access controls, retention, and change history.</p>
+<p>Vendor dependency should be managed consciously. Cloud providers offer powerful services, but provider outages, pricing changes, service retirements, regional limitations, support processes, and API changes can affect operations. Architecture should identify critical dependencies and define realistic response options.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> The most serious cloud incidents often involve ordinary features used incorrectly: public storage, broad identities, exposed management ports, missing logs, unprotected backups, insecure secrets, or overly permissive automation.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Cloud computing</td><td>Delivery of computing capabilities as services through provider-operated platforms, APIs, and self-service interfaces</td></tr><tr><td>Public cloud</td><td>Cloud services operated by a provider and shared across customers through logical isolation</td></tr><tr><td>Private cloud</td><td>Cloud-like environment dedicated to one organization, often with self-service, automation, and pooled capacity</td></tr><tr><td>Hybrid cloud</td><td>Architecture that connects cloud and non-cloud environments into a coordinated system</td></tr><tr><td>Multicloud</td><td>Use of services from more than one cloud provider</td></tr><tr><td>Infrastructure as a Service</td><td>Cloud model where customers manage operating systems, applications, data, and configuration on provider-managed infrastructure</td></tr><tr><td>Platform as a Service</td><td>Cloud model where customers deploy code, data, or configuration to provider-managed application or data platforms</td></tr><tr><td>Software as a Service</td><td>Cloud model where customers consume a complete provider-operated application</td></tr><tr><td>Region</td><td>Geographic area where a cloud provider offers deployable resources and services</td></tr><tr><td>Availability zone</td><td>Separated facility or failure domain within or near a region</td></tr><tr><td>Edge location</td><td>Provider infrastructure placed closer to users or devices for low-latency services such as caching or traffic handling</td></tr><tr><td>Control plane</td><td>Management layer used to create, configure, update, or delete cloud resources</td></tr><tr><td>Data plane</td><td>Layer that carries application traffic, user requests, or service data during operation</td></tr><tr><td>Shared responsibility model</td><td>Division of security and operational responsibility between provider and customer</td></tr><tr><td>Service account</td><td>Non-human identity used by an application, automation process, or workload</td></tr><tr><td>Managed identity</td><td>Provider-managed workload identity that allows resources to access services without embedding long-lived secrets</td></tr><tr><td>Object storage</td><td>API-accessed storage model that stores data as objects with metadata, often in buckets or containers</td></tr><tr><td>FinOps</td><td>Cloud financial operations practice that connects engineering, finance, and business accountability for cloud spending</td></tr><tr><td>Rightsizing</td><td>Adjusting resource size or service tier to match actual workload requirements</td></tr><tr><td>Landing zone</td><td>Standardized cloud environment with baseline identity, network, security, logging, and governance controls</td></tr><tr><td>Rehost</td><td>Migration pattern that moves a workload with minimal change, often called lift and shift</td></tr><tr><td>Replatform</td><td>Migration pattern that makes limited changes to use managed services or cloud platform features</td></tr><tr><td>Refactor</td><td>Migration pattern that redesigns an application for a new architecture or cloud-native pattern</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the responsibility boundary across IaaS, PaaS, and SaaS. The diagram should use stacked layers such as facility, hardware, virtualization, operating system, runtime, application, data, identity, and configuration, then show which layers are usually provider-managed and which remain customer-managed.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a cloud region containing three availability zones. Place application instances in multiple zones behind a load balancer, a zone-redundant or replicated database, and object storage. The purpose is to explain failure domains and regional high availability.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a hybrid cloud connection between an on-premises data center, a cloud virtual network, a SaaS platform, and remote users. Include identity federation, private connectivity or VPN, DNS, logging, and security monitoring as cross-cutting services.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a cloud operating model with a central platform team providing landing zones, guardrails, service catalog modules, logging, cost reporting, and security baselines, while application teams deploy workloads inside those boundaries.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>How does cloud computing change the way organizations consume infrastructure compared with traditional hardware procurement?</li>
+<li>What is the difference between IaaS, PaaS, and SaaS?</li>
+<li>Why does the shared responsibility model vary depending on the service model?</li>
+<li>What is the difference between a region and an availability zone?</li>
+<li>Why does deploying a workload in cloud not automatically make it highly available?</li>
+<li>What are some common sources of unexpected cloud cost?</li>
+<li>Why are identity and authorization especially important in cloud environments?</li>
+<li>How does object storage differ from block storage and file storage?</li>
+<li>What is the difference between hybrid cloud and multicloud?</li>
+<li>Why might an organization choose to rehost an application instead of refactoring it immediately?</li>
+<li>What is a landing zone, and why is it useful?</li>
+<li>Give an example of a cloud security risk caused by misconfiguration rather than provider failure.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a basic cloud architecture for a small web application while identifying responsibility boundaries, cost drivers, and resilience requirements.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a simple application scenario, such as a customer portal, internal reporting tool, or online appointment system.</li>
+<li>Draw a basic cloud architecture with users, DNS, load balancing, compute, storage, database, identity, logging, and backup components.</li>
+<li>Identify which components would be IaaS, PaaS, or SaaS.</li>
+<li>List at least five customer responsibilities under the shared responsibility model.</li>
+<li>Identify at least five cost drivers, such as compute size, storage capacity, backups, data transfer, logs, or managed service requests.</li>
+<li>Decide whether the application should run in one zone, multiple zones, or multiple regions, and explain why.</li>
+<li>Describe one backup or recovery approach for the application data.</li>
+<li>Identify three security controls that should be included before production use.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain a basic cloud design in terms of service model, responsibility boundary, region and zone placement, cost drivers, security controls, and recovery expectations. The exercise is conceptual and does not require creating paid cloud resources.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Cloud computing delivers computing capabilities as services through provider-operated platforms, self-service interfaces, APIs, identity controls, and usage-based billing. It builds on virtualization, networking, storage, application architecture, identity, security, and operations rather than replacing them.</p>
+<p>The main service models are Infrastructure as a Service, Platform as a Service, and Software as a Service. These models differ in how responsibilities are divided between customer and provider. Higher-level services can reduce operational burden, but they also require understanding configuration, data governance, identity, observability, and provider-specific behavior.</p>
+<p>Cloud deployment models include public cloud, private cloud, hybrid cloud, and multicloud. Each model has strengths and risks. Hybrid and multicloud designs can provide flexibility, but they also introduce complexity in networking, identity, monitoring, cost management, and governance.</p>
+<p>Regions, availability zones, edge locations, and global services shape cloud architecture. Resilient designs must account for failure domains, data replication, control-plane dependencies, recovery objectives, and operational testing. A workload is not highly available merely because it runs in cloud.</p>
+<p>Cloud operations require disciplined identity management, security configuration, logging, backup, cost management, policy enforcement, and incident response. FinOps connects cloud spending to engineering and business accountability. Landing zones, guardrails, service catalogs, and infrastructure as code help teams move quickly without abandoning control.</p>
+<p>Cloud computing is most effective when treated as an operating model, not only as a hosting location. Good cloud practice balances speed, security, reliability, cost awareness, and maintainability.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Virtualization</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Containers and Kubernetes</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

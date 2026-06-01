@@ -1,0 +1,851 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Software Asset Management, Licensing, and Vendor Operations | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Software Asset Management, Licensing, and Vendor Operations"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VII — Enterprise Infrastructure and Operations / Chapter 43</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-asset-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software Asset Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#commercial-licensing-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Commercial Licensing Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#saas-subscription-and-seat-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">SaaS Subscription and Seat Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#open-source-licensing-obligations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Open Source Licensing Obligations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#entitlements-renewals-and-license-audits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Entitlements, Renewals, and License Audits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#shadow-it-and-unsanctioned-software" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Shadow IT and Unsanctioned Software</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#vendor-contracts-and-support-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Vendor Contracts and Support Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#procurement-legal-security-and-it-coordination" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Procurement, Legal, Security, and IT Coordination</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#end-of-life-and-end-of-support-risk" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">End-of-Life and End-of-Support Risk</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-cost-optimization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software Cost Optimization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-asset-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software Asset Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#commercial-licensing-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Commercial Licensing Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#saas-subscription-and-seat-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">SaaS Subscription and Seat Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#open-source-licensing-obligations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Open Source Licensing Obligations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#entitlements-renewals-and-license-audits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Entitlements, Renewals, and License Audits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#shadow-it-and-unsanctioned-software" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Shadow IT and Unsanctioned Software</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#vendor-contracts-and-support-models" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Vendor Contracts and Support Models</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#procurement-legal-security-and-it-coordination" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Procurement, Legal, Security, and IT Coordination</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#end-of-life-and-end-of-support-risk" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">End-of-Life and End-of-Support Risk</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#software-cost-optimization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Software Cost Optimization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-43--software-asset-management-licensing-and-vendor-operations">Chapter 43 — Software Asset Management, Licensing, and Vendor Operations</h1><a class="sl-anchor-link" href="#chapter-43--software-asset-management-licensing-and-vendor-operations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 43 — Software Asset Management, Licensing, and Vendor Operations”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Software is both a technical dependency and a business asset. An organization may rely on operating systems, databases, office suites, collaboration platforms, security tools, development tools, monitoring platforms, industry applications, open source libraries, cloud services, and software embedded inside devices. These products enable work, but they also create cost, security exposure, contractual obligations, data handling responsibilities, and operational dependencies.</p>
+<p>Software asset management, often shortened to <strong>SAM</strong>, is the discipline of managing software throughout its lifecycle. It connects inventory, licensing, procurement, deployment, usage, contracts, renewals, security, support status, and cost. SAM is not only a finance activity and not only an IT inventory activity. It sits between technology operations, procurement, legal, security, finance, compliance, and business ownership.</p>
+<p>The basic SAM question is simple: what software do we have, who uses it, what are we allowed to use, what does it cost, what risk does it create, and when must we act? Answering that question is difficult in modern environments. Software may be installed on laptops, packaged into server images, deployed in containers, consumed through SaaS subscriptions, bundled with hardware, embedded in cloud services, introduced through open source dependencies, or purchased by business teams outside central IT.</p>
+<p>This chapter explains software asset management and related vendor operations. It covers commercial licensing models, SaaS seat management, open source obligations, entitlements, renewals, audits, shadow IT, vendor contracts, coordination among business functions, end-of-life risk, and software cost optimization. The goal is to help the reader understand software as something that must be governed, operated, secured, and financially managed over time.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Need[Business or technical need] --> Procurement[Procurement and approval]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Procurement --> Entitlement[License or subscription entitlement]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Entitlement --> Deployment[Deployment or access assignment]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Deployment --> Usage[Usage and consumption]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Usage --> Review[Review, renewal, or retirement]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Review --> Procurement</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Deployment --> Security[Security and support monitoring]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Security --> Review</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  Need[Business or technical need] --> Procurement[Procurement and approval]  Procurement --> Entitlement[License or subscription entitlement]  Entitlement --> Deployment[Deployment or access assignment]  Deployment --> Usage[Usage and consumption]  Usage --> Review[Review, renewal, or retirement]  Review --> Procurement  Deployment --> Security[Security and support monitoring]  Security --> Review"><div></div></button></div></figure></div>
+<p>A useful starting point is this: buying software is not the same as managing software. Management continues after purchase through deployment, access control, usage monitoring, patching, contract review, renewal decisions, and eventual retirement.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="software-asset-management">Software Asset Management</h2><a class="sl-anchor-link" href="#software-asset-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Software Asset Management”</span></a></div>
+<p><strong>Software asset management</strong> is the set of practices used to track, control, optimize, and govern software assets. A software asset may be a purchased license, SaaS subscription, installed application, server product, database engine, operating system, open source component, developer tool, cloud marketplace product, or vendor-hosted platform. SAM tries to create a reliable view of these assets and connect that view to business decisions.</p>
+<p>The word “asset” can be misleading because software is often not owned in the same way as a physical device. In many cases, the organization buys a license, subscription, right to use, support agreement, or service access rather than ownership of the software itself. SAM therefore tracks both the software and the rights attached to it.</p>
+<p>A SAM program commonly answers several recurring questions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Question</th><th>Why it matters</th></tr></thead><tbody><tr><td>What software is installed or used?</td><td>Supports inventory, security, support, and cost management.</td></tr><tr><td>Who owns the business need?</td><td>Identifies who can approve renewals, changes, and retirement.</td></tr><tr><td>What rights has the organization purchased?</td><td>Helps avoid under-licensing, overbuying, and contract violations.</td></tr><tr><td>Who is using the software?</td><td>Supports seat management, access review, and cost allocation.</td></tr><tr><td>What data does the software process?</td><td>Connects software decisions to privacy, security, and compliance.</td></tr><tr><td>Is the software supported and patched?</td><td>Reduces operational and security risk.</td></tr><tr><td>When does the contract renew or expire?</td><td>Prevents surprise renewals, service loss, or rushed negotiations.</td></tr></tbody></table>
+<p>SAM depends on multiple data sources. Endpoint management tools can report installed desktop software. Server management tools can report products installed on servers. SaaS admin consoles can report users and roles. Identity systems can show assigned application access. Procurement systems can show purchase orders. Contract repositories can show terms and dates. Finance systems can show invoices. Cloud platforms can show marketplace subscriptions. Development tools can show package dependencies.</p>
+<p>No single data source is complete. An endpoint agent may detect an installed application but not the contract that allows it. A procurement record may show a purchase but not whether the software is still deployed. A SaaS console may show assigned seats but not whether users actually use them. An open source scanner may show a dependency but not whether the component is included in a distributed product. SAM is therefore a reconciliation discipline.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data source</th><th>Useful for</th><th>Limitation</th></tr></thead><tbody><tr><td>Endpoint inventory</td><td>Installed applications on managed devices</td><td>May miss unmanaged devices or portable applications.</td></tr><tr><td>Server inventory</td><td>Server software and versions</td><td>May miss cloud images, containers, or temporary workloads.</td></tr><tr><td>SaaS admin portals</td><td>Users, roles, subscriptions, and usage metrics</td><td>Data varies widely by vendor and license tier.</td></tr><tr><td>Identity provider</td><td>Application assignments and sign-in activity</td><td>Does not always prove license consumption or feature use.</td></tr><tr><td>Procurement records</td><td>Purchases, approvals, and vendors</td><td>May not show deployment or current usage.</td></tr><tr><td>Contract repository</td><td>Terms, renewal dates, and audit clauses</td><td>Requires accurate metadata and ownership.</td></tr><tr><td>Finance systems</td><td>Spend, invoices, cost centers, and vendors</td><td>May not map cleanly to product usage.</td></tr><tr><td>Code and dependency scanners</td><td>Open source and third-party components</td><td>Requires interpretation of scope, license, and distribution.</td></tr></tbody></table>
+<p>A mature SAM program defines ownership. IT may operate discovery tools, but business owners should understand why software is needed. Procurement may negotiate commercial terms, but technical teams understand deployment and integration risk. Legal interprets license and contract terms. Security evaluates data handling and vendor risk. Finance tracks spend. Without clear roles, SAM becomes a fragmented spreadsheet exercise.</p>
+<p>SAM also supports security. Unknown software can introduce vulnerabilities, unsupported components, unnecessary services, browser extensions, unmanaged agents, or risky data flows. A system inventory that includes software versions helps vulnerability management determine where patches or upgrades are needed. SaaS inventories help security teams understand where users may be storing company data outside approved controls.</p>
+<p>SAM is sometimes associated only with avoiding software vendor audits. Compliance matters, but a narrow audit-defense view misses much of the value. SAM also helps reduce waste, retire duplicate tools, identify unsupported products, improve vendor negotiations, strengthen access control, support incident response, and reduce operational complexity.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Software inventory and software asset management are not the same thing. Inventory tells an organization what may exist. SAM connects inventory to entitlements, contracts, business ownership, usage, risk, renewal decisions, and cost.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="commercial-licensing-models">Commercial Licensing Models</h2><a class="sl-anchor-link" href="#commercial-licensing-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Commercial Licensing Models”</span></a></div>
+<p>Commercial software licensing defines the terms under which an organization may use a software product or service. Licensing terms are contractual, and they can vary significantly by vendor, product, edition, deployment model, region, and negotiated agreement. A beginner does not need to memorize every licensing model, but should understand why licensing affects architecture, procurement, compliance, and cost.</p>
+<p>A <strong>license</strong> grants permission to use software under defined conditions. Those conditions may include who may use it, where it may run, how many copies may exist, which features are available, whether virtualization is allowed, whether external users may access it, whether backup or disaster recovery instances are permitted, and whether support or updates are included.</p>
+<p>Commercial licensing has moved through several common patterns. Per-device licensing assigns rights to a device. Per-user licensing assigns rights to a named or authenticated user. Concurrent licensing limits the number of users or sessions active at the same time. Processor, core, and server licensing measure the hardware or virtual capacity that runs the software. Subscription licensing grants rights for a period of time rather than indefinitely. Consumption-based licensing charges by usage, such as transactions, storage, API calls, or compute units.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Licensing model</th><th>How it is commonly measured</th><th>Example concern</th></tr></thead><tbody><tr><td>Per device</td><td>Number of devices using or installing the software</td><td>Shared devices, virtual desktops, and retired hardware must be tracked.</td></tr><tr><td>Per named user</td><td>Specific users assigned rights</td><td>Disabled users and role changes can leave unused seats assigned.</td></tr><tr><td>Concurrent user</td><td>Number of simultaneous users or sessions</td><td>Peak usage matters more than total employee count.</td></tr><tr><td>Per server</td><td>Number of servers running the product</td><td>Virtualization and disaster recovery rules may affect count.</td></tr><tr><td>Per core or processor</td><td>CPU cores, sockets, or virtual cores</td><td>Hardware architecture and virtualization can change licensing exposure.</td></tr><tr><td>Per feature or edition</td><td>Enabled product capabilities</td><td>Users may need different editions based on job role.</td></tr><tr><td>Subscription</td><td>Access rights during a contract period</td><td>Renewal timing and price changes affect operating cost.</td></tr><tr><td>Consumption</td><td>Measured usage such as storage, transactions, or API calls</td><td>Costs may fluctuate with usage and need monitoring.</td></tr></tbody></table>
+<p>Perpetual licenses and subscriptions are often confused. A perpetual license may grant ongoing rights to use a specific version, but support, upgrades, maintenance, and cloud services may still require active agreements. A subscription usually grants use only while the subscription is active. In practice, contract details matter more than the label.</p>
+<p>Virtualization makes licensing more complicated. A product may be licensed per physical host, virtual machine, virtual core, cluster, user, or environment. Moving a workload between hosts can affect license counting if the license is tied to hardware. Disaster recovery instances, high-availability replicas, test environments, and development environments may be treated differently depending on the agreement. These details influence architecture decisions.</p>
+<p>Cloud and SaaS licensing introduce their own patterns. A cloud marketplace product may charge per hour, per instance, per user, or by usage. A SaaS product may have tiers such as basic, professional, enterprise, or premium, each with different features and security controls. Some advanced security, audit, data retention, identity, or compliance features may require higher-tier licenses. This can make security architecture dependent on licensing decisions.</p>
+<p>Licensing also affects access for external users. Customers, contractors, suppliers, students, patients, franchisees, or business partners may not fit normal employee licensing assumptions. Some products require special external user licensing or prohibit certain forms of access under standard terms. External access should be reviewed before systems are exposed beyond the organization.</p>
+<blockquote>
+<p><strong>Note:</strong> This chapter explains licensing concepts at a general level. Actual license interpretation should involve the relevant contract, vendor documentation, procurement team, and legal counsel where appropriate.</p>
+</blockquote>
+<p>Licensing models can create incentives. A per-user model may encourage strict seat review. A consumption model may encourage usage monitoring and budgets. A per-core model may influence server sizing and virtualization design. A feature-tier model may encourage role-based assignment. Good SAM practice does not treat licensing as an afterthought; it considers licensing during design, procurement, deployment, and renewal.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="saas-subscription-and-seat-management">SaaS Subscription and Seat Management</h2><a class="sl-anchor-link" href="#saas-subscription-and-seat-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “SaaS Subscription and Seat Management”</span></a></div>
+<p>Software as a Service, or <strong>SaaS</strong>, changed software asset management by moving many applications from locally installed software to vendor-hosted platforms. SaaS products are often purchased as subscriptions and assigned to users through accounts, groups, or roles. This makes access management, identity integration, renewal tracking, and usage review central to SAM.</p>
+<p>A <strong>seat</strong> usually means a subscription assigned to a user or account, but the exact meaning varies by vendor. Some products charge for every enabled user. Others charge for active users during a period. Some charge by role, feature tier, storage, transactions, workspace, device, or organization. A user may have one license in one product and several add-on subscriptions in another. Seat management therefore requires product-specific understanding.</p>
+<p>SaaS subscriptions often grow gradually. A department starts with a small purchase, invites more users, enables add-ons, creates workspaces, upgrades tiers, and stores important business data. Over time, the product becomes operationally important. If the subscription was not centrally tracked, the organization may later discover unknown costs, unmanaged data, weak access controls, or contractual commitments.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>SaaS management area</th><th>Practical question</th><th>Risk if unmanaged</th></tr></thead><tbody><tr><td>User assignment</td><td>Who has access and which tier do they have?</td><td>Unused seats, excessive access, or missing access for critical users.</td></tr><tr><td>Usage activity</td><td>Are assigned users actually using the product?</td><td>Paying for inactive accounts or unnecessary premium tiers.</td></tr><tr><td>Role configuration</td><td>What can administrators, users, and guests do?</td><td>Data exposure or unauthorized changes.</td></tr><tr><td>Identity integration</td><td>Is access connected to the central identity provider?</td><td>Orphaned accounts after employees leave.</td></tr><tr><td>Data location and sharing</td><td>What information is stored and shared?</td><td>Privacy, retention, or confidentiality issues.</td></tr><tr><td>Renewal date</td><td>When does the subscription renew?</td><td>Surprise renewals or loss of service.</td></tr><tr><td>Add-ons and overages</td><td>What features or usage create extra cost?</td><td>Unplanned spend and difficult budgeting.</td></tr></tbody></table>
+<p>Identity integration is one of the most important controls for SaaS management. When SaaS applications use single sign-on and automated provisioning, access can be tied to employee lifecycle events. A user who leaves the organization can be disabled centrally. A user who changes roles can be removed from a group that grants premium access. Without integration, administrators may need to create and remove accounts manually in each application.</p>
+<p>Usage review is not only a cost activity. Inactive accounts may still have access to sensitive data. Dormant administrator accounts are especially risky because they may retain high privileges without active oversight. Guest users, contractors, shared mailboxes, service accounts, and integration accounts should be reviewed carefully because they often fall outside normal employee patterns.</p>
+<p>SaaS tiers create management challenges. A basic tier may provide enough features for most users, while administrators, analysts, developers, or compliance staff may need higher tiers. Assigning everyone the highest tier is simple but expensive. Assigning too few high-tier licenses may block required security, reporting, retention, or administrative capabilities. A good seat management process maps roles to license needs.</p>
+<p>SaaS management also includes offboarding. Removing a user account may not be enough if the user owns workspaces, automation rules, dashboards, data connectors, shared folders, API tokens, or scheduled reports. Before disabling an account, operational ownership may need to be transferred. Some SaaS platforms support account suspension, ownership transfer, archival, or content reassignment; others require manual processes.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A SaaS user may be both a license consumer and the owner of business-critical data or automations. Offboarding should consider content ownership, integration tokens, scheduled jobs, shared links, and administrator roles before deleting or permanently removing accounts.</p>
+</blockquote>
+<p>SaaS subscriptions should be connected to financial management. Owners should know cost center, renewal date, committed spend, unit cost, assigned seats, active usage, and planned growth. This allows better budgeting and negotiation. It also helps identify duplicate tools, such as multiple survey platforms, diagramming tools, project management tools, or file-sharing services used by different teams.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="open-source-licensing-obligations">Open Source Licensing Obligations</h2><a class="sl-anchor-link" href="#open-source-licensing-obligations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Open Source Licensing Obligations”</span></a></div>
+<p>Open source software is software made available under licenses that grant rights to use, study, modify, and distribute the software under defined conditions. Open source is essential to modern computing. Operating systems, programming languages, web frameworks, databases, libraries, build tools, container images, security tools, and cloud-native platforms often include open source components.</p>
+<p>Open source software is not “license-free.” It is licensed differently from proprietary software. Open source licenses grant important freedoms, but they may also impose obligations. Those obligations can include preserving copyright notices, including license text, documenting modifications, making source code available under certain conditions, or ensuring that combined works meet license compatibility requirements.</p>
+<p>A useful beginner distinction is between permissive and copyleft licenses. <strong>Permissive licenses</strong> generally allow broad reuse with notice and license preservation requirements. <strong>Copyleft licenses</strong> generally require derivative or combined works to be distributed under the same or compatible license under defined circumstances. Weak copyleft licenses apply more narrowly, often to modifications of the licensed component itself rather than all surrounding software. The exact effect depends on the license text and how the software is used and distributed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>License category</th><th>General idea</th><th>Typical obligation area</th></tr></thead><tbody><tr><td>Permissive</td><td>Allows broad reuse with limited conditions</td><td>Preserve copyright notices and license text.</td></tr><tr><td>Weak copyleft</td><td>Applies sharing requirements to the component or library in defined ways</td><td>Provide source for modifications to the covered component where required.</td></tr><tr><td>Strong copyleft</td><td>May require derivative works to use the same or compatible license when distributed</td><td>Review distribution model and combined work obligations carefully.</td></tr><tr><td>Network copyleft</td><td>Can trigger obligations when software is used over a network, depending on license</td><td>Review hosted service use and source availability requirements.</td></tr><tr><td>Proprietary source-available</td><td>Source code may be visible but not open source under standard definitions</td><td>Do not assume permission to modify, redistribute, or use commercially.</td></tr></tbody></table>
+<p>The most important operational question is not merely “Are we using open source?” Nearly every modern organization does. The better question is “Where are we using it, under which licenses, in what products or services, and with what obligations?” The answer may differ for internal tools, hosted services, distributed software, mobile apps, firmware, container images, and customer-delivered products.</p>
+<p>Open source obligations often become visible through software composition analysis tools. These tools scan source code, package manifests, lock files, container images, or built artifacts to identify dependencies and their licenses. The results still require interpretation. A scanner may identify a package, but the organization must understand whether the package is actually used, whether it is redistributed, whether it is modified, whether license metadata is accurate, and whether the license is acceptable for the intended use.</p>
+<p>A <strong>software bill of materials</strong>, or <strong>SBOM</strong>, lists components included in a software product or artifact. SBOMs support security, compliance, and supply chain transparency. They can help teams identify where a vulnerable or restricted component is used. They can also help legal and compliance teams review license obligations. An SBOM is only useful if it is generated accurately, updated when software changes, and connected to ownership and remediation processes.</p>
+<p>Open source governance should support developers rather than surprise them late in delivery. Clear policies can identify approved licenses, restricted licenses, prohibited licenses, review paths, attribution requirements, and procedures for introducing new dependencies. Developer workflows can include automated dependency checks in pull requests or CI/CD pipelines. Legal and security review should be proportional to risk.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Publicly available source code is not automatically open source. Open source depends on license terms that grant specific rights. Code that is visible on the internet may still be proprietary or restricted.</p>
+</blockquote>
+<p>Open source also affects vendor operations. Commercial products often include open source components. Vendors may provide SBOMs, open source notices, vulnerability disclosures, or license reports. Procurement and security reviews should ask how vendors manage third-party components, how they respond to vulnerabilities, and whether they can provide component transparency when needed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="entitlements-renewals-and-license-audits">Entitlements, Renewals, and License Audits</h2><a class="sl-anchor-link" href="#entitlements-renewals-and-license-audits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Entitlements, Renewals, and License Audits”</span></a></div>
+<p>An <strong>entitlement</strong> is a documented right to use software or service capabilities under specific terms. It may come from a purchase order, contract, license certificate, enterprise agreement, subscription, cloud marketplace subscription, support agreement, or vendor portal. Entitlements describe what the organization is allowed to use; deployment and usage data describe what the organization actually uses. SAM compares the two.</p>
+<p>Entitlement management requires careful records. The organization should know vendor, product, edition, metric, quantity, term, support coverage, renewal date, contract identifier, purchase source, cost center, restrictions, and owner. Without this information, it is difficult to prove compliance, negotiate renewals, or decide whether to retire software.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Entitlement field</th><th>Example meaning</th></tr></thead><tbody><tr><td>Vendor and product</td><td>Which software or service the right applies to.</td></tr><tr><td>Edition or tier</td><td>Which feature set is included.</td></tr><tr><td>Metric</td><td>User, device, core, server, tenant, transaction, storage, or other measure.</td></tr><tr><td>Quantity</td><td>Number of units purchased or committed.</td></tr><tr><td>Term</td><td>Start and end date of the rights or subscription.</td></tr><tr><td>Support coverage</td><td>Whether maintenance, updates, or support are included.</td></tr><tr><td>Restrictions</td><td>Limits on geography, affiliates, external users, virtualization, or environment.</td></tr><tr><td>Owner</td><td>Business or technical owner accountable for renewal and use.</td></tr></tbody></table>
+<p>Renewals are a major part of vendor operations. Many software contracts renew annually or on multi-year cycles. Some renew automatically unless cancelled by a notice deadline. Others require true-up, usage reporting, updated quantities, or renegotiation. A renewal calendar helps organizations avoid last-minute decisions and automatic renewals for products they no longer need.</p>
+<p>A good renewal process starts before the deadline. The owner should review usage, business need, support status, vendor performance, security findings, contract terms, price changes, alternatives, and decommissioning plans. Procurement can then negotiate from an informed position. Waiting until the final week before renewal often removes leverage and leads to poor decisions.</p>
+<p>License audits are formal reviews conducted by or on behalf of software vendors to verify whether usage complies with license terms. Audits can be disruptive if records are incomplete. They may require inventory data, deployment counts, user counts, architecture diagrams, virtualization details, purchase records, and explanations of usage. A strong SAM program reduces audit risk by maintaining records continuously rather than reconstructing them under pressure.</p>
+<p>Audit readiness does not mean hostility toward vendors. It means the organization can provide accurate, controlled, and reviewed information. Audit responses should usually involve procurement, legal, IT, SAM, and relevant technical owners. Uncoordinated responses can create confusion, over-disclosure, or inconsistent statements.</p>
+<p>True-up processes are related to audits but are often part of normal enterprise agreements. A true-up reconciles actual usage against purchased entitlements and adjusts quantities or payment. True-ups are easier when usage is monitored regularly. They are painful when the organization discovers growth only after a reporting deadline.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Renewal dates, cancellation notice dates, and price-protection deadlines should be tracked separately. The date when a contract ends may be too late to avoid an automatic renewal or negotiate effectively.</p>
+</blockquote>
+<p>Entitlement management also supports disaster recovery and mergers. During an outage, teams need to know whether software can legally and technically run in a recovery environment. During mergers or divestitures, organizations need to know which licenses are transferable, which affiliates are covered, and which products must be separated or re-contracted. These are contractual questions that require early review.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="shadow-it-and-unsanctioned-software">Shadow IT and Unsanctioned Software</h2><a class="sl-anchor-link" href="#shadow-it-and-unsanctioned-software"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Shadow IT and Unsanctioned Software”</span></a></div>
+<p><strong>Shadow IT</strong> refers to technology used without appropriate visibility, approval, governance, or support from the organization’s normal technology management functions. Shadow IT can include SaaS applications purchased with credit cards, browser extensions, file-sharing tools, messaging apps, automation platforms, databases, cloud accounts, AI tools, and locally installed software. The term does not always imply malicious intent. Often, teams adopt tools because they have real work to do and official processes feel too slow or inadequate.</p>
+<p>Shadow IT creates several risks. The organization may not know where data is stored, who has access, what terms apply, whether the vendor meets security requirements, whether records can be retained or deleted properly, whether the tool integrates safely with identity systems, or what happens if the employee who purchased it leaves. Costs may also be fragmented across expense reports and departmental budgets.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Shadow IT example</th><th>Why teams adopt it</th><th>Possible risk</th></tr></thead><tbody><tr><td>Unapproved file-sharing service</td><td>Easy collaboration with external parties</td><td>Sensitive data stored outside approved controls.</td></tr><tr><td>Departmental SaaS tool</td><td>Solves a workflow quickly</td><td>No identity integration, retention policy, or contract review.</td></tr><tr><td>Browser extension</td><td>Improves productivity</td><td>Excessive permissions or data exposure.</td></tr><tr><td>Personal automation script</td><td>Reduces repetitive work</td><td>Uses unmanaged credentials or breaks when owner leaves.</td></tr><tr><td>Cloud account outside landing zone</td><td>Fast experimentation</td><td>Public exposure, weak logging, uncontrolled spend.</td></tr><tr><td>Unsanctioned AI tool</td><td>Drafting, summarization, or analysis</td><td>Confidential data entered into an unapproved service.</td></tr></tbody></table>
+<p>The existence of shadow IT is often a signal. It may indicate that official tools do not meet user needs, procurement is too slow, security review is unclear, the internal platform is difficult to use, or employees do not know which tools are approved. A purely punitive approach may drive usage further underground. A better approach combines discovery, education, streamlined approval, clear standards, and practical alternatives.</p>
+<p>Discovery can use expense analysis, network logs, identity provider application data, endpoint inventory, browser extension inventory, SaaS security posture tools, cloud account discovery, and vendor questionnaires. Discovery should be used carefully. The goal is not to shame teams but to understand risk and bring important tools into governance.</p>
+<p>Organizations often maintain an approved software catalog. A catalog can list available tools, request paths, data classifications supported, approved use cases, license information, and support contacts. If users can easily find approved alternatives, they are less likely to adopt unmanaged tools. The catalog should be kept current; an outdated catalog loses credibility.</p>
+<p>Unsanctioned software should be triaged by risk. A small local utility that processes no sensitive data may not require the same response as an unapproved SaaS platform storing customer records. High-risk tools may need immediate containment, vendor review, data export, access revocation, or replacement. Lower-risk tools may be allowed temporarily while ownership and controls are established.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Shadow IT is especially risky when it stores regulated data, customer information, credentials, source code, financial records, legal material, health data, or confidential business plans. The risk comes not only from the tool itself, but from the absence of visibility, ownership, and control.</p>
+</blockquote>
+<p>Shadow IT management should include exit planning. If a team has already built a business process around an unsanctioned tool, simply blocking access may disrupt work. A transition plan may be needed to export data, migrate workflows, preserve records, notify users, revoke integrations, and retire accounts.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="vendor-contracts-and-support-models">Vendor Contracts and Support Models</h2><a class="sl-anchor-link" href="#vendor-contracts-and-support-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Vendor Contracts and Support Models”</span></a></div>
+<p>Many software assets depend on vendor relationships. A vendor may provide software licenses, SaaS services, implementation services, support, hosting, managed operations, training, professional services, or integration tools. Vendor operations is the ongoing management of these relationships after purchase.</p>
+<p>Contracts define responsibilities and expectations. They may cover service scope, pricing, license metrics, support levels, renewal terms, termination rights, data handling, confidentiality, security obligations, incident notification, audit rights, intellectual property, subcontractors, service-level commitments, limitation of liability, and exit assistance. Technical teams do not need to write contracts, but they should understand how contract terms affect operations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Contract area</th><th>Operational significance</th></tr></thead><tbody><tr><td>Scope of service</td><td>Defines what the vendor is and is not responsible for.</td></tr><tr><td>Service levels</td><td>Sets expectations for availability, support response, or restoration.</td></tr><tr><td>Support channels</td><td>Determines how incidents are reported and escalated.</td></tr><tr><td>Data handling</td><td>Affects privacy, confidentiality, residency, retention, and deletion.</td></tr><tr><td>Security obligations</td><td>Defines controls, reporting duties, assessments, and incident notice.</td></tr><tr><td>Audit rights</td><td>Determines whether the organization can review controls or compliance evidence.</td></tr><tr><td>Renewal and termination</td><td>Controls timing, cancellation rights, and exit planning.</td></tr><tr><td>Data export</td><td>Determines whether and how the organization can retrieve data.</td></tr><tr><td>Subprocessors or subcontractors</td><td>Identifies third parties involved in service delivery.</td></tr></tbody></table>
+<p>Support models vary. Some products include community support only. Others include business-hour support, 24/7 critical incident support, named technical account managers, premium support, managed service options, or professional services. Support may cover product defects but not custom configuration, third-party integrations, user training, performance tuning, or data repair. The contract and support description matter.</p>
+<p>Support severity definitions should be understood before an incident. A vendor may define severity based on total service outage, business impact, workaround availability, number of affected users, or production status. If the organization considers a payroll issue critical but the vendor classifies it as a lower severity because the service is technically online, escalation may be difficult unless terms are clear.</p>
+<p>Vendor support also depends on environment state. Vendors may refuse or limit support for unsupported versions, unapproved customizations, modified code, unpatched systems, expired maintenance, or configurations outside documented requirements. This connects vendor management to patching, lifecycle management, and architecture standards.</p>
+<p>SaaS vendors create additional operational dependencies. The organization may depend on vendor uptime, incident communication, data backup practices, API stability, identity integration, logging capabilities, export tools, and roadmap decisions. SaaS reduces some internal infrastructure responsibilities but increases dependence on contract terms and vendor operations.</p>
+<p>Exit planning is often neglected. Before adopting a product, teams should ask how data can be exported, how long export takes, what format is available, whether metadata and audit logs are included, whether integrations can be replaced, and what happens when the contract ends. A tool that is easy to enter but hard to leave can create lock-in.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> A deeply integrated vendor platform can provide strong functionality and faster delivery, but it can also increase switching cost. The decision should consider long-term operational dependency, not only the initial feature list.</p>
+</blockquote>
+<p>Vendor performance should be reviewed periodically. Reviews may include support responsiveness, uptime history, incident quality, roadmap fit, security posture, cost changes, contract compliance, user satisfaction, and unresolved risks. These reviews help decide whether to renew, renegotiate, consolidate, replace, or retire the service.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="procurement-legal-security-and-it-coordination">Procurement, Legal, Security, and IT Coordination</h2><a class="sl-anchor-link" href="#procurement-legal-security-and-it-coordination"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Procurement, Legal, Security, and IT Coordination”</span></a></div>
+<p>Software decisions cross organizational boundaries. Procurement focuses on sourcing, pricing, negotiation, purchasing process, and vendor management. Legal reviews contract terms, license rights, liability, privacy language, intellectual property, and compliance obligations. Security assesses risk, access control, data protection, vendor controls, integration design, and incident response. IT evaluates architecture, supportability, identity integration, deployment, operations, and lifecycle management. Business owners define the need and fund the service.</p>
+<p>When these groups work separately, software adoption becomes slow or risky. A business team may buy a tool before security review. Security may block a tool without understanding business urgency. Legal may negotiate terms without knowing technical data flows. IT may be asked to support a product after deployment with no budget or documentation. Procurement may renew software that nobody actively owns.</p>
+<p>A coordinated intake process helps. It should collect enough information to route the request without becoming unnecessary bureaucracy. Important information includes business purpose, data classification, user population, vendor, product, deployment model, integration needs, identity requirements, estimated cost, renewal timing, support expectations, and whether the product replaces or duplicates an existing tool.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Function</th><th>Primary concern</th><th>Example question</th></tr></thead><tbody><tr><td>Business owner</td><td>Value and process fit</td><td>What problem does this software solve, and who is accountable for it?</td></tr><tr><td>Procurement</td><td>Commercial terms and sourcing</td><td>Is there an existing contract or preferred vendor?</td></tr><tr><td>Legal</td><td>Contractual rights and obligations</td><td>What are the license, liability, privacy, and termination terms?</td></tr><tr><td>Security</td><td>Risk and control posture</td><td>What data is processed, and how is access protected?</td></tr><tr><td>IT operations</td><td>Supportability and integration</td><td>How will the software be deployed, monitored, updated, and retired?</td></tr><tr><td>Finance</td><td>Budget and cost allocation</td><td>Which cost center pays, and what is the renewal commitment?</td></tr><tr><td>Compliance or privacy</td><td>Regulatory obligations</td><td>Does the software process regulated or personal data?</td></tr></tbody></table>
+<p>The best process is risk-based. A small approved desktop utility may not need the same review as a SaaS platform that stores customer data and integrates with identity, email, and finance systems. High-risk requests should receive deeper review. Low-risk, repeatable requests should move through standard catalog paths quickly.</p>
+<p>Coordination also matters after purchase. Someone must onboard users, assign licenses, configure identity integration, define administrators, document support paths, monitor usage, track renewal dates, review access, and plan retirement. A purchase without operational ownership becomes a future problem.</p>
+<p>Software request processes should avoid creating incentives for bypass. If official procurement takes months for low-risk tools, employees may use personal cards. If security questions are vague or repetitive, business teams may delay engagement. If approved tools are hard to find, users may search the internet and choose their own. Governance works best when the safe path is practical.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A software request should not be considered complete when the purchase order is issued. Completion should include ownership, access model, support path, license assignment process, renewal metadata, and retirement expectations.</p>
+</blockquote>
+<p>Coordination is especially important for mergers, acquisitions, and divestitures. Software contracts may not transfer automatically. SaaS tenants may need to be separated or consolidated. User access, data export, identity domains, security controls, and renewal commitments may all require planning. Poor software records can make these transitions slower and more expensive.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="end-of-life-and-end-of-support-risk">End-of-Life and End-of-Support Risk</h2><a class="sl-anchor-link" href="#end-of-life-and-end-of-support-risk"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “End-of-Life and End-of-Support Risk”</span></a></div>
+<p>Software has a lifecycle. Vendors release versions, provide updates, fix defects, publish security patches, and eventually stop supporting older products. <strong>End of life</strong> and <strong>end of support</strong> describe points where a product or version is no longer actively maintained, supported, or updated according to vendor policy. Terminology varies by vendor, but the risk is consistent: unsupported software becomes harder to secure and operate.</p>
+<p>End-of-support risk is not limited to operating systems. It can affect databases, middleware, programming languages, application servers, network appliances, firmware, SaaS API versions, browser plugins, mobile apps, development frameworks, reporting tools, and line-of-business applications. It can also affect open source components when maintainers stop releasing updates or a project becomes inactive.</p>
+<p>Unsupported software creates several problems. Security vulnerabilities may remain unpatched. Vendors may refuse support. Compatible hardware or operating systems may become unavailable. Integration partners may stop testing against the old version. Administrators familiar with the product may leave. Compliance auditors may question continued use. Disaster recovery may fail because installation media, activation methods, or dependencies are no longer available.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lifecycle risk</th><th>Example impact</th></tr></thead><tbody><tr><td>No security patches</td><td>Known vulnerabilities remain exploitable.</td></tr><tr><td>Limited vendor support</td><td>Incidents take longer to resolve or cannot be escalated.</td></tr><tr><td>Compatibility loss</td><td>New operating systems, browsers, databases, or APIs no longer work.</td></tr><tr><td>Knowledge loss</td><td>Fewer staff understand installation, configuration, or troubleshooting.</td></tr><tr><td>Compliance concern</td><td>Auditors may flag unsupported platforms handling important data.</td></tr><tr><td>Recovery difficulty</td><td>Rebuilding after failure may require obsolete media or dependencies.</td></tr><tr><td>Vendor price pressure</td><td>Extended support may be expensive or unavailable.</td></tr></tbody></table>
+<p>Lifecycle tracking should be part of SAM. The inventory should identify product name, version, deployment location, owner, support status, business criticality, data sensitivity, and replacement plan. A system with low business impact may be retired quickly. A critical legacy system may require a multi-year modernization plan. The key is to make lifecycle risk visible early.</p>
+<p>End-of-support remediation can take several forms. The organization may upgrade to a supported version, migrate to a replacement product, isolate the system, purchase extended support, remove internet exposure, strengthen monitoring, restrict access, document compensating controls, or retire the service. These are not equally good solutions. Compensating controls may reduce risk temporarily, but they do not make unsupported software fully safe.</p>
+<p>Legacy dependencies often complicate upgrades. An old application may require an old database. The old database may require an old operating system. The old operating system may require unsupported hardware or virtualization settings. This chain of dependencies should be mapped. Upgrading one component without understanding the chain can break the service.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Unsupported software should not be treated only as an IT hygiene issue. If it supports critical operations or stores sensitive data, it becomes a security, continuity, compliance, and business risk.</p>
+</blockquote>
+<p>Lifecycle planning should be tied to budgeting. Replacing unsupported software often requires project funding, testing, data migration, user training, integration changes, and business process updates. If lifecycle work is not planned until the final support date, the organization may be forced into expensive emergency extensions or risky continued operation.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="software-cost-optimization">Software Cost Optimization</h2><a class="sl-anchor-link" href="#software-cost-optimization"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Software Cost Optimization”</span></a></div>
+<p>Software cost optimization is the practice of reducing waste and aligning software spend with business value, risk, and usage. It is not simply cutting licenses. A poorly planned reduction can remove capabilities that teams need, weaken security, interrupt operations, or damage vendor relationships. Good optimization uses data to make informed decisions.</p>
+<p>Software costs appear in many places. There are license fees, SaaS subscriptions, maintenance fees, support contracts, implementation services, training, integration costs, cloud consumption, storage, premium add-ons, marketplace charges, professional services, renewal uplifts, and internal administration effort. A product that appears inexpensive per user may become expensive when integrations, support, and data migration are considered.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Optimization opportunity</th><th>Example action</th><th>Caution</th></tr></thead><tbody><tr><td>Unused seats</td><td>Remove or reassign inactive users</td><td>Verify whether accounts own data, workflows, or records.</td></tr><tr><td>Wrong tier</td><td>Move users to a lower tier that meets their needs</td><td>Do not remove required security or compliance features.</td></tr><tr><td>Duplicate tools</td><td>Consolidate overlapping products</td><td>Consider migration cost and user workflow impact.</td></tr><tr><td>Shelfware</td><td>Retire purchased but unused software</td><td>Confirm future commitments and contract terms.</td></tr><tr><td>Overprovisioned server licensing</td><td>Revisit architecture or capacity</td><td>Avoid changes that reduce performance or resilience.</td></tr><tr><td>Auto-renewals</td><td>Review before cancellation deadline</td><td>Ensure no business process depends on the tool.</td></tr><tr><td>Consumption spikes</td><td>Set budgets, alerts, and usage controls</td><td>Understand whether spikes reflect legitimate business activity.</td></tr></tbody></table>
+<p>Usage data is central to optimization. For SaaS products, usage may include sign-ins, active days, created content, feature usage, storage, API calls, or administrator activity. For installed software, usage may include launch data, metering, device association, or server activity. Usage data must be interpreted carefully. A rarely used tool may still be essential during quarterly close, annual reporting, emergency response, or audit work.</p>
+<p>Cost optimization should also examine value. A security tool that seems expensive may reduce incident risk or compliance burden. A collaboration platform may reduce manual work across many departments. A developer tool may improve delivery speed. A duplicate tool may be justified if it supports a specialized engineering, design, legal, or regulated workflow. The goal is not minimum spend; it is appropriate spend.</p>
+<p>Contract strategy affects cost. Organizations may negotiate volume discounts, enterprise agreements, committed spend, price protections, co-terming, flexible license pools, or conversion rights. These arrangements can reduce cost but may also create lock-in or reduce flexibility. A large commitment is beneficial only if the organization can use it effectively.</p>
+<p>Software cost optimization connects to chargeback and showback. <strong>Chargeback</strong> bills software cost to consuming departments. <strong>Showback</strong> reports usage and cost without internal billing. Both can improve awareness. They can also create perverse incentives if teams avoid necessary tools to reduce visible cost while creating hidden operational risk.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Centralizing software purchasing can improve negotiation and governance, but excessive central control may slow teams and encourage shadow IT. Decentralized purchasing can be responsive, but it often creates duplication, inconsistent controls, and weaker buying power.</p>
+</blockquote>
+<p>Optimization should be continuous. A one-time cleanup may remove obvious waste, but new subscriptions, users, add-ons, and tools appear constantly. Regular review cycles should align with renewals, employee lifecycle events, budget planning, and technology roadmap decisions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that software asset management is only about compliance with license terms. Compliance is important, but SAM also supports security, cost control, vendor management, supportability, lifecycle planning, incident response, and business continuity.</p>
+<p>Another misunderstanding is that purchasing software completes the management task. Purchase is only one step. The organization still needs to assign access, configure controls, document ownership, track usage, monitor support status, manage renewals, protect data, and eventually retire the software.</p>
+<p>Some people assume SaaS removes the need for asset management because the vendor hosts the application. SaaS changes the management model, but it does not remove responsibility. The organization still manages users, roles, data sharing, identity integration, contract terms, renewal cost, vendor risk, and offboarding.</p>
+<p>Open source is sometimes misunderstood as free in every sense. Open source may have no purchase price, but it has license obligations, security responsibilities, maintenance requirements, support considerations, and supply chain implications. The absence of a vendor invoice does not mean the absence of risk.</p>
+<p>A further misunderstanding is that all unused licenses should be removed immediately. Removing access without checking ownership of data, workflows, integrations, or business timing can cause disruption. License cleanup should be informed by usage, role, ownership, and operational dependency.</p>
+<p>Finally, shadow IT is sometimes treated only as user misconduct. It may involve policy violations, but it can also reveal unmet business needs, slow approval paths, poor internal tooling, or unclear standards. Effective governance addresses both the risky behavior and the reason it emerged.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Software asset data is security-relevant. A reliable inventory helps teams identify vulnerable versions, unsupported products, unapproved browser extensions, risky SaaS applications, exposed services, and software installed on sensitive systems. During an incident, responders may need to know where a product is deployed, which vendor supports it, which accounts administer it, and whether the vendor has reported related issues.</p>
+<p>Access to software management systems should be controlled. SAM platforms, SaaS administration consoles, procurement systems, contract repositories, and vendor portals may reveal sensitive information about infrastructure, costs, security tools, employee roles, and business plans. Administrative accounts in these systems should use strong authentication, least privilege, and audit logging.</p>
+<p>License and subscription data can also affect resilience. If a license server, activation service, vendor portal, or subscription payment fails, software may stop working or become difficult to recover. Critical systems should be reviewed for license dependencies during disaster recovery planning. Recovery environments should be licensed and technically ready before an incident.</p>
+<p>Vendor security review should be proportional to risk. A tool that stores public marketing assets requires less scrutiny than a SaaS platform that stores employee records, customer data, legal documents, source code, or authentication logs. Reviews should consider data classification, identity integration, encryption, logging, incident notification, subcontractors, retention, deletion, and exit support.</p>
+<p>Open source and commercial software both require patch and vulnerability management. Commercial support does not guarantee immediate safety, and open source does not guarantee insecurity. The key questions are whether the component is maintained, whether vulnerabilities are tracked, whether patches can be applied, and who owns remediation.</p>
+<p>Contract renewals should include operational review. Before renewal, teams should ask whether the product is still needed, whether it has known security issues, whether usage justifies spend, whether support has been effective, whether there are unresolved incidents, whether data export is practical, and whether the vendor remains aligned with the organization’s roadmap.</p>
+<p>Software retirement must be handled deliberately. Removing a product may require data export, records retention, license termination, account removal, integration shutdown, DNS changes, endpoint uninstall, documentation updates, user communication, and deletion certificates or evidence where required. A poorly managed retirement can leave orphaned data, active accounts, broken workflows, or unexpected renewal charges.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A software catalog should not only say what tools are available. It should also identify owners, support paths, data classifications, license models, renewal dates, and approved use cases.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Software asset management</td><td>The discipline of tracking, controlling, optimizing, and governing software assets, licenses, subscriptions, usage, contracts, and lifecycle risk.</td></tr><tr><td>Software asset</td><td>A software product, service, license, subscription, component, or platform that has operational, financial, legal, or security significance.</td></tr><tr><td>License</td><td>A grant of rights to use software under defined conditions.</td></tr><tr><td>Entitlement</td><td>A documented right to use a software product, service, feature, quantity, or subscription under specific terms.</td></tr><tr><td>Subscription</td><td>A time-bound right to use software or a service, often renewed monthly, annually, or through a multi-year agreement.</td></tr><tr><td>Seat</td><td>A license or subscription assigned to a user or account, depending on vendor terms.</td></tr><tr><td>Perpetual license</td><td>A license that may grant ongoing use rights for a software version, while support or upgrades may require separate maintenance.</td></tr><tr><td>Concurrent license</td><td>A license model based on the number of simultaneous users or sessions.</td></tr><tr><td>Consumption-based licensing</td><td>A licensing or pricing model based on measured usage, such as transactions, storage, API calls, or compute consumption.</td></tr><tr><td>Open source software</td><td>Software released under a license that grants rights to use, study, modify, and distribute it under defined conditions.</td></tr><tr><td>Copyleft</td><td>A license approach that may require derivative or distributed works to be licensed under the same or compatible terms.</td></tr><tr><td>Software bill of materials</td><td>A list of software components included in a product, artifact, or system.</td></tr><tr><td>Shadow IT</td><td>Technology used without appropriate organizational visibility, approval, governance, or support.</td></tr><tr><td>License audit</td><td>A formal review, often by or for a vendor, of whether software usage complies with license terms.</td></tr><tr><td>True-up</td><td>A reconciliation process that compares actual usage with purchased entitlements and adjusts quantities or payment.</td></tr><tr><td>End of support</td><td>The point at which a vendor or maintainer no longer provides normal support, updates, or fixes for a product or version.</td></tr><tr><td>Shelfware</td><td>Purchased software or subscriptions that are unused or underused.</td></tr><tr><td>Chargeback</td><td>Allocating software costs directly to consuming departments or teams.</td></tr><tr><td>Showback</td><td>Reporting software usage and cost to departments or teams without directly billing them.</td></tr><tr><td>Vendor lock-in</td><td>A situation where switching away from a product or vendor is difficult because of cost, data, integration, process, or contract dependency.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the software asset lifecycle from business need to request, approval, procurement, entitlement, deployment or assignment, usage monitoring, renewal review, and retirement. Include feedback loops from security, finance, and vendor management.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show entitlement reconciliation with three inputs: purchased rights, deployed software, and actual usage. The output should identify compliant use, under-licensed exposure, unused licenses, and renewal actions.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a SaaS governance model connecting identity provider, SaaS application, user groups, license tiers, usage reports, data classification, renewal calendar, and business owner.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an open source dependency chain from application code to direct dependencies, transitive dependencies, licenses, SBOM, vulnerability scanning, and legal/security review.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is software asset management, and why is it broader than software inventory?</li>
+<li>Why is an entitlement different from installed software or observed usage?</li>
+<li>Give three examples of software asset data sources and one limitation of each.</li>
+<li>How do per-user, concurrent-user, per-core, subscription, and consumption-based licensing models differ?</li>
+<li>Why can virtualization and disaster recovery complicate commercial software licensing?</li>
+<li>What makes SaaS seat management both a cost issue and a security issue?</li>
+<li>Why should SaaS offboarding consider data ownership and integrations, not only account removal?</li>
+<li>Why is open source software not the same as software with no obligations?</li>
+<li>What is a software bill of materials, and how can it support both security and license governance?</li>
+<li>Why can shadow IT indicate a weakness in official processes or approved tooling?</li>
+<li>What contract areas affect software operations after purchase?</li>
+<li>Why should end-of-support software be treated as a security and continuity risk?</li>
+<li>Give three examples of software cost optimization actions and one risk of each.</li>
+<li>Why should procurement, legal, security, IT, finance, and business owners coordinate on software decisions?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Analyze a small software portfolio and create a basic software asset management plan that connects software inventory, entitlements, usage, risk, renewal, and cost.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>A department uses several tools: an office productivity suite, a project management SaaS application, a diagramming tool, a database server, a code editor, a reporting platform, and several open source libraries in an internal application. Some tools were purchased centrally, while others were adopted by individual teams.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Create a table with at least eight software assets. Include product name, owner, deployment model, user group, data sensitivity, license or subscription model, renewal date, and support status.</li>
+<li>Identify which assets require user seat review and which require installed software or server inventory.</li>
+<li>Choose one SaaS product and define an offboarding checklist for a user who owns dashboards, shared files, or automation rules.</li>
+<li>Identify two possible shadow IT risks in the scenario and propose a governance response that does not simply block all use.</li>
+<li>Choose one open source component and list the questions a team should answer before including it in a distributed product or customer-facing service.</li>
+<li>Identify one product that may be over-licensed, one that may be under-governed, and one that may create end-of-support risk.</li>
+<li>Draft a renewal review checklist that the owner should complete 90 days before contract renewal.</li>
+<li>Recommend two cost optimization actions and explain how to avoid disrupting legitimate business use.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain how software asset management connects inventory, entitlements, subscriptions, open source obligations, vendor contracts, renewals, security, lifecycle risk, and cost optimization. The learner should also understand why software governance requires coordination across business, IT, procurement, legal, security, finance, and compliance functions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Software asset management is the discipline of managing software as an operational, financial, legal, and security concern. It goes beyond inventory by connecting discovered software to entitlements, contracts, usage, ownership, support status, renewals, and risk. A mature SAM program helps organizations know what software they have, what they are allowed to use, who uses it, what it costs, and when action is needed.</p>
+<p>Commercial licensing models vary widely. Software may be licensed per user, device, server, processor, core, concurrent session, feature tier, subscription period, or measured consumption. These models influence architecture, virtualization, disaster recovery, budgeting, and compliance. Actual interpretation depends on the relevant contract and should involve appropriate procurement and legal expertise.</p>
+<p>SaaS subscription management requires attention to seats, tiers, identity integration, role assignment, usage, data ownership, renewals, and offboarding. SaaS reduces some infrastructure responsibilities, but it does not remove the organization’s responsibility for access, data governance, cost control, and vendor risk.</p>
+<p>Open source software is foundational to modern computing, but it is still governed by license terms. Organizations should understand permissive, copyleft, source-available, and other licensing patterns at a high level, use software composition analysis where appropriate, maintain SBOMs for relevant systems, and provide developers with clear review paths.</p>
+<p>Vendor operations continue after purchase. Contracts, support models, renewal timelines, security obligations, audit rights, data handling, and exit options shape how software can be operated safely. Procurement, legal, security, IT, finance, compliance, and business owners must coordinate because each sees a different part of the risk and value.</p>
+<p>End-of-support software creates security, continuity, compliance, and recovery risk. Cost optimization should reduce waste without removing necessary capability or weakening controls. Managing software well means treating it as a lifecycle responsibility: request, approve, procure, deploy, use, review, renew, secure, optimize, and retire.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Enterprise Applications and Business Systems</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">IT Service Management and Operations</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

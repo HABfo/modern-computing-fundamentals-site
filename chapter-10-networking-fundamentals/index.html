@@ -1,0 +1,888 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Networking Fundamentals | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Networking Fundamentals"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part III — Networking and Internet Technologies / Chapter 10</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-networks-actually-do" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Networks Actually Do</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#packets-frames-and-communication-paths" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Packets, Frames, and Communication Paths</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#local-area-networks-wide-area-networks-and-the-internet" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Local Area Networks, Wide Area Networks, and the Internet</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#internet-protocol-addressing-and-basic-subnetting" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Internet Protocol Addressing and Basic Subnetting</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#media-access-control-addresses" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Media Access Control Addresses</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ports-sockets-and-conversations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Ports, Sockets, and Conversations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#tcp-udp-and-transport-behavior" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">TCP, UDP, and Transport Behavior</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#latency-bandwidth-throughput-and-packet-loss" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Latency, Bandwidth, Throughput, and Packet Loss</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ipv6-fundamentals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">IPv6 Fundamentals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-map-and-inspect-a-small-network" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Map and Inspect a Small Network</span> </a>  </li> </ul> </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-networks-actually-do" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Networks Actually Do</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#packets-frames-and-communication-paths" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Packets, Frames, and Communication Paths</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#local-area-networks-wide-area-networks-and-the-internet" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Local Area Networks, Wide Area Networks, and the Internet</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#internet-protocol-addressing-and-basic-subnetting" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Internet Protocol Addressing and Basic Subnetting</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#media-access-control-addresses" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Media Access Control Addresses</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ports-sockets-and-conversations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Ports, Sockets, and Conversations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#tcp-udp-and-transport-behavior" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">TCP, UDP, and Transport Behavior</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#latency-bandwidth-throughput-and-packet-loss" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Latency, Bandwidth, Throughput, and Packet Loss</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ipv6-fundamentals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">IPv6 Fundamentals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-map-and-inspect-a-small-network" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Map and Inspect a Small Network</span> </a>  </li> </ul> </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-10--networking-fundamentals">Chapter 10 — Networking Fundamentals</h1><a class="sl-anchor-link" href="#chapter-10--networking-fundamentals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 10 — Networking Fundamentals”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>A network allows computing systems to communicate. That simple definition hides a large amount of structure. When a browser loads a website, when a laptop connects to a file share, when a server sends logs to a monitoring platform, or when a phone receives a message, many separate pieces work together: physical media, network adapters, switches, routers, addresses, protocols, ports, operating system services, firewalls, and application software.</p>
+<p>Networking is easy to underestimate because successful communication often feels automatic. A user connects to Wi-Fi, opens an application, and expects data to appear. In reality, the device must join a local network, obtain or configure an address, discover where to send traffic, package data into small units, deliver those units across one or more links, handle errors or loss, and pass the received data to the correct application.</p>
+<p>This chapter introduces the foundation needed for later chapters on layered models, routing, switching, internet protocols, wireless networking, firewalls, cloud networking, network security, monitoring, and troubleshooting. It does not attempt to cover every protocol in detail. Instead, it builds a practical mental model of how networks move data and why network behavior affects performance, reliability, and security.</p>
+<p>The most important idea is that networks do not send an entire application conversation as one large object. They divide communication into smaller pieces, attach addressing and control information, move those pieces through local and remote paths, and reassemble or interpret them at the destination. Understanding those pieces is the beginning of understanding networking.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-networks-actually-do">What Networks Actually Do</h2><a class="sl-anchor-link" href="#what-networks-actually-do"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What Networks Actually Do”</span></a></div>
+<p>A network provides a way for devices to exchange data according to shared rules. The devices may be laptops, phones, servers, printers, cameras, industrial controllers, virtual machines, containers, routers, switches, firewalls, storage systems, or cloud services. The rules may be physical, such as how electrical or radio signals are transmitted, or logical, such as how addresses and ports identify destinations.</p>
+<p>A useful way to think about a network is that it solves several related problems. It must connect devices physically or wirelessly. It must identify devices and services. It must divide data into manageable units. It must decide where those units should go. It must handle competing traffic. It must detect or recover from some kinds of failure. It must support security controls that decide which communication is allowed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Network Function</th><th>Purpose</th><th>Practical Example</th></tr></thead><tbody><tr><td>Physical or wireless connectivity</td><td>Provides a medium for signals to travel</td><td>Ethernet cable, fiber optic link, Wi-Fi radio</td></tr><tr><td>Addressing</td><td>Identifies where traffic should go</td><td>IP address assigned to a laptop</td></tr><tr><td>Local delivery</td><td>Moves traffic across a local link or local network</td><td>Switch forwards an Ethernet frame to a server</td></tr><tr><td>Remote delivery</td><td>Moves traffic between networks</td><td>Router sends traffic toward an internet service</td></tr><tr><td>Multiplexing</td><td>Allows many applications to share one network connection</td><td>Browser, chat app, and update service communicate at the same time</td></tr><tr><td>Error handling</td><td>Detects or recovers from some delivery problems</td><td>TCP retransmits missing data</td></tr><tr><td>Policy enforcement</td><td>Controls which traffic is allowed</td><td>Firewall blocks inbound administrative access</td></tr><tr><td>Monitoring and visibility</td><td>Shows whether communication is working as expected</td><td>Network graphs show packet loss on an uplink</td></tr></tbody></table>
+<p>Networks are often described in terms of clients and servers. A <strong>client</strong> initiates a request. A <strong>server</strong> provides a service. A web browser is a client when it requests a page from a web server. An email application is a client when it retrieves messages from a mail service. A backup agent may be a client when it sends backup data to a backup server.</p>
+<p>The client-server model is useful, but it is not the only pattern. Devices may communicate peer to peer. A monitoring system may receive telemetry from many agents. A messaging system may relay events between producers and consumers. A cloud service may call several other services before responding to the original request. Real networked systems often contain many conversations happening at the same time.</p>
+<p>A network also creates a shared environment. Many devices may compete for the same wireless channel, switch uplink, internet connection, or firewall capacity. Network design must therefore consider not only whether communication is possible, but whether it is reliable, secure, and fast enough under realistic load.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A network is not the same thing as the internet. The internet is a global network of interconnected networks. A home Wi-Fi network, office Ethernet network, storage network, cloud virtual network, and industrial control network are also networks, even if they are private or isolated.</p>
+</blockquote>
+<p>Networking also depends on layers of responsibility. An application may ask the operating system to open a connection. The operating system prepares data for transport. Network protocols add addressing. Network adapters and switches move frames on a local medium. Routers move packets between networks. Firewalls inspect and filter traffic according to policy. Later chapters will explain layered models more formally, but the practical point is simple: communication works because several layers cooperate.</p>
+<p>When a network fails, the problem may exist at any of these layers. A user may report that “the website is down,” but the cause could be weak Wi-Fi, a bad cable, an incorrect IP address, a missing default gateway, a DNS problem, a firewall rule, a server outage, an overloaded application, an expired certificate, or a routing issue. Network troubleshooting begins by separating these possibilities.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="packets-frames-and-communication-paths">Packets, Frames, and Communication Paths</h2><a class="sl-anchor-link" href="#packets-frames-and-communication-paths"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Packets, Frames, and Communication Paths”</span></a></div>
+<p>Network communication is divided into smaller units. Different layers use different names for these units, but two terms are especially important at this stage: <strong>packet</strong> and <strong>frame</strong>.</p>
+<p>A <strong>packet</strong> is commonly used to describe a unit of data at the network layer, where Internet Protocol (IP) addressing is used. An IP packet contains source and destination IP addresses, control information, and a payload. A <strong>frame</strong> is a unit of data used on a local network link, such as Ethernet or Wi-Fi. A frame contains link-layer addressing and error-checking information needed to move data across a specific local medium.</p>
+<p>The distinction matters because a packet may travel across several different local links on its way to a destination. At each local link, the packet is carried inside a frame appropriate for that link. The IP packet may continue toward the destination, while the local frame header changes from one network segment to the next.</p>
+<p>A simplified model looks like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application data</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Transport segment or datagram</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">IP packet</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Local network frame</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Electrical, optical, or radio signals</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Application data  ↓Transport segment or datagram  ↓IP packet  ↓Local network frame  ↓Electrical, optical, or radio signals"><div></div></button></div></figure></div>
+<p>This wrapping process is called <strong>encapsulation</strong>. Each layer adds information needed for its part of the job. The application cares about messages such as HTTP requests or database queries. The transport layer cares about ports and delivery behavior. The network layer cares about IP addressing and routing. The link layer cares about local delivery between neighboring devices.</p>
+<p>Consider a laptop sending a request to a web server on the internet. The laptop creates application data for the web request. The operating system places that data into a transport unit, usually using TCP or sometimes UDP depending on the protocol. That transport unit is carried inside an IP packet addressed to the server. The laptop then places the IP packet inside a Wi-Fi frame addressed to the local wireless access point or gateway. The frame moves across the wireless network. The gateway extracts the IP packet and forwards it toward the next network using a new local frame on the next link.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Unit</th><th>Typical Layer</th><th>Main Addressing or Control Information</th><th>Scope</th></tr></thead><tbody><tr><td>Application message</td><td>Application</td><td>Application-specific fields such as URL, query, or command</td><td>End application behavior</td></tr><tr><td>TCP segment</td><td>Transport</td><td>Source port, destination port, sequence and acknowledgment information</td><td>End-to-end transport connection</td></tr><tr><td>UDP datagram</td><td>Transport</td><td>Source port, destination port, length, checksum</td><td>End-to-end transport message</td></tr><tr><td>IP packet</td><td>Network</td><td>Source IP address, destination IP address, packet control fields</td><td>Routed between networks</td></tr><tr><td>Ethernet or Wi-Fi frame</td><td>Link</td><td>Source MAC address, destination MAC address, frame check information</td><td>Local link or local network segment</td></tr></tbody></table>
+<p>A communication path may involve many devices. On a home network, traffic might pass from a laptop to a wireless access point, then to a home router, then to an internet service provider, then across several provider networks, then into a cloud provider or data center, and finally to the server. In an enterprise network, traffic may pass through switches, routers, firewalls, proxy servers, load balancers, virtual networks, and application gateways.</p>
+<p>Not every device on the path understands every layer in detail. A basic switch forwards frames based on link-layer information. A router forwards packets based on network-layer information. A firewall may inspect IP addresses, ports, protocol state, or application-layer details depending on its design. A load balancer may terminate a connection and create a new connection to a backend server. These distinctions become important when diagnosing where traffic is allowed, blocked, delayed, or changed.</p>
+<p>Frames usually include an error-detection field, such as a frame check sequence. This helps detect whether bits were damaged during local transmission. If a frame is corrupted, it is usually discarded. Higher layers may then recover, retransmit, or fail depending on the protocol. Error detection is not the same as full reliability. A network can detect certain damaged frames without guaranteeing that every packet will arrive.</p>
+<p>Packet size is also important. Networks have a maximum transmission unit (MTU), which defines the largest packet or payload size that can be carried on a link without fragmentation or special handling. Ethernet networks commonly use an MTU of 1500 bytes for IP payloads, though other sizes exist. If packets are too large for a path, they may need to be fragmented or dropped, depending on protocol and configuration. MTU issues are covered more fully in a later chapter, but the basic idea belongs here: networks move data in bounded units, not unlimited streams.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When an application works for small requests but fails or hangs during larger transfers, the problem may involve MTU, fragmentation, filtering, or path behavior rather than the application alone.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="local-area-networks-wide-area-networks-and-the-internet">Local Area Networks, Wide Area Networks, and the Internet</h2><a class="sl-anchor-link" href="#local-area-networks-wide-area-networks-and-the-internet"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Local Area Networks, Wide Area Networks, and the Internet”</span></a></div>
+<p>Networks are often categorized by their size, scope, ownership, and purpose. The three most common terms for beginners are <strong>local area network</strong>, <strong>wide area network</strong>, and <strong>internet</strong>.</p>
+<p>A <strong>local area network</strong> (LAN) connects devices within a limited area such as a home, office, school, data center, or building. Ethernet and Wi-Fi are common LAN technologies. A LAN usually allows local devices to communicate with each other and to reach a router or gateway for access to other networks.</p>
+<p>A <strong>wide area network</strong> (WAN) connects networks across larger distances. A WAN may connect branch offices, data centers, cloud environments, remote workers, or partner sites. WAN connections may use leased lines, broadband internet connections, cellular links, satellite links, carrier Ethernet, multiprotocol label switching (MPLS), software-defined WAN (SD-WAN), or virtual private networks (VPNs) over the public internet.</p>
+<p>The <strong>internet</strong> is the global system of interconnected networks using common protocols, especially IP. No single organization owns the entire internet. It is built from many networks operated by internet service providers, carriers, cloud providers, enterprises, universities, governments, content delivery networks, and other organizations. These networks exchange traffic through routing agreements and physical interconnection points.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Network Type</th><th>Typical Scope</th><th>Common Technologies</th><th>Example</th></tr></thead><tbody><tr><td>LAN</td><td>Room, home, office, building, campus, or data center segment</td><td>Ethernet, Wi-Fi, local switching</td><td>Office computers connected to shared printers and servers</td></tr><tr><td>WAN</td><td>City, region, country, or global organization</td><td>Carrier circuits, VPN, MPLS, SD-WAN, internet links</td><td>Company connects branch offices to headquarters and cloud services</td></tr><tr><td>Internet</td><td>Global interconnection of many networks</td><td>IP routing, autonomous systems, internet exchange points</td><td>User accesses a public website hosted in another country</td></tr><tr><td>Intranet</td><td>Private internal network using internet-style protocols</td><td>Internal web servers, private DNS, VPN access</td><td>Employee portal available only inside an organization</td></tr><tr><td>Extranet</td><td>Controlled network access for partners or customers</td><td>VPN, private links, authenticated portals</td><td>Supplier accesses an order-management portal</td></tr></tbody></table>
+<p>A home network is usually a small LAN. Devices connect by Wi-Fi or Ethernet to a home router. The router connects the home LAN to the internet service provider. The home router often performs several jobs at once: Wi-Fi access point, Ethernet switch, router, firewall, Dynamic Host Configuration Protocol (DHCP) server, and Network Address Translation (NAT) device. In larger environments, these functions are usually separated across specialized systems.</p>
+<p>An enterprise network is often divided into many LANs or segments. User devices may be on one network, servers on another, printers on another, guest Wi-Fi on another, and management systems on another. This separation can improve performance, administration, and security. Virtual Local Area Networks (VLANs), routing, firewall policy, identity controls, and monitoring are used to manage communication between segments.</p>
+<p>WAN design introduces different constraints. A LAN may have very low latency and high bandwidth. A WAN may cross long distances, provider networks, encryption gateways, firewalls, and shared links. A file transfer that works quickly inside one building may perform poorly across a WAN because distance, latency, packet loss, or bandwidth limits change the behavior.</p>
+<p>The internet adds another layer of complexity because traffic crosses networks controlled by different organizations. A user may control their laptop and home router. Their employer may control a VPN gateway. An internet provider controls part of the path. A cloud provider controls another part. A content delivery network may serve some content from a nearby location. Troubleshooting internet performance often requires understanding which portion of the path is under whose control.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Network diagrams should distinguish LAN segments, WAN links, internet connections, VPN tunnels, cloud networks, and management networks. Treating all lines on a diagram as equivalent can hide important ownership, security, and reliability differences.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="internet-protocol-addressing-and-basic-subnetting">Internet Protocol Addressing and Basic Subnetting</h2><a class="sl-anchor-link" href="#internet-protocol-addressing-and-basic-subnetting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Internet Protocol Addressing and Basic Subnetting”</span></a></div>
+<p>Internet Protocol (IP) addressing identifies devices and networks at the network layer. IP addresses allow packets to be routed from a source network to a destination network. The two major versions in use are IPv4 and IPv6.</p>
+<p>An <strong>IPv4 address</strong> is 32 bits long and is usually written as four decimal numbers separated by dots, such as <code dir="auto">192.168.1.25</code>. Each number represents 8 bits, so each part ranges from <code dir="auto">0</code> to <code dir="auto">255</code>. An <strong>IPv6 address</strong> is 128 bits long and is written in hexadecimal groups separated by colons, such as <code dir="auto">2001:db8:10::25</code>. IPv6 was designed to provide a much larger address space and to improve several aspects of IP networking, although IPv4 remains widely used.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>IP Version</th><th align="right">Address Size</th><th>Common Human-Readable Form</th><th>Example</th></tr></thead><tbody><tr><td>IPv4</td><td align="right">32 bits</td><td>Dotted decimal</td><td><code dir="auto">192.168.1.25</code></td></tr><tr><td>IPv6</td><td align="right">128 bits</td><td>Colon-separated hexadecimal</td><td><code dir="auto">2001:db8:10::25</code></td></tr></tbody></table>
+<p>An IP address has two conceptual parts: a network portion and a host portion. The network portion identifies the network. The host portion identifies an interface within that network. A <strong>subnet</strong> is a logical subdivision of an IP network. Subnetting lets organizations divide address space into smaller networks for routing, security, performance, administration, or organizational structure.</p>
+<p>Modern IP networks usually describe the network portion using <strong>Classless Inter-Domain Routing</strong>, or <strong>CIDR</strong>, notation. CIDR writes the address followed by a slash and a prefix length. The prefix length tells how many bits belong to the network portion.</p>
+<p>For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">192.168.10.0/24</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="192.168.10.0/24"><div></div></button></div></figure></div>
+<p>The <code dir="auto">/24</code> means that the first 24 bits identify the network. In IPv4, that leaves 8 bits for host addresses. Eight host bits provide 256 possible bit patterns. In a traditional IPv4 subnet, the first address identifies the network and the last address is the broadcast address, leaving 254 typical usable host addresses.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>CIDR Prefix</th><th>IPv4 Subnet Mask</th><th align="right">Host Bits</th><th align="right">Typical Usable IPv4 Host Addresses</th></tr></thead><tbody><tr><td><code dir="auto">/24</code></td><td><code dir="auto">255.255.255.0</code></td><td align="right">8</td><td align="right">254</td></tr><tr><td><code dir="auto">/25</code></td><td><code dir="auto">255.255.255.128</code></td><td align="right">7</td><td align="right">126</td></tr><tr><td><code dir="auto">/26</code></td><td><code dir="auto">255.255.255.192</code></td><td align="right">6</td><td align="right">62</td></tr><tr><td><code dir="auto">/27</code></td><td><code dir="auto">255.255.255.224</code></td><td align="right">5</td><td align="right">30</td></tr><tr><td><code dir="auto">/28</code></td><td><code dir="auto">255.255.255.240</code></td><td align="right">4</td><td align="right">14</td></tr><tr><td><code dir="auto">/30</code></td><td><code dir="auto">255.255.255.252</code></td><td align="right">2</td><td align="right">2</td></tr></tbody></table>
+<p>The “typical usable” column reflects ordinary IPv4 subnet use. Special cases exist, such as <code dir="auto">/31</code> for some point-to-point links and <code dir="auto">/32</code> for a single host route. The important beginner concept is that a longer prefix leaves fewer host bits, so the subnet contains fewer addresses.</p>
+<p>A subnet mask is another way to represent the same division in IPv4. The mask <code dir="auto">255.255.255.0</code> corresponds to <code dir="auto">/24</code>. The mask <code dir="auto">255.255.255.128</code> corresponds to <code dir="auto">/25</code>. CIDR notation is usually easier to read once the reader understands prefix lengths.</p>
+<p>A device also needs a way to reach destinations outside its local subnet. This is the role of the <strong>default gateway</strong>. If a host wants to send traffic to an IP address outside its local subnet, it sends the packet toward the default gateway. The gateway is usually a router or firewall interface on the local network. If the host has no correct default gateway, it may still communicate locally but fail to reach other networks.</p>
+<p>A small office network might use the subnet <code dir="auto">192.168.10.0/24</code>. A laptop might have these settings:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">IP address:       192.168.10.25</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Subnet prefix:    /24</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Subnet mask:      255.255.255.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Default gateway:  192.168.10.1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">DNS server:       192.168.10.10</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="IP address:       192.168.10.25Subnet prefix:    /24Subnet mask:      255.255.255.0Default gateway:  192.168.10.1DNS server:       192.168.10.10"><div></div></button></div></figure></div>
+<p>With those settings, the laptop treats addresses from <code dir="auto">192.168.10.1</code> through <code dir="auto">192.168.10.254</code> as local addresses in the same subnet, with <code dir="auto">192.168.10.0</code> representing the network and <code dir="auto">192.168.10.255</code> representing the broadcast address. Traffic to <code dir="auto">192.168.10.50</code> can be delivered locally. Traffic to <code dir="auto">203.0.113.20</code> must go to the default gateway.</p>
+<p>Certain IPv4 ranges are reserved for private or special use. Private addresses are used inside organizations and homes and are not routed directly on the public internet.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>IPv4 Range</th><th>Common Purpose</th></tr></thead><tbody><tr><td><code dir="auto">10.0.0.0/8</code></td><td>Private address space, often used by enterprises and cloud networks</td></tr><tr><td><code dir="auto">172.16.0.0/12</code></td><td>Private address space, often used by organizations and internal systems</td></tr><tr><td><code dir="auto">192.168.0.0/16</code></td><td>Private address space, common in home and small office networks</td></tr><tr><td><code dir="auto">127.0.0.0/8</code></td><td>Loopback addresses referring to the local host</td></tr><tr><td><code dir="auto">169.254.0.0/16</code></td><td>Link-local self-assigned addresses used when automatic configuration fails or no DHCP server is available</td></tr></tbody></table>
+<p>Private addressing is useful because many internal networks can use addresses without requiring globally unique public IPv4 addresses for every device. However, private addressing creates the need for translation or routing design when private networks communicate with external services. Network Address Translation is introduced later in the networking part.</p>
+<p>IPv6 uses a much larger address space and different notation. An IPv6 network prefix might look like <code dir="auto">2001:db8:100:20::/64</code>. IPv6 does not use broadcast in the same way IPv4 does; it relies heavily on multicast and neighbor discovery. A <code dir="auto">/64</code> prefix is common for many IPv6 LAN segments. Beginners do not need to memorize IPv6 addressing rules immediately, but they should understand that IPv6 is not simply “longer IPv4.” It has its own address types, configuration methods, and operational practices.</p>
+<p>Subnetting is a design tool. It allows an organization to separate networks by site, building, floor, department, security zone, workload, cloud environment, or device type. Poor subnet design can create address conflicts, routing confusion, oversized broadcast domains, firewall complexity, and operational difficulty. Good subnet design supports clear routing, segmentation, documentation, and future growth.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Devices in the same IP subnet are not automatically secure or trusted. A subnet is an addressing and routing boundary. Security still depends on host configuration, identity, firewall policy, encryption, monitoring, and application controls.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="media-access-control-addresses">Media Access Control Addresses</h2><a class="sl-anchor-link" href="#media-access-control-addresses"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Media Access Control Addresses”</span></a></div>
+<p>A Media Access Control address, usually called a <strong>MAC address</strong>, is a link-layer address used by technologies such as Ethernet and Wi-Fi. A MAC address helps deliver frames on a local network segment. It is commonly written as six pairs of hexadecimal digits, such as <code dir="auto">A4:5E:60:C1:9B:2F</code> or <code dir="auto">a4-5e-60-c1-9b-2f</code>.</p>
+<p>Most traditional Ethernet MAC addresses are 48 bits long. The first part may identify an organizationally unique identifier assigned to a manufacturer, while the remaining part identifies a specific interface or address assigned by that manufacturer. Modern systems may also use randomized MAC addresses, especially on Wi-Fi, to reduce long-term tracking of mobile devices.</p>
+<p>MAC addresses and IP addresses solve different problems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Address Type</th><th>Main Scope</th><th>Example</th><th>Purpose</th></tr></thead><tbody><tr><td>MAC address</td><td>Local link or local network segment</td><td><code dir="auto">A4:5E:60:C1:9B:2F</code></td><td>Delivers frames to a local interface</td></tr><tr><td>IPv4 address</td><td>Routed IP network</td><td><code dir="auto">192.168.10.25</code></td><td>Delivers packets across local or remote networks</td></tr><tr><td>IPv6 address</td><td>Routed IP network</td><td><code dir="auto">2001:db8:10::25</code></td><td>Delivers packets across local or remote networks</td></tr></tbody></table>
+<p>A switch uses MAC addresses to forward frames within a LAN. When a switch receives a frame, it learns which MAC addresses appear on which ports. It then uses a MAC address table to forward future frames toward the correct port. If it does not know where the destination MAC address is, it may flood the frame out several ports in that local segment, depending on the switching behavior and network design.</p>
+<p>A router, by contrast, forwards IP packets between networks. When a packet crosses a router, the link-layer frame changes. The source and destination MAC addresses are local to each link. The IP source and destination addresses usually remain the same from end to end, except when translation or tunneling is involved.</p>
+<p>A simplified path from a laptop to a remote server might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Laptop sends IP packet to remote server address</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Laptop wraps packet in Wi-Fi frame addressed to local gateway MAC</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Gateway removes local frame and routes packet onward</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Gateway creates a new frame for the next local link</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Process repeats across each network hop</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Laptop sends IP packet to remote server address  ↓Laptop wraps packet in Wi-Fi frame addressed to local gateway MAC  ↓Gateway removes local frame and routes packet onward  ↓Gateway creates a new frame for the next local link  ↓Process repeats across each network hop"><div></div></button></div></figure></div>
+<p>A host needs a way to discover the MAC address associated with a local IP address. In IPv4 networks, Address Resolution Protocol (ARP) is commonly used for this purpose. In IPv6 networks, Neighbor Discovery performs a related role. These protocols are covered more fully in a later chapter. For now, the key idea is that IP identifies the logical destination, while the local link needs a local delivery address for the next hop.</p>
+<p>MAC addresses are sometimes treated as permanent device identities, but that assumption is unsafe. Network adapters can be replaced. Virtual machines and containers can have generated MAC addresses. Wi-Fi devices may randomize MAC addresses. Many operating systems allow MAC address spoofing. A MAC address can be useful for local network administration, but it should not be treated as strong proof of identity.</p>
+<p>MAC addresses also have broadcast and multicast forms. The Ethernet broadcast address <code dir="auto">FF:FF:FF:FF:FF:FF</code> reaches all devices in the local broadcast domain. Broadcast is useful for some discovery and control functions, but excessive broadcast traffic can harm performance. Multicast addresses allow traffic to reach a selected group of receivers. Multicast is used in some discovery, streaming, routing, and IPv6 functions.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> MAC address filtering is not a strong security control by itself. It may reduce casual connection attempts in small environments, but a determined attacker on the local link may observe and spoof allowed MAC addresses. Stronger controls include authenticated network access, encryption, segmentation, monitoring, and proper device management.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="ports-sockets-and-conversations">Ports, Sockets, and Conversations</h2><a class="sl-anchor-link" href="#ports-sockets-and-conversations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Ports, Sockets, and Conversations”</span></a></div>
+<p>An IP address identifies a network interface or endpoint at the network layer, but a device usually runs many applications and services at the same time. The network stack needs a way to deliver incoming data to the correct application. This is the role of <strong>ports</strong>.</p>
+<p>A port is a number used by transport protocols such as TCP and UDP. A server application listens on a port. A client sends traffic to the server’s IP address and port. For example, a web server commonly listens for HTTPS traffic on TCP port <code dir="auto">443</code>. A Domain Name System (DNS) server commonly uses port <code dir="auto">53</code> for DNS queries, often over UDP and sometimes over TCP.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Port Range</th><th>General Use</th></tr></thead><tbody><tr><td><code dir="auto">0</code> to <code dir="auto">1023</code></td><td>Well-known ports used by common services and protocols</td></tr><tr><td><code dir="auto">1024</code> to <code dir="auto">49151</code></td><td>Registered ports often associated with specific applications or services</td></tr><tr><td><code dir="auto">49152</code> to <code dir="auto">65535</code></td><td>Dynamic or ephemeral ports commonly used by clients for temporary conversations</td></tr></tbody></table>
+<p>The exact ranges are part of internet port number conventions, but the practical idea is straightforward: services usually listen on known or configured ports, while clients usually use temporary source ports. If a user opens a browser and connects to a website, the browser might use a temporary source port such as <code dir="auto">51532</code> and connect to the server’s destination port <code dir="auto">443</code>.</p>
+<p>A <strong>socket</strong> is an operating system abstraction representing one endpoint of a network conversation. In everyday technical language, a socket is often described by an IP address, transport protocol, and port number. A TCP connection is commonly identified by a combination of source IP address, source port, destination IP address, destination port, and protocol.</p>
+<p>For example:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client IP:        192.168.10.25</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client port:      51532</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server IP:        203.0.113.20</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server port:      443</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Protocol:         TCP</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client IP:        192.168.10.25Client port:      51532Server IP:        203.0.113.20Server port:      443Protocol:         TCP"><div></div></button></div></figure></div>
+<p>This combination allows many simultaneous conversations. Hundreds of users can connect to the same web server IP address and TCP port <code dir="auto">443</code> because each conversation has a different source IP address, source port, or both. One client can also open multiple connections to the same service by using different temporary source ports.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Service</th><th align="right">Common Port</th><th>Typical Transport</th><th>Notes</th></tr></thead><tbody><tr><td>HTTP</td><td align="right"><code dir="auto">80</code></td><td>TCP</td><td>Unencrypted web traffic in traditional use</td></tr><tr><td>HTTPS</td><td align="right"><code dir="auto">443</code></td><td>TCP, and UDP for some modern protocols</td><td>Encrypted web traffic; HTTP/3 uses QUIC over UDP</td></tr><tr><td>DNS</td><td align="right"><code dir="auto">53</code></td><td>UDP and TCP</td><td>Name lookup; TCP used for some larger responses and zone transfers</td></tr><tr><td>SSH</td><td align="right"><code dir="auto">22</code></td><td>TCP</td><td>Secure remote shell and tunneling</td></tr><tr><td>SMTP</td><td align="right"><code dir="auto">25</code></td><td>TCP</td><td>Server-to-server email transfer</td></tr><tr><td>IMAP</td><td align="right"><code dir="auto">143</code></td><td>TCP</td><td>Email retrieval; often secured with TLS on other ports or via STARTTLS</td></tr><tr><td>RDP</td><td align="right"><code dir="auto">3389</code></td><td>TCP and UDP</td><td>Remote desktop access in Windows environments</td></tr></tbody></table>
+<p>A port being open means that something is accepting traffic or that a firewall is allowing traffic to reach a service. It does not automatically mean the service is safe. The software behind the port may be misconfigured, outdated, exposed to the wrong network, weakly authenticated, or vulnerable. Security assessment must consider service identity, authentication, encryption, authorization, patch level, logging, and exposure.</p>
+<p>Ports also matter for firewalls. A firewall rule might allow outbound TCP port <code dir="auto">443</code> so users can access HTTPS websites. Another rule might block inbound TCP port <code dir="auto">22</code> from the internet to prevent direct SSH access to internal servers. However, port-based rules can be misleading if applications use nonstandard ports or if protocols tunnel one kind of traffic inside another. Modern security controls often combine port, protocol, identity, application inspection, device posture, and logging.</p>
+<p>Network Address Translation can complicate conversations. A home router may allow many private devices to share one public IPv4 address by translating private source addresses and ports into a public address and temporary port mappings. From the outside, many internal conversations appear to come from one public address. NAT is covered later, but ports are central to how it keeps conversations separate.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tcp-udp-and-transport-behavior">TCP, UDP, and Transport Behavior</h2><a class="sl-anchor-link" href="#tcp-udp-and-transport-behavior"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “TCP, UDP, and Transport Behavior”</span></a></div>
+<p>Transport protocols provide communication behavior between applications. The two foundational transport protocols are Transmission Control Protocol (TCP) and User Datagram Protocol (UDP). Both use ports, but they provide different service models.</p>
+<p>TCP provides a reliable, ordered byte stream between two endpoints. Before applications exchange data over TCP, the endpoints establish a connection. TCP tracks sequence numbers, acknowledgments, retransmissions, flow control, and congestion control. If packets are lost, TCP can retransmit missing data. If packets arrive out of order, TCP can reorder them before delivering the byte stream to the application.</p>
+<p>UDP provides a simpler datagram service. An application sends a UDP datagram to a destination IP address and port. UDP does not establish a connection in the same way TCP does. It does not guarantee delivery, ordering, retransmission, or duplicate protection. If an application needs those features, it must implement them itself or use a protocol built on top of UDP that provides them.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><td>Connection setup</td><td>Uses connection establishment before data exchange</td><td>No TCP-style connection setup</td></tr><tr><td>Delivery guarantee</td><td>Retransmits lost data when possible</td><td>No built-in delivery guarantee</td></tr><tr><td>Ordering</td><td>Delivers data to the application in order</td><td>No built-in ordering guarantee</td></tr><tr><td>Data model</td><td>Continuous byte stream</td><td>Individual datagrams</td></tr><tr><td>Overhead</td><td>Higher</td><td>Lower</td></tr><tr><td>Typical uses</td><td>Web traffic, SSH, email, file transfers, database connections</td><td>DNS queries, voice/video, gaming, discovery, some VPNs and modern web transport</td></tr><tr><td>Application responsibility</td><td>Less responsibility for reliability</td><td>More responsibility if reliability or ordering is required</td></tr></tbody></table>
+<p>TCP is useful when correctness and ordered delivery matter. Loading a web page, downloading a file, sending email, accessing a database, or using a secure shell session generally requires data to arrive correctly and in order. If part of a file is missing, the result is not acceptable. TCP’s reliability mechanisms help solve this problem.</p>
+<p>TCP reliability has costs. Establishing a connection takes time. Retransmissions add delay when loss occurs. Ordered delivery can cause later data to wait while missing earlier data is retransmitted. Congestion control reduces sending rate when the network appears congested. These features are beneficial, but they affect performance.</p>
+<p>UDP is useful when low overhead, timing, or application-specific control matters. Voice and video applications may prefer to tolerate small losses rather than wait for retransmission of old data. Online games often need recent state more than perfectly delivered old state. DNS queries are often small and simple enough that UDP works well, with fallback or retries handled at higher layers. Some VPN and modern web protocols use UDP as a foundation and implement their own reliability, encryption, or multiplexing behavior above it.</p>
+<p>QUIC is an important modern example. It runs over UDP but provides features such as encrypted connections, stream multiplexing, loss recovery, and congestion control at a higher layer. HTTP/3 uses QUIC. This shows why it is inaccurate to say that “UDP is always unreliable application traffic.” UDP itself is simple, but protocols built on UDP can provide richer behavior.</p>
+<p>TCP connections are often described using a three-way handshake. At a high level, one endpoint asks to start a connection, the other acknowledges and agrees, and the first confirms. The details involve control flags and sequence numbers, but the beginner concept is that TCP establishes state before exchanging normal application data.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client requests connection</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server acknowledges and agrees</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client confirms</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application data can flow</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client requests connection  ↓Server acknowledges and agrees  ↓Client confirms  ↓Application data can flow"><div></div></button></div></figure></div>
+<p>TCP also uses flow control and congestion control. <strong>Flow control</strong> helps prevent a sender from overwhelming the receiver. <strong>Congestion control</strong> helps prevent senders from overwhelming the network path. These mechanisms are one reason TCP usually behaves better on shared networks than a protocol that simply sends as fast as possible without feedback.</p>
+<p>UDP does not mean “no rules.” UDP still has source and destination ports, length, and checksum information. It still depends on IP routing and link-layer delivery. It is often used by carefully designed protocols. The difference is that UDP leaves more responsibility to the application or protocol above it.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> TCP favors reliable ordered delivery, while UDP favors a simpler datagram model. The right choice depends on application behavior, tolerance for loss, latency requirements, and whether reliability should be handled by the transport layer or by the application protocol.</p>
+</blockquote>
+<p>Security concerns apply to both TCP and UDP. Attackers can scan TCP or UDP ports, exploit services, flood endpoints, spoof some kinds of traffic, or abuse exposed services for amplification attacks. Firewalls, rate limiting, authentication, encryption, patching, segmentation, and monitoring remain necessary regardless of transport protocol.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="latency-bandwidth-throughput-and-packet-loss">Latency, Bandwidth, Throughput, and Packet Loss</h2><a class="sl-anchor-link" href="#latency-bandwidth-throughput-and-packet-loss"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Latency, Bandwidth, Throughput, and Packet Loss”</span></a></div>
+<p>Network performance is often discussed imprecisely. Users may say that “the network is slow,” but slowness can mean several different things. The most important performance concepts are <strong>latency</strong>, <strong>bandwidth</strong>, <strong>throughput</strong>, <strong>jitter</strong>, and <strong>packet loss</strong>.</p>
+<p><strong>Latency</strong> is the time it takes for data to travel from one point to another and for responses to begin returning. Round-trip latency is often measured using tools such as <code dir="auto">ping</code>, although some networks block or deprioritize ping traffic. Latency is affected by physical distance, transmission media, routing path, device processing, queuing, wireless conditions, and congestion.</p>
+<p><strong>Bandwidth</strong> is the theoretical or provisioned capacity of a link, usually measured in bits per second. A 1 Gbit/s Ethernet link has higher capacity than a 100 Mbit/s link. Bandwidth is like the width of a road: it affects how much traffic can move over time, but it does not eliminate distance or delay.</p>
+<p><strong>Throughput</strong> is the actual amount of useful data transferred per unit of time. Throughput is often lower than bandwidth because of protocol overhead, congestion, packet loss, device limitations, server limitations, storage speed, encryption overhead, wireless interference, or application behavior.</p>
+<p><strong>Packet loss</strong> occurs when packets are dropped or fail to arrive. Loss may be caused by congestion, faulty cables, weak wireless signal, overloaded devices, routing issues, policing, buffer exhaustion, or physical errors. Some loss can be recovered by protocols such as TCP, but recovery adds delay and reduces throughput. Real-time applications such as voice, video, and gaming may suffer noticeable quality problems when loss occurs.</p>
+<p><strong>Jitter</strong> is variation in latency. A network might have acceptable average latency but poor consistency. Voice and video applications are sensitive to jitter because they need data to arrive at predictable intervals.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Meaning</th><th>User-Visible Symptom</th></tr></thead><tbody><tr><td>Latency</td><td>Delay before data or a response arrives</td><td>Web pages hesitate before loading; remote desktop feels laggy</td></tr><tr><td>Bandwidth</td><td>Maximum or provisioned capacity of a link</td><td>Large downloads have a possible upper speed limit</td></tr><tr><td>Throughput</td><td>Actual useful transfer rate achieved</td><td>File copies complete slower than expected</td></tr><tr><td>Packet loss</td><td>Packets are dropped or fail to arrive</td><td>Calls break up; TCP transfers slow down; applications retry</td></tr><tr><td>Jitter</td><td>Variation in latency</td><td>Audio or video becomes uneven despite average speed being acceptable</td></tr><tr><td>Congestion</td><td>More traffic exists than the path can handle smoothly</td><td>Queuing, delay, drops, and unstable performance appear under load</td></tr></tbody></table>
+<p>Bandwidth does not solve every problem. A video call may perform poorly on a high-bandwidth connection if latency, jitter, or loss is high. A database application may be slow across a WAN because each transaction requires many round trips. A remote desktop session may feel sluggish even though file downloads are fast. These problems require different fixes.</p>
+<p>Distance matters because signals cannot travel instantly. Fiber optic signals move very quickly, but not infinitely fast. A connection across a room has much lower physical delay than a connection across an ocean. Routing path also matters. Traffic between two nearby cities may take a longer route through a provider network, internet exchange point, firewall service, or cloud region. The path data takes is not always geographically obvious.</p>
+<p>Queuing is another important source of latency. When a router, switch, firewall, wireless access point, or server interface receives more traffic than it can immediately forward, packets may wait in buffers. Small bursts may be absorbed. Sustained overload causes delay and eventually drops. This is why a network can feel fine most of the time but degrade sharply during backups, software updates, large file transfers, or streaming events.</p>
+<p>Wireless networks add more variability. Wi-Fi devices share radio channels, compete with neighboring networks, and are affected by walls, distance, interference, client device quality, access point placement, and frequency band. A device may show that it is connected to Wi-Fi while still experiencing low throughput, high retransmission, or unstable latency.</p>
+<p>A practical troubleshooting example is a remote office complaining that cloud applications are slow. A speed test shows acceptable download bandwidth. Further investigation shows high latency to the cloud region, intermittent packet loss during business hours, and saturation of the uplink when backups run. Buying a larger download plan would not fix the main issue. The better response might include scheduling backups differently, improving uplink capacity, using quality-of-service policy, selecting a nearer cloud region, or improving WAN design.</p>
+<p>Performance must also be measured from the correct location. A server may appear healthy from inside the data center while users in another country experience poor performance. A monitoring probe near headquarters may not reveal a problem affecting branch offices. Good network monitoring uses multiple perspectives: device metrics, interface utilization, packet loss, latency probes, application checks, logs, and user experience data.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ipv6-fundamentals">IPv6 Fundamentals</h2><a class="sl-anchor-link" href="#ipv6-fundamentals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “IPv6 Fundamentals”</span></a></div>
+<p>Internet Protocol version 6 (IPv6) is the newer major version of IP. It was designed primarily to provide a much larger address space than IPv4, whose 32-bit addresses are limited and often conserved through Network Address Translation (NAT). IPv6 uses 128-bit addresses, written in hexadecimal groups separated by colons, such as <code dir="auto">2001:db8::10</code>.</p>
+<p>IPv6 is not simply “IPv4 with longer addresses.” It changes address notation, neighbor discovery, local addressing, autoconfiguration, and some operational assumptions. IPv6 networks commonly use link-local addresses for communication on the local network, global unicast addresses for routable communication, and multicast instead of IPv4-style broadcast.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>IPv6 concept</th><th>Meaning</th></tr></thead><tbody><tr><td>128-bit address</td><td>Much larger address space than IPv4</td></tr><tr><td>Link-local address</td><td>Address used on the local network segment, often beginning with <code dir="auto">fe80::</code></td></tr><tr><td>Stateless Address Autoconfiguration</td><td>Allows devices to form addresses using router advertisements</td></tr><tr><td>DHCPv6</td><td>Can provide IPv6 configuration information in managed environments</td></tr><tr><td>Dual stack</td><td>Running IPv4 and IPv6 at the same time during transition</td></tr></tbody></table>
+<p>Many organizations operate dual-stack networks because IPv4 and IPv6 coexist. A device may have both address types, and applications may choose one depending on DNS results, network policy, and connectivity. Troubleshooting must therefore check both protocols. A service may fail over IPv6 even when IPv4 works, or the reverse.</p>
+<p>Security teams must treat IPv6 as real network connectivity. Firewalls, monitoring, address management, vulnerability scanning, and incident response should include IPv6 where it is enabled. Ignoring IPv6 can leave unmonitored paths into or out of a network.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that Wi-Fi and internet access are the same thing. Wi-Fi connects a device to a local wireless network. Internet access depends on routing, gateway configuration, service provider connectivity, DNS, firewall policy, and the remote service. A device can be connected to Wi-Fi and still have no working internet path.</p>
+<p>Another misunderstanding is that more bandwidth always fixes performance. Bandwidth matters, especially for large transfers and many users, but latency, loss, jitter, server performance, storage speed, application design, and routing can be more important for many workloads. A slow interactive application may need fewer round trips or a better architecture rather than a larger link.</p>
+<p>Many beginners believe that a MAC address identifies a device everywhere on the internet. MAC addresses are link-layer addresses used for local delivery. They are not normally routed across the internet. Remote servers usually see IP-layer and transport-layer information, not the client device’s original local MAC address.</p>
+<p>It is also common to think that TCP is “safe” and UDP is “unsafe.” TCP provides reliable ordered delivery, but it does not automatically provide encryption, authentication, authorization, or protection against vulnerable services. UDP is simpler, but protocols built on UDP can be carefully designed and secure. Security depends on the complete protocol and implementation, not only the transport choice.</p>
+<p>Another misconception is that devices in the same subnet must belong to the same security zone. Subnets often support security segmentation, but the subnet itself is only part of the design. Switch configuration, VLANs, firewall policy, host firewalls, identity controls, monitoring, and application permissions all affect the actual security boundary.</p>
+<p>A final misunderstanding is that a successful <code dir="auto">ping</code> proves an application should work. Ping can show that one kind of network reachability exists, but it does not prove that DNS, TCP ports, TLS certificates, authentication, application servers, database dependencies, or firewalls are correct. A host may respond to ping while the required service is down or blocked.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Networks are security boundaries, operational dependencies, and troubleshooting surfaces. A poorly designed network can expose sensitive services, hide failures, slow applications, or allow a small incident to spread widely. Good networking practice combines connectivity with controlled access, visibility, documentation, and change discipline.</p>
+<p>Segmentation is one of the most important network security concepts. Segmentation divides systems into networks or zones based on role, sensitivity, ownership, or trust level. User devices, servers, guest Wi-Fi, management interfaces, backup systems, development environments, production systems, and industrial systems should not automatically share unrestricted access. Firewalls, routing policy, VLANs, access control lists, and identity-aware controls can limit which traffic crosses boundaries.</p>
+<p>Default-deny thinking is often useful at network boundaries. Instead of allowing all traffic and blocking known bad traffic, sensitive environments often allow only required traffic and deny the rest. This requires application knowledge. A rule such as “allow the payroll application server to reach the payroll database on TCP port <code dir="auto">5432</code>” is more controlled than “allow all servers to reach all databases.”</p>
+<p>Network documentation is an operational control. Teams need accurate records of subnets, VLANs, routing paths, firewall rules, DNS zones, DHCP scopes, NAT rules, VPNs, wireless networks, management interfaces, and circuit ownership. Without documentation, routine changes become risky and outages take longer to resolve.</p>
+<p>Monitoring should include both device health and service reachability. Interface utilization, errors, drops, latency, packet loss, routing changes, wireless client counts, firewall denies, DNS failures, and VPN tunnel status can all reveal problems. Application-level checks are also important because network devices may appear healthy while a required service is unreachable.</p>
+<p>Management networks require special care. Out-of-band management controllers, switch management interfaces, firewall consoles, hypervisor management networks, and storage management interfaces often provide powerful administrative access. They should be separated from ordinary user traffic, protected by strong authentication, monitored, and reachable only from approved administrative paths.</p>
+<p>Encryption is not automatic just because data crosses a network. IP and Ethernet move data; they do not guarantee confidentiality by themselves. Protocols such as TLS, SSH, IPsec, WireGuard, and other secure tunneling or application-layer protections provide encryption and authentication when properly configured. Sensitive traffic should use appropriate cryptographic protection, especially across untrusted or shared networks.</p>
+<p>Change management matters because small network changes can have wide effects. A subnet mask change, firewall rule update, VLAN trunk error, routing change, DHCP scope edit, or DNS update can disrupt many systems. Professional environments should test changes when possible, document rollback steps, perform changes during appropriate windows, and monitor after implementation.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Exposing an administrative service to the public internet is rarely justified. Remote administration should usually use controlled access paths such as VPN, bastion hosts, identity-aware proxies, privileged access management, and strong logging.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Bandwidth</td><td>The theoretical or provisioned data-carrying capacity of a link, usually measured in bits per second.</td></tr><tr><td>CIDR notation</td><td>A way to describe an IP network using an address and prefix length, such as <code dir="auto">192.168.10.0/24</code>.</td></tr><tr><td>Client</td><td>A system or application that initiates a request to another system or service.</td></tr><tr><td>Default gateway</td><td>The router or gateway a host uses to reach destinations outside its local subnet.</td></tr><tr><td>Frame</td><td>A link-layer unit of data used to move traffic across a local network medium such as Ethernet or Wi-Fi.</td></tr><tr><td>Internet Protocol (IP)</td><td>The network-layer protocol family used to address and route packets across networks.</td></tr><tr><td>IP address</td><td>A logical network-layer address assigned to an interface or endpoint for IP communication.</td></tr><tr><td>Jitter</td><td>Variation in latency over time.</td></tr><tr><td>Local area network (LAN)</td><td>A network covering a limited area such as a home, office, building, campus segment, or data center segment.</td></tr><tr><td>MAC address</td><td>A link-layer address used for local frame delivery on technologies such as Ethernet and Wi-Fi.</td></tr><tr><td>Packet</td><td>A network-layer unit of data that contains IP addressing and a payload.</td></tr><tr><td>Packet loss</td><td>A condition where packets are dropped or fail to arrive at the destination.</td></tr><tr><td>Port</td><td>A transport-layer number used to direct traffic to the correct application or service.</td></tr><tr><td>Router</td><td>A network device or function that forwards IP packets between networks.</td></tr><tr><td>Server</td><td>A system or application that provides a service to clients.</td></tr><tr><td>Socket</td><td>An operating system abstraction representing one endpoint of a network conversation, commonly associated with an IP address, protocol, and port.</td></tr><tr><td>Subnet</td><td>A logical subdivision of an IP network.</td></tr><tr><td>TCP</td><td>Transmission Control Protocol, a transport protocol that provides reliable, ordered byte-stream communication.</td></tr><tr><td>Throughput</td><td>The actual amount of useful data transferred per unit of time.</td></tr><tr><td>UDP</td><td>User Datagram Protocol, a transport protocol that provides a simple datagram service without built-in delivery or ordering guarantees.</td></tr><tr><td>Wide area network (WAN)</td><td>A network that connects sites, users, or services across larger geographic distances.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 1: Encapsulation from application data to transport segment or datagram, IP packet, local network frame, and physical or wireless signals. The purpose is to show that each layer adds information for its own responsibility.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 2: Local and remote communication path. Show a laptop, access point, local switch, default gateway, internet provider network, cloud edge, firewall or load balancer, and application server. Label where MAC addresses are used locally and where IP addresses are used across the routed path.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 3: IPv4 subnet example. Show <code dir="auto">192.168.10.0/24</code> divided into two <code dir="auto">/25</code> subnets, with network address, usable host range, broadcast address, and default gateway examples for each subnet.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 4: TCP and UDP behavior comparison. Show TCP connection establishment, ordered data flow, acknowledgments, and retransmission beside UDP datagrams sent independently without built-in ordering or retransmission.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 5: Network performance concepts. Show a path with bandwidth capacity, latency delay, queueing at a congested router, packet loss, and jitter affecting a voice or video application.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Networks allow computing systems to communicate by moving data according to shared rules. They provide physical or wireless connectivity, addressing, local delivery, routing between networks, multiplexing for many applications, policy enforcement, and monitoring. A network is not one thing; it is a layered system of media, devices, protocols, addresses, and services.</p>
+<p>Packets and frames are central to network communication. IP packets carry network-layer addressing and can be routed between networks. Frames carry traffic across a local link such as Ethernet or Wi-Fi. As traffic moves across a path, packets may be carried inside different frames at each hop. This distinction helps explain why MAC addresses are local while IP addresses support routed communication.</p>
+<p>Local area networks connect devices within limited areas. Wide area networks connect sites and services across larger distances. The internet is a global interconnection of many networks. Each type of network has different ownership, latency, capacity, security, and troubleshooting characteristics.</p>
+<p>IP addressing and subnetting allow networks to be divided into logical address ranges. CIDR notation identifies how many address bits belong to the network portion. Devices use a default gateway to reach destinations outside their local subnet. IPv4 and IPv6 use different address sizes and operational patterns, but both support logical addressing and routing.</p>
+<p>Ports and sockets allow many applications to share network communication on the same device. TCP and UDP provide different transport behaviors. TCP provides reliable ordered byte-stream communication, while UDP provides a simpler datagram model used by applications and protocols that need low overhead or custom behavior. Network performance depends on latency, bandwidth, throughput, packet loss, jitter, congestion, and the behavior of applications using the network.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>
+<p>What does a network actually do beyond connecting cables or wireless devices?</p>
+</li>
+<li>
+<p>What is the difference between a packet and a frame?</p>
+</li>
+<li>
+<p>Why can the frame header change at each network hop while the IP packet continues toward the final destination?</p>
+</li>
+<li>
+<p>How does a LAN differ from a WAN?</p>
+</li>
+<li>
+<p>What does the <code dir="auto">/24</code> mean in the IPv4 network <code dir="auto">192.168.10.0/24</code>?</p>
+</li>
+<li>
+<p>Why does a host need a default gateway?</p>
+</li>
+<li>
+<p>How are MAC addresses different from IP addresses?</p>
+</li>
+<li>
+<p>Why should a MAC address not be treated as strong proof of device identity?</p>
+</li>
+<li>
+<p>What role do ports play when several applications communicate over the network at the same time?</p>
+</li>
+<li>
+<p>What information commonly identifies a TCP connection?</p>
+</li>
+<li>
+<p>How does TCP differ from UDP in delivery behavior?</p>
+</li>
+<li>
+<p>Give one example of a workload that benefits from TCP and one that may benefit from UDP.</p>
+</li>
+<li>
+<p>Why might increasing bandwidth fail to fix a slow application?</p>
+</li>
+<li>
+<p>What is packet loss, and why can it affect TCP and real-time applications differently?</p>
+</li>
+<li>
+<p>Why is a successful ping test not enough to prove that an application is working?</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="lab-map-and-inspect-a-small-network">Lab: Map and Inspect a Small Network</h3><a class="sl-anchor-link" href="#lab-map-and-inspect-a-small-network"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Lab: Map and Inspect a Small Network”</span></a></div>
+<p>Choose a small network you are allowed to inspect, such as a home network, a lab network, or a test virtual network. Do not scan networks, capture traffic, or change settings unless you have permission.</p>
+<p>Create a short network map and answer the following questions:</p>
+<ol>
+<li>
+<p>Identify your device’s IP address, subnet prefix or subnet mask, default gateway, and DNS server.</p>
+</li>
+<li>
+<p>Identify whether the connection is wired Ethernet, Wi-Fi, virtual networking, or another medium.</p>
+</li>
+<li>
+<p>Determine whether your device can reach another device on the same local network.</p>
+</li>
+<li>
+<p>Determine whether your device can reach an external address or website.</p>
+</li>
+<li>
+<p>Record the local gateway’s IP address and explain why traffic to remote networks is sent there.</p>
+</li>
+<li>
+<p>Choose one common service, such as HTTPS, DNS, or SSH, and identify its common port and transport protocol.</p>
+</li>
+<li>
+<p>Create a simple diagram showing your device, local network, default gateway, internet or WAN path, and one remote service.</p>
+</li>
+<li>
+<p>Write a short explanation of where MAC addresses are relevant in your diagram and where IP addresses are relevant.</p>
+</li>
+<li>
+<p>Identify at least three possible causes if your device can reach the local gateway but cannot reach a public website.</p>
+</li>
+<li>
+<p>Identify at least three security considerations for the network, such as guest access, exposed services, weak Wi-Fi security, missing updates, or lack of segmentation.</p>
+</li>
+</ol>
+<p>The deliverable should be a short Markdown document with a network diagram, a table of observed settings, and a short explanation of the communication path. The purpose is not to perform advanced scanning. The purpose is to connect addressing, gateways, ports, and performance concepts to a real network you can observe safely.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Storage and Data Protection</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">The OSI Model, TCP/IP, Routing, and Switching</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

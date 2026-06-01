@@ -1,0 +1,1277 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>System Architecture and Design | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="System Architecture and Design"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IX — Architecture, User-Centered Engineering, and Professional Practice / Chapter 54</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-system-architecture-does" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What System Architecture Does</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#requirements-constraints-and-quality-attributes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Requirements, Constraints, and Quality Attributes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#scalability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Scalability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#performance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Performance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reliability-and-high-availability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reliability and High Availability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-by-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security by Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#maintainability-and-technical-debt" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Maintainability and Technical Debt</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#integration-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Integration Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#architecture-decision-records" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Architecture Decision Records</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#designing-for-operations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Designing for Operations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#tradeoffs-and-failure-modes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Tradeoffs and Failure Modes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sustainability-and-efficiency-as-quality-attributes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sustainability and Efficiency as Quality Attributes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#architecture-governance-and-review" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Architecture Governance and Review</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-system-architecture-does" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What System Architecture Does</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#requirements-constraints-and-quality-attributes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Requirements, Constraints, and Quality Attributes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#scalability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Scalability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#performance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Performance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reliability-and-high-availability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reliability and High Availability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-by-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security by Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#maintainability-and-technical-debt" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Maintainability and Technical Debt</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#integration-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Integration Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#architecture-decision-records" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Architecture Decision Records</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#designing-for-operations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Designing for Operations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#tradeoffs-and-failure-modes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Tradeoffs and Failure Modes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sustainability-and-efficiency-as-quality-attributes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sustainability and Efficiency as Quality Attributes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#architecture-governance-and-review" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Architecture Governance and Review</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-54--system-architecture-and-design">Chapter 54 — System Architecture and Design</h1><a class="sl-anchor-link" href="#chapter-54--system-architecture-and-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 54 — System Architecture and Design”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>A system is more than a collection of code, servers, networks, databases, and user interfaces. It is an arrangement of parts that work together to serve a purpose under real constraints. A small online store, a hospital record system, a payment platform, an identity service, a manufacturing control system, and an analytics platform all have architecture, even if nobody has drawn an architecture diagram. The architecture is visible in how responsibilities are divided, how components communicate, where data is stored, how failures are handled, how security boundaries are enforced, and how the system changes over time.</p>
+<p><strong>System architecture</strong> is the practice of making and communicating the important design decisions that shape a system. These decisions are important because they are difficult or expensive to change later, because they affect many teams, or because they determine whether the system can meet its most important requirements. Architecture is not only about selecting technologies. It includes understanding goals, constraints, quality attributes, operational expectations, risk, cost, governance, and human factors.</p>
+<p>Earlier chapters introduced programming, databases, APIs, web technologies, cloud computing, containers, cybersecurity, enterprise operations, data systems, and artificial intelligence systems. This chapter connects those topics through architectural thinking. A database choice affects data modeling, availability, backup, performance, cost, compliance, and developer workflow. A network boundary affects latency, security, and troubleshooting. A decision to use synchronous APIs instead of messaging affects reliability, coupling, and failure behavior. An architecture decision is rarely isolated.</p>
+<p>Architecture is often associated with diagrams, but diagrams are only one way to communicate it. Useful architecture work includes requirements analysis, tradeoff evaluation, risk identification, decision records, interface design, operational planning, review, and ongoing refinement. A good architecture does not make a system perfect. It makes the system more understandable, more fit for its purpose, and more adaptable within known constraints.</p>
+<p>This chapter explains what system architecture does, how requirements and quality attributes shape design, and how architects reason about scalability, performance, reliability, security, maintainability, integration, operations, sustainability, governance, and failure modes. The goal is not to memorize one universal architecture pattern. The goal is to learn how to reason clearly about design decisions and their consequences.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-system-architecture-does">What System Architecture Does</h2><a class="sl-anchor-link" href="#what-system-architecture-does"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What System Architecture Does”</span></a></div>
+<p>System architecture provides a structured view of a system so that people can understand, build, operate, secure, and improve it. It answers questions that individual code files or infrastructure settings cannot answer by themselves. What is the system responsible for? What are its major parts? Which parts own which data? How do users and external systems interact with it? Where are the trust boundaries? How does it handle failure? Which decisions are intentionally flexible, and which decisions are central to the design?</p>
+<p>Architecture work often begins by reducing ambiguity. Stakeholders may say that a system must be “fast,” “secure,” “modern,” “scalable,” or “easy to use,” but those words are not precise enough to guide design. An architect or senior designer helps translate broad goals into clearer requirements and constraints. “Fast” may mean the search page should return results in less than two seconds for 95 percent of requests. “Secure” may mean customer records are encrypted at rest, administrative actions are audited, and access follows least privilege. “Scalable” may mean the system can support ten times the current number of users without a complete redesign.</p>
+<p>Architecture also defines boundaries. A boundary may separate a frontend from a backend, a service from a database, a trusted network from an untrusted network, a user-facing API from an internal API, or one business capability from another. Boundaries are important because they determine ownership, deployment independence, security controls, data flow, and change impact. Poor boundaries create tight coupling, where a change in one place unexpectedly affects many others.</p>
+<p>The architecture of a system should be understandable at more than one level. Executives may need a business capability map. Product managers may need to understand user journeys and dependencies. Engineers need component relationships, interfaces, data ownership, runtime behavior, and deployment structure. Security teams need trust boundaries and data flows. Operations teams need observability, failure modes, and recovery procedures. No single diagram or document serves all audiences equally well.</p>
+<p>A simple architectural reasoning loop looks like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Goals[Business and user goals] --> Requirements[Requirements and constraints]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Requirements --> Decisions[Architecture decisions]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Decisions --> Implementation[Implementation and deployment]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Implementation --> Evidence[Operational evidence]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Evidence --> Review[Review and refinement]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Review --> Requirements</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  Goals[Business and user goals] --> Requirements[Requirements and constraints]  Requirements --> Decisions[Architecture decisions]  Decisions --> Implementation[Implementation and deployment]  Implementation --> Evidence[Operational evidence]  Evidence --> Review[Review and refinement]  Review --> Requirements"><div></div></button></div></figure></div>
+<p>This loop shows that architecture is not a one-time drawing created before implementation begins. Real systems produce evidence: incidents, performance measurements, support tickets, security findings, cost reports, user feedback, and operational experience. Mature architecture work uses that evidence to refine decisions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Architecture concern</th><th>Question it helps answer</th><th>Example</th></tr></thead><tbody><tr><td>Structure</td><td>What are the major parts of the system?</td><td>Web frontend, API service, database, queue, identity provider</td></tr><tr><td>Responsibility</td><td>What does each part own or do?</td><td>Billing service owns invoice calculation and payment status</td></tr><tr><td>Interaction</td><td>How do parts communicate?</td><td>REST API, message queue, event stream, batch file, shared library</td></tr><tr><td>Data ownership</td><td>Where is authoritative data stored?</td><td>Customer profile data lives in the customer service database</td></tr><tr><td>Quality attributes</td><td>How well must the system behave?</td><td>Availability, latency, security, maintainability, usability</td></tr><tr><td>Constraints</td><td>What limits design choices?</td><td>Budget, regulation, legacy systems, skills, vendor contracts</td></tr><tr><td>Operations</td><td>How is the system run and supported?</td><td>Monitoring, deployment, backup, incident response, runbooks</td></tr><tr><td>Evolution</td><td>How can the system change safely?</td><td>Versioned APIs, modular boundaries, migration strategy</td></tr></tbody></table>
+<p>Architecture is most valuable when decisions are explicit. If a team chooses a managed database service, that choice affects patching, backup, availability, scaling, cost, vendor dependency, and operational responsibility. If a team chooses a microservices architecture, that choice affects network communication, testing, deployment, data consistency, monitoring, and team organization. Leaving such decisions implicit makes it harder to evaluate alternatives and harder to learn from outcomes.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Architecture is not the same as a diagram. Diagrams are useful communication tools, but architecture also includes decisions, tradeoffs, constraints, assumptions, operating models, and evidence from real use.</p>
+</blockquote>
+<p>Architecture work should also distinguish between decisions that are important now and details that can be deferred. Overdesigning every part of a system slows delivery and may produce complexity before it is needed. Ignoring foundational decisions can create expensive rework later. Good architecture judgment means knowing which decisions need attention early and which can safely evolve as the system becomes better understood.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="requirements-constraints-and-quality-attributes">Requirements, Constraints, and Quality Attributes</h2><a class="sl-anchor-link" href="#requirements-constraints-and-quality-attributes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Requirements, Constraints, and Quality Attributes”</span></a></div>
+<p>Architecture should begin with purpose. A system exists to support users, business processes, public services, safety goals, research work, entertainment, compliance obligations, or operational functions. Functional requirements describe what the system must do. Quality attributes describe how well the system must behave while doing it. Constraints describe conditions that limit acceptable solutions.</p>
+<p>A <strong>functional requirement</strong> states a capability. For example, an appointment system must allow patients to search available time slots, book appointments, receive confirmations, cancel appointments, and let staff manage schedules. Functional requirements define behavior that users or other systems can observe.</p>
+<p>A <strong>quality attribute</strong> describes a measurable or assessable property of system behavior. Common quality attributes include availability, performance, scalability, security, reliability, maintainability, usability, accessibility, interoperability, observability, portability, privacy, cost efficiency, and sustainability. These are sometimes called non-functional requirements, but that term can be misleading. Quality attributes are highly functional in practice because they determine whether the system is useful under real conditions.</p>
+<p>A <strong>constraint</strong> is a limit on the design space. Constraints may come from law, policy, budget, existing infrastructure, data residency, vendor contracts, skills, timelines, integration dependencies, physical devices, network conditions, or existing user behavior. Constraints are not automatically bad. They make tradeoffs concrete.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Type</th><th>Plain meaning</th><th>Example</th></tr></thead><tbody><tr><td>Functional requirement</td><td>What the system must do</td><td>Users can submit expense claims with receipts</td></tr><tr><td>Quality attribute</td><td>How well the system must behave</td><td>99.9 percent monthly availability for business-hour users</td></tr><tr><td>Constraint</td><td>What limits the solution</td><td>Must integrate with the existing identity provider</td></tr><tr><td>Assumption</td><td>What the team believes is true</td><td>Peak load will occur during weekday mornings</td></tr><tr><td>Risk</td><td>What could go wrong</td><td>The legacy payroll API may not handle expected request volume</td></tr></tbody></table>
+<p>Quality attributes need specificity. A requirement such as “the system must be scalable” is too vague. A clearer statement might be: “The system must support 20,000 registered users, 2,000 concurrent users, and 150 checkout requests per minute during seasonal peaks, with a planned path to double those numbers without replacing the core architecture.” This kind of statement gives designers something to reason about.</p>
+<p>Quality attributes often interact. Improving one may make another harder. Strong security controls may add friction to user experience. High availability may increase cost. Low latency may require caching, which can complicate consistency. Strong data consistency may reduce availability in some distributed designs. Portability across cloud providers may reduce use of advanced provider-specific services. Architecture is partly the discipline of making these tradeoffs visible.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Quality attribute</th><th>Architectural question</th><th>Possible design influence</th></tr></thead><tbody><tr><td>Availability</td><td>How much downtime is acceptable?</td><td>Redundant instances, failover, backup, disaster recovery</td></tr><tr><td>Performance</td><td>How quickly must operations complete?</td><td>Caching, indexing, concurrency, efficient protocols, capacity planning</td></tr><tr><td>Scalability</td><td>How can the system handle growth?</td><td>Horizontal scaling, partitioning, queues, stateless services</td></tr><tr><td>Security</td><td>How is misuse or unauthorized access prevented and detected?</td><td>Identity, authorization, encryption, logging, segmentation</td></tr><tr><td>Maintainability</td><td>How easily can the system be changed?</td><td>Modularity, tests, documentation, clear interfaces, code ownership</td></tr><tr><td>Usability</td><td>Can intended users complete tasks effectively?</td><td>User research, workflow design, accessibility, error prevention</td></tr><tr><td>Interoperability</td><td>How does the system integrate with others?</td><td>APIs, events, schemas, standards, adapters</td></tr><tr><td>Observability</td><td>Can teams understand system behavior?</td><td>Logs, metrics, traces, health checks, dashboards, runbooks</td></tr><tr><td>Cost efficiency</td><td>Can the system meet goals at acceptable cost?</td><td>Right-sized resources, lifecycle policies, scaling policies, usage visibility</td></tr><tr><td>Sustainability</td><td>Does the system avoid unnecessary resource consumption?</td><td>Efficient code, right-sized infrastructure, data retention, workload scheduling</td></tr></tbody></table>
+<p>Architectural requirements should include scenarios because scenarios connect qualities to real situations. “The service must be reliable” is abstract. “If one application instance fails during normal traffic, users should not see more than a brief retry, and the platform should replace the failed instance automatically” is more useful. It describes a failure, expected system behavior, and user impact.</p>
+<p>A quality attribute scenario often has six parts: source, stimulus, environment, artifact, response, and response measure. For a beginner, this can be simplified into four questions: what happens, under what conditions, which part is affected, and how should the system respond? For example: “During business hours, if a database read replica becomes unavailable, the application should route read traffic to a healthy replica within 60 seconds and alert the operations team.”</p>
+<p>Requirements also need prioritization. Not every desirable property can be maximized. A prototype for internal learning may prioritize speed of development and low cost. A patient medication system may prioritize safety, auditability, reliability, and privacy. A public emergency alert system may prioritize availability, geographic resilience, and operational simplicity. The architecture should match the consequences of failure.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Vague quality goals lead to vague architecture. Precise quality scenarios make tradeoffs discussable, testable, and reviewable.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="scalability">Scalability</h2><a class="sl-anchor-link" href="#scalability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scalability”</span></a></div>
+<p><strong>Scalability</strong> is the ability of a system to handle increased demand by adding resources or changing capacity without a complete redesign. Demand may increase through more users, more requests, larger datasets, more devices, higher transaction volume, more integrations, or more geographic regions. Scalability is not the same as performance. A system may be fast for a small workload but unable to grow. Another system may not be extremely fast for one request but may scale well across many requests.</p>
+<p>There are two common forms of scaling: vertical and horizontal. <strong>Vertical scaling</strong> means giving one component more resources, such as a larger server, more CPU, more memory, faster storage, or a larger database instance. <strong>Horizontal scaling</strong> means adding more instances or nodes, such as more web servers, more worker processes, more database replicas, or more partitions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Scaling approach</th><th>Meaning</th><th>Strength</th><th>Limitation</th></tr></thead><tbody><tr><td>Vertical scaling</td><td>Make one node larger</td><td>Often simpler and may require fewer code changes</td><td>Has practical upper limits and can create large single points of failure</td></tr><tr><td>Horizontal scaling</td><td>Add more nodes</td><td>Can support larger workloads and redundancy</td><td>Requires coordination, load balancing, statelessness, or partitioning</td></tr><tr><td>Functional scaling</td><td>Split responsibilities by capability</td><td>Reduces scope and ownership conflicts</td><td>Can introduce integration and data consistency complexity</td></tr><tr><td>Data scaling</td><td>Partition, shard, replicate, or archive data</td><td>Supports larger datasets and read load</td><td>Adds operational complexity and consistency concerns</td></tr></tbody></table>
+<p>The easiest systems to scale horizontally are often stateless. A stateless service does not depend on local memory or local disk to remember important user or transaction state between requests. If any instance can handle the next request, a load balancer can distribute traffic across many instances. In practice, most useful systems have state somewhere: a database, cache, queue, object store, session store, or external service. Scalable architecture usually means placing state deliberately rather than pretending it does not exist.</p>
+<p>Caching can improve scalability by reducing repeated work. A web application may cache frequently requested product data, generated reports, authentication metadata, or static assets. Caching can reduce database load and improve response time, but it introduces cache invalidation, freshness, consistency, and security questions. A cache that serves stale prices or exposes data across users can create serious problems.</p>
+<p>Queues and asynchronous processing help scalability by smoothing bursts of work. Instead of doing every task during a user request, a system may place work on a queue for background workers. This is useful for email sending, image processing, report generation, payment reconciliation, telemetry ingestion, and many integration tasks. Queues do not make work disappear; they change when and how it is processed. The architecture must still handle retries, duplicate messages, ordering, backpressure, and failure visibility.</p>
+<p>Data growth often becomes the hardest scaling problem. It may be simple to add more web application instances, but harder to scale a central relational database, search index, analytics warehouse, or object store. Data scaling techniques include indexing, read replicas, partitioning, sharding, archival, summarization, retention policies, and workload separation. Each technique has consequences for queries, consistency, backup, recovery, and operations.</p>
+<p>Scalability should be designed around expected growth patterns, not hypothetical infinity. A local government service may need to handle annual tax deadlines. A streaming platform may need evening peaks. A ticketing platform may need sudden demand when sales open. A sensor platform may need steady ingestion from thousands of devices. A business application may grow by adding departments rather than by serving public internet traffic. The correct scaling design depends on the workload.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Workload pattern</th><th>Scaling concern</th><th>Possible architectural response</th></tr></thead><tbody><tr><td>Read-heavy public content</td><td>Many users request similar data</td><td>CDN, caching, read replicas, static rendering</td></tr><tr><td>Write-heavy telemetry</td><td>Many devices send frequent data</td><td>Ingestion buffers, partitioned storage, stream processing</td></tr><tr><td>Bursty background work</td><td>Work arrives in spikes</td><td>Queues, autoscaled workers, rate limiting, backpressure</td></tr><tr><td>Large analytical queries</td><td>Complex scans over large datasets</td><td>Data warehouse, columnar storage, workload isolation</td></tr><tr><td>Global user base</td><td>Users are far from one region</td><td>Regional deployment, edge caching, careful data residency design</td></tr><tr><td>Business workflow growth</td><td>More departments and approvals</td><td>Modular permissions, workflow configuration, role design</td></tr></tbody></table>
+<p>Scalability testing should use realistic assumptions. A load test that sends simple repeated requests may not reveal database lock contention, cache misses, authorization overhead, file upload bottlenecks, queue backlog, or external API rate limits. Testing should include representative data volumes, user behavior, error handling, and dependency behavior.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Microservices do not automatically make a system scalable. They can help independent parts scale separately, but they also introduce network calls, distributed failure, deployment coordination, data consistency challenges, and operational overhead.</p>
+</blockquote>
+<p>Scalability planning should include limits. Every system has a maximum capacity somewhere. The goal is to understand the limiting resources, monitor them, and know what actions are available before limits are reached. A scalable architecture is one where growth paths are understood, not one where limits do not exist.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="performance">Performance</h2><a class="sl-anchor-link" href="#performance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Performance”</span></a></div>
+<p><strong>Performance</strong> describes how efficiently and quickly a system performs work. Performance may be measured as latency, throughput, resource utilization, startup time, batch completion time, page load time, query response time, or user-perceived responsiveness. The correct performance measure depends on the system. A database query, a video stream, an interactive application, a payroll batch job, and a real-time control system have different performance concerns.</p>
+<p>Latency is the time required to complete one operation. Throughput is the amount of work completed in a period of time. These two measures are related but distinct. A highway analogy is useful if kept limited: latency is how long one car takes to complete a trip, while throughput is how many cars pass a point per hour. In computing, a system may have high throughput but poor latency if requests wait in queues. It may have low latency for one request but poor throughput if it cannot handle many requests at once.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Performance term</th><th>Meaning</th><th>Example measure</th></tr></thead><tbody><tr><td>Latency</td><td>Time for one operation to complete</td><td>API response in 200 milliseconds</td></tr><tr><td>Throughput</td><td>Work completed over time</td><td>5,000 messages processed per minute</td></tr><tr><td>Utilization</td><td>Proportion of a resource being used</td><td>CPU at 75 percent during peak load</td></tr><tr><td>Saturation</td><td>Degree to which demand exceeds available capacity</td><td>Queue length grows faster than workers can drain it</td></tr><tr><td>Tail latency</td><td>Slowest experiences within a distribution</td><td>99th percentile response time under one second</td></tr><tr><td>Startup time</td><td>Time to become ready after deployment or restart</td><td>Service ready within 30 seconds</td></tr></tbody></table>
+<p>Average performance can be misleading. If most requests complete quickly but a small percentage are very slow, users may still experience the system as unreliable. Percentiles are often more useful than averages. A 95th percentile latency of 500 milliseconds means 95 percent of measured requests completed within 500 milliseconds and 5 percent took longer. Tail latency matters for systems where slow requests affect user experience, timeouts, or downstream queues.</p>
+<p>Architecture affects performance through data location, communication patterns, storage design, concurrency, caching, algorithms, protocols, serialization formats, indexing, and dependency choices. A system that performs many sequential remote calls during one user request may be slow even if each individual service is fast. A database without appropriate indexes may become slow as data grows. A chatty integration across a high-latency network may perform poorly even when each endpoint is healthy.</p>
+<p>Performance work should start with measurement. Guessing is unreliable because bottlenecks often appear in unexpected places. A team may suspect that CPU is the problem when the real issue is database locking, DNS resolution, thread pool exhaustion, connection limits, cache misses, inefficient queries, large payloads, or external dependency latency. Logs, metrics, traces, profiling, and load testing provide evidence.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Bottleneck area</th><th>Example symptom</th><th>Architectural response</th></tr></thead><tbody><tr><td>Database</td><td>Slow queries, locks, high I/O</td><td>Indexing, query design, read replicas, data model review</td></tr><tr><td>Network</td><td>High round-trip latency or packet loss</td><td>Reduce chatty calls, compress payloads, place services closer</td></tr><tr><td>Application code</td><td>High CPU or memory use</td><td>Algorithm improvement, profiling, efficient data structures</td></tr><tr><td>External dependency</td><td>Slow third-party API delays requests</td><td>Timeout, circuit breaker, queue, cache, fallback behavior</td></tr><tr><td>Serialization</td><td>Large payloads or expensive encoding</td><td>Smaller schemas, pagination, binary formats where justified</td></tr><tr><td>Contention</td><td>Threads or workers waiting on shared resources</td><td>Concurrency design, partitioning, lock reduction</td></tr></tbody></table>
+<p>Performance budgets make expectations explicit. A web application might set a budget for page load time, API latency, JavaScript size, database query time, or background job completion. Budgets help teams notice when small changes accumulate into a slow system. Performance is easier to preserve when it is measured continuously rather than rediscovered during a crisis.</p>
+<p>Performance design must consider user perception. A system that provides useful feedback quickly may feel better than one that blocks silently. A long-running report may be acceptable if the user can continue working and receive a notification when it completes. A file upload may feel reliable if progress and retry behavior are clear. Architecture interacts with user experience because users experience system behavior through workflows, not through infrastructure metrics.</p>
+<p>Optimizing too early can be wasteful, but ignoring performance until production can be expensive. The balanced approach is to identify likely performance risks early, design for measurement, avoid obviously inefficient patterns, and defer fine-tuning until there is evidence. Performance-sensitive systems, such as trading platforms, industrial control systems, video processing pipelines, or large-scale public services, need deeper analysis earlier.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Performance is not a one-time test. Data grows, traffic changes, dependencies evolve, and new features add work. Production performance should be monitored over time and connected to release changes.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="reliability-and-high-availability">Reliability and High Availability</h2><a class="sl-anchor-link" href="#reliability-and-high-availability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Reliability and High Availability”</span></a></div>
+<p><strong>Reliability</strong> is the ability of a system to perform correctly over time under stated conditions. <strong>Availability</strong> is the proportion of time a system is usable when needed. They are related but not identical. A system may be available but unreliable if it responds with incorrect results. A system may be reliable during operation but unavailable during long maintenance windows. High availability focuses on reducing downtime and service interruption.</p>
+<p>Reliability architecture begins with failure assumptions. Hardware fails. Processes crash. Networks drop packets. Certificates expire. Disks fill. Deployments introduce defects. Credentials are revoked. Queues back up. Human operators make mistakes. External services become slow or unavailable. A reliable design does not assume these events can be fully prevented. It limits their impact, detects them quickly, and supports recovery.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Plain meaning</th><th>Example</th></tr></thead><tbody><tr><td>Fault</td><td>A defect or abnormal condition</td><td>A server power supply fails</td></tr><tr><td>Error</td><td>Incorrect internal state caused by a fault</td><td>A service cannot write to its local disk</td></tr><tr><td>Failure</td><td>Observable service behavior outside expectations</td><td>Users cannot submit orders</td></tr><tr><td>Redundancy</td><td>Extra capacity or components</td><td>Multiple application instances behind a load balancer</td></tr><tr><td>Failover</td><td>Switching from failed component to healthy component</td><td>Database primary role moves to a standby server</td></tr><tr><td>Fault isolation</td><td>Limiting the spread of failure</td><td>One region outage does not take down all regions</td></tr><tr><td>Graceful degradation</td><td>Reduced function instead of total failure</td><td>Recommendations unavailable while checkout still works</td></tr></tbody></table>
+<p>High availability commonly uses redundancy. Multiple application instances can handle traffic if one instance fails. Multiple availability zones can reduce dependency on one data center zone. Multiple network paths can reduce the effect of a single link failure. Redundancy only helps when failures are independent enough and when failover actually works. Two application instances that both depend on one overloaded database may still fail together.</p>
+<p>A common mistake is to add redundant components without testing failover. A backup server that has never been promoted, a standby database with replication lag, a disaster recovery environment with missing secrets, or a load balancer that checks only whether a port is open can create false confidence. Reliability features must be exercised through drills, chaos testing where appropriate, maintenance events, and recovery tests.</p>
+<p>Retries are useful for transient failures, but dangerous when used carelessly. If many clients retry immediately during an outage, they can amplify load and make recovery harder. Good retry behavior uses timeouts, retry limits, exponential backoff, jitter, idempotent operations where possible, and circuit breakers. These patterns are especially important in distributed systems, which Chapter 54 examines in more depth.</p>
+<p>Availability targets are often expressed as percentages over a period. For example, 99.9 percent monthly availability allows roughly 43 minutes of downtime per 30-day month. This calculation is useful, but it can hide user impact. A five-minute outage during a major product launch may be more damaging than a longer outage during low-use hours. Availability targets should be connected to business and user expectations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Availability target</th><th align="right">Approximate allowed downtime per 30 days</th><th>Practical implication</th></tr></thead><tbody><tr><td>99%</td><td align="right">7 hours 12 minutes</td><td>May be acceptable for low-criticality internal tools</td></tr><tr><td>99.9%</td><td align="right">43 minutes</td><td>Requires monitoring, controlled changes, and redundancy</td></tr><tr><td>99.99%</td><td align="right">4.3 minutes</td><td>Requires strong automation, failover, and operational maturity</td></tr><tr><td>99.999%</td><td align="right">26 seconds</td><td>Very demanding and costly; not realistic for many systems</td></tr></tbody></table>
+<p>Reliability also depends on deployment design. A risky deployment can cause more outages than hardware failure. Rolling deployments, canary releases, feature flags, backward-compatible database migrations, health checks, rollback plans, and release monitoring reduce change risk. Architecture and DevOps practices are therefore connected.</p>
+<p>High availability is not the same as disaster recovery. High availability usually focuses on continuing service through component or local failures. Disaster recovery focuses on restoring service after a larger disruption, such as loss of a region, major data corruption, ransomware, or facility failure. A highly available system may still need backups, restoration procedures, and recovery objectives.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Adding more servers does not guarantee reliability. If all servers share the same bad configuration, faulty deployment, expired certificate, overloaded database, or vulnerable identity dependency, they may fail together.</p>
+</blockquote>
+<p>A reliable architecture should define what happens when dependencies fail. If the payment provider is unavailable, can orders be saved for later? If the recommendation service fails, can users still browse products? If the identity provider is degraded, can administrators access emergency functions safely? Failure behavior should be intentional, not discovered during an incident.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-by-design">Security by Design</h2><a class="sl-anchor-link" href="#security-by-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security by Design”</span></a></div>
+<p><strong>Security by design</strong> means considering security throughout architecture and development rather than adding controls only after a system is built. It treats security as a core quality attribute alongside reliability, performance, usability, maintainability, and cost. Security by design does not mean every system uses maximum security controls everywhere. It means controls are selected deliberately based on data sensitivity, threat scenarios, trust boundaries, business impact, and operational reality.</p>
+<p>A secure architecture begins by identifying assets and trust boundaries. Assets may include personal data, credentials, payment information, medical records, source code, administrative interfaces, machine identities, cryptographic keys, business rules, logs, and operational control planes. Trust boundaries separate areas with different assumptions, such as public internet users, authenticated users, administrators, internal services, third-party vendors, production networks, and management systems.</p>
+<p>Threat modeling is a practical way to reason about security by design. A threat model asks what the system is trying to protect, who might attack or misuse it, how they might do so, and what controls reduce the risk. Threat modeling does not require predicting every possible attack. It helps teams find design weaknesses before they become expensive to fix.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Security design question</th><th>Why it matters</th><th>Example architectural response</th></tr></thead><tbody><tr><td>What data is sensitive?</td><td>Determines protection, retention, and access rules</td><td>Classify data and encrypt sensitive stores</td></tr><tr><td>Who can access what?</td><td>Prevents excessive privileges</td><td>Role-based access control and least privilege</td></tr><tr><td>Where are trust boundaries?</td><td>Reveals where validation and controls are needed</td><td>Validate all inputs crossing service or network boundaries</td></tr><tr><td>How are secrets handled?</td><td>Prevents credential exposure</td><td>Use secret management, rotation, and short-lived credentials</td></tr><tr><td>What is logged and audited?</td><td>Supports detection and accountability</td><td>Record administrative actions and security-relevant events</td></tr><tr><td>How can the design fail securely?</td><td>Reduces harm during errors</td><td>Deny by default when authorization checks cannot complete</td></tr></tbody></table>
+<p>Identity and access design is central. Systems should authenticate users and services appropriately, authorize each action based on policy, separate administrative and everyday access, and avoid shared accounts where possible. Service-to-service authentication matters as much as user authentication in modern architectures. A backend service with broad database privileges can become a major risk if compromised.</p>
+<p>Data protection includes more than encryption. Encryption at rest helps if storage media or backups are exposed, but it does not prevent an authorized application from reading data. Encryption in transit protects communication across networks, but it does not fix broken authorization. Data minimization, retention limits, access control, tokenization, masking, auditing, and deletion workflows may all be part of the architecture.</p>
+<p>Secure defaults reduce dependency on perfect human behavior. A storage service should not be public unless explicitly configured. Administrative APIs should not be exposed to the public internet by default. New users should receive minimal permissions until approved. Error messages should not reveal secrets or internal implementation details. Logs should avoid sensitive tokens and personal data unless there is a justified and protected purpose.</p>
+<p>Security architecture also includes supply chain risk. Applications depend on open-source packages, container images, build pipelines, infrastructure modules, SaaS integrations, and deployment tools. A secure architecture considers how software is built, signed, scanned, deployed, and updated. The CI/CD system, artifact registry, and infrastructure-as-code workflow are part of the trusted computing base for many organizations.</p>
+<p>Security must be operationally sustainable. A control that creates constant false positives may be ignored. A manual approval that blocks urgent patching may increase risk. A password policy that encourages predictable patterns may be weaker than a password manager and multi-factor authentication. Security by design includes usability and operations because unusable controls become bypassed controls.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Security controls should be placed at architectural boundaries, not only inside individual code paths. Identity providers, API gateways, network segmentation, service permissions, input validation, logging, and data classification all reinforce each other when designed together.</p>
+</blockquote>
+<p>A secure design should plan for incident response. If a credential is leaked, can it be rotated quickly? If a service is compromised, can its permissions be limited? If data is accessed improperly, are logs sufficient to understand what happened? If a vulnerability is found in a library, can affected services be identified? Security by design includes the ability to detect and recover, not only the ability to prevent.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="maintainability-and-technical-debt">Maintainability and Technical Debt</h2><a class="sl-anchor-link" href="#maintainability-and-technical-debt"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Maintainability and Technical Debt”</span></a></div>
+<p><strong>Maintainability</strong> is the ease with which a system can be understood, modified, tested, fixed, and extended. A maintainable system does not merely work today. It can evolve as requirements change, dependencies age, teams rotate, regulations shift, and new operational lessons emerge. Architecture has a major influence on maintainability because it defines boundaries, dependencies, ownership, and the cost of change.</p>
+<p>Technical debt is the future cost created by design, implementation, or operational shortcuts. The phrase comes from a financial metaphor: taking a shortcut can be reasonable if the team understands the cost and pays it down later. Technical debt becomes dangerous when it is hidden, untracked, or treated as normal. Not every imperfect design is technical debt. Sometimes a simple design is appropriate because the system is small or experimental. Debt exists when the current design creates known future friction or risk.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Maintainability factor</th><th>Helpful design practice</th><th>Risk if ignored</th></tr></thead><tbody><tr><td>Clear boundaries</td><td>Separate responsibilities by capability</td><td>Changes ripple across unrelated areas</td></tr><tr><td>Low coupling</td><td>Minimize unnecessary dependencies</td><td>One component cannot change without many others</td></tr><tr><td>High cohesion</td><td>Keep related logic together</td><td>Business rules become scattered and inconsistent</td></tr><tr><td>Testability</td><td>Design components that can be tested</td><td>Changes become risky and slow</td></tr><tr><td>Documentation</td><td>Record purpose, interfaces, and decisions</td><td>Knowledge depends on memory or a few individuals</td></tr><tr><td>Consistent patterns</td><td>Reuse familiar approaches where appropriate</td><td>Every part of the system behaves differently</td></tr><tr><td>Dependency hygiene</td><td>Keep libraries and platforms supportable</td><td>Upgrades become painful or impossible</td></tr><tr><td>Observability</td><td>Make behavior visible</td><td>Maintenance relies on guesswork</td></tr></tbody></table>
+<p>Maintainability is not the same as using the latest technology. A stable, well-understood platform may be more maintainable than a fashionable stack that few team members understand. A monolith with clear internal modules may be more maintainable than a set of poorly designed microservices. Maintainability depends on fit, clarity, ownership, testing, documentation, and operational discipline.</p>
+<p>Architecture should reduce unnecessary coupling. Coupling occurs when a component depends on another component’s details. Some coupling is necessary because systems must interact. The goal is to make coupling explicit and appropriate. APIs, events, schemas, libraries, and databases are all coupling mechanisms. A shared database table used by multiple applications may create hidden coupling because any schema change can affect many systems.</p>
+<p>Modularity improves maintainability when modules align with real responsibilities. A module should have a clear purpose, own its internal details, and expose a stable interface. Splitting code into many folders does not automatically create modularity. Splitting a system into many services does not automatically create good boundaries. Boundaries should reflect business capabilities, data ownership, change patterns, performance needs, and team ownership.</p>
+<p>Testing supports maintainability by giving teams confidence to change the system. Unit tests, integration tests, contract tests, end-to-end tests, security tests, and performance tests all serve different purposes. Architecture should make testing feasible. Systems that require a full production-like environment to test every small change are harder to maintain.</p>
+<p>Technical debt should be made visible. Teams can track debt through backlog items, architecture decision records, risk registers, dependency reports, code quality metrics, incident reviews, and upgrade plans. The goal is not to eliminate all debt immediately. The goal is to understand which debt is acceptable, which is growing, and which threatens delivery, reliability, or security.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Type of technical debt</th><th>Example</th><th>Consequence</th></tr></thead><tbody><tr><td>Code debt</td><td>Duplicated business rules in several services</td><td>Inconsistent fixes and more defects</td></tr><tr><td>Architecture debt</td><td>Shared database across unrelated applications</td><td>Changes require cross-team coordination</td></tr><tr><td>Dependency debt</td><td>Unsupported framework version</td><td>Security and compatibility risk</td></tr><tr><td>Documentation debt</td><td>No deployment or recovery notes</td><td>Slow onboarding and incident response</td></tr><tr><td>Test debt</td><td>Critical paths lack automated tests</td><td>Releases become risky</td></tr><tr><td>Operational debt</td><td>Manual recovery procedure known by one person</td><td>Outages depend on individual availability</td></tr><tr><td>Data debt</td><td>Unclear field meanings and inconsistent identifiers</td><td>Reporting, integration, and migration problems</td></tr></tbody></table>
+<p>Maintainability has economic value. A system that is easy to change can respond to user needs, security findings, regulatory changes, and operational lessons. A system that is hard to change becomes expensive even if it still “works.” Architecture should therefore be evaluated not only by initial delivery speed but also by the cost of future change.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Avoiding all technical debt is unrealistic. The important distinction is between intentional, visible debt taken for a reason and accidental, hidden debt created by unclear ownership or rushed decisions.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="integration-patterns">Integration Patterns</h2><a class="sl-anchor-link" href="#integration-patterns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Integration Patterns”</span></a></div>
+<p>Most systems do not operate alone. They integrate with identity providers, payment processors, email services, analytics platforms, enterprise resource planning systems, customer relationship management systems, data warehouses, partner APIs, message brokers, file systems, mobile applications, and human workflows. Integration architecture defines how systems exchange data, commands, events, and responsibilities.</p>
+<p>The simplest integration pattern is synchronous request-response. One system sends a request and waits for a response. HTTP APIs, remote procedure calls, and database queries often follow this pattern. Request-response is easy to understand and useful when the caller needs an immediate answer. It can also create tight runtime coupling because the caller depends on the responder being available and fast enough at that moment.</p>
+<p>Asynchronous messaging decouples the sender from immediate processing. A system places a message on a queue or publishes an event, and another system processes it later. This can improve resilience and scalability, especially when work is slow, bursty, or not required during the user’s immediate interaction. Asynchronous designs require careful handling of retries, duplicates, ordering, eventual consistency, and monitoring.</p>
+<p>Batch integration transfers data on a schedule. It may use files, database exports, object storage, managed transfer systems, or data pipeline tools. Batch patterns remain common in finance, payroll, reporting, records management, and integration with legacy systems. Batch processing can be reliable and auditable, but it introduces delay and requires reconciliation when files are late, incomplete, duplicated, or malformed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Integration pattern</th><th>How it works</th><th>Good fit</th><th>Main caution</th></tr></thead><tbody><tr><td>Synchronous API</td><td>Caller waits for response</td><td>Immediate validation or lookup</td><td>Runtime dependency on remote availability and latency</td></tr><tr><td>Message queue</td><td>Work item is processed later</td><td>Background jobs and burst smoothing</td><td>Retries, duplicates, poison messages, backlog visibility</td></tr><tr><td>Publish-subscribe events</td><td>Producers publish events to subscribers</td><td>Loose coupling and event-driven workflows</td><td>Schema evolution and event meaning must be governed</td></tr><tr><td>Batch file transfer</td><td>Data exchanged on schedule</td><td>Legacy systems, reporting, settlements</td><td>Delays, reconciliation, file security, operational handling</td></tr><tr><td>Shared database</td><td>Multiple systems read or write same store</td><td>Rarely appropriate outside tightly owned systems</td><td>Strong coupling, security risk, unclear ownership</td></tr><tr><td>API gateway</td><td>Common entry point for APIs</td><td>Routing, policy enforcement, external exposure</td><td>Can become a bottleneck or hide service ownership</td></tr><tr><td>Adapter or anti-corruption layer</td><td>Translates between models</td><td>Legacy integration or vendor isolation</td><td>Adds code and mapping responsibility</td></tr></tbody></table>
+<p>Events are useful when one system needs to announce that something happened, such as “order placed,” “payment authorized,” “device registered,” or “employee record updated.” Events should describe facts, not vague notifications. Good event design includes clear schemas, versioning, ownership, retention, and consumer expectations. Poor event design can create confusion when consumers interpret fields differently or rely on undocumented behavior.</p>
+<p>Integration design should define source of truth. If customer address data exists in three systems, which one is authoritative? If the systems disagree, which value wins? How are corrections propagated? Without clear data ownership, integrations become brittle and reporting becomes untrustworthy. Data governance and system architecture are closely connected.</p>
+<p>Integration also creates security and privacy obligations. Data crossing system boundaries must be protected in transit, authorized properly, validated, logged, and limited to what is needed. A partner integration may require contractual controls, rate limits, audit logs, encryption, credential rotation, and incident notification procedures. An internal integration can still be risky if it moves sensitive data broadly.</p>
+<p>Versioning is a major integration concern. APIs, events, file formats, and schemas change over time. A well-designed integration allows producers and consumers to evolve without breaking each other unexpectedly. Backward-compatible changes, deprecation policies, contract testing, schema registries, and clear documentation all support safer change.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Integration is not only a technical connection. It also defines data ownership, operational responsibility, error handling, security boundaries, and change coordination between teams or organizations.</p>
+</blockquote>
+<p>A good integration architecture considers failure behavior. What happens if the downstream system is unavailable? How long are messages retained? Who is alerted when a queue backlog grows? Can a failed batch be replayed safely? Are duplicate messages harmless? Can users see the status of delayed work? Integration failures often become business process failures, so the architecture must make them visible and recoverable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="architecture-decision-records">Architecture Decision Records</h2><a class="sl-anchor-link" href="#architecture-decision-records"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Architecture Decision Records”</span></a></div>
+<p>Architecture decisions are easy to forget. A team may remember that it chose a certain database, messaging system, deployment model, or integration approach, but forget why. Months later, new team members may see only the result and assume it was arbitrary. When conditions change, the team may not know whether the original reason still applies. <strong>Architecture Decision Records</strong>, often shortened to ADRs, help preserve this reasoning.</p>
+<p>An ADR is a short document that records an important architectural decision, the context that led to it, the alternatives considered, the decision made, and the consequences. ADRs are not meant to replace detailed design documents. They are lightweight records of decisions that future maintainers can read quickly.</p>
+<p>A basic ADR may include the following structure:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="markdown"><code><div class="ec-line"><div class="code"><span style="--0:#82B1FF;--1:#3B61B0"># ADR 0007 — Use managed PostgreSQL for the customer database</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#82B1FF;--1:#3B61B0">## Status</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">Accepted</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#82B1FF;--1:#3B61B0">## Context</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">The customer service needs a relational data store with transactional integrity, backup support,</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">point-in-time recovery, and integration with existing reporting tools. The team has limited capacity</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">for database administration.</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#82B1FF;--1:#3B61B0">## Decision</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">Use the organization's approved managed PostgreSQL service for the customer database.</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#82B1FF;--1:#3B61B0">## Alternatives Considered</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">-</span><span style="--0:#D6DEEB;--1:#403F53"> Self-managed PostgreSQL on virtual machines</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">-</span><span style="--0:#D6DEEB;--1:#403F53"> Managed document database</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">-</span><span style="--0:#D6DEEB;--1:#403F53"> Shared enterprise database cluster</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#82B1FF;--1:#3B61B0">## Consequences</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">-</span><span style="--0:#D6DEEB;--1:#403F53"> The team relies on provider backup, patching, and failover mechanisms.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">-</span><span style="--0:#D6DEEB;--1:#403F53"> Some advanced database extensions may not be available.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">-</span><span style="--0:#D6DEEB;--1:#403F53"> Network access, identity, and backup retention must follow platform standards.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">-</span><span style="--0:#D6DEEB;--1:#403F53"> Future migration would require schema and data export planning.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="# ADR 0007 — Use managed PostgreSQL for the customer database## StatusAccepted## ContextThe customer service needs a relational data store with transactional integrity, backup support,point-in-time recovery, and integration with existing reporting tools. The team has limited capacityfor database administration.## DecisionUse the organization&#x27;s approved managed PostgreSQL service for the customer database.## Alternatives Considered- Self-managed PostgreSQL on virtual machines- Managed document database- Shared enterprise database cluster## Consequences- The team relies on provider backup, patching, and failover mechanisms.- Some advanced database extensions may not be available.- Network access, identity, and backup retention must follow platform standards.- Future migration would require schema and data export planning."><div></div></button></div></figure></div>
+<p>The details can vary, but the purpose is stable: record the decision and its rationale. A good ADR is concise enough to be written when the decision is made. If the process is too heavy, teams will avoid it or create records after the fact when memory is already fading.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>ADR field</th><th>Purpose</th></tr></thead><tbody><tr><td>Title</td><td>Identifies the decision clearly</td></tr><tr><td>Status</td><td>Shows whether the decision is proposed, accepted, superseded, or rejected</td></tr><tr><td>Context</td><td>Explains the problem, constraints, and forces</td></tr><tr><td>Decision</td><td>States what was chosen</td></tr><tr><td>Alternatives</td><td>Records options that were considered</td></tr><tr><td>Consequences</td><td>Describes benefits, costs, risks, and follow-up work</td></tr><tr><td>Date and owner</td><td>Helps readers understand timing and accountability</td></tr></tbody></table>
+<p>ADRs are especially useful for decisions that shape future work. Examples include choosing a messaging platform, using a managed database, adopting a service mesh, defining a data ownership boundary, selecting an authentication model, exposing a public API, rejecting microservices for a small product, or deciding to keep a legacy integration temporarily.</p>
+<p>ADRs should be stored where teams can find them. Many teams keep them in the same repository as the system, under a directory such as <code dir="auto">docs/adr/</code>. Others use a shared knowledge base or architecture portal. The important point is that ADRs should be searchable, reviewed, and connected to the system they describe.</p>
+<p>ADRs also help governance. An architecture review can ask whether significant decisions have clear rationale rather than relying on slide presentations that disappear. During incidents or audits, ADRs can show why a control, platform, or integration was selected. During modernization, ADRs reveal which decisions still make sense and which were based on constraints that no longer apply.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> An ADR should not pretend that a decision has no downside. Consequences are often the most valuable part because they tell future teams what tradeoffs were knowingly accepted.</p>
+</blockquote>
+<p>ADRs can be superseded. A decision that was correct for a small internal tool may no longer be correct when the system becomes business-critical. Superseding an ADR should not be treated as failure. It shows that the system and its context have changed. The new record should explain why the earlier decision is being replaced.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="designing-for-operations">Designing for Operations</h2><a class="sl-anchor-link" href="#designing-for-operations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Designing for Operations”</span></a></div>
+<p>A system is not complete when the first version is deployed. It must be monitored, supported, patched, scaled, backed up, restored, audited, upgraded, and eventually retired. <strong>Designing for operations</strong> means including these needs in architecture rather than treating them as afterthoughts. An elegant design that cannot be operated safely is not a good production architecture.</p>
+<p>Operational design begins with ownership. Every production system should have an owning team, support model, escalation path, documentation, and clear responsibility for changes. Without ownership, incidents become slow and confusing. Architecture should identify not only components but also who operates them and where responsibility changes between product, platform, infrastructure, security, and vendor teams.</p>
+<p>Observability is a core operational requirement. Teams need logs, metrics, traces, health checks, audit records, and dashboards that help answer real questions. Is the service healthy? Which version is running? Are users experiencing errors? Are queues growing? Are dependencies slow? Did a deployment change behavior? Which tenant, region, or customer segment is affected? Architecture should define what signals are needed and how they are protected.</p>
+<p>Deployability is also architectural. A system that can be deployed safely supports smaller changes, rollback or roll-forward, configuration management, database migration discipline, version compatibility, and environment separation. Systems that require manual steps, undocumented secrets, or coordinated downtime for every change are harder to operate.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Operational concern</th><th>Architectural design question</th><th>Useful response</th></tr></thead><tbody><tr><td>Monitoring</td><td>How will teams know the system is unhealthy?</td><td>Service-level indicators, alerts, health checks</td></tr><tr><td>Logging</td><td>What events are needed for troubleshooting and audit?</td><td>Structured logs, correlation IDs, protected retention</td></tr><tr><td>Deployment</td><td>How can changes be released safely?</td><td>CI/CD, canaries, rollback plans, feature flags</td></tr><tr><td>Configuration</td><td>How are environment-specific settings controlled?</td><td>Versioned config, secret management, change review</td></tr><tr><td>Backup</td><td>What data must be recoverable?</td><td>Backup policy, restore tests, retention requirements</td></tr><tr><td>Incident response</td><td>Who responds and what do they check first?</td><td>Runbooks, escalation paths, ownership metadata</td></tr><tr><td>Capacity</td><td>How are growth and limits detected?</td><td>Metrics, forecasting, autoscaling policies</td></tr><tr><td>Support</td><td>How are user issues investigated?</td><td>Admin tools, audit trails, search, operational dashboards</td></tr></tbody></table>
+<p>Runbooks and playbooks are part of operational design. A runbook describes how to perform a routine or diagnostic procedure, such as checking service health, rotating a certificate, restarting a worker group, restoring a backup, or investigating a failed integration. A playbook describes coordinated response to a broader scenario, such as a data breach, regional outage, ransomware event, or critical service degradation.</p>
+<p>Configuration and secret management must be designed, not improvised. A system should distinguish between code, configuration, secrets, and runtime state. Secrets should not be stored in source code, container images, logs, or personal notes. Configuration should be understandable, controlled, and observable enough that teams can explain why a system behaves differently in test, staging, and production.</p>
+<p>Supportability includes administrative workflows. Operators may need to search transactions, view user status, replay failed messages, disable a compromised account, rotate credentials, inspect integration errors, or correct data safely. If these capabilities are missing, operations teams may resort to direct database changes, ad hoc scripts, or unsafe manual procedures.</p>
+<p>Operational design should also include retirement. Systems accumulate cost and risk after their useful life. A system should eventually have a decommissioning path: identify dependencies, migrate or delete data, revoke credentials, remove integrations, shut down infrastructure, update documentation, and preserve records where required. A system that cannot be retired becomes permanent operational debt.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Operations is not only “keeping servers up.” Modern operations includes observability, deployment safety, incident response, capacity, security, cost, backup, support workflows, compliance evidence, and lifecycle management.</p>
+</blockquote>
+<p>Designing for operations reduces the distance between architecture and real behavior. It makes systems easier to understand during normal work and safer to recover during failure.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tradeoffs-and-failure-modes">Tradeoffs and Failure Modes</h2><a class="sl-anchor-link" href="#tradeoffs-and-failure-modes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tradeoffs and Failure Modes”</span></a></div>
+<p>Architecture is the management of tradeoffs under uncertainty. There is rarely one perfect design. A centralized design may be simpler but create bottlenecks. A distributed design may scale better but introduce consistency and operational complexity. A managed service may reduce operational work but increase vendor dependency. A custom-built system may fit requirements closely but require more maintenance. A strict governance process may reduce risk but slow delivery. A flexible process may move faster but allow inconsistent decisions.</p>
+<p>A <strong>tradeoff</strong> is a choice where improving one property may worsen another. Tradeoffs should be explicit because hidden tradeoffs become surprises. If a team chooses eventual consistency for scalability, users and support teams must understand that some views may lag briefly. If a team chooses strong consistency, it may accept higher latency or lower availability in some failure scenarios. If a team chooses a low-cost architecture, it may accept manual recovery or limited redundancy.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design choice</th><th>Benefit</th><th>Cost or risk</th></tr></thead><tbody><tr><td>Single relational database</td><td>Simpler transactions and reporting</td><td>Scaling and team coupling may become difficult</td></tr><tr><td>Microservices</td><td>Independent deployment and scaling by capability</td><td>Distributed failure, monitoring, data consistency, platform complexity</td></tr><tr><td>Managed cloud service</td><td>Less operational maintenance</td><td>Provider dependency, service limits, cost model, portability concerns</td></tr><tr><td>Event-driven integration</td><td>Loose coupling and asynchronous processing</td><td>Harder tracing, schema governance, eventual consistency</td></tr><tr><td>Global active-active deployment</td><td>Low latency and regional resilience</td><td>Data conflict, routing, cost, operational complexity</td></tr><tr><td>Heavy upfront governance</td><td>More consistency and risk review</td><td>Slower delivery and potential bottlenecks</td></tr><tr><td>Minimal governance</td><td>Faster local decisions</td><td>Inconsistent patterns, duplicated effort, unmanaged risk</td></tr></tbody></table>
+<p>Failure modes are the ways a system can fail. Architectural thinking should identify likely failure modes before production. A failure mode may involve technical failure, human error, process weakness, vendor outage, security incident, data corruption, capacity exhaustion, or misunderstood requirements. Failure mode analysis asks: what can go wrong, how would we notice, what would be affected, and what would we do?</p>
+<p>Architectures often fail through shared dependencies. Many services may depend on one identity provider, one DNS service, one network link, one database cluster, one message broker, one deployment platform, or one cloud region. These dependencies may be reasonable, but they should be understood. A component that appears small in a diagram may be critical because many paths rely on it.</p>
+<p>Blast radius is the amount of damage caused by a failure or compromise. Architecture can reduce blast radius by isolating tenants, separating environments, limiting permissions, segmenting networks, using quotas, separating deployment pipelines, and avoiding unnecessary shared state. Reducing blast radius is often more realistic than trying to prevent every failure.</p>
+<p>Human failure modes deserve attention. A confusing deployment process can lead to production mistakes. A dashboard without clear ownership can delay response. A manual database change can affect the wrong tenant. A runbook that only one person understands can fail during vacation or turnover. Good architecture includes human workflows, not only technical components.</p>
+<p>Tradeoffs change over time. A design that is appropriate for a small product may become limiting at larger scale. A custom platform that made sense before managed services matured may become unnecessary. A strict consistency model may become too costly when usage becomes global. Architecture should include periodic review so that earlier decisions can be reassessed.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Simplicity is a valuable architectural quality, but oversimplification is dangerous. A design should be as simple as possible for the real requirements, not simpler than the risks allow.</p>
+</blockquote>
+<p>Architecture reviews should ask for failure scenarios, not only happy-path diagrams. What happens if the database is slow? What happens if the queue is full? What happens if the identity provider is unavailable? What happens if a deployment is bad? What happens if a region is lost? What happens if a tenant sends ten times normal traffic? These questions reveal whether the architecture has resilience or only a clean diagram.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sustainability-and-efficiency-as-quality-attributes">Sustainability and Efficiency as Quality Attributes</h2><a class="sl-anchor-link" href="#sustainability-and-efficiency-as-quality-attributes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sustainability and Efficiency as Quality Attributes”</span></a></div>
+<p>Computing consumes electricity, hardware, cooling, network capacity, storage, and human operational effort. <strong>Sustainability</strong> in system architecture means considering resource use and environmental impact alongside performance, reliability, security, cost, and maintainability. <strong>Efficiency</strong> means using resources well to meet the system’s goals without unnecessary waste.</p>
+<p>Sustainability is not only an environmental concern. Inefficient systems often cost more, scale poorly, require more infrastructure, and create operational burden. A database that stores unnecessary data forever increases storage cost, backup time, restore complexity, privacy exposure, and energy use. A service that constantly polls when events would be sufficient consumes compute and network capacity. A poorly tuned analytics job can use large compute clusters for work that could be reduced through better partitioning or summarization.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Efficiency area</th><th>Architectural question</th><th>Example improvement</th></tr></thead><tbody><tr><td>Compute</td><td>Are resources sized to actual workload?</td><td>Autoscaling, right-sizing, efficient algorithms</td></tr><tr><td>Storage</td><td>Is unnecessary data retained?</td><td>Retention policies, archiving, compression, deduplication</td></tr><tr><td>Network</td><td>Is data moved more than necessary?</td><td>Caching, locality, smaller payloads, edge processing</td></tr><tr><td>Databases</td><td>Are queries and indexes efficient?</td><td>Query tuning, partitioning, workload separation</td></tr><tr><td>Background jobs</td><td>Is work scheduled intelligently?</td><td>Batch windows, incremental processing, avoiding duplicate work</td></tr><tr><td>Environments</td><td>Are unused resources left running?</td><td>Environment lifecycle automation and cleanup</td></tr><tr><td>Client software</td><td>Does the application waste user device resources?</td><td>Smaller bundles, efficient rendering, offline-aware design</td></tr></tbody></table>
+<p>Sustainability should be considered with system purpose. A life-critical healthcare system should not reduce redundancy merely to save resources if that increases patient risk. A low-use internal report may not need always-on high-capacity infrastructure. Architectural judgment means aligning resource use with value and risk.</p>
+<p>Cloud computing makes it easy to create resources quickly, but also easy to create waste. Development environments, test databases, log retention, container clusters, virtual machines, storage snapshots, and data transfer can accumulate. Good architecture includes tagging, ownership, cost visibility, lifecycle policies, and automated cleanup. FinOps practices from earlier chapters connect cost efficiency with operational accountability.</p>
+<p>Data architecture has sustainability implications. Data should be retained because it has business, legal, analytical, operational, or historical value, not because deletion was never implemented. Retention policies reduce storage burden and privacy risk. Data minimization also supports security and compliance because data that is never collected or is defensibly deleted cannot be breached later.</p>
+<p>Efficiency can also improve user experience. Smaller web pages load faster, use less bandwidth, and work better on constrained devices. Efficient mobile applications use less battery. Efficient APIs reduce latency and cost. Efficient background processing finishes sooner and leaves more capacity for other work.</p>
+<p>Some sustainability decisions require organizational data that may not be available to individual teams, such as data center energy mix, hardware lifecycle emissions, regional grid characteristics, or provider efficiency reporting. Even when exact environmental measurement is difficult, teams can still reduce obvious waste through right-sizing, retention management, efficient code, and workload scheduling.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Efficiency should be measured against useful work, not against resource minimization alone. An under-provisioned system that frequently fails or requires constant manual intervention may waste more than it saves.</p>
+</blockquote>
+<p>Sustainability belongs in architecture review because early design choices shape long-term resource use. A system that stores all raw data indefinitely, requires constant full reprocessing, or creates duplicated environments for every team may be expensive to fix later. Treating sustainability and efficiency as quality attributes makes them visible in the same decision process as performance and reliability.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="architecture-governance-and-review">Architecture Governance and Review</h2><a class="sl-anchor-link" href="#architecture-governance-and-review"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Architecture Governance and Review”</span></a></div>
+<p>Architecture governance is the set of practices used to guide technical decisions across systems, teams, and time. Governance should help organizations make consistent, risk-aware, and maintainable decisions. It should not exist only to enforce paperwork. Good governance provides standards, reusable patterns, decision records, review paths, exception handling, and learning loops.</p>
+<p>Architecture review is one governance tool. A review examines whether a proposed design is fit for purpose, aligned with standards, secure enough, operable, maintainable, cost-aware, and consistent with organizational constraints. The purpose is not to embarrass a team or centralize every decision. The purpose is to identify risks early, share expertise, and make significant tradeoffs explicit.</p>
+<p>Governance works best when it is proportional to risk. A small internal tool should not require the same review depth as a payment platform or medical records system. A low-risk change to a well-understood service may need only normal code review and automated checks. A new public API handling personal data may need security review, privacy review, operational readiness review, and architectural decision records.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Governance mechanism</th><th>Purpose</th><th>Healthy implementation</th></tr></thead><tbody><tr><td>Architecture principles</td><td>State preferred design values</td><td>Clear, practical principles with examples</td></tr><tr><td>Standards</td><td>Define required or recommended patterns</td><td>Versioned, reviewable, and updated over time</td></tr><tr><td>Reference architectures</td><td>Provide reusable templates</td><td>Adaptable patterns for common system types</td></tr><tr><td>Review boards or forums</td><td>Evaluate significant decisions</td><td>Risk-based, timely, and advisory where possible</td></tr><tr><td>ADRs</td><td>Record decisions and rationale</td><td>Lightweight and stored near the system</td></tr><tr><td>Exception process</td><td>Allow justified deviations</td><td>Time-bound, documented, and risk-accepted</td></tr><tr><td>Fitness functions</td><td>Automate checks where possible</td><td>Tests for policy, performance, security, or architecture rules</td></tr><tr><td>Service catalog</td><td>Make ownership and dependencies visible</td><td>Connected to runbooks, dashboards, and repositories</td></tr></tbody></table>
+<p>A strong governance model uses guardrails rather than only gates. A gate blocks progress until approval is granted. A guardrail makes the safe path easier by encoding standards into templates, CI/CD pipelines, infrastructure modules, policy-as-code, documentation, and platform defaults. Some gates are still necessary for high-risk decisions, but overuse of gates creates bottlenecks and encourages teams to avoid review.</p>
+<p>Architecture review should include multiple perspectives. Product stakeholders understand user and business goals. Engineers understand implementation and maintenance. Security teams understand threat scenarios and control requirements. Operations teams understand supportability, monitoring, and failure modes. Data teams understand ownership, lineage, and reporting needs. Privacy, legal, procurement, and compliance teams may be needed depending on the system.</p>
+<p>Common review questions include:</p>
+<ol>
+<li>What problem is the system solving, and for whom?</li>
+<li>What are the most important quality attributes and constraints?</li>
+<li>What are the major components and trust boundaries?</li>
+<li>Which data is stored, processed, or shared?</li>
+<li>How are identity, authorization, and audit handled?</li>
+<li>What are the main failure modes and recovery paths?</li>
+<li>How will the system be monitored, deployed, backed up, and supported?</li>
+<li>What alternatives were considered, and why were they rejected?</li>
+<li>What technical debt or risks are being accepted?</li>
+<li>How will the design evolve if scale, regulation, or ownership changes?</li>
+</ol>
+<p>Architecture governance should also support learning. Incidents, outages, security findings, cost overruns, failed migrations, and successful patterns all provide feedback. Standards should evolve based on evidence. A review process that never changes becomes ceremonial. A review process that learns becomes part of organizational engineering maturity.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Centralized governance can improve consistency, but it can also slow teams and concentrate decision-making too far from implementation. Effective governance combines shared standards with empowered teams and clear escalation paths.</p>
+</blockquote>
+<p>The best architecture governance makes good decisions easier to make and easier to explain. It creates a record of reasoning, supports responsible autonomy, and helps teams avoid repeating known mistakes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that architecture is only for large systems. Small systems also have architecture. The difference is that small systems may need lighter documentation and fewer formal reviews. A simple architecture can still make important decisions explicit: where data lives, how authentication works, how backups happen, and how the system can be changed safely.</p>
+<p>Another misunderstanding is that architecture is finished before implementation begins. Early design matters, but implementation and operations reveal new information. Performance tests, user feedback, incidents, security findings, and integration work may show that assumptions were wrong. Architecture should guide implementation while remaining open to evidence-based revision.</p>
+<p>It is also common to confuse technology selection with architecture. Choosing a cloud provider, database, programming language, or framework may be architecturally significant, but architecture is broader. It includes boundaries, responsibilities, data flows, tradeoffs, operational behavior, security, governance, and evolution.</p>
+<p>Some teams assume that more distributed architecture is automatically more advanced. Distributed systems can improve scalability, autonomy, and resilience in some contexts, but they also introduce network failures, partial failures, observability challenges, data consistency issues, and operational complexity. A well-structured monolith may be more appropriate than microservices for many systems.</p>
+<p>Another misunderstanding is that high availability eliminates the need for backups or disaster recovery. High availability can reduce downtime from certain failures, but it does not protect against accidental deletion, ransomware, data corruption, bad deployments, or regional disaster by itself. Backup, recovery testing, and continuity planning remain necessary.</p>
+<p>Architecture governance is sometimes misunderstood as an approval bureaucracy. Poor governance can become that, but good governance helps teams make safer decisions faster by providing reusable patterns, standards, guardrails, decision records, and access to experienced reviewers.</p>
+<p>Finally, beginners sometimes think architecture quality can be judged from a diagram alone. A clean diagram may hide poor authorization, missing monitoring, weak data ownership, manual deployment, or untested failover. Architecture should be evaluated through requirements, decisions, evidence, and operational readiness, not only visual neatness.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Security and operations should be designed into architecture from the start. Systems that add security controls and operational procedures only at the end often require rework because boundaries, data flows, permissions, logging, and recovery paths have already been shaped by earlier decisions.</p>
+<p>Architectural diagrams should include trust boundaries and data sensitivity. It should be clear where public traffic enters, where authentication happens, where authorization decisions are made, which components process sensitive data, where secrets are stored, and which administrative interfaces exist. Without this view, security reviews become guesswork.</p>
+<p>Operations teams need architecture information that supports real incidents. A diagram should show not only components but also dependencies, ownership, alert sources, failover paths, external vendors, and critical data stores. During an incident, teams need to know what can fail, what user impact looks like, which dashboards matter, who can approve changes, and how to recover.</p>
+<p>Architecture should avoid unnecessary privilege and unnecessary shared dependencies. Shared administrative accounts, broad service permissions, common databases, global credentials, and centralized deployment tokens can expand blast radius. Least privilege, environment separation, tenant isolation, and scoped automation identities reduce the damage that one mistake or compromise can cause.</p>
+<p>Data architecture must include retention, deletion, backup, and recovery. Keeping data forever may appear convenient, but it increases storage cost, privacy risk, legal exposure, and restoration complexity. Backups should be protected from the same failures and attacks that affect production. Recovery procedures should be tested, not assumed.</p>
+<p>Change management should be reflected in architecture. Systems should support safe deployment, rollback or roll-forward, schema migration, feature flags where appropriate, and compatibility between versions. A system that requires all components to change simultaneously is more fragile than one that supports staged rollout.</p>
+<p>Architectural decisions should be reviewed when the system changes role. A prototype that becomes production, an internal tool that becomes customer-facing, a local system that becomes global, or a low-risk dataset that becomes regulated may need architectural revision. Risk changes when context changes.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> The most important architecture decisions often determine where security controls can be placed later. Poor boundaries can make strong security difficult even when teams use good tools.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>System architecture</td><td>The important structural and behavioral decisions that shape how a system meets its goals and constraints.</td></tr><tr><td>Component</td><td>A major part of a system with a defined responsibility, such as a service, database, user interface, queue, or integration adapter.</td></tr><tr><td>Boundary</td><td>A separation between responsibilities, trust levels, teams, data ownership, or deployment units.</td></tr><tr><td>Functional requirement</td><td>A required capability or behavior that the system must provide.</td></tr><tr><td>Quality attribute</td><td>A property describing how well a system behaves, such as availability, performance, security, maintainability, or usability.</td></tr><tr><td>Constraint</td><td>A limitation that restricts design choices, such as budget, policy, regulation, vendor dependency, or existing technology.</td></tr><tr><td>Scalability</td><td>The ability of a system to handle increased demand by adding resources or changing capacity without complete redesign.</td></tr><tr><td>Performance</td><td>The efficiency and speed with which a system performs work, often measured through latency, throughput, and resource use.</td></tr><tr><td>Latency</td><td>The time required for one operation or request to complete.</td></tr><tr><td>Throughput</td><td>The amount of work completed in a given period.</td></tr><tr><td>Reliability</td><td>The ability of a system to perform correctly over time under stated conditions.</td></tr><tr><td>Availability</td><td>The proportion of time a system is usable when needed.</td></tr><tr><td>High availability</td><td>A design goal focused on reducing downtime through redundancy, failover, and operational discipline.</td></tr><tr><td>Fault isolation</td><td>Design that limits how far a failure can spread.</td></tr><tr><td>Blast radius</td><td>The scope of impact caused by a failure, mistake, or security compromise.</td></tr><tr><td>Security by design</td><td>Treating security as a core design concern throughout architecture and implementation.</td></tr><tr><td>Threat modeling</td><td>A structured process for identifying what can go wrong and which controls reduce security risk.</td></tr><tr><td>Maintainability</td><td>The ease with which a system can be understood, changed, tested, repaired, and extended.</td></tr><tr><td>Technical debt</td><td>Future cost or risk created by known shortcuts, deferred work, or design weaknesses.</td></tr><tr><td>Coupling</td><td>The degree to which one component depends on another component’s details.</td></tr><tr><td>Cohesion</td><td>The degree to which related responsibilities are kept together within a component or module.</td></tr><tr><td>Integration pattern</td><td>A common approach for connecting systems, such as synchronous APIs, messaging, events, or batch exchange.</td></tr><tr><td>ADR</td><td>Architecture Decision Record, a concise document that records an important decision and its rationale.</td></tr><tr><td>Governance</td><td>Practices used to guide, review, and improve technical decisions across systems and teams.</td></tr><tr><td>Reference architecture</td><td>A reusable architectural pattern or template for common system types.</td></tr><tr><td>Fitness function</td><td>An automated or semi-automated check that evaluates whether a system continues to meet an architectural expectation.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an architecture view with users, frontend, API layer, application services, database, message queue, external identity provider, monitoring system, and backup service. Use boundary lines to show public internet, application trust zone, data zone, and administrative access. The purpose is to show that architecture includes responsibilities, data flow, and trust boundaries.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show quality attributes as forces around a central architecture decision. Include scalability, performance, reliability, security, maintainability, usability, cost, and sustainability. Use arrows to show that improving one attribute can affect others.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an ADR lifecycle: proposed decision, review, accepted decision, implementation, operational evidence, and superseded or reaffirmed decision. The purpose is to show that architecture decisions are living records, not static paperwork.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show failure mode analysis for an online service: dependency failure, application crash, database overload, bad deployment, credential compromise, and regional outage. Link each failure mode to detection, containment, recovery, and follow-up review.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What does system architecture include beyond diagrams and technology selection?</li>
+<li>How do functional requirements differ from quality attributes?</li>
+<li>Why are vague goals such as “secure” or “scalable” insufficient for architecture design?</li>
+<li>What is the difference between vertical scaling and horizontal scaling?</li>
+<li>Why is scalability not the same as performance?</li>
+<li>How do latency and throughput differ, and why can averages be misleading?</li>
+<li>How are reliability and availability related but different?</li>
+<li>Why does redundancy not automatically guarantee high availability?</li>
+<li>What does security by design mean in architectural practice?</li>
+<li>How can poor boundaries make security and maintainability harder?</li>
+<li>What is technical debt, and when can it be acceptable?</li>
+<li>Compare synchronous API integration with asynchronous messaging.</li>
+<li>What information should an Architecture Decision Record preserve?</li>
+<li>Why should systems be designed for operations from the beginning?</li>
+<li>Give an example of an architectural tradeoff involving cost, reliability, security, or maintainability.</li>
+<li>Why should sustainability and efficiency be treated as quality attributes?</li>
+<li>How can architecture governance help teams without becoming a bottleneck?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Evaluate a small system architecture by identifying requirements, quality attributes, tradeoffs, failure modes, and one architecture decision.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>A small organization wants to build an online appointment booking system. Users can search available appointments, book a slot, cancel a booking, and receive email confirmations. Staff can manage availability. The system must integrate with an existing identity provider and send notifications through a third-party email service.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Identify at least five functional requirements for the appointment system.</li>
+<li>Identify at least six quality attributes that matter for the system, such as availability, performance, security, usability, maintainability, cost, or observability.</li>
+<li>Write two quality attribute scenarios in measurable form. For example, describe a failure or peak load condition and the expected system response.</li>
+<li>Sketch a simple architecture with users, frontend, backend, database, identity provider, email service, monitoring, and backup.</li>
+<li>Mark at least two trust boundaries and two data flows involving sensitive information.</li>
+<li>Choose one integration pattern for email notifications: synchronous API call, queued background job, or event-based notification. Explain the tradeoff.</li>
+<li>Identify three failure modes, such as database outage, email provider failure, bad deployment, or identity provider disruption.</li>
+<li>For each failure mode, describe detection, user impact, and recovery action.</li>
+<li>Write one short ADR for a significant decision, such as database choice, notification design, deployment model, or authentication approach.</li>
+<li>Identify one sustainability or efficiency improvement, such as retention limits, right-sized infrastructure, or scheduled cleanup of test environments.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to distinguish requirements from quality attributes, reason about architectural tradeoffs, identify failure modes, document a decision, and explain how security and operations influence system design.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>System architecture is the practice of making, evaluating, and communicating the significant decisions that shape a system. It includes structure, responsibilities, boundaries, data ownership, communication patterns, quality attributes, constraints, operational behavior, and evolution. Diagrams can help, but architecture is broader than visual representation.</p>
+<p>Requirements, constraints, and quality attributes guide architecture. Functional requirements describe what the system must do. Quality attributes describe how well it must behave. Constraints limit possible solutions. Precise scenarios are more useful than vague goals because they make tradeoffs measurable and reviewable.</p>
+<p>Scalability, performance, reliability, availability, security, maintainability, sustainability, and cost are connected. Improving one property may affect another. Good architecture makes these tradeoffs explicit and selects designs that fit the system’s real purpose and risk.</p>
+<p>Integration patterns determine how systems communicate and share responsibility. Synchronous APIs, asynchronous messaging, publish-subscribe events, batch exchange, adapters, and gateways each have strengths and risks. Integration architecture must address data ownership, security, versioning, error handling, and operational visibility.</p>
+<p>Architecture Decision Records preserve the reasoning behind important choices. They help future teams understand context, alternatives, consequences, and when a decision should be revisited. Designing for operations ensures that systems can be monitored, deployed, supported, recovered, secured, and eventually retired.</p>
+<p>Architecture governance provides standards, guardrails, reviews, and learning loops. It should be proportional to risk and should help teams make good decisions rather than merely slow them down. Effective architecture balances clarity with adaptability, simplicity with risk, and local team autonomy with shared organizational responsibility.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Operational Technology and Industrial Control Systems</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Distributed Systems Fundamentals</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

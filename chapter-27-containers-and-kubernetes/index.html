@@ -1,0 +1,1028 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Containers and Kubernetes | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Containers and Kubernetes"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part V — Cloud, Virtualization, and Modern Platforms / Chapter 27</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#containers-compared-with-virtual-machines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Containers Compared with Virtual Machines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#docker-fundamentals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Docker Fundamentals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#images-layers-and-registries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Images, Layers, and Registries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#container-runtime-and-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Container Runtime and Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#container-networking-and-storage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Container Networking and Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-orchestration-exists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Orchestration Exists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#kubernetes-architecture" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Kubernetes Architecture</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#pods-deployments-services-and-ingress" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Pods, Deployments, Services, and Ingress</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#configmaps-secrets-and-application-configuration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">ConfigMaps, Secrets, and Application Configuration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#scaling-scheduling-and-rolling-updates" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Scaling, Scheduling, and Rolling Updates</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#observability-and-troubleshooting-in-kubernetes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Observability and Troubleshooting in Kubernetes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#real-world-kubernetes-challenges" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Real-World Kubernetes Challenges</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#container-supply-chain-and-image-security" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Container Supply Chain and Image Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#containers-compared-with-virtual-machines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Containers Compared with Virtual Machines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#docker-fundamentals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Docker Fundamentals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#images-layers-and-registries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Images, Layers, and Registries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#container-runtime-and-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Container Runtime and Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#container-networking-and-storage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Container Networking and Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-orchestration-exists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Orchestration Exists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#kubernetes-architecture" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Kubernetes Architecture</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#pods-deployments-services-and-ingress" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Pods, Deployments, Services, and Ingress</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#configmaps-secrets-and-application-configuration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">ConfigMaps, Secrets, and Application Configuration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#scaling-scheduling-and-rolling-updates" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Scaling, Scheduling, and Rolling Updates</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#observability-and-troubleshooting-in-kubernetes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Observability and Troubleshooting in Kubernetes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#real-world-kubernetes-challenges" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Real-World Kubernetes Challenges</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#container-supply-chain-and-image-security" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Container Supply Chain and Image Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-27--containers-and-kubernetes">Chapter 27 — Containers and Kubernetes</h1><a class="sl-anchor-link" href="#chapter-27--containers-and-kubernetes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 27 — Containers and Kubernetes”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Containers changed the way many teams package, deploy, and operate software. Before containers became common, moving an application from a developer laptop to a test server and then into production often required careful alignment of operating system packages, language runtimes, libraries, environment variables, file paths, service accounts, and configuration files. A program that worked on one machine could fail on another because the surrounding environment was different.</p>
+<p>A container provides a more predictable unit of application packaging. It bundles an application with much of its user-space environment, such as libraries, runtime files, command-line tools, and default startup behavior. The container does not normally include a full guest operating system kernel. Instead, it shares the host kernel while using operating system isolation features to make the process appear to have its own filesystem, process view, network interfaces, and resource limits.</p>
+<p>Kubernetes extends the container idea from packaging to orchestration. Running one container manually is useful, but production systems usually need more than a single process started by hand. They need scheduling, restart behavior, health checks, networking, service discovery, configuration injection, rolling updates, scaling, secrets handling, observability, and failure recovery. Kubernetes provides a platform for describing desired application state and letting a control system work continuously to move the cluster toward that state.</p>
+<p>This chapter explains containers and Kubernetes as practical infrastructure concepts. It does not attempt to make the reader a Kubernetes administrator in one chapter. The goal is to build a correct mental model: what containers are, how they differ from virtual machines, what Docker popularized, how images and registries work, why orchestration exists, what Kubernetes control-plane and workload objects do, and why real-world Kubernetes can be powerful but operationally demanding.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="containers-compared-with-virtual-machines">Containers Compared with Virtual Machines</h2><a class="sl-anchor-link" href="#containers-compared-with-virtual-machines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Containers Compared with Virtual Machines”</span></a></div>
+<p>A virtual machine emulates a complete machine environment. It runs a guest operating system on virtualized hardware provided by a hypervisor. Each virtual machine has its own kernel, operating system services, virtual disks, virtual network interfaces, and application processes. This model provides strong workload separation and allows different operating systems to run on the same physical host.</p>
+<p>A container usually isolates one or more processes while sharing the host operating system kernel. The container includes the application and its user-space dependencies, but not a separate full operating system kernel. On Linux systems, containers commonly rely on features such as namespaces, control groups, capabilities, seccomp profiles, and filesystem layering. Other platforms implement container support differently, but the general idea is similar: isolate processes and package their runtime environment without booting a separate guest operating system for each workload.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Virtual Machine</th><th>Container</th></tr></thead><tbody><tr><td>Kernel</td><td>Each VM runs its own guest kernel</td><td>Containers usually share the host kernel</td></tr><tr><td>Startup behavior</td><td>Boots an operating system</td><td>Starts one or more isolated processes</td></tr><tr><td>Image size</td><td>Often several gigabytes</td><td>Often smaller, depending on base image and dependencies</td></tr><tr><td>Isolation boundary</td><td>Hypervisor plus guest operating system boundary</td><td>Host kernel isolation features and runtime policy</td></tr><tr><td>Operating system flexibility</td><td>Can run different guest operating systems on one host</td><td>Usually requires compatibility with the host kernel family</td></tr><tr><td>Resource overhead</td><td>Higher, because each VM includes a guest OS</td><td>Lower, because containers share the host OS kernel</td></tr><tr><td>Operational focus</td><td>Machine lifecycle</td><td>Application or process lifecycle</td></tr></tbody></table>
+<p>The difference is not that containers are always better than virtual machines. They solve related but different problems. Virtual machines are useful when strong isolation, full operating system control, legacy application support, or mixed operating systems are required. Containers are useful when teams want faster application packaging, denser deployment, repeatable runtime environments, and easier movement across hosts that support the same container platform.</p>
+<p>A useful way to think about the difference is scope. A virtual machine packages a machine. A container packages an application runtime environment. A virtual machine asks, “What operating system and virtual hardware does this workload need?” A container asks, “What process, filesystem contents, environment, and runtime configuration does this application need?”</p>
+<p>Containers are commonly lighter than virtual machines, but “lighter” should not be confused with “secure by default.” Because containers share the host kernel, a kernel vulnerability or runtime misconfiguration can affect the isolation boundary. Container security depends on image hygiene, runtime configuration, least privilege, host hardening, patching, network controls, secrets handling, and orchestration policy.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Containers are not tiny virtual machines. They may feel similar because both can provide isolated environments, but containers and virtual machines rely on different isolation mechanisms and have different operational tradeoffs.</p>
+</blockquote>
+<p>In real environments, containers and virtual machines often coexist. A Kubernetes cluster may run on virtual machines in a cloud provider. A developer may run containers inside a local virtual machine. An enterprise may use virtual machines for platform isolation and containers for application packaging. These layers are not mutually exclusive; they solve different parts of the deployment problem.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="docker-fundamentals">Docker Fundamentals</h2><a class="sl-anchor-link" href="#docker-fundamentals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Docker Fundamentals”</span></a></div>
+<p>Docker popularized a practical workflow for building, distributing, and running containers. The word Docker can refer to several related things: developer tooling, image-building conventions, a command-line interface, a daemon-based runtime model, Docker Desktop, Docker Compose, Docker Hub, and a broader ecosystem. Because Docker became widely known, people sometimes use “Docker container” as a general phrase for containers, even when the runtime underneath is not Docker.</p>
+<p>At its simplest, Docker lets a developer define an application environment, build it into an image, and run containers from that image. A common workflow is to write a <code dir="auto">Dockerfile</code>, build an image, push the image to a registry, and run that image in a test, staging, or production environment.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Docker Concept</th><th>Meaning</th><th>Practical Role</th></tr></thead><tbody><tr><td><code dir="auto">Dockerfile</code></td><td>Text file containing image build instructions</td><td>Describes how to assemble an application image</td></tr><tr><td>Image</td><td>Read-only packaged filesystem and metadata</td><td>Used as the template for containers</td></tr><tr><td>Container</td><td>Running instance of an image</td><td>Executes the application process</td></tr><tr><td>Registry</td><td>Service that stores and distributes images</td><td>Allows teams and platforms to pull approved images</td></tr><tr><td>Tag</td><td>Human-readable label for an image reference</td><td>Identifies versions such as <code dir="auto">1.4.2</code> or <code dir="auto">stable</code></td></tr><tr><td>Volume</td><td>Storage mounted into a container</td><td>Preserves or shares data outside the container layer</td></tr><tr><td>Port mapping</td><td>Host-to-container network exposure</td><td>Allows external clients to reach containerized services</td></tr></tbody></table>
+<p>A simple <code dir="auto">Dockerfile</code> for a small Python web application might look like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="dockerfile"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">FROM</span><span style="--0:#D6DEEB;--1:#403F53"> python:3.12-slim</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">WORKDIR</span><span style="--0:#D6DEEB;--1:#403F53"> /app</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">COPY</span><span style="--0:#D6DEEB;--1:#403F53"> requirements.txt .</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">RUN</span><span style="--0:#D6DEEB;--1:#403F53"> pip install --no-cache-dir -r requirements.txt</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">COPY</span><span style="--0:#D6DEEB;--1:#403F53"> . .</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">EXPOSE</span><span style="--0:#D6DEEB;--1:#403F53"> 8000</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">CMD</span><span style="--0:#D6DEEB;--1:#403F53"> [</span><span style="--0:#ECC48D;--1:#984E4D">"python"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#ECC48D;--1:#984E4D">"app.py"</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="FROM python:3.12-slimWORKDIR /appCOPY requirements.txt .RUN pip install --no-cache-dir -r requirements.txtCOPY . .EXPOSE 8000CMD [&#x22;python&#x22;, &#x22;app.py&#x22;]"><div></div></button></div></figure></div>
+<p>This file starts from a base image, sets a working directory, copies dependency information, installs packages, copies application files, declares a port, and defines the default command. In practice, production images require more care: pinning dependencies, minimizing image size, avoiding secrets in image layers, running as a non-root user, scanning for vulnerabilities, and documenting ownership.</p>
+<p>Docker also made local development easier. A developer can run a database, message broker, cache, or web service without installing each service directly on the host operating system. Docker Compose can define multiple containers for a local development environment. For example, a web application might run alongside a database and a cache using one configuration file.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">services</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">web</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">build</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">.</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">ports</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">      </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">8000:8000</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">environment</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">APP_ENV</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">development</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">redis</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">image</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">redis:7</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="services:  web:    build: .    ports:      - &#x22;8000:8000&#x22;    environment:      APP_ENV: development  redis:    image: redis:7"><div></div></button></div></figure></div>
+<p>This example is intentionally simple. It shows the idea of describing a small multi-container environment. It does not include production-grade networking, secrets, persistence, health checks, or operational controls.</p>
+<p>Docker is important historically and practically, but Kubernetes does not require the Docker engine as its runtime. Kubernetes uses a container runtime through the Container Runtime Interface (CRI). Common runtimes include <code dir="auto">containerd</code> and CRI-O. Docker images are still common because the image format and tooling ecosystem remain influential, but the runtime used by a Kubernetes node may be different from the Docker engine developers use locally.</p>
+<blockquote>
+<p><strong>Note:</strong> Docker is both a product ecosystem and a set of workflows that helped popularize containers. Kubernetes is an orchestration platform that can run containers using CRI-compatible runtimes such as <code dir="auto">containerd</code> or CRI-O.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="images-layers-and-registries">Images, Layers, and Registries</h2><a class="sl-anchor-link" href="#images-layers-and-registries"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Images, Layers, and Registries”</span></a></div>
+<p>A container image is a packaged, read-only template used to create containers. It contains a filesystem, metadata, and default execution information. The filesystem may include application files, language runtime libraries, operating system user-space files, certificates, tools, and configuration defaults. The image also records information such as the default command, environment variables, exposed ports, and sometimes labels used for metadata.</p>
+<p>Images are built in layers. Each build step that changes the filesystem can create a new layer. Layers are content-addressed, meaning they can be identified by cryptographic digests. If multiple images share the same base layers, those layers can be reused rather than downloaded or stored repeatedly. Layering helps make image distribution efficient, but it also creates important security and operational concerns.</p>
+<p>For example, consider this simplified build process:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Base image layer: operating system user-space files</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Dependency layer: language packages and libraries</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application layer: application source or compiled output</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Metadata layer: default command and runtime settings</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Base image layer: operating system user-space filesDependency layer: language packages and librariesApplication layer: application source or compiled outputMetadata layer: default command and runtime settings"><div></div></button></div></figure></div>
+<p>If an application changes frequently but the base and dependency layers remain the same, only the changed layers may need to be rebuilt or transferred. This improves development and deployment speed. However, if a secret is copied into an image during a build and then removed in a later layer, the secret may still exist in the earlier layer. Image build practices must therefore avoid placing secrets, private keys, credentials, or sensitive configuration into image layers at all.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Image Practice</th><th>Benefit</th><th>Risk If Ignored</th></tr></thead><tbody><tr><td>Use trusted base images</td><td>Reduces supply chain and maintenance risk</td><td>Unknown or unmaintained base images may contain vulnerabilities</td></tr><tr><td>Pin important versions</td><td>Improves repeatability</td><td>Uncontrolled updates can change behavior unexpectedly</td></tr><tr><td>Keep images small</td><td>Reduces attack surface and download time</td><td>Bloated images include unnecessary tools and libraries</td></tr><tr><td>Avoid secrets in builds</td><td>Prevents credential exposure through image layers</td><td>Secrets can remain recoverable even after apparent deletion</td></tr><tr><td>Scan images</td><td>Identifies known vulnerable packages</td><td>Vulnerable dependencies may reach production unnoticed</td></tr><tr><td>Sign or verify images where supported</td><td>Improves provenance assurance</td><td>Untrusted images may be deployed accidentally</td></tr></tbody></table>
+<p>A registry stores and distributes container images. Public registries host images available to many users. Private registries are used by organizations to store internal application images, approved base images, and third-party images that have been scanned or mirrored. Registry access control matters because a registry is part of the software supply chain. If attackers can push a malicious image or replace a trusted tag, they may influence what runs in production.</p>
+<p>Tags are convenient but can be misleading. A tag such as <code dir="auto">latest</code> is a name, not a guarantee of stability or freshness. Tags can be moved unless the registry or repository policy prevents it. Digests are more precise because they identify a specific image by content. Production deployment systems often benefit from using immutable tags, image digests, or controlled release promotion processes.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">registry.example.com/payments/api:1.8.3</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">registry.example.com/payments/api@sha256:exampledigest...</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="registry.example.com/payments/api:1.8.3registry.example.com/payments/api@sha256:exampledigest..."><div></div></button></div></figure></div>
+<p>The first reference uses a tag. The second uses a digest. In practice, teams may use both: a human-readable tag for release tracking and a digest for exact deployment reproducibility.</p>
+<p>Images connect development, security, and operations. Developers define what the application needs. Security teams review base images, dependencies, signing, scanning, and secrets handling. Operations or platform teams manage registries, image pull policies, caching, runtime permissions, and deployment promotion. A container image is therefore not just a developer artifact; it is part of the organization’s operational control system.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="container-runtime-and-lifecycle">Container Runtime and Lifecycle</h2><a class="sl-anchor-link" href="#container-runtime-and-lifecycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Container Runtime and Lifecycle”</span></a></div>
+<p>A container runtime is the software responsible for creating and managing containers on a host. It prepares the container filesystem, applies isolation settings, configures namespaces and control groups, starts the process, attaches networking, manages standard input and output, and reports container state. Higher-level tools such as Docker or Kubernetes ask the runtime to perform these operations.</p>
+<p>A container usually begins as an image reference. The host pulls the image from a registry if it is not already available locally. The runtime then creates a writable layer above the read-only image layers, prepares the execution environment, and starts the configured command. The main process inside the container determines the container’s life. If that process exits, the container stops unless a supervising system restarts it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lifecycle Stage</th><th>What Happens</th><th>Operational Concern</th></tr></thead><tbody><tr><td>Pull image</td><td>Host retrieves image layers from a registry</td><td>Registry availability, authentication, image trust, network access</td></tr><tr><td>Create container</td><td>Runtime prepares filesystem, namespaces, and resource settings</td><td>Correct configuration and security policy</td></tr><tr><td>Start process</td><td>Main container command begins running</td><td>Startup time, environment variables, dependency readiness</td></tr><tr><td>Run workload</td><td>Application handles work</td><td>Resource limits, logs, health, network access</td></tr><tr><td>Stop container</td><td>Process receives termination signal or is killed</td><td>Graceful shutdown and data consistency</td></tr><tr><td>Remove container</td><td>Runtime deletes container metadata and writable layer</td><td>Persistent data must be stored outside the ephemeral layer</td></tr></tbody></table>
+<p>Containers are often designed to run a single main process or a small tightly related set of processes. This is not a strict technical law, but it is a useful design convention. Keeping the container’s main responsibility clear makes health checks, logging, scaling, and failure behavior easier to understand.</p>
+<p>Containers are normally ephemeral. This means the container instance can be stopped, removed, and replaced. The image remains available as a template, but the container’s writable layer is not a durable application state store. Data that must survive container replacement should be written to a volume, database, object store, queue, or other external persistent service.</p>
+<p>The lifecycle also includes signals and shutdown behavior. When a platform stops a container, it usually sends a termination signal first. The application should handle that signal by stopping new work, finishing in-flight requests where appropriate, closing connections, flushing buffers, and exiting cleanly. If the application ignores the signal, the runtime or orchestrator may eventually force termination. Poor shutdown handling can cause dropped requests, corrupted files, or inconsistent application state.</p>
+<p>Resource controls are central to container operations. A container may be given CPU, memory, and sometimes device limits. Without limits, a container can consume too much memory or CPU and affect other workloads on the same host. With limits that are too strict, the application may be killed or throttled under normal load. Choosing correct resource settings requires measurement rather than guesswork.</p>
+<p>Container logging usually assumes that applications write logs to standard output and standard error. The runtime or orchestration platform collects those streams and forwards them to logging systems. This approach avoids writing log files into the container filesystem where they may disappear when the container is removed. It also supports centralized log collection across many containers.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A container that runs correctly by hand may still fail in production if it does not handle shutdown signals, expose meaningful health checks, respect resource limits, write logs to standard streams, or externalize persistent state.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="container-networking-and-storage">Container Networking and Storage</h2><a class="sl-anchor-link" href="#container-networking-and-storage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Container Networking and Storage”</span></a></div>
+<p>Container networking lets isolated processes communicate with each other, the host, and external systems. On a single host, a container may receive its own network namespace, virtual network interface, IP address, routing table, and firewall behavior. The runtime connects this isolated environment to the host network through bridges, virtual Ethernet pairs, network address translation, or other mechanisms depending on the platform.</p>
+<p>Port mapping is common in local container workflows. The container may listen on port <code dir="auto">8000</code> inside its own network namespace, while the host exposes that service on port <code dir="auto">8080</code>. A user connects to the host port, and the runtime forwards traffic to the container port.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">docker</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-p</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">8080:8000</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">example-web-app</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="docker run -p 8080:8000 example-web-app"><div></div></button></div></figure></div>
+<p>This command conceptually maps host port <code dir="auto">8080</code> to container port <code dir="auto">8000</code>. It is useful for local development and simple deployments, but larger systems need service discovery, load balancing, network policy, and routing beyond manual port mapping.</p>
+<p>Container storage has two major categories: ephemeral container storage and mounted storage. The writable layer of a container is convenient for temporary files, caches, and runtime artifacts that can be discarded. Persistent data should be placed outside that writable layer. Volumes and bind mounts allow data to survive container replacement or be shared with other processes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Pattern</th><th>Description</th><th>Typical Use</th><th>Risk</th></tr></thead><tbody><tr><td>Writable container layer</td><td>Temporary changes inside a running container</td><td>Scratch files, transient runtime state</td><td>Lost when container is removed or replaced</td></tr><tr><td>Bind mount</td><td>Host path mounted into a container</td><td>Local development, specific host integration</td><td>Ties workload to host filesystem layout</td></tr><tr><td>Named volume</td><td>Runtime-managed persistent storage</td><td>Local persistent data</td><td>Needs backup and lifecycle management</td></tr><tr><td>Network or platform volume</td><td>Storage provided by an external system</td><td>Production databases, shared storage, stateful services</td><td>Requires storage class, access mode, backup, and performance planning</td></tr><tr><td>External managed service</td><td>Application writes state to a database, object store, or queue</td><td>Cloud-native application state</td><td>Depends on external service availability and configuration</td></tr></tbody></table>
+<p>Networking and storage become more complicated in Kubernetes because containers move across nodes. A container running today on one worker node may be rescheduled tomorrow on another. Therefore, storage and network identity cannot depend only on local host assumptions. Kubernetes uses a cluster networking model and storage abstractions to make workloads portable across nodes, but the details depend on the configured network and storage plugins.</p>
+<p>For networking, Kubernetes commonly relies on the Container Network Interface (CNI). A CNI plugin configures pod networking and may also support network policy. For storage, Kubernetes uses objects such as PersistentVolume and PersistentVolumeClaim, often through a Container Storage Interface (CSI) driver. These plugin models allow Kubernetes to work with many network and storage systems, but they also mean that real behavior depends on the chosen implementation.</p>
+<p>Stateful workloads require special care. Containers are often associated with stateless services because stateless services are easier to replace and scale. However, containers can run databases and other stateful software when storage, identity, backup, recovery, and operational procedures are designed correctly. The difficulty is not that stateful containers are impossible; it is that stateful systems have stricter requirements than replaceable application processes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-orchestration-exists">Why Orchestration Exists</h2><a class="sl-anchor-link" href="#why-orchestration-exists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Orchestration Exists”</span></a></div>
+<p>Running a container manually is useful for learning, development, and small tasks. Production systems require coordination across many containers, hosts, versions, networks, secrets, configuration values, and failure events. Orchestration exists because manual container management does not scale well.</p>
+<p>An orchestrator manages desired state. Instead of logging into a server and starting a process by hand, an operator describes what should exist: how many replicas of an application, what image should run, what resources it needs, which ports it exposes, what configuration it receives, and how updates should occur. The orchestrator then works continuously to match reality to that desired state.</p>
+<p>Orchestration solves several recurring problems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Problem</th><th>Why Manual Management Is Difficult</th><th>What Orchestration Provides</th></tr></thead><tbody><tr><td>Placement</td><td>Operators must choose which host should run each workload</td><td>Scheduling based on available resources and rules</td></tr><tr><td>Restart behavior</td><td>Failed processes need detection and restart</td><td>Health checks and self-healing controllers</td></tr><tr><td>Scaling</td><td>More instances may be needed under load</td><td>Replica management and autoscaling mechanisms</td></tr><tr><td>Updates</td><td>New versions must replace old versions safely</td><td>Rolling updates and rollback support</td></tr><tr><td>Service discovery</td><td>Clients need stable ways to find changing containers</td><td>Stable service names and virtual load balancing</td></tr><tr><td>Configuration</td><td>Environments need controlled settings</td><td>Configuration and secret injection</td></tr><tr><td>Resource sharing</td><td>Many workloads compete for cluster capacity</td><td>Requests, limits, quotas, and scheduling policies</td></tr><tr><td>Observability</td><td>Operators need logs, metrics, events, and status</td><td>Standardized object status and integrations</td></tr></tbody></table>
+<p>Kubernetes is not the only orchestrator, but it became the dominant general-purpose container orchestration platform in many enterprise and cloud environments. It provides a common API for running containerized workloads across clusters. Managed Kubernetes services from cloud providers reduce some operational burden, but they do not remove the need to understand workload design, networking, storage, identity, observability, and cost.</p>
+<p>The central idea is reconciliation. Kubernetes controllers observe the current state of the cluster, compare it with the desired state stored in the Kubernetes API, and take actions to reduce the difference. If a Deployment requests three replicas and one pod fails, a controller creates a replacement. If a user updates the image version, a controller gradually replaces old pods with new ones according to rollout policy.</p>
+<p>This declarative model is powerful because it creates a consistent control loop. It is also a source of confusion for beginners. Kubernetes does not usually behave like a script that runs once and finishes. It behaves more like a system of controllers that continuously respond to desired state, actual state, events, failures, and policy.</p>
+<blockquote>
+<p><strong>Example:</strong> If a Kubernetes Deployment says that five replicas of an application should be running, Kubernetes does not merely start five containers once. It keeps checking whether five matching pods exist. If a node fails and two pods disappear, Kubernetes schedules replacements if cluster capacity and policy allow it.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="kubernetes-architecture">Kubernetes Architecture</h2><a class="sl-anchor-link" href="#kubernetes-architecture"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Kubernetes Architecture”</span></a></div>
+<p>Kubernetes is organized around a control plane and worker nodes. The control plane stores cluster state, exposes the API, schedules workloads, and runs controllers that reconcile desired state. Worker nodes run the actual application workloads in pods. A cluster may have one node in a local learning environment or many nodes in a production environment.</p>
+<p>The Kubernetes API server is the front door to the control plane. Users, automation tools, controllers, and node agents interact with Kubernetes through the API. When an operator runs a command such as <code dir="auto">kubectl apply</code>, the command submits object definitions to the API server. The API server validates the request, applies authentication and authorization, and stores the desired state.</p>
+<p>The control plane stores cluster state in <code dir="auto">etcd</code>, a distributed key-value store. This state includes Kubernetes objects such as Pods, Deployments, Services, ConfigMaps, Secrets, and many others. Because <code dir="auto">etcd</code> contains critical cluster state, it must be protected, backed up, monitored, and operated carefully in self-managed clusters. In managed Kubernetes services, the provider usually operates much of the control plane, but customers still depend on it.</p>
+<p>The scheduler assigns newly created pods to suitable worker nodes. It considers resource requests, node capacity, constraints, taints, tolerations, affinity rules, and other scheduling requirements. The scheduler does not run containers directly. It decides placement by updating pod assignment through the Kubernetes API.</p>
+<p>Controllers watch the API and take actions to move the cluster toward desired state. A Deployment controller manages ReplicaSets. A ReplicaSet maintains a specified number of pod replicas. A node controller watches node health. Many controllers exist, and operators can add custom controllers through Kubernetes extensions and operators.</p>
+<p>Worker nodes run components that support workloads. The kubelet is the node agent. It watches for pods assigned to its node and asks the container runtime to create and manage containers. The container runtime, such as <code dir="auto">containerd</code> or CRI-O, pulls images and runs containers. Network components configure pod networking. The kube-proxy component or equivalent data-plane implementation helps implement Service networking, depending on the cluster design.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kubernetes Component</th><th>Main Role</th><th>Beginner-Friendly Description</th></tr></thead><tbody><tr><td>API server</td><td>Exposes and validates the Kubernetes API</td><td>The main interface for users, tools, and controllers</td></tr><tr><td><code dir="auto">etcd</code></td><td>Stores cluster state</td><td>The control plane’s state database</td></tr><tr><td>Scheduler</td><td>Assigns pods to nodes</td><td>Decides where new workloads should run</td></tr><tr><td>Controller manager</td><td>Runs built-in controllers</td><td>Keeps desired and actual state aligned</td></tr><tr><td>Kubelet</td><td>Node agent</td><td>Ensures assigned pods run on a worker node</td></tr><tr><td>Container runtime</td><td>Runs containers</td><td>Pulls images and starts/stops containers</td></tr><tr><td>Kube-proxy or service data plane</td><td>Implements service connectivity</td><td>Helps traffic reach the correct pods</td></tr><tr><td>CNI plugin</td><td>Provides pod networking</td><td>Connects pods to the cluster network</td></tr><tr><td>CSI driver</td><td>Provides storage integration</td><td>Connects pods to persistent storage systems</td></tr></tbody></table>
+<p>Kubernetes uses objects to describe desired state. These objects are usually written in YAML and applied to the API. YAML is not Kubernetes itself; it is a common format for expressing API objects. A small Deployment manifest might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">apiVersion</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">apps/v1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">kind</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Deployment</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">metadata</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">web</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">spec</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">replicas</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">3</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">selector</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">matchLabels</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">app</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">web</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">template</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">metadata</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">labels</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#7FDBCA;--1:#111111">app</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">web</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#111111">spec</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#111111">containers</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">web</span></div></div><div class="ec-line"><div class="code"><span class="indent">          </span><span style="--0:#7FDBCA;--1:#111111">image</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">registry.example.com/web:1.0.0</span></div></div><div class="ec-line"><div class="code"><span class="indent">          </span><span style="--0:#7FDBCA;--1:#111111">ports</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">            </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#7FDBCA;--1:#111111">containerPort</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">8080</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="apiVersion: apps/v1kind: Deploymentmetadata:  name: webspec:  replicas: 3  selector:    matchLabels:      app: web  template:    metadata:      labels:        app: web    spec:      containers:        - name: web          image: registry.example.com/web:1.0.0          ports:            - containerPort: 8080"><div></div></button></div></figure></div>
+<p>This manifest says that Kubernetes should maintain three replicas of a pod template containing one container. The labels connect the Deployment, ReplicaSet, pods, and related Services. A real production manifest would usually include resource requests, limits, health probes, security context, configuration, and other settings.</p>
+<p>Kubernetes architecture can be difficult because it separates intent, control, and execution. The user writes desired state. The API stores that state. Controllers respond to it. The scheduler chooses placement. Kubelets ask runtimes to run containers. Networking and storage plugins provide the supporting environment. Each layer has its own logs, failure modes, permissions, and operational concerns.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="pods-deployments-services-and-ingress">Pods, Deployments, Services, and Ingress</h2><a class="sl-anchor-link" href="#pods-deployments-services-and-ingress"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Pods, Deployments, Services, and Ingress”</span></a></div>
+<p>A pod is the smallest standard deployable workload unit in Kubernetes. A pod contains one or more containers that share certain resources, including a network namespace and, optionally, volumes. Containers in the same pod can communicate over <code dir="auto">localhost</code> because they share the pod network namespace. They are scheduled together on the same node and generally live and die together.</p>
+<p>Most application pods contain one primary container. Some pods contain sidecar containers that support the main container. A sidecar might collect logs, proxy traffic, refresh credentials, or provide service mesh functionality. Sidecars are useful when they represent a tightly coupled helper process, but they also add resource use and operational complexity.</p>
+<p>A pod by itself is usually not the best way to run a long-lived application. If a standalone pod is deleted, Kubernetes does not necessarily recreate it unless another controller owns it. Deployments are commonly used for stateless applications because they manage ReplicaSets, which in turn manage pod replicas. A Deployment provides declarative updates, scaling, and rollback behavior.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Object</th><th>Main Purpose</th><th>Typical Use</th></tr></thead><tbody><tr><td>Pod</td><td>Runs one or more tightly related containers</td><td>Basic workload unit, usually managed by a controller</td></tr><tr><td>ReplicaSet</td><td>Maintains a specified number of pod replicas</td><td>Usually managed by a Deployment</td></tr><tr><td>Deployment</td><td>Manages stateless application replicas and rollouts</td><td>Web services, APIs, workers</td></tr><tr><td>StatefulSet</td><td>Manages stateful pods with stable identity</td><td>Databases, clustered systems, ordered workloads</td></tr><tr><td>DaemonSet</td><td>Runs a pod on every selected node</td><td>Logging agents, monitoring agents, node-level services</td></tr><tr><td>Job</td><td>Runs work to completion</td><td>Batch tasks, migrations, one-time operations</td></tr><tr><td>CronJob</td><td>Runs Jobs on a schedule</td><td>Scheduled maintenance or periodic tasks</td></tr></tbody></table>
+<p>A Service provides a stable network abstraction for reaching a set of pods. Pods are replaceable and may receive new IP addresses when recreated. A Service selects pods by label and gives clients a stable name and virtual address. Traffic sent to the Service is forwarded to matching pods according to the cluster networking implementation.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Service Type</th><th>Purpose</th><th>Example Use</th></tr></thead><tbody><tr><td>ClusterIP</td><td>Exposes service inside the cluster</td><td>Internal API or backend service</td></tr><tr><td>NodePort</td><td>Exposes service on a port of each node</td><td>Simple lab exposure or integration with external load balancer</td></tr><tr><td>LoadBalancer</td><td>Requests an external load balancer from the environment</td><td>Cloud-managed external access to a service</td></tr><tr><td>ExternalName</td><td>Maps a service name to an external DNS name</td><td>Referring to an external dependency through cluster DNS</td></tr></tbody></table>
+<p>Ingress provides HTTP and HTTPS routing into the cluster. An Ingress object defines routing rules, but an Ingress controller is required to implement those rules. The controller might be based on NGINX, HAProxy, Envoy, a cloud load balancer, or another implementation. Without a controller, Ingress definitions alone do not route traffic.</p>
+<p>A simplified routing path might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">External load balancer</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Ingress controller</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Kubernetes Service</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Pod selected by labels</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Container port</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client  ↓External load balancer  ↓Ingress controller  ↓Kubernetes Service  ↓Pod selected by labels  ↓Container port"><div></div></button></div></figure></div>
+<p>The distinction between Service and Ingress is important. A Service provides stable access to pods, often inside the cluster. Ingress is normally used for HTTP or HTTPS routing from outside the cluster to Services. Not all external traffic uses Ingress. Some workloads use LoadBalancer Services, gateway APIs, service meshes, or specialized network appliances.</p>
+<p>Labels and selectors are central to how Kubernetes objects relate. A Service does not normally point to a specific pod by name. It selects pods whose labels match. This is powerful because pods can be replaced without changing the Service. It is also risky because incorrect labels can send traffic to the wrong pods or to no pods at all.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When a Kubernetes Service does not reach an application, check the labels and selectors before assuming the network is broken. A Service with a selector that matches no pods has no useful endpoints.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="configmaps-secrets-and-application-configuration">ConfigMaps, Secrets, and Application Configuration</h2><a class="sl-anchor-link" href="#configmaps-secrets-and-application-configuration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “ConfigMaps, Secrets, and Application Configuration”</span></a></div>
+<p>Applications need configuration. A container image should usually contain application code and default runtime structure, but environment-specific values should be supplied at deployment time. Examples include feature flags, log levels, endpoint URLs, queue names, database hostnames, and non-sensitive application settings. Kubernetes provides ConfigMaps for configuration data and Secrets for sensitive data.</p>
+<p>A ConfigMap stores non-sensitive configuration as key-value pairs or small files. Pods can consume ConfigMaps as environment variables, command-line arguments, or mounted files. This allows the same image to run in development, testing, staging, and production with different settings.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">apiVersion</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">v1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">kind</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">ConfigMap</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">metadata</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">web-config</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">data</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">APP_ENV</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">production</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">LOG_LEVEL</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">info</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="apiVersion: v1kind: ConfigMapmetadata:  name: web-configdata:  APP_ENV: &#x22;production&#x22;  LOG_LEVEL: &#x22;info&#x22;"><div></div></button></div></figure></div>
+<p>A Secret stores sensitive values such as passwords, tokens, certificates, or keys. Secrets can also be exposed to pods as environment variables or mounted files. However, a Kubernetes Secret is not automatically a complete secret-management solution. Secret values are commonly base64-encoded in manifests, which is not encryption. Kubernetes can be configured to encrypt Secrets at rest, and many environments integrate external secret-management systems for stronger control.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">apiVersion</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">v1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">kind</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Secret</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">metadata</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">database-credentials</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">type</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">Opaque</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">stringData</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">username</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">app_user</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">password</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">replace-with-secure-secret-source</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="apiVersion: v1kind: Secretmetadata:  name: database-credentialstype: OpaquestringData:  username: app_user  password: replace-with-secure-secret-source"><div></div></button></div></figure></div>
+<p>This example uses <code dir="auto">stringData</code> for readability. In real workflows, sensitive values should not be committed casually to source repositories. Teams often use sealed secrets, external secret operators, cloud secret managers, or CI/CD systems that inject secrets through controlled paths.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Configuration Method</th><th>Appropriate For</th><th>Caution</th></tr></thead><tbody><tr><td>Image defaults</td><td>Safe defaults that rarely change</td><td>Rebuilding image for every environment can reduce flexibility</td></tr><tr><td>Environment variables</td><td>Simple settings consumed at startup</td><td>Can be exposed through process inspection or logs in some environments</td></tr><tr><td>Mounted ConfigMap files</td><td>Configuration files expected by applications</td><td>Updates may not always be picked up without restart or reload logic</td></tr><tr><td>Mounted Secret files</td><td>Certificates, keys, and sensitive files</td><td>File permissions and rotation behavior need attention</td></tr><tr><td>External secret manager</td><td>Centralized sensitive configuration</td><td>Requires integration, identity, network access, and failure planning</td></tr></tbody></table>
+<p>Configuration also includes runtime identity and permissions. Kubernetes ServiceAccounts provide identities for pods within the cluster. A pod can use a ServiceAccount to authenticate to the Kubernetes API or to integrated cloud services depending on the environment. ServiceAccounts should follow least privilege. Giving a pod broad cluster permissions can turn an application compromise into a cluster compromise.</p>
+<p>Configuration management becomes difficult when environments drift. A team may believe staging matches production, but a small difference in ConfigMaps, Secrets, resource limits, network policy, or image versions can cause different behavior. Declarative configuration, review, version control, promotion pipelines, and environment comparison tools help reduce this risk.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Do not treat Kubernetes Secrets as safe merely because they are named “Secrets.” Review how they are created, stored, encrypted, mounted, logged, backed up, rotated, and accessed by users, ServiceAccounts, and automation tools.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="scaling-scheduling-and-rolling-updates">Scaling, Scheduling, and Rolling Updates</h2><a class="sl-anchor-link" href="#scaling-scheduling-and-rolling-updates"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scaling, Scheduling, and Rolling Updates”</span></a></div>
+<p>Kubernetes can scale workloads by changing the number of pod replicas. A Deployment with two replicas can be changed to five replicas, and Kubernetes will create additional pods if capacity and policy allow. Scaling is useful when more application instances are needed to handle traffic, background work, or availability requirements.</p>
+<p>Manual scaling is straightforward:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">kubectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scale</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">deployment</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">web</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--replicas=5</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="kubectl scale deployment web --replicas=5"><div></div></button></div></figure></div>
+<p>Autoscaling can adjust replicas based on metrics, such as CPU utilization or custom application metrics, when the required components are configured. Autoscaling is not magic. It depends on meaningful metrics, correct resource requests, enough cluster capacity, safe application behavior, and an understanding of startup time. Scaling a broken application creates more broken replicas.</p>
+<p>Scheduling is the process of placing pods onto nodes. The scheduler considers resource requests, node availability, constraints, affinity rules, taints, tolerations, topology spread rules, and other policies. A pod may remain pending if no suitable node exists. This can happen when the cluster lacks enough CPU or memory, the pod requests a GPU not available on any node, node selectors are too restrictive, storage cannot be attached, or policy prevents placement.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Scheduling Concept</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Resource request</td><td>Amount of CPU or memory reserved for scheduling</td><td>Pod requests <code dir="auto">500m</code> CPU and <code dir="auto">512Mi</code> memory</td></tr><tr><td>Resource limit</td><td>Maximum resource use allowed by runtime policy</td><td>Container limited to <code dir="auto">1Gi</code> memory</td></tr><tr><td>Node selector</td><td>Places pods on nodes with matching labels</td><td>Run GPU workload on nodes labeled <code dir="auto">accelerator=gpu</code></td></tr><tr><td>Affinity</td><td>Expresses preferred or required placement relationships</td><td>Keep related pods near each other or apart</td></tr><tr><td>Taint and toleration</td><td>Prevents pods from using certain nodes unless allowed</td><td>Reserve infrastructure nodes for system components</td></tr><tr><td>Topology spread</td><td>Distributes pods across zones, nodes, or other domains</td><td>Avoid placing all replicas on one node</td></tr></tbody></table>
+<p>Resource requests and limits are a common source of production issues. If requests are too low, the scheduler may pack too many pods onto a node, causing contention. If requests are too high, the cluster may appear full even though actual usage is low. If memory limits are too low, containers may be killed. If CPU limits are too strict, applications may be throttled. Good settings come from observing real workloads and adjusting over time.</p>
+<p>Rolling updates allow a Deployment to replace old pods with new pods gradually. This reduces downtime compared with stopping all old pods before starting new ones. Kubernetes can create a new ReplicaSet with the updated pod template and shift replicas from the old version to the new version according to rollout settings.</p>
+<p>A simple image update might be performed with:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">kubectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">set</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">image</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">deployment/web</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">web=registry.example.com/web:1.1.0</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="kubectl set image deployment/web web=registry.example.com/web:1.1.0"><div></div></button></div></figure></div>
+<p>In production, updates should be controlled through versioned manifests, GitOps workflows, CI/CD pipelines, or release management tools rather than ad hoc commands. The command is useful for learning, but operational discipline matters.</p>
+<p>Rollbacks can restore a previous ReplicaSet if a rollout fails or produces bad behavior, but rollback is not a substitute for testing. A database schema change, external dependency change, incompatible message format, or irreversible migration may not be fixed by simply rolling back container images. Application design must account for version compatibility during deployments.</p>
+<p>Health checks affect update safety. Kubernetes supports liveness, readiness, and startup probes. A readiness probe indicates whether a container is ready to receive traffic. A liveness probe indicates whether a container should be restarted. A startup probe allows slow-starting applications extra time before liveness checks begin.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Probe Type</th><th>Main Question</th><th>Bad Configuration Risk</th></tr></thead><tbody><tr><td>Startup probe</td><td>Has the application finished starting?</td><td>Slow applications may be killed before they are ready</td></tr><tr><td>Readiness probe</td><td>Should this pod receive traffic?</td><td>Traffic may reach pods that cannot serve requests</td></tr><tr><td>Liveness probe</td><td>Is this container stuck and should it restart?</td><td>Healthy but busy applications may be restarted unnecessarily</td></tr></tbody></table>
+<p>Rolling updates work best when applications support graceful startup and shutdown, backward-compatible communication, externalized configuration, and safe database migration practices. Kubernetes can manage container replacement, but it cannot automatically fix application designs that assume only one instance, store critical state locally, or break when old and new versions run at the same time.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="observability-and-troubleshooting-in-kubernetes">Observability and Troubleshooting in Kubernetes</h2><a class="sl-anchor-link" href="#observability-and-troubleshooting-in-kubernetes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Observability and Troubleshooting in Kubernetes”</span></a></div>
+<p>Kubernetes introduces multiple layers of status. A problem may exist in the application, container image, pod configuration, node resources, cluster networking, storage, DNS, admission control, identity, or the control plane. Effective troubleshooting requires following the path from desired state to actual execution.</p>
+<p>The first step is often to inspect Kubernetes objects. A pod may be <code dir="auto">Pending</code>, <code dir="auto">Running</code>, <code dir="auto">Succeeded</code>, <code dir="auto">Failed</code>, or in another reported condition. A container may be waiting because an image cannot be pulled, crashing because the application exits, or running but not ready because readiness checks fail. Events often provide useful clues.</p>
+<p>Common inspection commands include:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">kubectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">get</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pods</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">kubectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">describe</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pod</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">example-pod</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">kubectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">logs</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">example-pod</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">kubectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">get</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">events</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--sort-by=.lastTimestamp</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="kubectl get podskubectl describe pod example-podkubectl logs example-podkubectl get events --sort-by=.lastTimestamp"><div></div></button></div></figure></div>
+<p>These commands are examples for learning. Production access should follow role-based access control, audit logging, and change-management expectations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Symptom</th><th>Possible Cause</th><th>First Checks</th></tr></thead><tbody><tr><td>Pod remains <code dir="auto">Pending</code></td><td>No suitable node, insufficient resources, storage issue, scheduling constraint</td><td><code dir="auto">kubectl describe pod</code>, node capacity, events</td></tr><tr><td><code dir="auto">ImagePullBackOff</code></td><td>Image name wrong, tag missing, registry authentication failure, network issue</td><td>Image reference, registry credentials, node connectivity</td></tr><tr><td><code dir="auto">CrashLoopBackOff</code></td><td>Application starts then exits repeatedly</td><td>Container logs, command, environment variables, dependencies</td></tr><tr><td>Pod running but not ready</td><td>Readiness probe failing or dependency unavailable</td><td>Probe configuration, application health endpoint, logs</td></tr><tr><td>Service has no endpoints</td><td>Selector matches no pods or pods not ready</td><td>Service selector, pod labels, endpoint objects</td></tr><tr><td>Intermittent failures</td><td>Resource pressure, network policy, DNS issues, overloaded dependency</td><td>Metrics, events, logs, tracing, dependency health</td></tr><tr><td>Persistent volume not attached</td><td>Storage class or volume binding issue</td><td>PVC status, storage driver events, node attachment limits</td></tr></tbody></table>
+<p>Logs are necessary but not sufficient. A container log may show application errors, but it may not show node pressure, network drops, storage attach failures, DNS problems, or Kubernetes control-plane decisions. Metrics and events add context. Traces can show request paths across services. Cluster monitoring should include application metrics, container metrics, node metrics, control-plane metrics where available, and external dependency health.</p>
+<p>Observability in Kubernetes also depends on labels. Good labeling allows teams to group logs, metrics, traces, costs, alerts, and ownership by application, environment, team, version, and service. Poor labeling makes it difficult to know which team owns a failing workload or which release introduced a problem.</p>
+<p>A typical troubleshooting path for a web service might be:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User reports failed request</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check external load balancer or ingress</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check Ingress rules and controller logs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check Service endpoints</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check pod readiness and labels</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check container logs and resource usage</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check dependencies such as DNS, database, queue, or external API</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User reports failed request  ↓Check external load balancer or ingress  ↓Check Ingress rules and controller logs  ↓Check Service endpoints  ↓Check pod readiness and labels  ↓Check container logs and resource usage  ↓Check dependencies such as DNS, database, queue, or external API"><div></div></button></div></figure></div>
+<p>This layered approach avoids jumping to conclusions. A web application may fail because the container image is bad, but it may also fail because a Service selector is wrong, a NetworkPolicy blocks traffic, a Secret value is missing, a database migration failed, a node is under memory pressure, or the Ingress controller has no valid TLS certificate.</p>
+<p>Troubleshooting also requires understanding what Kubernetes will automatically repair and what it will not. Kubernetes can restart a failed container. It can reschedule pods from a failed node. It can replace pods during rollouts. It cannot automatically repair a bad application configuration, restore corrupted data, create missing business logic, or decide whether a failed deployment should be rolled back for business reasons.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="real-world-kubernetes-challenges">Real-World Kubernetes Challenges</h2><a class="sl-anchor-link" href="#real-world-kubernetes-challenges"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Real-World Kubernetes Challenges”</span></a></div>
+<p>Kubernetes is powerful, but it is not a simple way to avoid infrastructure work. It moves many infrastructure concerns into a programmable platform. Teams still need to understand networking, storage, identity, security, observability, capacity, cost, release management, and operational ownership. Kubernetes can standardize and automate these concerns, but it does not remove them.</p>
+<p>Complexity is the most visible challenge. Kubernetes has many object types, controllers, configuration fields, extension points, and operational patterns. A small team running a few simple applications may not benefit from the full complexity unless they use a managed platform or a carefully constrained internal platform. For some workloads, a platform-as-a-service, serverless service, managed container platform, or ordinary virtual machines may be more appropriate.</p>
+<p>Security is another major challenge. A Kubernetes cluster includes users, ServiceAccounts, container images, registries, nodes, admission controllers, secrets, network policies, storage systems, and control-plane APIs. A weakness in any layer can create risk. Common problems include overprivileged ServiceAccounts, containers running as root, untrusted images, exposed dashboards, weak network segmentation, unencrypted secrets, broad cluster-admin access, and missing audit visibility.</p>
+<p>Multi-tenancy requires careful design. Running workloads from different teams in one cluster can improve efficiency, but it also requires namespace design, quotas, network policy, admission controls, identity integration, resource isolation, and clear ownership. Without guardrails, one team’s workload may consume shared capacity, expose data, or interfere with another team’s deployment.</p>
+<p>Stateful workloads are possible but demanding. Databases and message brokers need durable storage, backup, restore testing, upgrade procedures, stable identity, capacity planning, and failure handling. Kubernetes provides building blocks such as StatefulSets and PersistentVolumeClaims, but it does not automatically make every stateful system safe. Many organizations use managed database services outside the cluster for critical data while running stateless application tiers inside Kubernetes.</p>
+<p>Cost can be harder to see than expected. Clusters consume nodes, storage, load balancers, network traffic, logging capacity, monitoring tools, image storage, control-plane services, and engineering time. Over-requested resources can waste capacity. Under-requested resources can cause instability. Idle clusters, forgotten namespaces, excessive log volume, and unnecessary replicas can create ongoing cost. Cost allocation depends on labels, namespaces, chargeback models, and platform reporting.</p>
+<p>Upgrades and version compatibility also matter. Kubernetes clusters, node operating systems, container runtimes, CNI plugins, CSI drivers, ingress controllers, service meshes, monitoring agents, and application manifests all evolve. APIs can be deprecated. Plugins can have compatibility requirements. A cluster that is not maintained becomes difficult to upgrade and may accumulate security risk.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Challenge</th><th>Why It Matters</th><th>Practical Response</th></tr></thead><tbody><tr><td>Platform complexity</td><td>Too many choices can overwhelm teams</td><td>Provide templates, defaults, paved paths, and training</td></tr><tr><td>Security boundaries</td><td>Misconfiguration can expose cluster or application data</td><td>Enforce least privilege, admission policy, image controls, and network policy</td></tr><tr><td>Resource management</td><td>Poor requests and limits cause instability or waste</td><td>Measure workloads and review settings regularly</td></tr><tr><td>State management</td><td>Data loss risk is higher when persistence is misunderstood</td><td>Use proven storage, backup, restore testing, and managed services where appropriate</td></tr><tr><td>Observability</td><td>Failures span application and platform layers</td><td>Collect logs, metrics, traces, events, and ownership metadata</td></tr><tr><td>Upgrade pressure</td><td>Unmaintained clusters become risky</td><td>Maintain version plans and test platform upgrades</td></tr><tr><td>Developer experience</td><td>Raw Kubernetes can be hard for application teams</td><td>Build internal platform abstractions and documentation</td></tr></tbody></table>
+<p>A mature Kubernetes environment usually includes more than Kubernetes itself. It may include a container registry, CI/CD pipeline, image scanning, policy enforcement, secrets integration, ingress or gateway layer, certificate management, monitoring, logging, tracing, backup tools, cost reporting, developer templates, runbooks, and incident response procedures. Kubernetes provides the control plane for workloads, but the platform around it determines how usable and safe it is.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Kubernetes offers a powerful common platform for containerized workloads, but it also introduces platform engineering responsibilities. The organization must decide whether the flexibility is worth the operational complexity for each class of workload.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="container-supply-chain-and-image-security">Container Supply Chain and Image Security</h2><a class="sl-anchor-link" href="#container-supply-chain-and-image-security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Container Supply Chain and Image Security”</span></a></div>
+<p>Container security begins before a container starts. Images are built from base images, application code, package dependencies, build tools, and configuration. A vulnerability or malicious change in any part of that chain can become part of the deployed workload. This is why container supply chain security is a core operational concern.</p>
+<p>A secure image workflow considers where images come from, how they are built, how they are scanned, who can publish them, and which images are allowed to run. Organizations often use private registries, signed images, vulnerability scanning, software bills of materials, admission controls, and policy checks to reduce risk.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control</th><th>Purpose</th></tr></thead><tbody><tr><td>Minimal base images</td><td>Reduce unnecessary packages and attack surface</td></tr><tr><td>Image scanning</td><td>Identify known vulnerabilities and risky packages</td></tr><tr><td>Image signing</td><td>Provide evidence that an image came from an approved build process</td></tr><tr><td>Registry access control</td><td>Limit who can push, pull, or delete images</td></tr><tr><td>Admission policy</td><td>Prevent disallowed images or configurations from running</td></tr><tr><td>SBOM</td><td>Record components included in an image</td></tr></tbody></table>
+<p>Image security also includes operational hygiene. Images should be rebuilt when base images or dependencies receive security updates. Tags such as <code dir="auto">latest</code> should be used carefully because they can change meaning over time. Secrets should not be baked into images. Build systems should be protected because a compromised build pipeline can produce trusted-looking malicious images.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> A running container may be isolated from the host in useful ways, but a trusted image is still code. Image provenance, vulnerability management, runtime policy, and least privilege all matter.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that containers provide the same isolation as virtual machines. Containers can provide strong practical isolation when configured well, but they share the host kernel in many common designs. This makes container isolation different from hypervisor-based isolation. The correct boundary depends on the threat model, runtime, host hardening, workload sensitivity, and platform controls.</p>
+<p>Another misunderstanding is that containers make applications portable without any conditions. A container image can make the user-space environment more consistent, but applications still depend on CPU architecture, host kernel behavior, environment variables, secrets, storage systems, networks, DNS, certificates, identity, and external services. A container that runs locally may fail in production if those dependencies differ.</p>
+<p>Some beginners assume Kubernetes is required for all container use. It is not. Containers can be useful for local development, testing, packaging tools, and simple deployment without Kubernetes. Kubernetes becomes valuable when orchestration needs justify its complexity.</p>
+<p>It is also easy to think that Kubernetes automatically makes applications highly available. Kubernetes can restart and reschedule workloads, but high availability also depends on application design, replica placement, database architecture, network dependencies, resource capacity, upgrade strategy, and recovery planning. A single-replica application with local state is still fragile even if it runs in Kubernetes.</p>
+<p>A further misunderstanding is that YAML files are the platform. YAML is only a serialization format used to send object definitions to the Kubernetes API. The real system is the API, controllers, scheduler, nodes, runtime, networking, storage, and policies that interpret and act on those definitions.</p>
+<p>Finally, many teams underestimate the human side. Kubernetes requires ownership. Someone must maintain clusters, define standards, manage access, review images, handle upgrades, respond to incidents, tune capacity, and help developers use the platform correctly. Without that operational ownership, Kubernetes can become a source of fragility rather than reliability.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Container and Kubernetes security begins before deployment. The image build process should use trusted base images, controlled dependencies, vulnerability scanning, secret-safe build practices, and reproducible release processes. Images should avoid unnecessary tools, run as non-root where practical, and include only what the application needs. Build pipelines should protect registry credentials and prevent unreviewed images from reaching production.</p>
+<p>Runtime security focuses on what containers can do after they start. Containers should use least privilege, restricted Linux capabilities, read-only filesystems where possible, non-root users, explicit resource limits, and appropriate security profiles. Privileged containers should be rare and carefully reviewed because they can weaken host isolation significantly.</p>
+<p>Kubernetes access control is critical. The Kubernetes API can create, modify, view, and delete important resources. Role-Based Access Control (RBAC) should grant users and ServiceAccounts only the permissions they need. Cluster-admin access should be limited, audited, and protected with strong authentication. Automation accounts should be scoped narrowly and rotated or reviewed regularly.</p>
+<p>Network security depends on cluster design. By default, many Kubernetes environments allow broad pod-to-pod communication unless NetworkPolicy or another control restricts it. Sensitive applications should not assume that namespace boundaries automatically block network traffic. Ingress paths should use TLS where appropriate, and internal service traffic may require additional controls depending on the environment.</p>
+<p>Secrets management deserves special attention. Sensitive values should not be stored in plaintext repositories, container images, shell history, or logs. Kubernetes Secrets should be protected with encryption at rest, limited RBAC access, careful mounting, and external secret integration where appropriate. Secret rotation should be planned rather than treated as an emergency-only task.</p>
+<p>Operationally, clusters need monitoring and maintenance. Nodes must be patched. Container runtimes, CNI plugins, CSI drivers, ingress controllers, and monitoring agents must be updated. Deprecated Kubernetes APIs must be identified before upgrades. Backup and restore procedures are needed for cluster state, persistent data, and configuration repositories. Disaster recovery planning should include both the applications and the platform that runs them.</p>
+<p>Capacity planning is a continuous process. Kubernetes scheduling depends on declared resource requests, but real usage may differ. Teams should monitor CPU, memory, storage, network, pod density, node pressure, and autoscaling behavior. Alerts should distinguish between application incidents and platform incidents where possible.</p>
+<p>A practical security baseline for a production cluster might include private nodes, controlled API access, strong identity integration, restricted RBAC, audited administrative actions, image scanning, admission policies, namespace quotas, network policies, encrypted secrets, monitored nodes, centralized logs, and documented incident response procedures. The exact controls vary by organization, but the principle is stable: containers and Kubernetes require layered security, not trust in one feature.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Container</td><td>An isolated process environment that packages an application with much of its user-space runtime while commonly sharing the host kernel.</td></tr><tr><td>Container image</td><td>A read-only packaged filesystem and metadata used as the template for creating containers.</td></tr><tr><td>Container runtime</td><td>Software that pulls images, prepares isolation, and starts or stops containers on a host.</td></tr><tr><td>Dockerfile</td><td>A text file containing instructions for building a container image.</td></tr><tr><td>Registry</td><td>A service that stores and distributes container images.</td></tr><tr><td>Layer</td><td>A reusable image filesystem change that helps make image builds and distribution efficient.</td></tr><tr><td>Orchestration</td><td>Automated coordination of workload placement, scaling, health, networking, updates, and recovery.</td></tr><tr><td>Kubernetes</td><td>A container orchestration platform that manages desired state for containerized workloads across clusters.</td></tr><tr><td>Control plane</td><td>The Kubernetes components that expose the API, store state, schedule workloads, and run controllers.</td></tr><tr><td>Worker node</td><td>A machine that runs application workloads under Kubernetes control.</td></tr><tr><td>Pod</td><td>The smallest standard deployable workload unit in Kubernetes, containing one or more containers that share a network namespace.</td></tr><tr><td>Deployment</td><td>A Kubernetes object that manages replicated stateless pods and rolling updates.</td></tr><tr><td>Service</td><td>A Kubernetes object that provides stable network access to a changing set of pods.</td></tr><tr><td>Ingress</td><td>A Kubernetes API object for HTTP and HTTPS routing into Services, implemented by an Ingress controller.</td></tr><tr><td>ConfigMap</td><td>A Kubernetes object for non-sensitive configuration data.</td></tr><tr><td>Secret</td><td>A Kubernetes object for sensitive configuration data, requiring additional controls for secure storage and use.</td></tr><tr><td>PersistentVolumeClaim</td><td>A request for persistent storage that a pod can use through Kubernetes storage abstractions.</td></tr><tr><td>Namespace</td><td>A Kubernetes scope used to organize and separate objects within a cluster.</td></tr><tr><td>RBAC</td><td>Role-Based Access Control, used in Kubernetes to control API permissions.</td></tr><tr><td>Rolling update</td><td>A deployment process that gradually replaces old pods with new pods.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a side-by-side comparison of a virtual machine host and a container host. The virtual machine side should show a hypervisor, multiple guest operating systems, and applications. The container side should show one host kernel, container runtime, and several isolated application containers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the lifecycle of a container image from <code dir="auto">Dockerfile</code> to built image, registry, pull operation, running container, logs, and replacement by a new image version.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show Kubernetes architecture with the API server, <code dir="auto">etcd</code>, scheduler, controllers, worker nodes, kubelets, container runtimes, pods, Services, Ingress, CNI networking, and CSI storage connections.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show traffic flow from an external client through a load balancer, Ingress controller, Service, pod, and container port. Include labels/selectors as the link between Service and pod endpoints.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is the main difference between a container and a virtual machine?</li>
+<li>Why does sharing the host kernel affect the container security model?</li>
+<li>What role does a <code dir="auto">Dockerfile</code> play in building a container image?</li>
+<li>Why can image layers improve distribution efficiency but also create security risks?</li>
+<li>What is a container registry, and why is registry access control important?</li>
+<li>Why should persistent application data usually not be stored only in a container’s writable layer?</li>
+<li>What problem does orchestration solve beyond simply starting containers?</li>
+<li>What are the main responsibilities of the Kubernetes control plane?</li>
+<li>How does a pod differ from a Deployment?</li>
+<li>Why does a Kubernetes Service provide a useful abstraction over pods?</li>
+<li>What is the difference between a ConfigMap and a Secret?</li>
+<li>Why are resource requests and limits important for scheduling and reliability?</li>
+<li>What is the purpose of readiness and liveness probes?</li>
+<li>Give two reasons why rolling back an image may not fully reverse a failed deployment.</li>
+<li>Name three real-world challenges organizations face when adopting Kubernetes.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Build a practical mental model of container packaging and Kubernetes orchestration by examining a small web application as an image, a running container, and a Kubernetes workload.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="safety-and-setup">Safety and Setup</h3><a class="sl-anchor-link" href="#safety-and-setup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safety and Setup”</span></a></div>
+<p>Use a local lab machine or an approved training environment. Do not use production clusters, production registries, real credentials, or sensitive data. A suitable environment may use Docker Desktop, Podman, Docker Engine, <code dir="auto">kind</code>, Minikube, or another local Kubernetes distribution approved by the instructor.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose or create a very small web application that listens on a local port and returns a simple message.</li>
+<li>Write a <code dir="auto">Dockerfile</code> that packages the application.</li>
+<li>Build the image locally and inspect its size, layers, default command, and exposed port.</li>
+<li>Run the container locally and access the application through a mapped host port.</li>
+<li>Stop and remove the container. Explain what happened to any data written only inside the container filesystem.</li>
+<li>Create a simple Kubernetes Deployment manifest for the image with at least two replicas.</li>
+<li>Create a Service that selects the pods by label.</li>
+<li>Inspect the pods, logs, labels, Service endpoints, and rollout status.</li>
+<li>Change the image tag or application message and perform a rolling update in the local cluster.</li>
+<li>Write a short reflection explaining which responsibilities belonged to the image, the container runtime, the Kubernetes Deployment, the Service, and the local cluster.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain the difference between an image and a container, identify the role of a registry, describe why Kubernetes uses pods and controllers, and trace how a request reaches a containerized application through Kubernetes networking abstractions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Containers package applications with much of their user-space runtime environment while commonly sharing the host operating system kernel. They are lighter than virtual machines in many deployment scenarios, but they do not provide the same isolation model. A container is best understood as an isolated process environment created from a reusable image, not as a complete guest machine.</p>
+<p>Docker made container workflows widely accessible by popularizing image builds, container runs, registries, local development workflows, and packaging conventions. Modern container platforms may use runtimes such as <code dir="auto">containerd</code> or CRI-O, but Docker’s image and developer workflow concepts remain foundational.</p>
+<p>Container images are built from layers and distributed through registries. This makes deployment repeatable and efficient, but it also creates software supply chain responsibilities. Teams must manage base images, dependencies, tags, digests, scanning, signing, registry access, and secret-safe build practices.</p>
+<p>Kubernetes provides orchestration for containerized workloads. It uses a declarative API, control-plane components, worker nodes, controllers, and object definitions to maintain desired state. Pods run containers, Deployments manage replicated stateless workloads, Services provide stable network access, and Ingress objects route external HTTP or HTTPS traffic through a controller.</p>
+<p>Kubernetes also introduces operational complexity. Configuration, secrets, resource limits, storage, networking, scaling, rolling updates, observability, security, upgrades, and cost all require deliberate design. Kubernetes is valuable when its orchestration capabilities match the organization’s needs and when the platform is operated with clear ownership, guardrails, and monitoring.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Cloud Computing</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">DevOps and Platform Engineering</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

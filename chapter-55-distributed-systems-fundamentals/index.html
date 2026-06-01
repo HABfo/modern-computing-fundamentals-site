@@ -1,0 +1,974 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Distributed Systems Fundamentals | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Distributed Systems Fundamentals"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IX — Architecture, User-Centered Engineering, and Professional Practice / Chapter 55</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-distributed-systems-are-different" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Distributed Systems Are Different</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#partial-failure-and-network-unreliability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Partial Failure and Network Unreliability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#time-clocks-and-ordering" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Time, Clocks, and Ordering</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#consistency-availability-and-partition-tolerance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Consistency, Availability, and Partition Tolerance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#replication-and-leader-election" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Replication and Leader Election</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#consensus-and-coordination" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Consensus and Coordination</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sharding-partitioning-and-data-locality" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sharding, Partitioning, and Data Locality</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#retries-timeouts-and-idempotency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Retries, Timeouts, and Idempotency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#backpressure-rate-limits-and-circuit-breakers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Backpressure, Rate Limits, and Circuit Breakers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#service-discovery-and-load-balancing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Service Discovery and Load Balancing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#queues-streams-and-eventual-consistency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Queues, Streams, and Eventual Consistency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#designing-for-failure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Designing for Failure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-distributed-systems-are-different" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Distributed Systems Are Different</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#partial-failure-and-network-unreliability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Partial Failure and Network Unreliability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#time-clocks-and-ordering" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Time, Clocks, and Ordering</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#consistency-availability-and-partition-tolerance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Consistency, Availability, and Partition Tolerance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#replication-and-leader-election" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Replication and Leader Election</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#consensus-and-coordination" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Consensus and Coordination</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#sharding-partitioning-and-data-locality" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Sharding, Partitioning, and Data Locality</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#retries-timeouts-and-idempotency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Retries, Timeouts, and Idempotency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#backpressure-rate-limits-and-circuit-breakers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Backpressure, Rate Limits, and Circuit Breakers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#service-discovery-and-load-balancing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Service Discovery and Load Balancing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#queues-streams-and-eventual-consistency" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Queues, Streams, and Eventual Consistency</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#designing-for-failure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Designing for Failure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-55--distributed-systems-fundamentals">Chapter 55 — Distributed Systems Fundamentals</h1><a class="sl-anchor-link" href="#chapter-55--distributed-systems-fundamentals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 55 — Distributed Systems Fundamentals”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>A distributed system is a system whose parts run on multiple computers and coordinate by communicating over a network. A web application that calls a database on another server is already distributed. A mobile application that depends on cloud APIs is distributed. A payment platform that uses separate services for checkout, inventory, fraud detection, notifications, and reporting is distributed. So are search engines, multiplayer games, content delivery networks, collaboration tools, cloud platforms, Kubernetes clusters, identity systems, and many enterprise applications.</p>
+<p>Distributed systems exist because one computer is rarely enough for modern requirements. Systems may need to serve many users, survive hardware failure, place data near users, separate business capabilities, integrate with external services, process background work, or scale different parts independently. Distribution can improve capacity, resilience, and organizational flexibility.</p>
+<p>Distribution also introduces problems that do not appear in the same way inside a single process. Networks are slower and less reliable than memory access. Messages can be delayed, duplicated, lost, or delivered in an unexpected order. One service can fail while another continues running. Clocks can disagree. Data can be copied to several places and become temporarily inconsistent. A retry can accidentally perform the same business action twice. A queue can protect one service while hiding growing delay from users. A system can be technically available while returning stale or incomplete information.</p>
+<p>The purpose of this chapter is to build a practical mental model for these issues. It explains why distributed systems are different, how partial failure changes design, why time and ordering are difficult, what consistency and availability mean in distributed data systems, how replication and leader election work, why consensus is expensive but important, how sharding distributes data, and how resilience patterns such as retries, timeouts, idempotency, backpressure, rate limits, circuit breakers, service discovery, queues, and streams help systems continue operating under real conditions.</p>
+<p>The goal is not to make every reader a distributed database engineer. The goal is to help readers recognize the forces that shape reliable distributed systems. Many serious outages happen not because teams lack advanced algorithms, but because they underestimate ordinary distributed-system behavior: slow dependencies, missing timeouts, unsafe retries, stale service discovery, overloaded queues, incorrect assumptions about clocks, unclear ownership of data, or failure modes that were never tested.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-distributed-systems-are-different">Why Distributed Systems Are Different</h2><a class="sl-anchor-link" href="#why-distributed-systems-are-different"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Distributed Systems Are Different”</span></a></div>
+<p>A system becomes distributed when meaningful work crosses a process, machine, network, geographic, organizational, or administrative boundary. Inside a single program, calling a function is usually fast, local, and either succeeds or fails in a relatively direct way. Across a network, a request may succeed, fail, time out, be processed after the caller gives up, or be processed more than once because the caller retries. The caller may not know which of those outcomes occurred.</p>
+<p>This uncertainty changes design. A local function call might return a value or throw an error. A remote call has more possibilities: the request did not leave the client, the request reached the server but the response was lost, the server processed the request and crashed before replying, the network delayed the response until it was no longer useful, or an intermediate load balancer sent the request to a different instance than expected. The difference is not only performance. It is uncertainty about state.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Local program assumption</th><th>Distributed-system reality</th><th>Design consequence</th></tr></thead><tbody><tr><td>A call is fast</td><td>Network calls are slower and variable</td><td>Use timeouts, budgets, caching, and asynchronous work where appropriate</td></tr><tr><td>Failure is usually obvious</td><td>The caller may not know whether remote work happened</td><td>Use idempotency, reconciliation, and clear failure semantics</td></tr><tr><td>State is in one place</td><td>State may be copied, cached, or partitioned</td><td>Define data ownership and consistency expectations</td></tr><tr><td>Time is shared</td><td>Machines have separate clocks that can drift</td><td>Avoid relying on wall-clock timestamps for strict ordering</td></tr><tr><td>Dependencies are nearby</td><td>Dependencies may be remote services or vendors</td><td>Design for latency, outages, rate limits, and version changes</td></tr><tr><td>Capacity is local</td><td>Overload can spread through call chains</td><td>Use backpressure, rate limits, circuit breakers, and load shedding</td></tr></tbody></table>
+<p>Distributed systems are sometimes made to appear simple through abstractions. A service may expose an API that looks like a method call. A database driver may hide replication and failover. A cloud load balancer may hide many backend instances behind one address. These abstractions are useful, but they cannot remove the underlying facts. Networks still delay messages. Replicas still need synchronization. Load balancers still need health signals. Distributed systems still need operational evidence.</p>
+<p>A common source of trouble is assuming that a remote call is just a slower local call. This assumption leads to designs that make many small synchronous calls, hold user requests open while waiting for slow dependencies, retry every failure immediately, or treat a timeout as proof that work did not occur. Those designs often work during testing and fail under real load or partial outage.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">User[User request] --> Web[Web service]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Web --> Inventory[Inventory service]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Web --> Payment[Payment service]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Payment --> Fraud[Fraud check]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Payment --> Bank[External payment network]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Web --> Notify[Notification service]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Web --> Orders[(Order database)]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  User[User request] --> Web[Web service]  Web --> Inventory[Inventory service]  Web --> Payment[Payment service]  Payment --> Fraud[Fraud check]  Payment --> Bank[External payment network]  Web --> Notify[Notification service]  Web --> Orders[(Order database)]"><div></div></button></div></figure></div>
+<p>The diagram shows a small distributed checkout path. The user experiences one action, but the system depends on several services and an external network. If the fraud check is slow, should the checkout wait? If the notification service fails, should the order fail? If the payment network times out, should the system retry? If inventory and payment disagree, which state is authoritative? Distributed-system design asks these questions explicitly.</p>
+<p>Distributed systems also cross team boundaries. One team may own the web frontend, another the payment service, another the database platform, another the identity provider, and another a vendor integration. Technical boundaries and organizational boundaries often reinforce each other. This can improve ownership, but it also requires strong interface contracts, observability, documentation, versioning, and incident coordination.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A system does not become distributed only when it has hundreds of servers. A small application that depends on a remote database, cloud identity provider, message queue, or third-party API already has distributed-system behavior.</p>
+</blockquote>
+<p>Distribution should be justified by requirements. Splitting a simple application into many services can add network latency, deployment complexity, monitoring requirements, data consistency problems, and operational overhead. A monolith can be a good design when one team owns the system and the scale or organizational needs do not require service separation. Distributed systems are powerful, but they are not automatically better.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="partial-failure-and-network-unreliability">Partial Failure and Network Unreliability</h2><a class="sl-anchor-link" href="#partial-failure-and-network-unreliability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Partial Failure and Network Unreliability”</span></a></div>
+<p><strong>Partial failure</strong> is one of the defining characteristics of distributed systems. In a single process, if the process stops, the whole process is usually unavailable. In a distributed system, one component may fail while other components continue running. A database replica may be unreachable, while the application server is healthy. A payment provider may time out, while the order service continues accepting requests. One region may lose connectivity, while another region continues serving traffic.</p>
+<p>Partial failure is difficult because the system must decide what to do when only some dependencies are available. Should it keep operating with reduced functionality? Should it reject requests to avoid inconsistent state? Should it serve cached data? Should it queue work for later? Should it fail over to another location? The correct answer depends on the business action, data sensitivity, user expectation, and risk.</p>
+<p>Network unreliability adds ambiguity. A network can drop packets, delay packets, deliver duplicate messages, reorder messages, or become partitioned so that some nodes can communicate with one group but not another. From the viewpoint of an application, a slow dependency can look similar to a failed dependency. A timeout does not prove that the remote system did nothing. It only proves that the caller did not receive a useful response before the deadline.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Failure mode</th><th>Example</th><th>Design response</th></tr></thead><tbody><tr><td>Crash failure</td><td>A service instance exits unexpectedly</td><td>Health checks, restart, load balancer removal, redundancy</td></tr><tr><td>Slow dependency</td><td>Database queries take longer than normal</td><td>Timeouts, query limits, caching, capacity analysis, degradation</td></tr><tr><td>Lost response</td><td>Server processes request but response is not received</td><td>Idempotency keys, status lookup, reconciliation</td></tr><tr><td>Network partition</td><td>Two groups of nodes cannot communicate</td><td>Partition-aware consistency decisions, quorum rules, failover policy</td></tr><tr><td>Overload</td><td>One dependency receives more work than it can handle</td><td>Backpressure, rate limiting, queues, load shedding</td></tr><tr><td>Configuration error</td><td>A bad deployment breaks one service</td><td>Rollback, canary release, feature flags, blast-radius control</td></tr><tr><td>External provider outage</td><td>Vendor API becomes unavailable</td><td>Retries with limits, alternate provider, queueing, degraded mode</td></tr></tbody></table>
+<p>A failure detector is any mechanism used to decide that a component is unhealthy or unreachable. Examples include heartbeats, health checks, missed responses, or timeout thresholds. Failure detectors in distributed systems are imperfect because they observe symptoms, not absolute truth. A node that appears dead may be alive but unreachable. A node that passes a shallow health check may still be unable to perform useful work because a downstream dependency is failing.</p>
+<p>Health checks should therefore be designed carefully. A liveness check may ask whether the process is running. A readiness check may ask whether the process can safely receive traffic. A deep health check may test critical dependencies. Deep checks can be useful, but they can also create load or cause cascading removal if many instances fail the same dependency check at once. Health checks are operational controls, not just implementation details.</p>
+<p>Partial failure also affects user experience. Suppose a travel booking site can search flights, reserve seats, charge payment, send email, and update loyalty points. If the loyalty service is down, the booking may still complete and points can be reconciled later. If the payment authorization system is down, the booking may need to stop or enter a pending state. Different dependencies have different criticality.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Classify dependencies by what happens when they fail. Some failures should block the request, some should degrade the experience, some should queue work for later, and some should trigger manual review.</p>
+</blockquote>
+<p>Designing for partial failure means avoiding all-or-nothing thinking. A resilient system often has several modes: normal operation, degraded operation, read-only operation, queueing operation, emergency operation, and recovery operation. These modes should be intentional and tested. An improvised degraded mode during an incident is usually less reliable than one designed in advance.</p>
+<p>Byzantine failure is a special class of failure where a component behaves arbitrarily or maliciously, possibly sending different incorrect information to different parties. Byzantine fault tolerance matters in some specialized systems, such as certain distributed ledgers and hostile-network protocols. Most enterprise distributed systems primarily design for crash failures, network failures, overload, misconfiguration, and software defects. Treating every ordinary service as Byzantine-fault-tolerant would add complexity and cost that most systems do not need.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="time-clocks-and-ordering">Time, Clocks, and Ordering</h2><a class="sl-anchor-link" href="#time-clocks-and-ordering"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Time, Clocks, and Ordering”</span></a></div>
+<p>Time feels simple in everyday computing because a single machine gives programs access to a system clock. In a distributed system, each machine has its own clock. Clocks can drift, be adjusted by time synchronization services, jump forward or backward because of configuration or virtualization behavior, and disagree with other machines. This creates problems when systems use timestamps to order events, expire leases, detect stale data, or decide which update is newest.</p>
+<p>A physical clock attempts to represent real-world time. A monotonic clock measures elapsed time and is designed not to move backward during normal operation. Applications should generally use monotonic time for measuring durations and timeouts, because wall-clock time can change. Wall-clock time is useful for logs, user-visible timestamps, certificate validation, audit records, and business deadlines, but it is risky for precise ordering across machines.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Time concept</th><th>Meaning</th><th>Common use</th><th>Risk</th></tr></thead><tbody><tr><td>Wall-clock time</td><td>Calendar time such as date and hour</td><td>Logs, user timestamps, deadlines, reporting</td><td>Different machines may disagree or adjust time</td></tr><tr><td>Monotonic time</td><td>Time measurement that moves forward for duration measurement</td><td>Timeouts, latency measurement, elapsed time</td><td>Usually not meaningful across machines</td></tr><tr><td>Clock skew</td><td>Difference between clocks on different machines</td><td>Distributed logging and event ordering</td><td>Can make events appear out of order</td></tr><tr><td>Logical time</td><td>Ordering based on event relationships rather than real time</td><td>Causality tracking, conflict detection</td><td>Does not directly tell real-world time</td></tr><tr><td>Lease time</td><td>Temporary ownership based on time bounds</td><td>Leader leases, distributed locks</td><td>Unsafe if assumptions about time drift are wrong</td></tr></tbody></table>
+<p>Ordering is different from time. If one event causes another, there is a causal order. If a user submits an order and then receives a confirmation email, the order event caused the email event. But two independent users updating different records at the same moment may have no meaningful causal relationship, even if their timestamps differ by a few milliseconds. Distributed systems need to distinguish causal order from arbitrary timestamp order.</p>
+<p>A simple example shows the problem. A user changes their shipping address on a mobile app. The app sends the change to one server. Another server still has the old address in cache. The user immediately places an order through a path that reads from the stale cache. A timestamp may eventually show that the address update came first, but the order path did not see that update in time. The problem is not that the system cannot store timestamps. The problem is that events and reads crossed different paths with different visibility.</p>
+<p>Logical clocks are a family of techniques used to reason about event ordering without relying only on physical clocks. A Lamport clock can help determine that one event happened before another in a causal sense, though it cannot prove that concurrent events are truly simultaneous. Vector clocks can capture more information about causality among replicas, but they are more complex. Many application developers do not implement logical clocks directly, yet the underlying idea is important: distributed ordering is a data and communication problem, not merely a timestamp formatting problem.</p>
+<p>Logs also suffer from clock and ordering issues. During an incident, logs from five services may appear to show that a response happened before the request that caused it. Usually the explanation is clock skew, buffering, asynchronous logging, delayed ingestion, or inconsistent timestamp sources. Good observability systems use trace identifiers and request identifiers to reconstruct paths instead of depending only on sorted timestamps.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When investigating a distributed incident, use correlation identifiers, trace spans, message IDs, and dependency logs. Do not assume that timestamps from different machines provide a perfect global order.</p>
+</blockquote>
+<p>Ordering is also central to data updates. In a replicated system, two writes may occur concurrently on different replicas. If the system uses a simple “last write wins” rule, one update may silently overwrite another. This may be acceptable for low-value preferences, such as a display setting, but dangerous for account balances, inventory counts, medical records, or legal approvals. Conflict handling must match the data semantics.</p>
+<p>Time synchronization is still important. Network Time Protocol (NTP) and related services help keep clocks close enough for logs, certificates, audits, scheduled jobs, and many operational processes. But time synchronization does not make distributed clocks perfect. Systems that require strict ordering, leader safety, or financial correctness should not rely only on wall-clock timestamps unless the design has carefully accounted for clock uncertainty.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="consistency-availability-and-partition-tolerance">Consistency, Availability, and Partition Tolerance</h2><a class="sl-anchor-link" href="#consistency-availability-and-partition-tolerance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Consistency, Availability, and Partition Tolerance”</span></a></div>
+<p>Distributed systems often store or cache data in more than one place. This improves performance, availability, and geographic reach, but it raises a central question: when a value changes, when and where should everyone see the new value? <strong>Consistency</strong> describes what guarantees a system provides about the visibility and ordering of reads and writes.</p>
+<p>There are many consistency models. Stronger models are easier for application developers to reason about, but they may require more coordination and may reduce availability or increase latency. Weaker models may improve responsiveness and resilience but require applications to tolerate stale reads, conflicts, or delayed convergence.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Consistency model</th><th>Plain meaning</th><th>Example use</th></tr></thead><tbody><tr><td>Linearizability</td><td>Operations appear to happen one at a time in a single global order</td><td>Account balance updates, lock ownership, critical metadata</td></tr><tr><td>Sequential consistency</td><td>Operations appear in some valid sequence, but not necessarily real-time order</td><td>Some replicated state machines and coordination systems</td></tr><tr><td>Read-your-writes</td><td>A user sees their own successful updates in later reads</td><td>Profile changes, saved preferences, user settings</td></tr><tr><td>Monotonic reads</td><td>A user does not go backward to older data after seeing newer data</td><td>Session views, replicated read paths</td></tr><tr><td>Causal consistency</td><td>Effects are seen after their causes</td><td>Collaboration tools, comment threads, dependent updates</td></tr><tr><td>Eventual consistency</td><td>Replicas converge if no new updates occur and communication continues</td><td>DNS propagation, caches, feeds, replicated search indexes</td></tr></tbody></table>
+<p>Strong consistency is sometimes described as making a distributed system behave like one correct copy of the data. That is a useful intuition, but it requires coordination among nodes. Coordination usually costs time, depends on communication, and may block when enough nodes cannot be reached. In contrast, eventual consistency allows different replicas to temporarily return different answers, as long as the system has a way to converge later.</p>
+<p>Availability also has a specific meaning in distributed-system theory. It does not merely mean a dashboard is green or a service is reachable. In the context of the CAP theorem, availability means that every request to a non-failing node eventually receives a response. A system may choose to reject or delay some requests during a network partition in order to preserve stronger consistency. That is a deliberate availability tradeoff.</p>
+<p>Partition tolerance means the system continues to behave according to its design when the network drops or delays messages between groups of nodes. Because real networks can partition, serious distributed data systems must decide what they do during partitions. The choice is not whether partitions can happen. The choice is how the system behaves when communication is unreliable.</p>
+<p>The CAP theorem is often summarized as “choose two: consistency, availability, partition tolerance.” That summary is too crude. In practice, partition tolerance is not optional for networked systems, and the hardest choice appears when a partition occurs. During a partition, a system may preserve strong consistency by refusing some operations, or it may preserve availability by allowing operations that can later require reconciliation. Outside partitions, systems still trade off consistency, availability, and latency.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design choice during partition</th><th>What users may experience</th><th>Suitable for</th></tr></thead><tbody><tr><td>Preserve strict consistency</td><td>Some requests fail, block, or become read-only</td><td>Financial transfers, inventory reservation, cluster metadata</td></tr><tr><td>Preserve local availability</td><td>Requests continue, but data may diverge temporarily</td><td>Shopping carts, social feeds, cached preferences</td></tr><tr><td>Degrade by operation type</td><td>Critical writes stop, less critical reads continue</td><td>Business systems with mixed-risk actions</td></tr><tr><td>Queue for later processing</td><td>User action is accepted as pending</td><td>Notifications, reporting, non-urgent workflows</td></tr></tbody></table>
+<p>A practical example is inventory. If an online store has only one item left and two regions both accept orders during a network partition, the system may oversell. If overselling is unacceptable, the system needs coordination or a partition behavior that prevents both regions from committing the sale independently. If overselling can be corrected by apology, substitution, or manual handling, the system may favor availability and reconciliation. The technology choice follows the business rule.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Strong consistency is not always “better,” and eventual consistency is not always “worse.” The right consistency model depends on what harm occurs when users see stale data or when the system refuses work.</p>
+</blockquote>
+<p>Consistency should be documented at interface boundaries. If an API returns data from a cache that may be 30 seconds stale, clients should know that. If a command returns success only after durable quorum replication, clients should know that too. Hidden consistency behavior causes application bugs because callers make assumptions that the service does not actually guarantee.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="replication-and-leader-election">Replication and Leader Election</h2><a class="sl-anchor-link" href="#replication-and-leader-election"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Replication and Leader Election”</span></a></div>
+<p>Replication means keeping copies of data or service capability on multiple nodes. Replication can improve availability, read performance, durability, and geographic locality. If one node fails, another may continue serving. If users are located in different regions, replicas can place data closer to them. If a dataset is read frequently, replicas can spread read load across multiple machines.</p>
+<p>Replication is not free. Replicas must be kept consistent enough for the system’s purpose. Replication consumes storage, network bandwidth, operational attention, and recovery procedures. When replicas disagree, the system needs rules for detecting, preventing, or resolving conflicts. When a primary node fails, the system may need a new primary. That is where leader election becomes important.</p>
+<p>A common replication model is leader-follower replication. One node acts as the leader, primary, or writer. It accepts writes and replicates changes to followers. Followers may serve reads, stand by for failover, or provide backup copies. If the leader fails, a follower may be promoted to become the new leader. This model is easier to reason about than allowing every node to accept writes, but it concentrates write authority and requires failover design.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Replication model</th><th>How writes work</th><th>Strengths</th><th>Common risks</th></tr></thead><tbody><tr><td>Leader-follower</td><td>One leader accepts writes and replicates to followers</td><td>Simpler ordering, common database pattern</td><td>Failover complexity, possible stale reads from followers</td></tr><tr><td>Multi-leader</td><td>More than one node can accept writes</td><td>Useful for geographic or offline operation</td><td>Write conflicts and complex reconciliation</td></tr><tr><td>Leaderless</td><td>Clients coordinate with multiple replicas directly</td><td>Can improve availability and fault tolerance</td><td>Requires quorum logic and conflict handling</td></tr><tr><td>Synchronous replication</td><td>Write waits for replica confirmation</td><td>Better durability and consistency guarantees</td><td>Higher latency and possible blocking</td></tr><tr><td>Asynchronous replication</td><td>Leader acknowledges before all replicas receive data</td><td>Lower latency and better local responsiveness</td><td>Data loss or stale replicas after failure</td></tr></tbody></table>
+<p>Leader election is the process of selecting one node to coordinate some responsibility. Leaders may assign work, order writes, manage cluster membership, own a partition, or coordinate failover. The critical requirement is safety: the system should avoid having two active leaders for the same responsibility when that would corrupt state. The situation where two nodes both believe they are leader is often called split brain.</p>
+<p>Split brain can happen when network connectivity fails in an ambiguous way. Suppose a leader cannot communicate with part of the cluster. One group may believe the leader is dead and elect a replacement. The original leader may still be alive and serving some clients. If both leaders accept writes to the same data without coordination, the system can diverge. Preventing split brain requires quorum rules, leases with careful time assumptions, fencing, or consensus-based coordination.</p>
+<p>A quorum is a minimum number of participants needed to make a decision. In many systems, a majority quorum is used because any two majorities overlap. For example, in a five-node coordination group, a majority is three. If one group of three elects a leader, another group of three must share at least one node with it, which helps prevent conflicting majorities. Quorum design is a way to turn distributed agreement into a more reliable rule.</p>
+<p>Replication lag is the delay between a write being accepted by one replica and becoming visible on another. Lag may be milliseconds during normal operation and much longer during overload, network disruption, or recovery. Applications that read from followers must tolerate lag. A user who updates a profile and immediately reads from a lagging replica may see the old value unless the system routes the read to the leader or provides read-your-writes behavior.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Replication health should be monitored directly. A service may appear healthy while replicas are far behind, failover is unsafe, or backups are copying already-corrupted data.</p>
+</blockquote>
+<p>Replication also affects backup and disaster recovery. Replication is not the same as backup. Replication may copy accidental deletion, corruption, or malicious changes quickly to every replica. Backup provides recoverable historical points outside the normal write path. A resilient system often needs both replication for availability and backups for recovery.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="consensus-and-coordination">Consensus and Coordination</h2><a class="sl-anchor-link" href="#consensus-and-coordination"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Consensus and Coordination”</span></a></div>
+<p>Consensus is the problem of getting a group of nodes to agree on a value or an order of operations despite failures. Consensus is fundamental to reliable distributed coordination. It is used for leader election, cluster membership, metadata updates, distributed locks, configuration changes, and replicated state machines. Algorithms such as Paxos and Raft are well-known approaches to consensus.</p>
+<p>At a high level, consensus allows a distributed system to answer questions such as: Who is the current leader? Which configuration is active? Has this operation been committed? What is the next entry in the shared log? Which node owns this partition? These questions require agreement because conflicting answers can damage the system.</p>
+<p>A replicated state machine is a common use of consensus. Each node starts from the same state and applies the same ordered log of commands. If every correct node applies the same commands in the same order, they remain consistent. The hard part is agreeing on the log order when nodes crash, messages are delayed, and leaders change.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client proposes command</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Leader appends command to replicated log</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Majority of nodes confirm the log entry</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Entry becomes committed</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Nodes apply the command in order</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client proposes command  ↓Leader appends command to replicated log  ↓Majority of nodes confirm the log entry  ↓Entry becomes committed  ↓Nodes apply the command in order"><div></div></button></div></figure></div>
+<p>Consensus is powerful, but it is not cheap. It requires communication among nodes, usually a quorum. It adds latency, depends on stable membership, and can become unavailable if too many coordination nodes fail or cannot communicate. A consensus system should usually coordinate critical metadata and ordering, not every low-value operation in a high-volume application unless the requirements justify the cost.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Coordination need</th><th>Why agreement matters</th><th>Example</th></tr></thead><tbody><tr><td>Leader election</td><td>Avoid two active leaders for one responsibility</td><td>Database primary selection</td></tr><tr><td>Cluster membership</td><td>Nodes need a shared view of who participates</td><td>Adding or removing coordination nodes</td></tr><tr><td>Configuration state</td><td>Services need the same active configuration</td><td>Feature flags for critical infrastructure</td></tr><tr><td>Distributed locks</td><td>Only one actor should perform a task</td><td>Schema migration or scheduled job ownership</td></tr><tr><td>Work partition ownership</td><td>A partition should have one active owner</td><td>Stream processing shard assignment</td></tr><tr><td>Metadata ordering</td><td>Updates must be applied in a safe sequence</td><td>Storage volume attachment records</td></tr></tbody></table>
+<p>Distributed locks deserve special caution. A lock in a single process is usually simple. A distributed lock depends on clocks, leases, network conditions, and failure behavior. If a client pauses, loses network access, or keeps working after its lease expires, another client may acquire the lock and both may act on the protected resource. Fencing tokens are one way to reduce this risk. A fencing token is a monotonically increasing value issued with lock ownership; downstream systems reject stale tokens from old owners.</p>
+<p>Coordination systems such as etcd, ZooKeeper, and Consul are commonly used to provide strongly consistent metadata, service coordination, leader election, or configuration storage. They should be treated as critical infrastructure. If a coordination service is unavailable, many dependent systems may be unable to deploy, elect leaders, update configuration, or recover from failure.</p>
+<p>Consensus groups are usually kept small because every additional voting member affects communication and operational complexity. Odd numbers such as three or five voting members are common because they provide majority quorum behavior without wasting a vote. The exact design depends on the system, failure domains, latency, and operational model.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Consensus gives stronger agreement, but it converts communication problems into availability and latency costs. Use it where agreement is necessary, not as a default for every operation.</p>
+</blockquote>
+<p>Coordination also needs observability. Teams should monitor leader changes, quorum status, commit latency, disk health, network latency among members, database size, and failed proposals. Frequent leader changes may indicate network instability, overloaded nodes, clock or disk problems, or configuration errors. These signals are often early warnings of broader platform risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="sharding-partitioning-and-data-locality">Sharding, Partitioning, and Data Locality</h2><a class="sl-anchor-link" href="#sharding-partitioning-and-data-locality"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Sharding, Partitioning, and Data Locality”</span></a></div>
+<p>Sharding, also called partitioning in many contexts, means splitting a dataset or workload into pieces so that different nodes handle different subsets. Instead of one database node storing every customer record, a system might divide customers across many shards. Instead of one worker processing every queue message, many workers may process different partitions. Sharding helps systems scale capacity and isolate some failures, but it makes data access and operations more complex.</p>
+<p>A shard key determines how data is assigned to shards. A poor shard key creates hot spots, where one shard receives much more traffic than others. For example, sharding orders by date may overload the shard for the current day. Sharding by customer ID may distribute load better if customers are similar, but large customers can still create uneven demand. Sharding by geographic region may improve locality but complicate users who move or organizations that operate globally.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Partitioning method</th><th>How it works</th><th>Strengths</th><th>Common risks</th></tr></thead><tbody><tr><td>Range partitioning</td><td>Keys are divided into ordered ranges</td><td>Efficient range queries</td><td>Hot spots for sequential keys</td></tr><tr><td>Hash partitioning</td><td>A hash function maps keys to shards</td><td>Better distribution for many workloads</td><td>Range queries become harder</td></tr><tr><td>Directory partitioning</td><td>A lookup table maps keys to shards</td><td>Flexible placement and migration</td><td>Directory becomes critical metadata</td></tr><tr><td>Geographic partitioning</td><td>Data is placed by region or location</td><td>Lower latency and data residency support</td><td>Cross-region users and global queries are harder</td></tr><tr><td>Tenant partitioning</td><td>Customers or organizations map to partitions</td><td>Ownership and isolation align with customers</td><td>Large tenants may dominate a shard</td></tr></tbody></table>
+<p>Sharding changes query design. A query that uses the shard key can be routed directly to the right shard. A query that does not use the shard key may need to search many shards and combine results. This scatter-gather pattern can be slower, more expensive, and harder to operate. Systems that require frequent global queries may need search indexes, analytics stores, denormalized views, or a different partitioning strategy.</p>
+<p>Sharding also affects transactions. A transaction inside one shard is simpler than a transaction that spans several shards. Cross-shard transactions require coordination, which can increase latency and reduce availability. Many distributed systems avoid broad cross-shard transactions by designing data ownership boundaries carefully, using asynchronous workflows, or accepting eventual consistency for some operations.</p>
+<p>Rebalancing is the process of moving data or work among shards when capacity changes. Rebalancing may be needed when new nodes are added, old nodes are removed, a shard grows too large, or a hot spot appears. Rebalancing can consume network, disk, and CPU resources, and it can affect user-facing latency if not controlled. Mature systems treat rebalancing as an operational process with monitoring and rate limits.</p>
+<p>Virtual partitions are a common technique for smoother rebalancing. Instead of mapping data directly to physical nodes, the system maps many smaller logical partitions to nodes. Moving a logical partition from one node to another is easier than reshuffling an entire dataset. This approach is used in many distributed storage and streaming designs, though the implementation details vary.</p>
+<p>Data locality means placing data close to the computation or users that need it. Locality can reduce latency and network cost. A video streaming service may cache content near users. A global application may keep European user data in European regions for latency and regulatory reasons. A batch processing job may run where the data is stored rather than copying large datasets across networks.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Sharding decisions are hard to reverse after a system grows. Choose shard keys based on access patterns, growth expectations, tenant distribution, regulatory needs, and operational recovery—not only on what is easiest to implement first.</p>
+</blockquote>
+<p>Sharding introduces security and governance considerations as well. If a shard maps to a tenant or region, access controls, backup rules, retention policies, and incident response may need to respect that boundary. A backup restore, migration, or analytics export should not accidentally combine data that must remain separated.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="retries-timeouts-and-idempotency">Retries, Timeouts, and Idempotency</h2><a class="sl-anchor-link" href="#retries-timeouts-and-idempotency"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Retries, Timeouts, and Idempotency”</span></a></div>
+<p>Retries and timeouts are basic tools for surviving transient failure, but they can also cause serious outages when used carelessly. A timeout limits how long a caller waits for a response. A retry repeats an operation after a failure or timeout. Idempotency means an operation can be repeated without causing the intended effect more than once.</p>
+<p>Timeouts are necessary because waiting forever consumes resources and can make failures spread. If a web service waits indefinitely for a slow dependency, user requests pile up, threads or connections are exhausted, and the service itself may become unavailable. A timeout creates a boundary. It says that after a certain amount of time, the caller will stop waiting and choose another behavior.</p>
+<p>Choosing timeout values requires context. A timeout that is too short may fail legitimate slow requests. A timeout that is too long may keep resources tied up and delay recovery. Different operations need different time budgets. A user-facing request may have a total budget of a few seconds. A background reconciliation task may tolerate minutes. A database connection attempt may need a much shorter timeout than a batch file transfer.</p>
+<p>Retries help when failures are temporary, such as a dropped packet, transient overload, brief leader change, or momentary network issue. But retries increase load. If thousands of clients retry immediately when a dependency is already overloaded, the retry traffic can prevent recovery. This is called a retry storm. Exponential backoff and jitter are commonly used to spread retries over time and reduce synchronized bursts.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pattern</th><th>Purpose</th><th>Risk if misused</th></tr></thead><tbody><tr><td>Timeout</td><td>Stop waiting after a bounded period</td><td>Too long causes resource exhaustion; too short causes false failures</td></tr><tr><td>Retry</td><td>Recover from transient failure</td><td>Can duplicate work or overload a dependency</td></tr><tr><td>Exponential backoff</td><td>Increase delay between retries</td><td>Can still synchronize clients without jitter</td></tr><tr><td>Jitter</td><td>Add randomness to retry timing</td><td>Harder to reason about in tests if not controlled</td></tr><tr><td>Deadline</td><td>Carry an overall time budget across calls</td><td>Missing propagation allows nested calls to exceed user tolerance</td></tr><tr><td>Idempotency key</td><td>Identify repeated attempts as one business action</td><td>Requires server-side storage and conflict rules</td></tr></tbody></table>
+<p>Idempotency is essential for safe retries. A read operation is often naturally idempotent: asking for the same record twice does not create two records. Some writes can be made idempotent by design. For example, setting a user’s preferred language to <code dir="auto">da-DK</code> can be repeated without changing the result after the first success. But creating an order, charging a card, sending an email, or reserving inventory can cause duplicate effects if repeated without safeguards.</p>
+<p>An idempotency key lets the client identify repeated attempts of the same logical operation. The server records the key and outcome. If the client retries with the same key, the server can return the original result or avoid performing the action twice.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">POST</span><span style="--0:#D6DEEB;--1:#403F53"> /orders </span><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Host</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">api.example.local</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Idempotency-Key</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">7f2c9f68-7c57-4a30-a342-8c4f7e6b2c10</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Type</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">application/json</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"cartId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">cart-4812</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"paymentToken"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">tokenized-payment-reference</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="POST /orders HTTP/1.1Host: api.example.localIdempotency-Key: 7f2c9f68-7c57-4a30-a342-8c4f7e6b2c10Content-Type: application/json{  &#x22;cartId&#x22;: &#x22;cart-4812&#x22;,  &#x22;paymentToken&#x22;: &#x22;tokenized-payment-reference&#x22;}"><div></div></button></div></figure></div>
+<p>This example is conceptual. In a real system, the server must define how long idempotency keys are retained, what happens if the same key is reused with different request data, and how the idempotency record participates in transactions. A weak idempotency design can still allow duplicates during race conditions or failover.</p>
+<p>Retries also interact with messaging systems. Many queues provide at-least-once delivery, meaning a message may be delivered more than once. Consumers must handle duplicate messages safely. A payment confirmation event, for example, should not credit an account twice merely because the message was redelivered. Deduplication, idempotent state transitions, and transactional outbox patterns are common responses.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A timeout does not mean the remote operation failed. It means the caller stopped waiting. The remote system may still complete the operation later.</p>
+</blockquote>
+<p>A robust distributed system treats retries, timeouts, and idempotency as a coordinated design. The caller should use bounded retries and deadlines. The service should publish retry guidance where possible, such as <code dir="auto">Retry-After</code> headers or documented rate limits. The operation should be safe to repeat or have a clear status lookup and reconciliation path. Observability should identify retry rates, timeout rates, and duplicate suppression rates so teams can see when normal resilience mechanisms are masking a deeper problem.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="backpressure-rate-limits-and-circuit-breakers">Backpressure, Rate Limits, and Circuit Breakers</h2><a class="sl-anchor-link" href="#backpressure-rate-limits-and-circuit-breakers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Backpressure, Rate Limits, and Circuit Breakers”</span></a></div>
+<p>Distributed systems fail badly when every component accepts unlimited work. A service under heavy load may slow down. Its callers may wait longer and retry. Those callers may then become overloaded. A small failure can spread across a system through blocked threads, exhausted connection pools, full queues, retry storms, and saturated databases. Backpressure, rate limits, and circuit breakers help prevent overload from becoming system-wide failure.</p>
+<p>Backpressure is a signal that a component cannot accept more work at the current rate. It may appear as a full queue, slower reads from a stream, HTTP <code dir="auto">429 Too Many Requests</code>, a gRPC resource-exhausted response, reduced concurrency, or a flow-control mechanism. The goal is to make overload visible to upstream components so they can slow down, shed load, or degrade gracefully.</p>
+<p>Rate limiting restricts how much work a client, user, tenant, token, IP address, service, or system can request over a period. Rate limits protect shared systems from accidental overload, abusive clients, runaway automation, and unfair resource consumption. Rate limits can be static, adaptive, per-tenant, per-endpoint, or based on cost units rather than simple request counts.</p>
+<p>Circuit breakers stop or limit calls to a failing dependency for a period. Instead of every request waiting for a slow dependency and timing out, the circuit breaker can fail fast, return a fallback, or route to a degraded path. After a cooling-off period, the circuit breaker can allow limited test requests to see whether the dependency has recovered.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pattern</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td>Backpressure</td><td>Signals upstream systems to slow down</td><td>Stream consumer stops pulling messages when processing is behind</td></tr><tr><td>Rate limiting</td><td>Restricts request volume or cost</td><td>API allows 1,000 requests per minute per tenant</td></tr><tr><td>Circuit breaker</td><td>Stops repeated calls to failing dependency</td><td>Checkout skips recommendation service while it is unhealthy</td></tr><tr><td>Bulkhead</td><td>Isolates resources so one failure does not consume all capacity</td><td>Separate connection pools for critical and noncritical dependencies</td></tr><tr><td>Load shedding</td><td>Drops lower-priority work under overload</td><td>Search suggestions disabled while checkout remains available</td></tr><tr><td>Graceful degradation</td><td>Provides reduced functionality instead of total failure</td><td>Read-only mode during database failover</td></tr></tbody></table>
+<p>Backpressure should be intentional. If a queue grows silently, the system may appear healthy while users experience long delays. If an API returns generic errors under overload, clients may retry aggressively. If worker processes consume messages faster than they can safely process them, downstream databases may be overloaded. Clear signals and documented client behavior are part of the system contract.</p>
+<p>Circuit breakers require careful fallback design. Returning stale cached data may be acceptable for product recommendations, but not for account balances. Skipping a noncritical notification may be acceptable, but skipping fraud checks may not be. A fallback that hides failure can also hide user impact. Teams should monitor when fallback paths are used and decide how to reconcile any work deferred during degraded operation.</p>
+<p>Rate limits can create fairness. In a multi-tenant system, one large or misbehaving tenant should not consume all shared capacity. Tenant-aware limits, quotas, and priority classes help preserve service for others. However, rate limits must be understandable. Clients need to know whether to retry later, reduce concurrency, request a quota increase, or treat the response as a permanent failure.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Overload controls should protect the most important user journeys first. Under stress, it is better to preserve critical operations with reduced functionality than to allow noncritical work to exhaust shared resources.</p>
+</blockquote>
+<p>These patterns should be tested before incidents. A circuit breaker that has never opened in a controlled test may fail in surprising ways. A rate limit that blocks critical internal automation may cause recovery delays. A backpressure signal that clients ignore will not protect the system. Resilience patterns are part of runtime behavior and need the same engineering attention as business features.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="service-discovery-and-load-balancing">Service Discovery and Load Balancing</h2><a class="sl-anchor-link" href="#service-discovery-and-load-balancing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Service Discovery and Load Balancing”</span></a></div>
+<p>In a distributed system, clients need to find the services they depend on. Service discovery is the process of locating service instances or endpoints. Load balancing is the process of distributing traffic across available instances. Together, they allow systems to scale out, replace unhealthy instances, deploy new versions, and survive some failures without every client knowing every server address.</p>
+<p>The simplest form of service discovery is a stable hostname in Domain Name System (DNS). A client asks for <code dir="auto">api.example.local</code>, receives one or more IP addresses, and connects. DNS is widely supported and useful, but DNS caching, time-to-live values, stale records, and client behavior can affect failover. A client may keep using an old address longer than expected.</p>
+<p>Many environments use a load balancer as a stable endpoint. Clients connect to the load balancer, and the load balancer forwards requests to healthy backend instances. The load balancer may perform health checks, terminate Transport Layer Security (TLS), enforce policies, and collect metrics. In cloud and Kubernetes environments, load balancing is often integrated with platform APIs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>How clients find service</th><th>Strengths</th><th>Common concerns</th></tr></thead><tbody><tr><td>DNS-based discovery</td><td>Hostname resolves to endpoints</td><td>Simple and widely supported</td><td>Caching and slow failover behavior</td></tr><tr><td>Server-side load balancer</td><td>Client calls stable load balancer address</td><td>Centralized health checks and routing</td><td>Load balancer becomes critical path</td></tr><tr><td>Client-side discovery</td><td>Client receives endpoint list and chooses target</td><td>Flexible and efficient in some systems</td><td>More client complexity and stale endpoint risk</td></tr><tr><td>Service registry</td><td>Instances register and clients or proxies query registry</td><td>Dynamic environments</td><td>Registry availability and correctness matter</td></tr><tr><td>Service mesh</td><td>Sidecar or proxy layer handles discovery and routing</td><td>Policy, telemetry, mTLS, traffic control</td><td>Operational complexity and proxy failure modes</td></tr><tr><td>Platform service abstraction</td><td>Platform provides stable service names</td><td>Simplifies application configuration</td><td>Behavior depends on platform implementation</td></tr></tbody></table>
+<p>Load balancing is not only round-robin traffic distribution. Real systems consider connection counts, latency, endpoint health, geographic location, tenant routing, canary releases, sticky sessions, and capacity. Some services should receive equal request counts; others should receive traffic based on observed latency or available capacity. Long-lived connections and streaming traffic require different balancing behavior from short HTTP requests.</p>
+<p>Health checks are central to load balancing. If a backend is unhealthy, the load balancer should stop sending traffic to it. But health checks must measure useful readiness. A process that returns <code dir="auto">200 OK</code> while its database connection pool is exhausted is not ready for normal traffic. Conversely, a health check that depends on too many downstream systems can remove every backend during a shared dependency outage, making recovery worse.</p>
+<p>Service discovery also intersects with deployment. During a rolling update, old and new service versions may run at the same time. Clients should be compatible with both where possible. If the new version changes an API contract, routing traffic gradually may expose compatibility problems. Versioned APIs, backward-compatible schemas, and canary routing reduce this risk.</p>
+<p>Security matters because service discovery controls where traffic goes. If an attacker can register a malicious endpoint, poison DNS, alter load balancer configuration, or impersonate a service, clients may send sensitive data to the wrong place. Service identity, mutual TLS, signed configuration, access control, and audit logs help protect discovery and routing systems.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Service discovery should answer not only “Where is the service?” but also “Is this endpoint authorized to represent that service?”</p>
+</blockquote>
+<p>Troubleshooting service discovery failures requires following the path. Is the client using the expected hostname? Does DNS return the expected address? Does the load balancer consider backends healthy? Are service registry records current? Are network policies or firewalls blocking traffic? Are certificates valid for the service identity? Are clients caching stale endpoints? Distributed routing problems often look like application errors until the discovery path is inspected.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="queues-streams-and-eventual-consistency">Queues, Streams, and Eventual Consistency</h2><a class="sl-anchor-link" href="#queues-streams-and-eventual-consistency"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Queues, Streams, and Eventual Consistency”</span></a></div>
+<p>Queues and streams allow systems to communicate asynchronously. Instead of one service waiting for another service to finish work during a user request, it can place a message on a queue or stream and let another component process it later. This decouples producers from consumers, absorbs bursts of work, supports background processing, and can improve resilience when downstream systems are temporarily unavailable.</p>
+<p>A queue typically represents work to be processed. A producer sends a message, and a consumer receives and handles it. In many queue systems, each message is intended to be processed by one consumer in a competing group, though the message may be delivered more than once depending on failure behavior. Queues are useful for email sending, image processing, order fulfillment, report generation, and integration tasks.</p>
+<p>A stream is usually an ordered log of events. Consumers read events from the stream, often maintaining their own position. Multiple consumers can read the same stream for different purposes. Streams are useful for event-driven architectures, analytics pipelines, audit trails, change data capture, and systems that need to replay events.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Queue</th><th>Stream</th></tr></thead><tbody><tr><td>Primary purpose</td><td>Distribute work to consumers</td><td>Record ordered events for one or more consumers</td></tr><tr><td>Consumer behavior</td><td>Often one consumer handles each message</td><td>Many consumers may read the same events</td></tr><tr><td>Retention</td><td>Messages may be removed after processing</td><td>Events may be retained for a time or size limit</td></tr><tr><td>Ordering</td><td>May be limited or per queue</td><td>Often ordered within partitions</td></tr><tr><td>Replay</td><td>Usually limited</td><td>Common capability</td></tr><tr><td>Example use</td><td>Send emails after signup</td><td>Publish order-created events for analytics and fulfillment</td></tr></tbody></table>
+<p>Asynchronous messaging often creates eventual consistency. A user may submit an order, and the order database may update immediately, while search indexes, analytics reports, notification systems, and warehouse systems update later. This can be correct if the user interface and business process acknowledge the delay. Problems occur when users or downstream systems assume all views update at the same time.</p>
+<p>Delivery semantics matter. At-most-once delivery means a message may be lost but is not delivered repeatedly. At-least-once delivery means a message should not be lost, but it may be delivered more than once. Exactly-once delivery is difficult and often narrower than it sounds. In many practical systems, reliable behavior comes from at-least-once delivery combined with idempotent consumers, deduplication, and transactional state updates.</p>
+<p>Ordering is also limited. A stream may preserve order within a partition, but not globally across all partitions. If events for the same customer must be processed in order, the partition key should ensure those events go to the same partition. If global order is required, throughput and availability may be constrained by the coordination needed to establish that order.</p>
+<p>Poison messages are messages that repeatedly fail processing because they are malformed, violate assumptions, reference missing data, or trigger a bug. Without special handling, a poison message can block a queue or cause repeated failures. Dead-letter queues are commonly used to isolate messages that cannot be processed after a defined number of attempts so that teams can inspect and repair them.</p>
+<p>The transactional outbox pattern addresses a common problem: updating a database and publishing a message should behave as one logical operation. If the database update succeeds but message publishing fails, downstream systems never hear about the change. If the message publishes but the database transaction rolls back, downstream systems hear about a change that did not happen. In the outbox pattern, the service writes the business change and an outgoing event record in the same database transaction. A separate publisher then sends the event from the outbox.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Queues can protect a dependency from bursts, but they can also hide delay. Monitor queue depth, message age, consumer error rates, and dead-letter volume, not just whether the queue service is running.</p>
+</blockquote>
+<p>Eventual consistency should be visible to users where it affects expectations. A dashboard can show that analytics data may lag by several minutes. A purchase flow can show an order as pending until payment clears. An administration system can show that permission changes may take time to propagate. Clear states are better than pretending that every system updates instantly.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="designing-for-failure">Designing for Failure</h2><a class="sl-anchor-link" href="#designing-for-failure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Designing for Failure”</span></a></div>
+<p>Designing for failure means assuming that failures will occur and making the system safe, observable, and recoverable when they do. It does not mean accepting poor reliability. It means treating failure as a normal design input rather than an exceptional surprise. Servers crash, networks partition, certificates expire, deployments contain bugs, databases fill disks, queues back up, providers rate-limit requests, and people run commands in the wrong environment.</p>
+<p>A failure-oriented design begins with critical user journeys. What must continue working during stress? What can be degraded? What can be delayed? What must stop rather than risk incorrect results? A payment system, collaboration tool, streaming service, and hospital scheduling system have different failure priorities. Reliability design should follow those priorities.</p>
+<p>Failure mode analysis identifies what can go wrong and how the system should respond. For each important component or dependency, teams should ask: how can it fail, how would we detect it, what user impact would occur, how would we contain it, how would we recover, and what evidence would we need during an incident?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Failure question</th><th>Example answer</th></tr></thead><tbody><tr><td>What can fail?</td><td>The payment provider API can time out or return errors</td></tr><tr><td>How will we detect it?</td><td>Elevated timeout rate, error budget burn, failed synthetic checkout tests</td></tr><tr><td>What is the user impact?</td><td>New purchases cannot be completed, but existing orders remain visible</td></tr><tr><td>How do we contain it?</td><td>Circuit breaker stops repeated calls; checkout enters pending state only where safe</td></tr><tr><td>How do we recover?</td><td>Resume provider calls, reconcile pending payments, notify affected users</td></tr><tr><td>What evidence is needed?</td><td>Request IDs, idempotency keys, provider response logs, order state transitions</td></tr></tbody></table>
+<p>Blast radius is the scope of harm from a failure. A system with a small blast radius limits how far a problem can spread. Examples include separating tenants, isolating regions, using separate connection pools, limiting deployment batches, using canary releases, controlling administrative permissions, and keeping noncritical workloads from exhausting shared infrastructure.</p>
+<p>Graceful degradation is the ability to provide reduced functionality instead of failing completely. A search service may return cached popular results if the personalization system is unavailable. A document editor may allow local editing while synchronization is delayed. A monitoring dashboard may show recent cached data while a metric backend is recovering. Degradation should be explicit and honest; users and operators should not mistake degraded behavior for fully normal operation.</p>
+<p>Observability is essential. A distributed system should emit logs, metrics, traces, events, and health signals that allow teams to understand behavior across component boundaries. Correlation identifiers should follow requests across services. Metrics should show latency, error rates, saturation, queue age, retry rates, circuit breaker state, replication lag, cache hit rate, and dependency health. Traces should make dependency paths visible.</p>
+<p>Testing failure is part of designing for failure. Unit tests and integration tests are not enough. Teams may need load tests, failover tests, backup restoration tests, chaos experiments, dependency outage simulations, network latency injection, and game days. These activities should be controlled and appropriate to the system’s risk. The purpose is not to create drama. The purpose is to learn whether the system behaves as expected before real users depend on that behavior.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A distributed system is not production-ready only because it works when every dependency is healthy. It is production-ready when its important failure modes are understood, monitored, documented, and tested.</p>
+</blockquote>
+<p>Designing for failure also includes recovery. Some failures cannot be hidden from users. Data may need to be restored. Messages may need to be replayed. Orders may need reconciliation. Conflicting updates may need human review. Recovery procedures should be rehearsed and supported by tools. A runbook that assumes perfect knowledge during an incident is weak; a useful runbook tells responders what to check, how to reduce harm, where to find evidence, and when to escalate.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that distributed systems are just larger versions of single-machine systems. Distributed systems have different failure modes. A remote call can time out even after the remote work succeeds. Two replicas can both be healthy but disagree temporarily. A service can be reachable from one region and unreachable from another. These behaviors require different design techniques.</p>
+<p>Another misunderstanding is that the CAP theorem means every system simply chooses two of consistency, availability, and partition tolerance. Real networked systems must tolerate partitions because partitions can happen. The meaningful design question is how the system behaves during a partition and what consistency, availability, and latency tradeoffs it makes during normal operation.</p>
+<p>It is also common to believe that eventual consistency means data is unreliable or random. Eventual consistency is a deliberate model with convergence rules. It can be appropriate when temporary staleness is acceptable and conflicts can be resolved. It is dangerous when the business action requires immediate agreement.</p>
+<p>Retries are often misunderstood as harmless. Retrying an unsafe operation can create duplicate orders, duplicate charges, repeated emails, or extra load on a failing dependency. Retries should be bounded, delayed with backoff and jitter, and paired with idempotency or reconciliation.</p>
+<p>Another misunderstanding is that queues automatically make systems reliable. Queues can absorb bursts and decouple work, but they can also hide growing delay, accumulate poison messages, and create confusing eventual consistency. Queue depth, message age, consumer lag, and dead-letter volume need monitoring.</p>
+<p>Finally, beginners sometimes assume that more services mean more resilience. More services can improve ownership and scalability, but they also create more network paths, more deployment boundaries, more version compatibility issues, and more operational dependencies. Resilience comes from intentional design, not from service count.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Distributed systems expand the security boundary. Instead of protecting one application process and one database, teams must protect many service identities, APIs, queues, streams, service registries, control planes, caches, replicas, logs, backups, and administrative paths. Each connection is a possible trust boundary. Authentication and authorization between services should be explicit rather than assumed because traffic is “internal.”</p>
+<p>Service identity is especially important. A service should be able to prove what it is, and other services should verify that identity before accepting sensitive requests. Mutual TLS, signed tokens, workload identity, short-lived credentials, and policy enforcement can help. Shared long-lived secrets copied into many services increase blast radius and make rotation difficult.</p>
+<p>Authorization should be enforced at the service that owns the action or data. A gateway can perform useful checks, but downstream services should not blindly trust that all callers have already been authorized. Internal APIs are often reachable by more components than expected, especially after network changes, new integrations, or incident workarounds.</p>
+<p>Data protection becomes more complex when data is replicated, cached, indexed, logged, streamed, or exported to analytics systems. Sensitive information may appear in message payloads, trace attributes, search indexes, dead-letter queues, backups, and debugging logs. Data classification, retention, encryption, access control, and deletion workflows need to account for every copy, not only the primary database.</p>
+<p>Operationally, distributed systems require strong observability and ownership. Teams need to know which service owns each dependency, which dashboards show health, what alerts indicate user impact, how to follow a request through the system, where messages can accumulate, how to replay or suppress work, and who can approve risky recovery actions. Service catalogs and runbooks become more important as systems become more distributed.</p>
+<p>Version compatibility is another operational concern. Services are often deployed independently. During a rollout, old and new versions may run at the same time. APIs, message schemas, database migrations, and event formats should be backward compatible where practical. A deployment that requires every component to update at exactly the same moment is fragile.</p>
+<p>Clock synchronization, certificate expiration, and configuration distribution are common hidden dependencies. If clocks drift, token validation and log correlation may fail. If certificates expire, service-to-service communication may stop. If configuration systems fail, new deployments or failovers may not work. These dependencies should be monitored as production infrastructure.</p>
+<p>Incident response in a distributed system should focus on user impact and containment. During an incident, teams may need to reduce traffic, disable a feature flag, open a circuit breaker, pause consumers, increase capacity, fail over a database, drain a region, or stop a deployment. These actions should be documented and access-controlled. Improvised emergency changes can cause secondary incidents if they are not reviewed afterward.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Distributed system</td><td>A system whose parts run on multiple computers or processes and coordinate through a network.</td></tr><tr><td>Partial failure</td><td>A condition where one part of a distributed system fails or becomes unreachable while other parts continue running.</td></tr><tr><td>Network partition</td><td>A communication failure that separates nodes or groups of nodes so they cannot reliably exchange messages.</td></tr><tr><td>Timeout</td><td>A limit on how long a caller waits for an operation before taking another action.</td></tr><tr><td>Retry</td><td>A repeated attempt to perform an operation after a failure, timeout, or transient error.</td></tr><tr><td>Idempotency</td><td>A property where repeating an operation has the same intended effect as performing it once.</td></tr><tr><td>Idempotency key</td><td>A unique value used to identify repeated attempts of the same logical operation.</td></tr><tr><td>Consistency model</td><td>A set of guarantees about when and how reads observe writes in a distributed system.</td></tr><tr><td>Linearizability</td><td>A strong consistency model where operations appear to occur one at a time in real-time order.</td></tr><tr><td>Eventual consistency</td><td>A model where replicas may temporarily differ but converge if communication continues and no new updates occur.</td></tr><tr><td>CAP theorem</td><td>A result describing tradeoffs among consistency, availability, and partition tolerance during network partitions.</td></tr><tr><td>Replication</td><td>Maintaining copies of data or service capability across multiple nodes.</td></tr><tr><td>Replication lag</td><td>Delay between a write on one replica and visibility on another replica.</td></tr><tr><td>Leader election</td><td>The process of selecting one node to coordinate or own a responsibility.</td></tr><tr><td>Split brain</td><td>A failure condition where more than one node believes it has exclusive authority, such as acting as leader.</td></tr><tr><td>Quorum</td><td>The minimum number of participants required to make a decision safely.</td></tr><tr><td>Consensus</td><td>The process of getting distributed nodes to agree on a value or order of operations despite failures.</td></tr><tr><td>Sharding</td><td>Splitting data or work across partitions so different nodes handle different subsets.</td></tr><tr><td>Shard key</td><td>The value used to decide which shard owns a record or request.</td></tr><tr><td>Backpressure</td><td>A signal that a component cannot accept more work at the current rate.</td></tr><tr><td>Rate limiting</td><td>Restricting request volume or cost over a period to protect shared systems.</td></tr><tr><td>Circuit breaker</td><td>A pattern that temporarily stops calls to a failing dependency to avoid repeated slow failures.</td></tr><tr><td>Service discovery</td><td>The process by which clients locate service endpoints.</td></tr><tr><td>Load balancing</td><td>Distributing traffic across multiple service instances or endpoints.</td></tr><tr><td>Queue</td><td>A messaging mechanism commonly used to distribute work for asynchronous processing.</td></tr><tr><td>Stream</td><td>An ordered event log that consumers can read, often with replay capability.</td></tr><tr><td>Dead-letter queue</td><td>A place where repeatedly failing messages are moved for inspection or repair.</td></tr><tr><td>Transactional outbox</td><td>A pattern that records outgoing messages in the same transaction as a business state change.</td></tr><tr><td>Blast radius</td><td>The scope of impact caused by a failure, mistake, or compromise.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a simple distributed request path from user to web service, payment service, inventory service, notification service, external provider, and databases. Mark which calls are synchronous and which are asynchronous. The purpose is to show that one user action often crosses many failure boundaries.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a network partition splitting five nodes into a group of three and a group of two. Illustrate why a majority quorum can elect a leader on one side but not both. The purpose is to make quorum and split-brain prevention easier to understand.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show replication lag with a write accepted by a leader, followed by delayed propagation to two followers. Include a read from a lagging follower that returns the older value. The purpose is to explain stale reads and read-your-writes behavior.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show retry behavior with exponential backoff and jitter compared with immediate synchronized retries. The purpose is to demonstrate why retries can either help recovery or amplify overload.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an asynchronous order workflow using an order service, database, outbox table, event publisher, message broker, inventory consumer, email consumer, and dead-letter queue. The purpose is to connect queues, streams, eventual consistency, and idempotent consumers.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What makes a system distributed, and why does distribution change failure behavior?</li>
+<li>Why is a remote call not the same as a local function call?</li>
+<li>What is partial failure, and why is it difficult to detect accurately?</li>
+<li>Why does a timeout not prove that the remote operation failed?</li>
+<li>How can clock skew affect logging, ordering, leases, and troubleshooting?</li>
+<li>What is the difference between strong consistency and eventual consistency?</li>
+<li>Why is the common “choose two” summary of the CAP theorem incomplete?</li>
+<li>How does leader-follower replication work, and what can go wrong during failover?</li>
+<li>What is a quorum, and how can it help prevent split brain?</li>
+<li>Why is consensus useful, and why should it not be used casually for every operation?</li>
+<li>What makes a shard key good or bad for a workload?</li>
+<li>How do retries, backoff, jitter, and idempotency work together?</li>
+<li>What problem does a circuit breaker solve during dependency failure?</li>
+<li>How do queues and streams support asynchronous workflows, and what risks do they introduce?</li>
+<li>What does it mean to design for failure in a distributed system?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Analyze a small distributed system and identify its consistency choices, failure modes, resilience patterns, and operational signals.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>Consider an online order system with these components: web frontend, order API, payment service, inventory service, notification service, order database, message broker, and external payment provider.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Draw the request path for placing an order, including synchronous calls and asynchronous messages.</li>
+<li>Identify at least five partial failure scenarios, such as payment timeout, inventory service outage, broker delay, database failover, or notification failure.</li>
+<li>For each failure scenario, decide whether the system should fail the request, degrade, queue work, retry, or require manual reconciliation.</li>
+<li>Choose which operations need strong consistency and which can be eventually consistent.</li>
+<li>Define one idempotency key strategy for order creation or payment authorization.</li>
+<li>Propose timeout and retry behavior for calls to the external payment provider.</li>
+<li>Identify where backpressure, rate limits, or circuit breakers would protect the system.</li>
+<li>List the metrics, logs, traces, and alerts that would help operators detect and troubleshoot failures.</li>
+<li>Identify one data copy outside the primary order database, such as logs, search indexes, events, caches, or dead-letter queues, and explain how it should be protected.</li>
+<li>Write a short incident response note for what to do if payment requests time out but some charges may still have succeeded.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to reason about distributed-system boundaries, explain why failures can be ambiguous, connect consistency choices to business risk, design safer retry behavior, and identify the operational evidence needed to recover from failure.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Distributed systems allow software to scale, survive some failures, serve users across locations, and separate responsibilities across services and teams. They also introduce uncertainty. Networks delay, drop, duplicate, and reorder messages. One component can fail while others continue. Clocks disagree. Replicas lag. Queues accumulate work. Retries can duplicate actions. Service discovery and load balancing can route traffic to unhealthy or unexpected places if not designed carefully.</p>
+<p>Partial failure is the central challenge. A resilient distributed system does not assume that every dependency is either fully healthy or completely unavailable. It defines what should happen when individual services, networks, queues, databases, providers, and regions fail or slow down. Some actions should stop to preserve correctness. Others can continue in degraded or pending states. These choices should be tied to user impact and business risk.</p>
+<p>Time and ordering require care. Wall-clock timestamps are useful, but they do not provide a perfect global order across machines. Distributed systems use causal reasoning, correlation identifiers, logical ordering techniques, and careful consistency models to avoid incorrect assumptions about what happened first.</p>
+<p>Consistency, availability, and partition tolerance involve tradeoffs. Strong consistency can simplify reasoning but may require coordination and may block during failures. Eventual consistency can improve availability and responsiveness but requires conflict handling, reconciliation, and clear user expectations. The right model depends on the data and the harm caused by stale or conflicting information.</p>
+<p>Replication, leader election, consensus, sharding, retries, idempotency, backpressure, rate limits, circuit breakers, service discovery, queues, and streams are tools for building distributed systems. None of them removes the need for design judgment. Each tool has failure modes and operational responsibilities.</p>
+<p>Designing for failure means identifying critical journeys, limiting blast radius, making degraded modes explicit, collecting useful telemetry, testing failure behavior, and preparing recovery procedures. A distributed system is mature not because it never fails, but because its important failures are anticipated, contained, observable, and recoverable.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">System Architecture and Design</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Mobile and Cross-Platform Applications</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

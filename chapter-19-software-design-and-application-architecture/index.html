@@ -1,0 +1,864 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Software Design and Application Architecture | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Software Design and Application Architecture"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IV — Software Development and Applications / Chapter 19</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-software-architecture-matters" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Software Architecture Matters</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#client-server-architecture" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Client-Server Architecture</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#frontend-backend-and-database-layers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Frontend, Backend, and Database Layers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#monoliths-modular-monoliths-and-microservices" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Monoliths, Modular Monoliths, and Microservices</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#state-statelessness-and-session-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">State, Statelessness, and Session Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-driven-architecture" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event-Driven Architecture</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#message-queues-and-background-jobs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Message Queues and Background Jobs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#configuration-environments-and-deployment-boundaries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Configuration, Environments, and Deployment Boundaries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#api-boundaries-and-contracts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">API Boundaries and Contracts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#architectural-tradeoffs-in-software-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Architectural Tradeoffs in Software Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-streaming-and-publishsubscribe-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event Streaming and Publish/Subscribe Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#distributed-system-design-pressures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Distributed-System Design Pressures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-software-architecture-matters" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Software Architecture Matters</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#client-server-architecture" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Client-Server Architecture</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#frontend-backend-and-database-layers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Frontend, Backend, and Database Layers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#monoliths-modular-monoliths-and-microservices" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Monoliths, Modular Monoliths, and Microservices</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#state-statelessness-and-session-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">State, Statelessness, and Session Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-driven-architecture" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event-Driven Architecture</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#message-queues-and-background-jobs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Message Queues and Background Jobs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#configuration-environments-and-deployment-boundaries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Configuration, Environments, and Deployment Boundaries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#api-boundaries-and-contracts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">API Boundaries and Contracts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#architectural-tradeoffs-in-software-design" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Architectural Tradeoffs in Software Design</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-streaming-and-publishsubscribe-systems" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event Streaming and Publish/Subscribe Systems</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#distributed-system-design-pressures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Distributed-System Design Pressures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-19--software-design-and-application-architecture">Chapter 19 — Software Design and Application Architecture</h1><a class="sl-anchor-link" href="#chapter-19--software-design-and-application-architecture"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 19 — Software Design and Application Architecture”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Software design is the work of deciding how a program or system should be organized. Application architecture is the broader structure that connects software components, data stores, interfaces, deployment environments, operational processes, and quality goals. The two ideas overlap. Design often concerns the internal structure of code, while architecture concerns the larger decisions that are difficult to change later and that affect many parts of the system.</p>
+<p>Earlier chapters introduced programming, algorithms, data structures, and programming languages. Those topics explain how individual programs can be written and how data can be organized in memory. Real applications, however, rarely consist of one small program running alone. They interact with users, databases, files, networks, identity systems, message queues, cloud services, monitoring platforms, and other applications. Architecture is the discipline of arranging those parts so the system can meet its purpose.</p>
+<p>A simple program may not need much formal architecture. A script that renames files in one folder can be understood as a sequence of steps. A banking application, hospital scheduling system, online store, or enterprise reporting platform is different. It must handle many users, protect sensitive data, survive failures, change over time, integrate with other systems, and remain understandable to the people who operate and maintain it. Architecture becomes necessary when the cost of disorder becomes greater than the cost of deliberate structure.</p>
+<p>This chapter introduces foundational architecture patterns and tradeoffs. It explains client-server design, frontend/backend/database layers, monoliths and microservices, state and session design, event-driven systems, message queues, configuration, deployment boundaries, API contracts, and architectural tradeoffs. The goal is not to make the reader memorize pattern names. The goal is to build a practical mental model for reasoning about software systems as systems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-software-architecture-matters">Why Software Architecture Matters</h2><a class="sl-anchor-link" href="#why-software-architecture-matters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Software Architecture Matters”</span></a></div>
+<p>Software architecture matters because software changes. A system is rarely finished when the first version works. Users request new behavior. Security requirements change. Data grows. Teams reorganize. Hardware is replaced. Cloud services are adopted. Dependencies reach end of support. Performance problems appear under load. Incidents reveal assumptions that were never tested. Architecture shapes whether those changes are manageable or painful.</p>
+<p>An architecture is not just a diagram. A diagram can describe architecture, but the architecture is the set of important structural decisions behind the system. These decisions include how responsibilities are divided, where data is stored, how components communicate, where trust boundaries exist, how failures are handled, how the system is deployed, and how teams make safe changes.</p>
+<p>Some architecture decisions are easy to change. A button label, a function name, or a log message may be adjusted with limited risk. Other decisions are expensive to reverse. Splitting an application into services, choosing a primary database model, adopting a message broker, making an API public, placing sensitive data in a shared store, or tying the system to a specific cloud provider can affect years of maintenance work.</p>
+<p>Architecture is closely related to quality attributes. A quality attribute is a property of a system beyond basic functional behavior. A system may produce correct results in a test environment but still be too slow, too fragile, too difficult to deploy, or too hard to secure. Architecture helps balance these qualities before they become operational problems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Quality attribute</th><th>What it asks</th><th>Example architectural concern</th></tr></thead><tbody><tr><td>Maintainability</td><td>Can the system be changed safely over time?</td><td>Clear module boundaries, tests, simple dependencies</td></tr><tr><td>Scalability</td><td>Can the system handle more users, data, or work?</td><td>Stateless services, caching, database design, queueing</td></tr><tr><td>Reliability</td><td>Does the system continue to work under expected failures?</td><td>Redundancy, retries, health checks, graceful degradation</td></tr><tr><td>Availability</td><td>Is the system usable when needed?</td><td>Load balancing, failover, deployment strategy, monitoring</td></tr><tr><td>Security</td><td>Does the system protect data and operations from misuse?</td><td>Authentication, authorization, input validation, least privilege</td></tr><tr><td>Performance</td><td>Does the system respond within acceptable time and resource limits?</td><td>Data access patterns, caching, network calls, algorithm choice</td></tr><tr><td>Observability</td><td>Can operators understand what the system is doing?</td><td>Logs, metrics, traces, correlation IDs, useful errors</td></tr><tr><td>Portability</td><td>Can the system move between environments?</td><td>Configuration separation, runtime choices, platform dependencies</td></tr></tbody></table>
+<p>The architecture of a system should follow the problem it solves. A small internal tool used by five people does not need the same architecture as a payment platform used by millions. Over-architecture can be as harmful as under-architecture. A design with unnecessary services, queues, databases, frameworks, and deployment pipelines may be expensive to build and difficult to understand. A design with no boundaries may be quick at first but fragile later.</p>
+<p>A useful architectural question is: what changes are likely, and what failures are unacceptable? If product rules change frequently, the system should make business logic easy to locate and test. If data loss would be severe, persistence and backup design deserve special attention. If outages affect customers immediately, deployment, monitoring, and rollback design matter from the beginning. If the system handles sensitive information, identity, authorization, encryption, logging, and auditing must be part of the architecture rather than an afterthought.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Architecture is not a search for the most sophisticated pattern. It is a set of deliberate decisions that make some changes and failures easier to handle while accepting costs in other areas.</p>
+</blockquote>
+<p>Architecture also helps teams communicate. A shared structure gives developers, testers, security staff, operators, and business stakeholders a common language. When people know which component owns an API, which database stores a record, which queue handles a workflow, and which service is responsible for an action, they can reason about change more effectively.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="client-server-architecture">Client-Server Architecture</h2><a class="sl-anchor-link" href="#client-server-architecture"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Client-Server Architecture”</span></a></div>
+<p>Client-server architecture separates a system into clients that request services and servers that provide them. A client is the part of the system that initiates a request. A server is the part that listens for requests, performs work, and returns a response or result. The terms describe roles in a communication pattern, not necessarily physical machines.</p>
+<p>A web browser is a common client. It requests pages, scripts, images, and data from web servers. A mobile app may be a client for a backend API. A desktop application may be a client for a database server or licensing service. One backend service may also act as a client when it calls another backend service. In a distributed system, a component can be a server in one interaction and a client in another.</p>
+<p>The basic request-response model is straightforward:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client sends request → server processes request → server sends response</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client sends request → server processes request → server sends response"><div></div></button></div></figure></div>
+<p>In a web application, the request may travel over Hypertext Transfer Protocol Secure (HTTPS). The server may authenticate the user, validate input, read or write data, apply business rules, and return a page or data response. The client may then display the result and allow the user to take another action.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>Main responsibility</th><th>Common examples</th></tr></thead><tbody><tr><td>Client</td><td>Initiates requests and presents or uses results</td><td>Browser, mobile app, desktop application, command-line tool</td></tr><tr><td>Server</td><td>Receives requests, applies rules, and returns responses</td><td>Web server, API server, database server, file server</td></tr><tr><td>Protocol</td><td>Defines how client and server communicate</td><td>HTTP, HTTPS, WebSocket, database protocols, custom protocols</td></tr><tr><td>Network path</td><td>Carries communication between client and server</td><td>Local network, internet, virtual private network, cloud network</td></tr><tr><td>Identity system</td><td>Helps determine who is making the request</td><td>Login service, directory, single sign-on provider, token service</td></tr></tbody></table>
+<p>Client-server architecture provides several advantages. It centralizes shared logic and data, making it possible for many clients to use the same service. It allows different client applications to interact with the same backend. It supports centralized security controls, logging, and updates. It can also reduce the amount of sensitive data stored on user devices.</p>
+<p>The model also introduces dependencies. If the server is unavailable, clients may fail or operate in a limited offline mode. If the network is slow, the user experience may suffer even when the client and server are healthy. If many clients send requests at the same time, the server must scale or reject some requests. If the server trusts the client too much, attackers can manipulate requests directly.</p>
+<p>Client-server systems vary in how much work happens on each side. A thin client does relatively little local processing and depends heavily on the server. A thick or rich client performs more work locally and may synchronize with a server later. Modern web and mobile applications often fall between these extremes. They may render complex interfaces locally, cache data, validate input, and call backend APIs for authoritative data and business operations.</p>
+<p>Security design must assume that clients are not fully trusted. A browser, mobile app, or desktop client is under the control of the user or potentially an attacker. Client-side validation improves usability, but the server must still validate requests. A hidden field in a web form, a disabled button, or a mobile app screen does not enforce security by itself. The server is responsible for authorizing actions and protecting data.</p>
+<p>A practical example is an online expense system. An employee uses a browser to submit a claim. The browser can check whether required fields appear filled in, but the server must verify that the employee is allowed to submit the claim, that the amount is valid, that uploaded receipts are acceptable, and that the approval workflow is correct. The client improves interaction; the server enforces authority.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="frontend-backend-and-database-layers">Frontend, Backend, and Database Layers</h2><a class="sl-anchor-link" href="#frontend-backend-and-database-layers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Frontend, Backend, and Database Layers”</span></a></div>
+<p>Many applications are described using three broad layers: frontend, backend, and database. These layers are conceptual responsibilities. They may run on separate machines, separate services, separate processes, or the same deployment unit. The value of the model is that it separates user interaction, business processing, and persistent data management.</p>
+<p>The frontend is the part of the application users directly interact with. In a web application, the frontend includes Hypertext Markup Language (HTML), Cascading Style Sheets (CSS), JavaScript, browser behavior, accessibility structure, forms, buttons, navigation, and display logic. In a mobile application, the frontend is the app interface. In a command-line tool, the frontend may be the commands and output format. The frontend should help users complete tasks clearly and safely.</p>
+<p>The backend is the server-side part of the application that handles business rules, authentication checks, authorization decisions, data validation, workflow, integration with other systems, and response generation. It is usually where the application decides what an action means. For example, when a user clicks “approve invoice,” the backend verifies permissions, checks invoice state, records the approval, updates workflow status, and may trigger notifications.</p>
+<p>The database layer stores and retrieves persistent data. It may include a relational database, document database, key-value store, search index, file storage, object storage, cache, or a combination. Databases provide structure and durability, but they do not automatically make the application correct. The application must still define valid states, constraints, ownership, retention rules, and access paths.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Typical responsibilities</th><th>Common risks</th></tr></thead><tbody><tr><td>Frontend</td><td>Presentation, interaction, local validation, accessibility, user feedback</td><td>Trusting client-side validation, poor accessibility, unclear errors</td></tr><tr><td>Backend</td><td>Business logic, authorization, workflow, integration, API behavior</td><td>Mixed responsibilities, inconsistent validation, hidden coupling</td></tr><tr><td>Database</td><td>Persistence, querying, transactions, constraints, indexing, durability</td><td>Poor schema design, missing indexes, weak backup, direct unauthorized access</td></tr><tr><td>Cache</td><td>Fast access to repeated or expensive data</td><td>Stale data, invalidation complexity, accidental dependence on temporary data</td></tr><tr><td>External service</td><td>Specialized capability outside the application</td><td>Vendor dependency, outages, latency, contract changes</td></tr></tbody></table>
+<p>A typical request may move through these layers as follows:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User action in frontend</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">API request to backend</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Authentication and authorization checks</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Business rule processing</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Database read or write</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Response returned to frontend</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User sees result or error</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User action in frontend  ↓API request to backend  ↓Authentication and authorization checks  ↓Business rule processing  ↓Database read or write  ↓Response returned to frontend  ↓User sees result or error"><div></div></button></div></figure></div>
+<p>This layering helps manage complexity, but it should not become rigid dogma. Some validation belongs in the frontend for immediate feedback, but the backend must enforce authoritative validation. Some business rules may be enforced by database constraints, but the application still needs readable logic and useful error handling. Some data may be cached near the frontend for performance, but the system must define when cached data is acceptable and when fresh data is required.</p>
+<p>A well-designed layered application has clear boundaries. The frontend should not directly modify database records. The database should not become the only place where business rules are hidden and undocumented. The backend should not return internal implementation details that leak sensitive data or make future changes impossible. Each layer should expose the right level of abstraction to the layer above it.</p>
+<p>Layering also supports team coordination. A frontend developer can work on interaction behavior while a backend developer defines API responses. A database specialist can tune indexes and constraints. A security reviewer can inspect authorization checks at backend entry points. This separation does not remove the need for collaboration, but it gives teams places to reason about responsibility.</p>
+<p>A practical example is a school learning platform. The frontend displays assignments, grades, comments, and upload forms. The backend checks whether a user is a student, teacher, or administrator; applies rules about deadlines and submissions; and records actions. The database stores users, courses, enrollments, assignments, submissions, grades, and audit logs. The system works only if these layers agree on meaning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="monoliths-modular-monoliths-and-microservices">Monoliths, Modular Monoliths, and Microservices</h2><a class="sl-anchor-link" href="#monoliths-modular-monoliths-and-microservices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Monoliths, Modular Monoliths, and Microservices”</span></a></div>
+<p>One of the most common architecture discussions concerns monoliths and microservices. These terms describe how application responsibilities are packaged, deployed, and operated. They are often discussed too simplistically. A monolith is not automatically bad, and microservices are not automatically advanced. Each approach solves some problems while creating others.</p>
+<p>A monolithic application is deployed as one main unit. Its user interface, business logic, data access, and integrations may all be part of one codebase and one runtime process or application package. Many successful systems begin as monoliths because the model is simpler to develop, test, deploy, and understand when the system is small or the team is limited.</p>
+<p>The main risk of a monolith is not that it is one deployment. The risk is that its internal structure may become tangled. If every part of the system can freely depend on every other part, changes become difficult. A small modification in billing may unexpectedly affect reporting. A change in user management may break notifications. The problem is uncontrolled coupling, not the word “monolith.”</p>
+<p>A modular monolith is a monolithic deployment with deliberate internal boundaries. The application may still be built and deployed as one unit, but its modules are organized around business capabilities or technical responsibilities. Modules communicate through defined interfaces rather than directly reaching into each other’s internal data and functions. This approach can provide much of the simplicity of a monolith while reducing disorder.</p>
+<p>Microservices split a system into multiple independently deployable services. Each service usually owns a specific capability and exposes an interface, such as an API or event stream. A service may own its own data store or schema. Teams can deploy services independently, scale them differently, and choose implementation details suited to each service. This can be valuable for large systems and large organizations, but it introduces distributed-system complexity.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Architecture style</th><th>Basic idea</th><th>Strengths</th><th>Common costs</th></tr></thead><tbody><tr><td>Monolith</td><td>One main application deployment</td><td>Simple deployment, easier local reasoning, fewer network calls</td><td>Can become tightly coupled and difficult to change if not structured</td></tr><tr><td>Modular monolith</td><td>One deployment with strong internal module boundaries</td><td>Clearer design while preserving deployment simplicity</td><td>Requires discipline to maintain boundaries over time</td></tr><tr><td>Microservices</td><td>Many independently deployable services</td><td>Independent scaling and deployment, team autonomy, technology flexibility</td><td>Network failures, data consistency challenges, observability and operational complexity</td></tr><tr><td>Distributed modular system</td><td>Multiple components with carefully chosen service boundaries</td><td>Can balance autonomy and integration</td><td>Requires strong contracts, monitoring, and governance</td></tr></tbody></table>
+<p>Microservices require infrastructure maturity. A system with ten services needs service discovery or routing, deployment automation, centralized logging, metrics, tracing, authentication between services, versioned contracts, failure handling, configuration management, and operational ownership. Without these practices, the system may become harder to operate than the monolith it replaced.</p>
+<p>Data design is one of the hardest parts of microservices. If every service shares the same database tables, the services are not truly independent. A change in one service can still break another through the shared schema. If each service owns its own data, the system must handle duplication, synchronization, eventual consistency, and cross-service workflows. Neither approach is free.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Microservices are not simply “small pieces of code.” A microservice is an independently deployable service with an operational boundary, a clear responsibility, and a contract with other parts of the system.</p>
+</blockquote>
+<p>A practical path for many teams is to begin with a well-structured modular monolith. This allows the team to learn the domain, establish module boundaries, and avoid distributed complexity too early. If some parts later need independent scaling, deployment, ownership, or reliability boundaries, they can be extracted into services with clearer understanding. Starting with microservices before understanding the domain can create many small services with the wrong boundaries.</p>
+<p>Microservices are most useful when their benefits match the organization’s needs. They can help when different teams need independent release cycles, when certain workloads scale very differently, when failure isolation is valuable, or when a large system has clear capability boundaries. They are less useful when the system is small, the team is small, the domain is uncertain, or operational practices are immature.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="state-statelessness-and-session-design">State, Statelessness, and Session Design</h2><a class="sl-anchor-link" href="#state-statelessness-and-session-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “State, Statelessness, and Session Design”</span></a></div>
+<p>State is information remembered by a system. A user’s shopping cart, login session, workflow status, database record, uploaded file, cache entry, and pending background job are all forms of state. Statelessness means that a component does not need to remember previous interactions locally in order to process the next request. Understanding state is essential because state affects scaling, reliability, recovery, security, and user experience.</p>
+<p>A stateless backend service can process each request using information in the request plus shared external systems such as databases, caches, or identity providers. Because the service does not depend on memory stored only inside one server process, requests can be routed to any healthy instance. This makes load balancing and horizontal scaling easier.</p>
+<p>A stateful component keeps information that must be preserved across requests or failures. Databases are intentionally stateful. A file storage system is stateful. A message queue is stateful because it holds messages until they are processed. A server-side session store is stateful. Stateful components require more careful backup, replication, consistency, and recovery planning.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>State location</th><th>Example</th><th>Benefit</th><th>Risk or tradeoff</th></tr></thead><tbody><tr><td>Client-side state</td><td>Form input, local UI selection, browser storage</td><td>Fast interaction, reduced server work</td><td>Can be modified or lost; not authoritative for security</td></tr><tr><td>Server memory</td><td>In-process session data, temporary cache</td><td>Fast access, simple for one server</td><td>Lost on restart; difficult to scale across instances</td></tr><tr><td>Shared cache</td><td>Redis-like session or cache store</td><td>Supports multiple application instances</td><td>Adds dependency and invalidation complexity</td></tr><tr><td>Database</td><td>Orders, users, account balances, workflow status</td><td>Durable authoritative state</td><td>Requires schema design, transactions, backups, and access control</td></tr><tr><td>Message queue</td><td>Pending jobs or events</td><td>Decouples work and absorbs bursts</td><td>Requires retry, ordering, and duplicate-handling design</td></tr></tbody></table>
+<p>Session design is a common state problem. A session represents a continuing interaction between a user and an application. In a web application, a session may be identified by a cookie or token. The session may store login state, user preferences, partially completed forms, or security context. Some session data may live on the client, while other data lives on the server or in a shared store.</p>
+<p>A server-side session stores session data in the backend or a shared session store. The client usually holds only a session identifier. This can make it easier to revoke sessions and keep sensitive data off the client, but it requires session storage and cleanup. A token-based approach may store claims in a signed token that the client presents with each request. This can reduce server-side lookup, but token expiration, revocation, sensitive claims, and key management must be handled carefully.</p>
+<p>Sticky sessions route a user back to the same server instance for each request. This can make in-memory session state appear to work in a load-balanced environment, but it creates fragility. If the server fails, the session may be lost. Sticky sessions can also make scaling uneven because some instances receive more active users than others. For many systems, a shared session store or stateless token design is more resilient, but those designs have their own tradeoffs.</p>
+<p>Statelessness does not mean the system has no state. It means the application instances do not keep authoritative state locally between requests. The state is moved to a database, cache, identity provider, queue, or client-side mechanism. That can improve scalability, but it does not remove the need to design state carefully.</p>
+<p>State also affects security. Client-side state must be treated as untrusted input unless it is protected by appropriate signing, encryption, and validation. Session identifiers must be hard to guess, transmitted securely, protected from cross-site scripting and theft, and invalidated when appropriate. Sensitive state should not be casually placed in browser storage, logs, URLs, or unsigned tokens.</p>
+<p>A practical example is an online store cart. The cart can be stored in the browser for anonymous users, in the backend database for logged-in users, or in a shared cache for performance. Each choice affects behavior. Browser storage may be lost when the user changes devices. Database storage persists across devices but requires account identity and cleanup. Cache storage is fast but may expire. The architecture should match the desired user experience and risk model.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="event-driven-architecture">Event-Driven Architecture</h2><a class="sl-anchor-link" href="#event-driven-architecture"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Event-Driven Architecture”</span></a></div>
+<p>Event-driven architecture organizes a system around events: records that something meaningful has happened. An event might indicate that an order was placed, a payment was received, a password was changed, a device went offline, a file was uploaded, or a sensor reading crossed a threshold. Components publish events, and other components react to them.</p>
+<p>Events differ from direct requests. In a direct request, one component asks another component to do something and often waits for a response. In an event-driven design, a component records that something happened and allows interested consumers to react. The producer may not know all consumers. This can reduce coupling, but it changes how consistency, timing, and failure are handled.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Communication style</th><th>Typical pattern</th><th>Strengths</th><th>Risks</th></tr></thead><tbody><tr><td>Synchronous request</td><td>Service A calls Service B and waits</td><td>Simple reasoning for immediate answers</td><td>Caller depends on callee availability and latency</td></tr><tr><td>Asynchronous event</td><td>Service A publishes an event; consumers react later</td><td>Decouples producers and consumers, absorbs bursts</td><td>Delayed processing, duplicate handling, harder tracing</td></tr><tr><td>Command message</td><td>One component asks another to perform an action</td><td>Clear intent and ownership</td><td>Requires failure and retry design</td></tr><tr><td>Event notification</td><td>Component announces that something happened</td><td>Allows multiple consumers and audit trails</td><td>Consumers may interpret event incorrectly if contract is unclear</td></tr></tbody></table>
+<p>Event-driven design is useful when many components need to know about the same change. For example, when an order is placed, one service may update inventory, another may send confirmation email, another may notify a warehouse system, and another may update analytics. If the order service calls all of these systems directly and waits for all of them, order placement becomes dependent on every downstream system. Publishing an event can allow the order to be accepted while other work happens asynchronously.</p>
+<p>Events also support auditability and integration. A sequence of events can describe how a business process unfolded. Other systems can subscribe to events without requiring the original application to know every future integration. This is valuable in large organizations where reporting, notifications, search indexes, fraud detection, and data pipelines may all depend on operational changes.</p>
+<p>However, event-driven architecture introduces complexity. Work may happen later, not immediately. Consumers may process events in different orders. A consumer may fail and retry. A message may be delivered more than once. The same event may be interpreted differently if the event schema is unclear. Debugging becomes harder because a user action may trigger a chain of asynchronous behavior across several systems.</p>
+<p>A common design distinction is between commands and events. A command asks for an action: <code dir="auto">ShipOrder</code>, <code dir="auto">ResetPassword</code>, or <code dir="auto">GenerateInvoice</code>. An event states that something has happened: <code dir="auto">OrderPlaced</code>, <code dir="auto">PasswordResetRequested</code>, or <code dir="auto">InvoiceGenerated</code>. The distinction matters because commands have intended handlers, while events may have many subscribers. Mixing the two can make ownership unclear.</p>
+<p>Event schemas are contracts. If an event includes <code dir="auto">customer_id</code>, <code dir="auto">order_id</code>, <code dir="auto">amount</code>, and <code dir="auto">timestamp</code>, consumers may depend on those fields. Removing or changing a field can break downstream systems. Event versioning, documentation, compatibility rules, and schema validation help keep event-driven systems maintainable.</p>
+<p>Event-driven systems often accept eventual consistency. Eventual consistency means that different parts of the system may not all show the same state immediately, but they should converge if processing completes successfully. For example, a user may place an order and see the order confirmation immediately, while the loyalty points balance updates a few seconds later. This can be acceptable if the user experience and business process are designed for it. It is dangerous if the system requires immediate consistency, such as preventing the same limited inventory item from being sold twice.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="message-queues-and-background-jobs">Message Queues and Background Jobs</h2><a class="sl-anchor-link" href="#message-queues-and-background-jobs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Message Queues and Background Jobs”</span></a></div>
+<p>A message queue stores work or messages until a consumer is ready to process them. A background job is work performed outside the immediate user request path. Queues and background jobs are common in systems that need to handle slow tasks, bursts of work, external integrations, scheduled processing, or reliable retry.</p>
+<p>Without a queue, a user request may need to complete every task before returning a response. For example, uploading a document might require virus scanning, thumbnail generation, text extraction, indexing, notification, and audit logging. If all of that work happens synchronously, the user waits and the request may time out. A better design may accept the upload, store the file safely, enqueue background work, and then update the user interface as processing completes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Queue concept</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>Producer</td><td>Component that sends a message or job</td><td>Must include enough information for processing</td></tr><tr><td>Queue or topic</td><td>Storage and delivery mechanism for messages</td><td>Must be monitored for depth, age, and failures</td></tr><tr><td>Consumer or worker</td><td>Component that receives and processes messages</td><td>Must handle retries, duplicates, and partial failure</td></tr><tr><td>Retry policy</td><td>Rules for trying failed work again</td><td>Can overload dependencies if poorly designed</td></tr><tr><td>Dead-letter queue</td><td>Place for messages that cannot be processed after retries</td><td>Must be reviewed and handled, not ignored</td></tr><tr><td>Job idempotency</td><td>Safe behavior if the same job runs more than once</td><td>Prevents duplicate emails, charges, or records</td></tr></tbody></table>
+<p>Queues decouple producers and consumers. The producer does not need the worker to be available at the exact moment work is created. If work arrives faster than workers can process it, the queue can absorb a burst for a while. Operators can add workers, throttle producers, or investigate downstream problems without necessarily losing all incoming work.</p>
+<p>Queues do not make work disappear. They move work to another place. If workers cannot keep up, the queue grows. If messages fail repeatedly, dead-letter queues fill. If messages are processed twice, side effects may duplicate. If messages must be processed in order, parallel processing becomes harder. Queue design needs monitoring and operational procedures.</p>
+<p>Background jobs are often used for email sending, report generation, image processing, invoice creation, data imports, cleanup tasks, external API calls, search indexing, machine learning inference, and scheduled maintenance. Some jobs are triggered by user actions. Others run on a schedule. Some are one-time tasks; others are recurring workflows.</p>
+<p>Retries are one of the most important queue design topics. A network timeout or temporary service outage may be solved by retrying later. A malformed message will not be fixed by retrying a thousand times. Systems should distinguish transient failures from permanent failures when possible. Retry policies often use backoff, meaning the delay between attempts increases to reduce pressure on an already failing dependency.</p>
+<p>Idempotency is equally important. An operation is idempotent when performing it more than once has the same intended effect as performing it once. Sending the same password reset email twice may be acceptable. Charging a credit card twice is not. Creating duplicate records may not be acceptable. Queue consumers should use unique job identifiers, deduplication records, database constraints, or business keys to avoid harmful duplicates.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A queue is a production system, not only a programming convenience. Queue depth, oldest message age, worker error rate, retry count, and dead-letter volume should be observable.</p>
+</blockquote>
+<p>A practical example is monthly invoice generation. The application can create one background job per customer account. Workers process jobs, generate invoice documents, store records, and send notifications. If the email provider is temporarily unavailable, email jobs can retry. If one customer record is invalid, that job can move to a dead-letter queue for investigation without stopping all other invoices.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="configuration-environments-and-deployment-boundaries">Configuration, Environments, and Deployment Boundaries</h2><a class="sl-anchor-link" href="#configuration-environments-and-deployment-boundaries"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Configuration, Environments, and Deployment Boundaries”</span></a></div>
+<p>Application behavior should not be hardcoded entirely into source code. Configuration allows the same application code to run in different environments with different settings. An environment is a place or context where software runs, such as local development, automated testing, staging, production, disaster recovery, or a training environment. Deployment boundaries define what is packaged, released, and operated as a unit.</p>
+<p>Configuration may include database connection strings, feature flags, service endpoints, logging levels, timeouts, retry limits, cache settings, allowed origins, storage locations, authentication settings, and environment names. Some configuration is ordinary operational data. Some is sensitive, such as passwords, API keys, signing keys, certificates, and tokens. Sensitive configuration should be handled as secrets.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Configuration type</th><th>Example</th><th>Main concern</th></tr></thead><tbody><tr><td>Environment identifier</td><td><code dir="auto">production</code>, <code dir="auto">staging</code>, <code dir="auto">development</code></td><td>Preventing accidental cross-environment actions</td></tr><tr><td>Service endpoint</td><td>URL for a payment or identity service</td><td>Avoiding incorrect dependencies between environments</td></tr><tr><td>Database connection</td><td>Hostname, database name, credentials reference</td><td>Protecting credentials and preventing data mix-ups</td></tr><tr><td>Feature flag</td><td>Enable or disable a new workflow</td><td>Avoiding unmanaged behavior differences</td></tr><tr><td>Timeout and retry setting</td><td>Request timeout of 5 seconds, 3 retries</td><td>Balancing resilience with overload risk</td></tr><tr><td>Secret</td><td>API key, certificate private key, token signing key</td><td>Secure storage, rotation, audit, and least privilege</td></tr></tbody></table>
+<p>A common principle is to separate code from configuration. The same tested application artifact should be deployable to multiple environments, with environment-specific behavior supplied through configuration. This reduces the risk that untested code differences exist between staging and production. In practice, some differences are unavoidable, but they should be deliberate and documented.</p>
+<p>A simplified configuration fragment might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">service</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">orders-api</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">environment</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">production</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">log_level</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">info</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">request_timeout_seconds</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">5</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">database</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">host</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">orders-db.internal</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">orders</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">credentials_secret</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">orders-api-db-credentials</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">features</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">enable_new_refund_flow</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#FF6A83;--1:#A24848">false</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="service:  name: &#x22;orders-api&#x22;  environment: &#x22;production&#x22;  log_level: &#x22;info&#x22;  request_timeout_seconds: 5database:  host: &#x22;orders-db.internal&#x22;  name: &#x22;orders&#x22;  credentials_secret: &#x22;orders-api-db-credentials&#x22;features:  enable_new_refund_flow: false"><div></div></button></div></figure></div>
+<p>This example avoids placing the database password directly in the file. Instead, it refers to a secret managed elsewhere. The exact mechanism may be a platform secret store, environment variable injection, encrypted configuration file, hardware security module, or cloud secret-management service. The important principle is that secrets require stronger controls than ordinary configuration.</p>
+<p>Environment separation protects data and reduces mistakes. Development environments should not use production customer data casually. Testing should not send real emails, charge real payment cards, or call production partner systems unless explicitly designed and authorized. Staging should resemble production enough to catch realistic issues, but it must still protect sensitive data and access.</p>
+<p>Configuration drift occurs when environments that are supposed to be similar gradually become different. A bug may appear only in production because staging uses a different library version, different database setting, missing index, older feature flag, weaker network policy, or different environment variable. Infrastructure as code, deployment automation, configuration templates, and environment validation reduce drift.</p>
+<p>Deployment boundaries matter because they define what changes together. A monolith may have one deployment boundary. A microservice architecture may have many. A frontend application, backend API, database migration, background worker, and message schema may each have separate release concerns. If boundaries are chosen poorly, teams may need coordinated releases for every change, defeating the purpose of separation.</p>
+<p>Database changes deserve special care. Application code and database schema must remain compatible during deployments and rollbacks. A safe migration may add a nullable column, deploy code that writes it, backfill data, then later enforce a constraint. A risky migration may rename a column and deploy code assuming the change happened everywhere at once. Deployment strategy is part of architecture because it affects how safely the system can change.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="api-boundaries-and-contracts">API Boundaries and Contracts</h2><a class="sl-anchor-link" href="#api-boundaries-and-contracts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “API Boundaries and Contracts”</span></a></div>
+<p>An application programming interface (API) is a defined way for software components to interact. An API boundary separates one component’s internal implementation from what it exposes to others. A contract describes what callers can rely on: operations, input format, output format, error behavior, authentication requirements, versioning rules, and meaning.</p>
+<p>APIs can exist inside a codebase or across a network. A function signature is a small API. A class method is an API. A library exposes an API. A web service exposes an API over HTTP. A message schema is an API between producers and consumers. The more widely an API is used, the more carefully its contract must be managed.</p>
+<p>A strong API boundary allows one component to change internally without breaking callers. For example, a backend service may change its database schema while keeping the same public response format. A library may optimize an algorithm while preserving function behavior. A service may move from one hosting platform to another while keeping its endpoint contract stable.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>API contract element</th><th>What it defines</th><th>Example question</th></tr></thead><tbody><tr><td>Operation</td><td>What action or query is supported</td><td>Can callers create an order, cancel it, or only read it?</td></tr><tr><td>Input schema</td><td>What data callers must provide</td><td>Which fields are required, optional, or forbidden?</td></tr><tr><td>Output schema</td><td>What data is returned</td><td>Which fields may clients depend on?</td></tr><tr><td>Error model</td><td>How failures are reported</td><td>Is invalid input different from unauthorized access?</td></tr><tr><td>Authentication</td><td>How caller identity is established</td><td>Does the caller use a user token, API key, or service identity?</td></tr><tr><td>Authorization</td><td>What the caller is allowed to do</td><td>Can this user access this record?</td></tr><tr><td>Versioning</td><td>How changes are introduced</td><td>Can old clients keep working during migration?</td></tr><tr><td>Rate and usage limits</td><td>How much traffic is allowed</td><td>What happens if a caller sends too many requests?</td></tr></tbody></table>
+<p>A simple conceptual API interaction might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client:  POST /orders</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server:  Validate request, check authorization, create order, return order identifier</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client:  GET /orders/12345</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server:  Check access, retrieve order, return order representation</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client:  POST /ordersServer:  Validate request, check authorization, create order, return order identifierClient:  GET /orders/12345Server:  Check access, retrieve order, return order representation"><div></div></button></div></figure></div>
+<p>The API contract is not merely the path names. It includes meaning. What counts as a valid order? Can an order be changed after payment? Does cancellation refund automatically? Is the returned total tax-inclusive? Does a field represent local time or Coordinated Universal Time (UTC)? Does the API guarantee ordering? These details matter because other systems build assumptions around them.</p>
+<p>Backward compatibility is a major API concern. Adding an optional response field is often safe. Removing a field, changing its meaning, renaming a status, or changing error behavior can break clients. Versioning strategies vary. Some APIs place versions in URLs. Some use headers. Some rely on schema evolution rules. The best strategy depends on the ecosystem, but uncontrolled breaking changes are almost always expensive.</p>
+<p>Error design is part of the contract. A good API helps callers distinguish invalid input, authentication failure, authorization denial, missing resources, conflict, rate limiting, temporary dependency failure, and internal errors. Poor error design leads to unreliable clients because callers do not know whether to retry, ask the user for different input, refresh credentials, or contact support.</p>
+<p>APIs also create security boundaries. A backend should not expose internal fields simply because they exist in a database table. Sensitive values should be filtered. Authorization should be applied to each operation and object. Service-to-service APIs should authenticate callers and limit privileges. API logs should avoid storing secrets, tokens, or sensitive personal data.</p>
+<p>A practical example is an internal employee directory API. The frontend may need employee names, departments, job titles, and office locations. The human resources system may store additional data such as salary, home address, national identifier, emergency contacts, and performance notes. A safe API boundary exposes only the fields needed by the directory use case and applies authorization rules for anything sensitive.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="architectural-tradeoffs-in-software-design">Architectural Tradeoffs in Software Design</h2><a class="sl-anchor-link" href="#architectural-tradeoffs-in-software-design"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Architectural Tradeoffs in Software Design”</span></a></div>
+<p>Architecture is tradeoff management. Improving one quality can make another quality harder. A highly flexible system may be harder to understand. A very fast system may use specialized techniques that reduce portability. A strongly consistent system may be less available during network partitions. A highly distributed system may scale well but be harder to debug. A simple monolith may be easy to deploy but harder for many teams to change independently.</p>
+<p>A tradeoff is not automatically a problem. It becomes a problem when it is hidden, misunderstood, or inconsistent with the system’s purpose. Good architecture makes tradeoffs visible so that teams and stakeholders can make informed decisions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design choice</th><th>Potential benefit</th><th>Potential cost</th></tr></thead><tbody><tr><td>Monolithic deployment</td><td>Simpler development and deployment</td><td>Can become tightly coupled if boundaries are weak</td></tr><tr><td>Microservices</td><td>Independent scaling and team ownership</td><td>Distributed failure, network latency, operational complexity</td></tr><tr><td>Shared database</td><td>Simple reporting and cross-module queries</td><td>Tight coupling and difficult ownership boundaries</td></tr><tr><td>Database per service</td><td>Stronger service autonomy</td><td>Duplication, eventual consistency, cross-service reporting challenges</td></tr><tr><td>Synchronous calls</td><td>Immediate result and simpler control flow</td><td>Caller depends on callee latency and availability</td></tr><tr><td>Asynchronous messaging</td><td>Decoupling and burst handling</td><td>Delayed consistency, retry complexity, harder tracing</td></tr><tr><td>Heavy caching</td><td>Faster reads and reduced load</td><td>Stale data and invalidation complexity</td></tr><tr><td>Strong validation</td><td>Better data quality and security</td><td>More upfront design and integration effort</td></tr><tr><td>Rich client</td><td>Responsive user experience and offline options</td><td>More client-side complexity and synchronization issues</td></tr><tr><td>Thin client</td><td>Centralized behavior and easier updates</td><td>Greater dependency on network and server availability</td></tr></tbody></table>
+<p>Coupling and cohesion are useful concepts for evaluating design. Coupling describes how strongly one component depends on another. High coupling means a change in one place is likely to require changes elsewhere. Cohesion describes how closely related the responsibilities inside one component are. High cohesion means a component has a focused purpose. Good design usually aims for low unnecessary coupling and high cohesion.</p>
+<p>Complexity can move rather than disappear. Splitting one application into services may reduce codebase size per service, but it can increase complexity in networking, deployment, tracing, authentication, data consistency, and incident response. Adding a cache may improve response time but create invalidation problems. Adding a message queue may improve resilience but require idempotent consumers and monitoring. Architecture should account for where complexity goes.</p>
+<p>Architecture decisions should be recorded. An Architecture Decision Record (ADR) is a short document that explains a decision, its context, considered alternatives, expected consequences, and status. ADRs are useful because future maintainers can understand why a choice was made. Without this record, teams may repeat old debates or accidentally undo decisions made for valid reasons.</p>
+<p>A simple ADR structure might be:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Title: Use asynchronous processing for monthly invoice generation</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Status: Accepted</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Context: Invoice generation can take several minutes and depends on email and document services.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Decision: Generate invoices through background jobs placed on a queue.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Consequences: User requests return quickly, but operations must monitor queue depth, retries, and dead-letter messages.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Title: Use asynchronous processing for monthly invoice generationStatus: AcceptedContext: Invoice generation can take several minutes and depends on email and document services.Decision: Generate invoices through background jobs placed on a queue.Consequences: User requests return quickly, but operations must monitor queue depth, retries, and dead-letter messages."><div></div></button></div></figure></div>
+<p>Architecture also interacts with organization. If one team owns the frontend, another owns the backend, another owns the database, and another owns operations, boundaries must be explicit. If teams are organized around business capabilities, service boundaries may follow those capabilities. A system’s architecture and team structure often influence each other.</p>
+<p>No architecture style removes the need for engineering judgment. Patterns are starting points, not rules. A design that is excellent for one context may be wasteful or dangerous in another. The practical question is always: given this problem, this team, this risk, this timeline, and these operating constraints, what design choices are appropriate?</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="event-streaming-and-publishsubscribe-systems">Event Streaming and Publish/Subscribe Systems</h2><a class="sl-anchor-link" href="#event-streaming-and-publishsubscribe-systems"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Event Streaming and Publish/Subscribe Systems”</span></a></div>
+<p>Event-driven architecture can be implemented with simple queues, but larger systems often use event streaming or publish/subscribe patterns. In a publish/subscribe system, producers publish messages to a topic or channel, and consumers subscribe to receive messages that match their interest. In an event streaming platform, events are commonly stored in an ordered log so consumers can process, replay, or catch up on events over time.</p>
+<p>This model is useful when many systems need to react to the same business event. For example, when an order is placed, one service may reserve inventory, another may send a confirmation email, another may update analytics, and another may evaluate fraud risk. The order service does not need to call every downstream service directly if it can publish an event that others consume.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Meaning</th></tr></thead><tbody><tr><td>Producer</td><td>System that publishes an event or message</td></tr><tr><td>Consumer</td><td>System that reads and processes events or messages</td></tr><tr><td>Topic or stream</td><td>Named destination for related events</td></tr><tr><td>Consumer group</td><td>Set of consumers sharing processing work</td></tr><tr><td>Replay</td><td>Reading older events again for recovery or reprocessing</td></tr><tr><td>Ordering</td><td>Guarantee about the sequence in which events are observed</td></tr></tbody></table>
+<p>Event streaming improves decoupling, but it introduces design responsibilities. Events need schemas. Consumers need idempotency because messages may be retried. Operators need monitoring for lag, failed consumers, and storage retention. Architects need to decide which events are durable facts and which are transient notifications.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="distributed-system-design-pressures">Distributed-System Design Pressures</h2><a class="sl-anchor-link" href="#distributed-system-design-pressures"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Distributed-System Design Pressures”</span></a></div>
+<p>Many application architectures become distributed systems when their components run on different machines, networks, regions, or services. Distribution creates power and flexibility, but it also introduces failure modes that do not exist inside a single process. A service may be healthy while its network path is broken. A database may accept writes in one location while another location temporarily sees stale data. A retry may accidentally perform the same business action twice.</p>
+<p>Distributed systems must handle latency, partial failure, concurrency, consistency, identity, observability, and coordination. These pressures affect microservices, cloud applications, APIs, databases, Kubernetes, message queues, and even enterprise integrations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design pressure</th><th>Example question</th></tr></thead><tbody><tr><td>Partial failure</td><td>What happens if one dependency is unreachable but others work?</td></tr><tr><td>Consistency</td><td>How quickly must all users see the same state?</td></tr><tr><td>Idempotency</td><td>Can a request be retried without duplicating work?</td></tr><tr><td>Backpressure</td><td>What happens when producers are faster than consumers?</td></tr><tr><td>Observability</td><td>Can operators trace a transaction across services?</td></tr></tbody></table>
+<p>A good architecture does not pretend these issues disappear. It makes tradeoffs explicit. Some systems need strict consistency and are willing to sacrifice availability during certain failures. Others accept eventual consistency to remain responsive. Later architecture chapters examine these tradeoffs in more depth.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that architecture is mainly documentation. Documentation helps communicate architecture, but architecture is expressed in the actual structure and behavior of the system. A diagram showing clear layers is not enough if the code ignores those boundaries and every component depends on every other component.</p>
+<p>Another misunderstanding is that microservices are always better than monoliths. Microservices can solve real scaling, ownership, and deployment problems, but they add network, data, deployment, testing, and observability challenges. A well-structured modular monolith is often a better foundation for a small or medium system than premature microservices.</p>
+<p>A third misunderstanding is that stateless systems have no state. Every useful business application has state somewhere. Stateless application instances move authoritative state into databases, caches, queues, tokens, or external services. The state still needs ownership, protection, backup, validation, and lifecycle management.</p>
+<p>Beginners may also assume that queues automatically make a system reliable. Queues can improve resilience and absorb bursts, but they also introduce delayed processing, duplicate handling, retries, dead-letter management, and monitoring requirements. A queue without operational ownership can hide failure until the backlog becomes severe.</p>
+<p>It is also common to treat APIs as technical endpoints rather than contracts. An API is not only a URL or function name. It is a promise about behavior, data meaning, failure handling, and compatibility. Poorly designed contracts create long-term integration cost.</p>
+<p>Finally, many teams underestimate the relationship between architecture and operations. A system that is elegant in code but difficult to deploy, observe, secure, or recover is incomplete. Architecture must include the operational life of the system, not only its internal class or module design.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Architecture shapes the security of an application. Authentication, authorization, input validation, secrets management, data protection, logging, dependency control, and administrative access are easier to implement correctly when the system has clear boundaries. If responsibilities are scattered across many components without consistency, security behavior becomes unpredictable.</p>
+<p>Trust boundaries should be explicit. A trust boundary is a place where data or control crosses from one trust level to another. A browser sending a request to a backend crosses a trust boundary. A public API calling an internal service may cross one. A background worker reading messages from a queue crosses one. A service accessing a database crosses one. At each boundary, the system should validate input, authenticate callers when appropriate, authorize actions, and log meaningful events.</p>
+<p>Least privilege applies to architecture. A frontend should not have direct database credentials. A background worker that sends email does not need permission to delete customer records. A reporting service should not have write access unless required. A development environment should not have uncontrolled access to production data. Limiting privileges reduces damage when a component is compromised or misconfigured.</p>
+<p>Operationally, architecture should support observability. Logs, metrics, and traces help teams understand system behavior. In a simple monolith, a single log stream may be enough at first. In a distributed system, correlation identifiers become important because one user request may cross several services and queues. Without correlation, debugging becomes guesswork.</p>
+<p>Deployability is another architectural concern. Systems should support safe release practices such as automated tests, configuration validation, health checks, rollbacks, feature flags where appropriate, and backward-compatible database migrations. A design that requires every component to be deployed at exactly the same time is fragile unless the deployment process is carefully controlled.</p>
+<p>Failure modes should be considered early. What happens if the database is slow? What happens if the payment provider times out? What happens if a queue stops delivering messages? What happens if a cache is empty? What happens if a service receives the same event twice? What happens if a new version returns an unexpected response? Good architecture does not assume dependencies always work.</p>
+<p>Data protection is part of application architecture. The design should identify authoritative data stores, temporary caches, replicated data, derived data, logs, backups, and retention requirements. Sensitive data should be minimized, encrypted where appropriate, protected in logs, and removed when no longer needed. Later chapters on databases, APIs, cloud platforms, cybersecurity, and governance will examine these concerns in more detail.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Every architectural boundary is also a security boundary candidate. If data crosses a boundary, the system should define what is trusted, what is validated, what is logged, and who is allowed to perform the action.</p>
+</blockquote>
+<p>Supportability should also be designed. Operators need to know which component owns a failure, what dashboards to inspect, which logs matter, how to restart or roll back safely, and what user impact is expected. Architecture that cannot be operated by the organization that owns it is not a good fit, even if it is technically fashionable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Software design</td><td>The organization of code, responsibilities, data, and behavior inside a program or system.</td></tr><tr><td>Application architecture</td><td>The high-level structure of an application, including components, data stores, interfaces, deployment units, and operational boundaries.</td></tr><tr><td>Quality attribute</td><td>A non-functional property of a system, such as performance, security, scalability, reliability, maintainability, or observability.</td></tr><tr><td>Client-server architecture</td><td>A pattern in which clients request services and servers provide responses or perform work.</td></tr><tr><td>Frontend</td><td>The user-facing part of an application, such as a browser interface, mobile app, desktop interface, or command-line interface.</td></tr><tr><td>Backend</td><td>Server-side application logic that handles business rules, authorization, workflow, integration, and data access.</td></tr><tr><td>Database layer</td><td>The part of a system responsible for persistent data storage, querying, constraints, and durability.</td></tr><tr><td>Monolith</td><td>An application deployed as one main unit, often containing several responsibilities inside one codebase or runtime.</td></tr><tr><td>Modular monolith</td><td>A monolithic deployment with deliberate internal module boundaries and controlled dependencies.</td></tr><tr><td>Microservice</td><td>An independently deployable service with a focused responsibility and a defined contract with other components.</td></tr><tr><td>State</td><td>Information remembered by a system, such as session data, records, workflow status, or queued work.</td></tr><tr><td>Stateless service</td><td>A service instance that does not depend on local memory from previous requests to process the next request.</td></tr><tr><td>Session</td><td>A continuing interaction between a user or client and an application, often represented by a cookie, token, or server-side record.</td></tr><tr><td>Event-driven architecture</td><td>An architecture style in which components publish and react to records of meaningful changes or occurrences.</td></tr><tr><td>Message queue</td><td>A system that stores messages or jobs until consumers are ready to process them.</td></tr><tr><td>Background job</td><td>Work performed outside the immediate request path, often by a worker process.</td></tr><tr><td>API contract</td><td>The expected behavior, data format, errors, authentication, authorization, and compatibility rules of an interface.</td></tr><tr><td>Coupling</td><td>The degree to which one component depends on another.</td></tr><tr><td>Cohesion</td><td>The degree to which responsibilities inside a component belong together.</td></tr><tr><td>Architecture Decision Record</td><td>A short document that records an architectural decision, context, alternatives, consequences, and status.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a three-layer web application with a browser or mobile client, backend API, and database. Include arrows for request flow, authentication checks, and database access. The purpose is to show that frontend, backend, and database are responsibility boundaries, not merely physical machines.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Compare a monolith, modular monolith, and microservices architecture side by side. Show deployment units, internal module boundaries, service APIs, and data ownership. The purpose is to clarify that microservices add operational boundaries while modular monoliths can still have internal structure.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an event-driven order workflow: order placed event, payment consumer, inventory consumer, email consumer, analytics consumer, and dead-letter path. The purpose is to explain asynchronous processing, multiple consumers, retries, and delayed consistency.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show state moving through an application: client-side state, stateless backend instances, shared session store, database, cache, and queue. The purpose is to distinguish stateless application instances from a stateless system.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What is the difference between software design and application architecture?</li>
+<li>Why are quality attributes such as reliability, maintainability, and security architectural concerns?</li>
+<li>In client-server architecture, why can the same component be a client in one interaction and a server in another?</li>
+<li>What responsibilities typically belong in the frontend, backend, and database layers?</li>
+<li>Why is a monolith not automatically a poor architecture?</li>
+<li>How does a modular monolith differ from an unstructured monolith?</li>
+<li>What additional operational responsibilities are introduced by microservices?</li>
+<li>What does it mean for a service instance to be stateless?</li>
+<li>Why does statelessness not mean that the overall system has no state?</li>
+<li>How does event-driven architecture differ from synchronous request-response communication?</li>
+<li>Why must queue consumers be designed to handle duplicate messages or retries?</li>
+<li>What kinds of information belong in an API contract besides the endpoint name?</li>
+<li>Give an example of an architectural decision that improves scalability but increases complexity.</li>
+<li>Why should architecture decisions be recorded for future maintainers?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Analyze the architecture of a small application and identify its components, boundaries, state, communication patterns, and tradeoffs.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a simple application scenario, such as an online bookstore, appointment scheduler, expense approval system, or help desk ticket system.</li>
+<li>Identify the main frontend, backend, and database responsibilities.</li>
+<li>List at least five pieces of state the system must remember, such as user sessions, records, files, workflow status, or queued work.</li>
+<li>Decide whether the first version should be a monolith, modular monolith, or microservices system, and explain why.</li>
+<li>Identify one operation that should happen synchronously and one operation that could happen through a background job or event.</li>
+<li>Define one API boundary, including the operation, required input, expected output, and at least two possible error cases.</li>
+<li>Identify at least three security or operational concerns, such as authorization, logging, secrets, backups, monitoring, or deployment safety.</li>
+<li>Write one short Architecture Decision Record for a design choice made during the exercise.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to describe an application as a set of responsibilities and boundaries rather than as one block of code. The learner should also be able to explain why architecture choices involve tradeoffs rather than universally correct answers.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Software design and application architecture help teams organize systems so they can be built, changed, secured, operated, and recovered over time. Architecture is not merely a diagram or a fashionable pattern. It is the set of structural decisions that shape how responsibilities, data, communication, deployment, and operational behavior fit together.</p>
+<p>Client-server architecture separates requesters from providers. Frontend, backend, and database layers separate user interaction, business processing, and persistent data management. Monoliths, modular monoliths, and microservices represent different packaging and deployment choices, each with strengths and costs. A well-structured monolith may be more appropriate than premature microservices, while microservices can be valuable when independent deployment, scaling, or ownership are truly needed.</p>
+<p>State is one of the most important architectural concerns. Stateless application instances can simplify scaling, but useful systems still store state in databases, caches, session stores, queues, clients, and external services. Session design, state ownership, and data protection affect security and reliability.</p>
+<p>Event-driven architecture, message queues, and background jobs allow systems to decouple work, absorb bursts, and process slow tasks outside the immediate request path. They also introduce delayed consistency, retries, duplicate handling, and observability requirements. They must be operated as real production dependencies.</p>
+<p>Configuration, environments, deployment boundaries, and API contracts determine whether a system can move safely from development to production and evolve without breaking callers. Architecture is ultimately a discipline of tradeoffs. The best design depends on the problem, the team, the expected changes, the operational environment, and the risks the organization cannot accept.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Programming Languages and Paradigms</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Software Development Practices</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

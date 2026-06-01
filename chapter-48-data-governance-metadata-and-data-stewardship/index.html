@@ -1,0 +1,898 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Data Governance, Metadata, and Data Stewardship | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Data Governance, Metadata, and Data Stewardship"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VIII — Data, Artificial Intelligence, and Automation / Chapter 48</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-data-governance-exists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Data Governance Exists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-ownership-and-stewardship" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Ownership and Stewardship</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#metadata-data-catalogs-and-business-glossaries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Metadata, Data Catalogs, and Business Glossaries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-lineage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Lineage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#master-data-and-reference-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Master Data and Reference Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-quality-rules-and-controls" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Quality Rules and Controls</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#access-governance-for-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Access Governance for Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#retention-residency-and-defensible-deletion" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Retention, Residency, and Defensible Deletion</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-products-and-data-contracts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Products and Data Contracts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#governance-anti-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Governance Anti-Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-data-governance-exists" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Data Governance Exists</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-ownership-and-stewardship" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Ownership and Stewardship</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#metadata-data-catalogs-and-business-glossaries" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Metadata, Data Catalogs, and Business Glossaries</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-lineage" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Lineage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#master-data-and-reference-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Master Data and Reference Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-quality-rules-and-controls" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Quality Rules and Controls</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#access-governance-for-data" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Access Governance for Data</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#retention-residency-and-defensible-deletion" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Retention, Residency, and Defensible Deletion</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-products-and-data-contracts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data Products and Data Contracts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#governance-anti-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Governance Anti-Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-48--data-governance-metadata-and-data-stewardship">Chapter 48 — Data Governance, Metadata, and Data Stewardship</h1><a class="sl-anchor-link" href="#chapter-48--data-governance-metadata-and-data-stewardship"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 48 — Data Governance, Metadata, and Data Stewardship”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Data becomes valuable when people can understand it, trust it, protect it, and use it for legitimate purposes. The previous chapter explained how data is collected, transformed, processed, analyzed, visualized, and searched. This chapter focuses on the practices that make those activities reliable and responsible. A dashboard, machine learning model, regulatory report, automation workflow, or business decision can be only as trustworthy as the data definitions, controls, ownership, and context behind it.</p>
+<p>Data governance is the discipline of defining how data should be owned, described, protected, shared, retained, improved, and used. It is not only a compliance function and not only a technical architecture pattern. It connects business meaning, operational responsibility, security, privacy, quality, metadata, and lifecycle management. In a well-governed environment, people can answer practical questions: What does this dataset mean? Who owns it? Where did it come from? Is it complete? Who is allowed to use it? How fresh is it? What systems depend on it? How long should it be kept? What happens if it changes?</p>
+<p>Without governance, organizations often accumulate data that is technically available but difficult to use safely. Different teams may define the same metric differently. Data fields may be copied into spreadsheets, data lakes, reports, and extracts without clear ownership. Sensitive data may appear in places where security teams do not expect it. Data quality problems may be discovered only after a report is questioned. A model may use a field whose meaning changed months earlier. A system may retain old records longer than needed because no one knows whether they can be deleted.</p>
+<p>This chapter introduces why data governance exists, how data ownership and stewardship work, what metadata and data catalogs provide, why lineage matters, how master data and reference data support consistency, how data quality rules are defined and monitored, how access governance applies to data, how retention and defensible deletion reduce risk, and how data products and data contracts make data sharing more reliable.</p>
+<p>A useful starting point is this: data governance is not the attempt to control every data activity through a central committee. It is the practical work of making important data understandable, accountable, secure, and fit for purpose.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-data-governance-exists">Why Data Governance Exists</h2><a class="sl-anchor-link" href="#why-data-governance-exists"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Data Governance Exists”</span></a></div>
+<p>Data governance exists because data is shared across boundaries. An order created by an e-commerce application may later appear in a finance report, customer support view, fraud model, marketing campaign, inventory forecast, tax record, and executive dashboard. Each use depends on the same underlying business event, but each team may need different details, timeliness, access, and interpretation. Without governance, shared data easily becomes inconsistent, duplicated, insecure, or misunderstood.</p>
+<p>Data problems are rarely only technical. A database column named <code dir="auto">status</code> may store valid values, but the business meaning may be unclear. Does <code dir="auto">active</code> mean a customer has logged in recently, has an open subscription, has placed an order, or has not been disabled? A reporting pipeline may run successfully every night, but if the source system changed how refunds are represented, the dashboard may become misleading. A data lake may store every file from every system, but if no one knows which copy is authoritative, more storage has not created more trust.</p>
+<p>Governance provides decision structures and operating practices for these problems. It defines who can make decisions about data, how definitions are documented, how quality is measured, how access is granted, how sensitive data is classified, how retention is enforced, and how changes are communicated. The goal is not paperwork. The goal is reliable use.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Problem without governance</th><th>Practical consequence</th><th>Governance response</th></tr></thead><tbody><tr><td>Unclear definitions</td><td>Teams disagree about metrics such as revenue, churn, or active users</td><td>Business glossary, metric ownership, approved definitions</td></tr><tr><td>No data ownership</td><td>Problems are not fixed because no accountable team exists</td><td>Named data owners, stewards, and custodians</td></tr><tr><td>Inconsistent quality</td><td>Reports, models, and decisions use incomplete or incorrect data</td><td>Data quality rules, monitoring, issue management</td></tr><tr><td>Hidden sensitive data</td><td>Personal, financial, or confidential data is copied into uncontrolled locations</td><td>Data classification, access controls, discovery, retention rules</td></tr><tr><td>Unknown lineage</td><td>Teams cannot explain where a number came from</td><td>Dataset and field-level lineage, pipeline metadata</td></tr><tr><td>Duplicated sources</td><td>Different systems claim to be the source of truth</td><td>Master data management, reference data controls, authoritative source designation</td></tr><tr><td>Unmanaged changes</td><td>Downstream pipelines break when schemas or meanings change</td><td>Data contracts, change notices, versioning, compatibility rules</td></tr></tbody></table>
+<p>A governance program should prioritize data that matters most. Not every field in every log file needs the same level of documentation and control. Critical data includes information used for financial reporting, regulatory obligations, customer communication, security decisions, identity management, operational control, product analytics, artificial intelligence, and executive metrics. These important fields are sometimes called <strong>critical data elements</strong> because errors or misuse could materially affect the organization.</p>
+<p>Governance also supports trust. People often distrust data because they have seen conflicting reports or unexplained numbers. Trust improves when users can see definitions, owners, quality checks, refresh times, lineage, and known limitations. Trust does not mean blind confidence. It means users have enough context to judge whether a dataset is suitable for a particular purpose.</p>
+<blockquote>
+<p><strong>Example:</strong> A sales dashboard shows monthly recurring revenue. Without governance, one team may include discounts, another may exclude trial accounts, and finance may use a different date logic for revenue recognition. Governance helps define the approved metric, owner, calculation rule, source systems, refresh schedule, and limitations.</p>
+</blockquote>
+<p>Governance must balance control with usability. Excessive bureaucracy can make teams avoid official data platforms and create shadow spreadsheets or unsanctioned extracts. Too little control creates confusion and risk. Effective governance gives teams clear paths to publish, discover, request, use, and improve data while applying stronger controls to higher-risk data.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-ownership-and-stewardship">Data Ownership and Stewardship</h2><a class="sl-anchor-link" href="#data-ownership-and-stewardship"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Ownership and Stewardship”</span></a></div>
+<p>Data ownership means accountability for data as an organizational asset. A data owner is responsible for decisions about meaning, quality expectations, access, retention, and acceptable use. In many organizations, data ownership belongs to a business role or function rather than to an IT administrator, because the business owns the meaning and consequences of the data. For example, finance may own the definition of recognized revenue, human resources may own employee records, and customer operations may own customer support case definitions.</p>
+<p>Data stewardship is the practical work of maintaining data definitions, quality rules, metadata, issue resolution, and user guidance. A data steward may not own the business process, but they help make the data usable and governed. Stewards often coordinate between business teams, data engineers, analysts, security, privacy, and application owners. They translate business meaning into practical metadata, quality checks, and operational procedures.</p>
+<p>Data custodians manage the technical systems that store, process, or secure data. A database administrator, platform team, application team, or cloud operations team may act as custodian. Custodians protect and operate the technical environment, but they should not be expected to decide the business meaning of every field. A storage administrator can protect a database backup, but the finance data owner should define whether a field is revenue, deferred revenue, tax, or discount.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>Primary responsibility</th><th>Example decision</th></tr></thead><tbody><tr><td>Data owner</td><td>Accountable for business meaning, quality expectations, access policy, and lifecycle decisions</td><td>Approves the definition of an active customer</td></tr><tr><td>Data steward</td><td>Maintains definitions, metadata, quality rules, issue triage, and user guidance</td><td>Documents allowed values and investigates inconsistent customer segment values</td></tr><tr><td>Data custodian</td><td>Operates and protects technical systems that store or process data</td><td>Configures database backup, encryption, monitoring, and access mechanisms</td></tr><tr><td>Data producer</td><td>Creates or publishes data for others to use</td><td>Publishes order events from an application</td></tr><tr><td>Data consumer</td><td>Uses data for reporting, analytics, automation, operations, or modeling</td><td>Builds a dashboard using curated sales data</td></tr><tr><td>Governance body</td><td>Sets policy, resolves cross-domain disputes, and prioritizes governance work</td><td>Decides which data domains need formal ownership first</td></tr></tbody></table>
+<p>Ownership should be explicit and visible. A dataset without an owner becomes difficult to improve, approve, or retire. Users may not know whom to ask about a confusing field. Security teams may not know who can approve access. Engineers may not know who must be notified before a schema changes. A data catalog, service catalog, or governance registry should identify the owner and steward for important datasets and data domains.</p>
+<p>Data ownership works best at a useful level of granularity. Assigning one executive as the owner of all data is too broad to be operationally useful. Assigning an owner to every technical column may be too detailed to maintain. Many organizations organize ownership around data domains such as customer, product, employee, supplier, finance, asset, risk, claims, or inventory. Within a domain, specific datasets and critical data elements may have more detailed stewardship.</p>
+<p>Stewardship also requires authority. A steward who can document problems but cannot influence source systems, access decisions, or quality remediation may become a note-taker rather than an effective governance role. Conversely, stewards should not become a bottleneck for ordinary analysis. Their value comes from clarifying important data, resolving issues, maintaining standards, and helping users find and use data responsibly.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Data ownership does not mean the owner personally edits every record or approves every query. It means the owner is accountable for policy, meaning, quality expectations, and decisions about appropriate use.</p>
+</blockquote>
+<p>Ownership also applies to derived data. A curated revenue table, feature store, dashboard metric, machine learning training dataset, or customer segmentation model may have its own owner even if it is derived from multiple sources. Derived data can influence decisions as strongly as source data, so it needs accountability.</p>
+<p>A practical ownership model should answer five questions for important data:</p>
+<ol>
+<li>Who defines what this data means?</li>
+<li>Who approves access and acceptable use?</li>
+<li>Who investigates quality issues?</li>
+<li>Who must be notified before breaking changes?</li>
+<li>Who decides when the data can be archived or deleted?</li>
+</ol>
+<p>If those questions cannot be answered, the organization probably has a governance gap.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="metadata-data-catalogs-and-business-glossaries">Metadata, Data Catalogs, and Business Glossaries</h2><a class="sl-anchor-link" href="#metadata-data-catalogs-and-business-glossaries"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Metadata, Data Catalogs, and Business Glossaries”</span></a></div>
+<p>Metadata is data about data. It describes the meaning, structure, origin, quality, usage, ownership, sensitivity, and operational behavior of data assets. Metadata helps people and systems understand what data exists, how it should be interpreted, and how it can be used safely. Without metadata, data users must rely on tribal knowledge, file names, guesswork, or repeated conversations with experts.</p>
+<p>There are several useful categories of metadata. Technical metadata describes schemas, table names, column names, data types, file formats, partitions, indexes, pipeline jobs, and storage locations. Business metadata describes definitions, business terms, owners, domains, classifications, and approved uses. Operational metadata describes refresh times, job status, record counts, error rates, freshness, and service-level expectations. Governance metadata describes sensitivity, access policy, retention rules, legal holds, quality controls, and approval workflows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Metadata type</th><th>Examples</th><th>Primary users</th></tr></thead><tbody><tr><td>Technical metadata</td><td>Table schema, column types, file format, partitions, API fields</td><td>Engineers, analysts, data platform teams</td></tr><tr><td>Business metadata</td><td>Definition, owner, business domain, metric formula, glossary term</td><td>Business users, analysts, stewards, auditors</td></tr><tr><td>Operational metadata</td><td>Refresh time, pipeline status, record count, failure history</td><td>Data engineers, operations teams, data consumers</td></tr><tr><td>Governance metadata</td><td>Classification, access rules, retention policy, consent or purpose limits</td><td>Security, privacy, compliance, data owners</td></tr><tr><td>Usage metadata</td><td>Query frequency, downstream reports, consuming teams</td><td>Platform teams, owners, cost managers</td></tr></tbody></table>
+<p>A data catalog is a searchable inventory of data assets and their metadata. It may include tables, files, dashboards, reports, APIs, data products, pipelines, models, and sometimes documents. A useful catalog helps users discover data, understand context, identify owners, request access, view lineage, inspect quality indicators, and read usage guidance. It does not replace the data warehouse, lakehouse, database, or file store. It indexes and describes them.</p>
+<p>A business glossary defines important business terms in plain language. It explains concepts such as customer, active customer, policy, claim, order, net revenue, employee, churn, region, product category, or risk rating. A glossary is different from a data dictionary. A data dictionary describes technical fields in a dataset. A glossary defines shared business meaning across systems and reports. Both are needed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Artifact</th><th>Main purpose</th><th>Example</th></tr></thead><tbody><tr><td>Data catalog</td><td>Inventory and search across datasets, reports, pipelines, and owners</td><td>Find the approved customer transaction dataset</td></tr><tr><td>Business glossary</td><td>Shared definitions for business terms and metrics</td><td>Define “active customer” and “monthly recurring revenue”</td></tr><tr><td>Data dictionary</td><td>Field-level technical description for a dataset</td><td>Explain <code dir="auto">customer_status_code</code> and allowed values</td></tr><tr><td>Data classification register</td><td>Sensitivity and handling rules</td><td>Mark fields as public, internal, confidential, or restricted</td></tr><tr><td>Metric registry</td><td>Approved formulas and metric owners</td><td>Define conversion rate, churn rate, and gross margin consistently</td></tr></tbody></table>
+<p>A catalog is only as useful as its metadata quality. Automatically scanning schemas can populate table names and columns, but it cannot fully explain business meaning. A scanner may detect a field named <code dir="auto">dob</code>, but a steward should confirm that it means date of birth, classify it as sensitive where applicable, and document appropriate use. Automated metadata collection and human stewardship should work together.</p>
+<p>Catalog adoption depends on trust and workflow integration. If users search the catalog and find stale descriptions, missing owners, broken links, or contradictory definitions, they return to informal channels. If the catalog appears in normal workflows—during access requests, pipeline publishing, dashboard review, incident investigation, or data product onboarding—it becomes part of how work happens rather than a separate documentation chore.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A catalog should show freshness and ownership, not only schemas. Users need to know whether a dataset was updated successfully, who maintains it, and whether quality checks are passing.</p>
+</blockquote>
+<p>Metadata itself can be sensitive. A catalog may reveal names of confidential projects, internal systems, customer segments, security data stores, executive reports, or regulated datasets. Catalog permissions should match the organization’s security model. Users may need to know that approved data exists, but not necessarily see every field name, sample value, or lineage path.</p>
+<p>A simple metadata record for a governed dataset might contain:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">curated_customer_profile</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">business_domain</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">customer</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">owner</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">customer-operations</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">steward</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">customer-data-steward</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">classification</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">confidential</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">source_systems</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">crm</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">billing</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">support-platform</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">refresh_frequency</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">daily</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">quality_rules</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">customer_id must be unique</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">email_address must be valid when present</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">account_status must use approved reference values</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">retention_policy</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">customer-record-retention</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">approved_uses</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">customer support</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">operational reporting</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">approved analytics</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">access_request_path</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">data-catalog-request</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="name: curated_customer_profilebusiness_domain: customerowner: customer-operationssteward: customer-data-stewardclassification: confidentialsource_systems:  - crm  - billing  - support-platformrefresh_frequency: dailyquality_rules:  - customer_id must be unique  - email_address must be valid when present  - account_status must use approved reference valuesretention_policy: customer-record-retentionapproved_uses:  - customer support  - operational reporting  - approved analyticsaccess_request_path: data-catalog-request"><div></div></button></div></figure></div>
+<p>This example is not a complete standard. It shows the kinds of information that make a dataset understandable and governable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-lineage">Data Lineage</h2><a class="sl-anchor-link" href="#data-lineage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Lineage”</span></a></div>
+<p>Data lineage describes where data came from, how it moved, how it changed, and where it is used. Lineage connects source systems, ingestion processes, transformation jobs, intermediate datasets, curated tables, dashboards, reports, exports, machine learning features, and downstream applications. It helps teams understand the path from original record to final use.</p>
+<p>Lineage matters because data is often transformed many times before someone sees it. A number on a dashboard may begin as transactions in an operational database, move through a change data capture process, land in raw storage, pass through several transformation steps, join to product and customer reference data, aggregate by region, and then appear in a business intelligence tool. When the number looks wrong, lineage helps identify where to investigate.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Operational database</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Change data capture stream</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Raw transaction table</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Cleansing and standardization job</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Curated sales fact table</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Revenue dashboard and finance export</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Operational database  ↓Change data capture stream  ↓Raw transaction table  ↓Cleansing and standardization job  ↓Curated sales fact table  ↓Revenue dashboard and finance export"><div></div></button></div></figure></div>
+<p>Lineage can exist at different levels. Dataset-level lineage shows how tables, files, views, reports, and pipelines relate. Field-level lineage shows how individual columns are derived. Field-level lineage is more detailed and more difficult to maintain, but it can be important for critical metrics, privacy obligations, regulatory reporting, or impact analysis.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lineage level</th><th>Shows</th><th>Example use</th></tr></thead><tbody><tr><td>System-level lineage</td><td>Movement between major systems</td><td>Understand how CRM data reaches the warehouse</td></tr><tr><td>Dataset-level lineage</td><td>Dependencies among tables, files, views, and reports</td><td>Identify reports affected by a pipeline failure</td></tr><tr><td>Field-level lineage</td><td>How individual fields are transformed</td><td>Explain how <code dir="auto">net_revenue</code> is calculated from order, tax, discount, and refund fields</td></tr><tr><td>Process lineage</td><td>Jobs, schedules, code versions, and transformation steps</td><td>Investigate which pipeline version created a dataset</td></tr><tr><td>Usage lineage</td><td>Who or what consumes the data</td><td>Notify downstream users before a breaking change</td></tr></tbody></table>
+<p>Lineage supports impact analysis. Before changing a source field, schema, data type, calculation, or retention rule, teams can ask which pipelines, reports, models, and users might be affected. Without lineage, changes are risky because dependencies are hidden. A source application team may believe a column is unused because it is no longer used by the application, while analytics teams rely on it for a regulatory report.</p>
+<p>Lineage also supports incident response. If a quality issue is discovered in a source system, lineage helps identify downstream datasets and reports that may contain affected data. If sensitive data is discovered in an unauthorized location, lineage helps determine how it arrived there and whether other copies exist. If a machine learning model used incorrect training data, lineage helps trace which datasets and transformations contributed.</p>
+<p>Lineage can be captured automatically, manually, or through a combination. Pipeline tools, orchestration systems, SQL parsers, data catalogs, query logs, and transformation frameworks can generate lineage metadata. Manual documentation may still be needed for spreadsheets, external reports, business rules, file transfers, and undocumented processes. Full automation is difficult because not all data movement is visible to one platform.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Lineage is not only a diagram for auditors. It is an operational tool for troubleshooting, change management, quality investigation, access review, and responsible data use.</p>
+</blockquote>
+<p>Lineage has limits. A diagram that is too high level may hide important transformations. A diagram that is too detailed may be unreadable. Automatically generated lineage may miss dynamic SQL, manual exports, spreadsheet manipulation, or application logic. Governance should define which lineage is required for which data classes. Critical data elements usually deserve stronger lineage than low-risk exploratory data.</p>
+<p>Lineage should be kept close to reality. If it is documented once and never updated, it becomes misleading. The most reliable lineage is generated from actual pipelines, transformation code, catalog integrations, and execution metadata, then supplemented by steward review for business meaning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="master-data-and-reference-data">Master Data and Reference Data</h2><a class="sl-anchor-link" href="#master-data-and-reference-data"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Master Data and Reference Data”</span></a></div>
+<p>Master data describes core business entities that are reused across many systems. Common examples include customers, products, employees, suppliers, locations, assets, accounts, patients, students, policies, or materials. These entities are important because many processes depend on a shared understanding of them. If different systems represent the same customer differently, analytics, billing, support, marketing, and risk management may all be affected.</p>
+<p>Reference data describes controlled lists of allowed values. Examples include country codes, currency codes, product categories, account statuses, risk ratings, tax codes, department codes, language codes, and region names. Reference data is often smaller and more stable than transactional data, but it has a large effect on consistency. If one system uses <code dir="auto">US</code>, another uses <code dir="auto">USA</code>, and another uses <code dir="auto">United States</code>, integration and reporting become harder.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data category</th><th>Description</th><th>Examples</th><th>Governance concern</th></tr></thead><tbody><tr><td>Master data</td><td>Shared business entities used across processes</td><td>Customer, product, supplier, employee, location</td><td>Identity resolution, ownership, authoritative sources, lifecycle</td></tr><tr><td>Reference data</td><td>Controlled lists of codes and categories</td><td>Country code, currency, status, region, risk level</td><td>Approved values, versioning, mapping, consistency</td></tr><tr><td>Transaction data</td><td>Records of business events</td><td>Order, payment, shipment, login, claim</td><td>Accuracy, completeness, auditability, retention</td></tr><tr><td>Analytical data</td><td>Curated and transformed data for analysis</td><td>Sales fact table, customer segment, model feature</td><td>Definition, lineage, quality, appropriate use</td></tr></tbody></table>
+<p>Master data management, often shortened to MDM, is the set of practices and technologies used to create and maintain trusted representations of important entities. A common goal is a <strong>golden record</strong>, which is an authoritative or best-available view of an entity assembled from one or more sources. For example, a customer golden record may combine identifiers, names, addresses, contact details, consent preferences, account status, and relationships from several systems.</p>
+<p>Creating a golden record is not simply copying fields from one database. It may require matching records that refer to the same entity, merging duplicates, choosing survivorship rules, preserving source history, and resolving conflicts. If two systems disagree about a customer’s address, which value should win? The answer may depend on source trust, recency, verification method, business process, and legal requirements.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>MDM concept</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Entity resolution</td><td>Identifying records that refer to the same real-world entity</td><td>Matching <code dir="auto">Robert Smith</code>, <code dir="auto">Bob Smith</code>, and <code dir="auto">R. Smith</code> as one customer when evidence supports it</td></tr><tr><td>Survivorship rule</td><td>Deciding which source value is preferred</td><td>Use verified billing address over self-entered marketing address</td></tr><tr><td>Golden record</td><td>Authoritative or consolidated view of an entity</td><td>One customer profile used by support and analytics</td></tr><tr><td>Cross-reference</td><td>Mapping identifiers across systems</td><td>Linking CRM customer ID to billing account ID</td></tr><tr><td>Hierarchy</td><td>Relationship among entities</td><td>Product category tree or corporate account hierarchy</td></tr></tbody></table>
+<p>Reference data governance is often less dramatic but just as important. A controlled list of status codes can affect reports, workflows, and compliance. Adding a new order status may break a dashboard if the dashboard expects only old values. Changing a product category may affect historical comparisons. Reference data should have owners, definitions, versioning, change approval, and distribution mechanisms.</p>
+<p>Master data and reference data often form the backbone of analytics. A sales table without trusted customer, product, location, and time dimensions is harder to analyze. A security dataset without consistent asset identifiers or user identifiers is harder to investigate. A supply chain report without consistent supplier and location data may produce misleading results.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Centralizing master data can improve consistency, but it can also create dependency on a shared service. The design must consider availability, latency, ownership, change control, and how local systems continue operating during outages.</p>
+</blockquote>
+<p>Master data projects can fail when treated as purely technical deduplication exercises. The harder work is often agreeing on business definitions, ownership, acceptable matching risk, data correction workflows, and change management. A system can merge records quickly, but a wrong merge can cause privacy, billing, medical, legal, or customer-service problems. Governance should define how matching confidence, manual review, and correction processes work.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-quality-rules-and-controls">Data Quality Rules and Controls</h2><a class="sl-anchor-link" href="#data-quality-rules-and-controls"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Quality Rules and Controls”</span></a></div>
+<p>Data quality describes whether data is fit for its intended use. A dataset does not need to be perfect to be useful, but users must understand its limitations. A field that is accurate enough for product analytics may not be accurate enough for payroll, medical records, financial reporting, or regulatory submission. Quality is therefore contextual.</p>
+<p>Common data quality dimensions include accuracy, completeness, consistency, validity, timeliness, uniqueness, and integrity. These dimensions help teams turn vague concerns into measurable rules. Instead of saying “customer data is bad,” a steward can define specific rules: every customer must have a stable identifier, account status must use approved values, email address must be valid when used for notifications, and duplicate active customer records must be investigated.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Quality dimension</th><th>Meaning</th><th>Example rule</th></tr></thead><tbody><tr><td>Accuracy</td><td>Data correctly represents the real-world fact or approved source</td><td>Tax amount matches the calculation rule for the transaction date</td></tr><tr><td>Completeness</td><td>Required values are present</td><td>Every order must have an <code dir="auto">order_id</code>, <code dir="auto">customer_id</code>, and <code dir="auto">order_date</code></td></tr><tr><td>Consistency</td><td>Values agree across fields, records, or systems</td><td>Order status and shipment status must not contradict each other</td></tr><tr><td>Validity</td><td>Values conform to allowed formats, types, or ranges</td><td>Currency code must be in the approved reference list</td></tr><tr><td>Timeliness</td><td>Data is available within expected time</td><td>Daily sales table must be refreshed by 07:00 local business time</td></tr><tr><td>Uniqueness</td><td>Records that should be unique are not duplicated</td><td>Active customer ID appears only once in the customer profile table</td></tr><tr><td>Integrity</td><td>Relationships and constraints are preserved</td><td>Each invoice must reference an existing customer account</td></tr></tbody></table>
+<p>Quality rules should be linked to business impact. A missing optional middle name may not matter. A missing shipping address for an active order matters. A delayed product analytics event may be acceptable for weekly reporting, but delayed fraud signals may be unacceptable. Prioritizing quality rules by impact prevents governance teams from spending effort on low-value perfection.</p>
+<p>Data quality controls can be preventive, detective, or corrective. Preventive controls stop bad data from entering a system, such as required fields, input validation, controlled reference lists, and workflow approvals. Detective controls identify quality issues after data arrives, such as profiling, anomaly detection, reconciliation, duplicate checks, and pipeline tests. Corrective controls resolve issues through remediation workflows, source-system fixes, data repair, or user communication.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control type</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Preventive</td><td>Reduce the chance of bad data being created</td><td>Application form validates required fields and allowed values</td></tr><tr><td>Detective</td><td>Find quality problems after data is created or moved</td><td>Pipeline checks record count and duplicate keys</td></tr><tr><td>Corrective</td><td>Fix data or reduce harm after a problem is found</td><td>Steward corrects reference mapping and republishes affected report</td></tr><tr><td>Compensating</td><td>Reduce risk when the source cannot be fixed immediately</td><td>Report excludes known-bad records and labels limitation clearly</td></tr></tbody></table>
+<p>Quality monitoring should be automated where possible. Data pipelines can test schema expectations, null rates, row counts, value ranges, freshness, uniqueness, and referential integrity. Dashboards can show quality trends and failures. Alerts can notify owners when a critical dataset misses a freshness target or violates a rule. However, quality tooling should avoid excessive noise. If every minor anomaly creates an alert, teams will ignore the system.</p>
+<p>Data quality issues should be managed like operational issues. They need severity, ownership, triage, root cause analysis, remediation, and communication. A broken executive metric may require urgent response. A low-risk descriptive field may be placed in a backlog. A quality issue caused by unclear business process may require process redesign, not only data cleansing.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Cleansing data downstream can help reports, but it may hide source-system problems. When possible, fix quality issues as close to the source process as practical.</p>
+</blockquote>
+<p>Quality controls should also protect historical interpretation. Changing a rule can change metrics. If the definition of an active customer changes, historical dashboards may need to show whether older values were recalculated under the new rule or preserved under the old rule. Versioning definitions and transformation logic helps maintain trust.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="access-governance-for-data">Access Governance for Data</h2><a class="sl-anchor-link" href="#access-governance-for-data"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Access Governance for Data”</span></a></div>
+<p>Access governance for data controls who can see, use, modify, export, share, and administer data. It is more specific than general system access because data can be copied, joined, transformed, and reused far beyond its original application. A user who cannot access a production database directly may still access the same sensitive data through a report, extract, data lake table, test environment, or machine learning dataset.</p>
+<p>A strong access model begins with data classification. Classification assigns handling expectations based on sensitivity and risk. Classifications vary by organization, but common categories include public, internal, confidential, and restricted. Restricted data may include personal data, credentials, payment information, health information, legal records, trade secrets, security logs, or other high-impact data.</p>
+<p>Classification should influence controls. More sensitive data may require stronger authentication, approval workflows, encryption, logging, masking, retention limits, export restrictions, access reviews, and monitoring. Less sensitive data can often be shared more broadly to support productivity. Treating all data as equally restricted discourages legitimate use. Treating all data as open creates risk.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Access concept</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Least privilege</td><td>Users receive only the access needed for legitimate work</td><td>Analyst can query aggregated sales data but not raw payment details</td></tr><tr><td>Role-based access control</td><td>Access is assigned through roles</td><td>Finance analyst role can access approved finance datasets</td></tr><tr><td>Attribute-based access control</td><td>Access uses attributes such as region, purpose, classification, or department</td><td>Users see customer records only for assigned region</td></tr><tr><td>Row-level security</td><td>Filters rows based on user or role</td><td>Regional manager sees only accounts in their region</td></tr><tr><td>Column-level security</td><td>Restricts sensitive fields</td><td>Users can query customer profile but not national identifier field</td></tr><tr><td>Dynamic masking</td><td>Shows reduced or altered values to some users</td><td>Display only last four digits of an identifier</td></tr><tr><td>Purpose limitation</td><td>Use is restricted to approved purposes</td><td>Data approved for support cannot automatically be used for marketing</td></tr></tbody></table>
+<p>Access governance includes request, approval, provisioning, review, and removal. A user should know how to request access. The data owner or delegated approver should understand what is being approved. The technical system should provision access consistently. Access should be reviewed periodically. Access should be removed when a person changes role, a project ends, or the need no longer exists.</p>
+<p>Auditability matters. Organizations should be able to determine who accessed sensitive data, when, through which tool, and for what approved purpose where practical. Logs should be protected because they may reveal sensitive queries, dataset names, user behavior, and business activity. Access logs are useful for investigation, but they are also data that requires governance.</p>
+<p>Data access is complicated by copies. An approved dataset may be exported to a spreadsheet, downloaded to a laptop, copied into a notebook, cached by a business intelligence tool, replicated into a sandbox, or used to train a model. Governance should define which exports are allowed, where they may be stored, how long they may be kept, and whether they must be masked or anonymized. Technical controls may include data loss prevention, download restrictions, managed workspaces, tokenized data, and approved analysis environments.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Access to derived data can still expose sensitive information. Aggregates, features, embeddings, reports, and extracts may reveal information even when raw source tables are restricted.</p>
+</blockquote>
+<p>Service accounts, pipelines, and applications also need data access governance. Automated systems often have broad permissions because they must move or transform data. These identities should be scoped, documented, monitored, and reviewed. A pipeline account that can read every dataset and write to every target is a high-value target for attackers and a source of accidental exposure.</p>
+<p>Privacy adds another dimension. Some data may be legal to store but not appropriate to use for every purpose. Consent, contractual terms, employment context, jurisdiction, and ethical considerations may limit use. Access governance should therefore consider not only “Can this user technically access the data?” but also “Is this use appropriate, approved, and within policy?”</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="retention-residency-and-defensible-deletion">Retention, Residency, and Defensible Deletion</h2><a class="sl-anchor-link" href="#retention-residency-and-defensible-deletion"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Retention, Residency, and Defensible Deletion”</span></a></div>
+<p>Data retention defines how long data should be kept. Retention decisions are shaped by business need, legal obligations, audit requirements, contractual commitments, privacy expectations, storage cost, security risk, and operational dependencies. Keeping data forever may feel safe, but it increases exposure, cost, discovery burden, and privacy risk. Deleting data too early can harm operations, audits, investigations, customer service, or legal obligations.</p>
+<p>A retention schedule maps categories of data to retention periods and disposal actions. For example, some operational logs may be kept for months, financial records for years, transient telemetry for days, and legal-hold records until a hold is released. Retention should apply to primary systems, analytical stores, archives, backups, exports, reports, and derived datasets where practical.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data category</th><th>Retention consideration</th><th>Example risk</th></tr></thead><tbody><tr><td>Operational records</td><td>Needed for transactions, support, audit, and business history</td><td>Deleting order history too soon harms customer service or reporting</td></tr><tr><td>Security logs</td><td>Needed for detection, investigation, and compliance</td><td>Retaining too little prevents incident investigation</td></tr><tr><td>Personal data</td><td>Should not be kept longer than necessary for approved purposes</td><td>Excess retention increases privacy and breach impact</td></tr><tr><td>Analytical datasets</td><td>Needed for trends, forecasting, and reproducibility</td><td>Old extracts may retain data after source deletion</td></tr><tr><td>Backups and archives</td><td>Needed for recovery and legal obligations</td><td>Backups can preserve data beyond normal deletion workflows</td></tr></tbody></table>
+<p>Residency concerns where data is stored, processed, backed up, replicated, and accessed. A dataset may have residency requirements because of law, contract, customer expectation, internal policy, or operational design. Cloud systems can complicate residency because data may be replicated across regions, processed by managed services, logged by support tools, or accessed by administrators in different locations. Governance should identify where sensitive data is allowed to reside and how exceptions are approved.</p>
+<p>Residency is related to, but not identical with, sovereignty and jurisdiction. Data residency often refers to physical or logical location. Data sovereignty concerns the legal authority that may apply to data based on jurisdiction. The details vary by country, industry, contract, and service provider. A textbook chapter cannot replace legal advice, but technical teams should understand that location, access, replication, support, and subcontractor arrangements can matter.</p>
+<p>Defensible deletion is the ability to delete data according to documented policy, legal requirements, and operational evidence. It does not mean deleting data whenever convenient. It means the organization can show that deletion decisions are consistent, authorized, and traceable. Defensible deletion requires knowing what data exists, where it is stored, who owns it, what retention rules apply, whether legal holds exist, and how deletion is verified.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Backup retention is not the same as record retention. A backup may preserve recoverability, but it should not become an unmanaged archive that keeps sensitive records forever without policy.</p>
+</blockquote>
+<p>Deletion is technically difficult because data spreads. A customer record may exist in a production database, data warehouse, search index, cache, log, export, dashboard extract, notebook, backup, model training dataset, and third-party system. Some systems support precise deletion. Others rely on retention windows, compaction, reprocessing, or tombstone records. Governance should define realistic deletion behavior for each system class and communicate limitations clearly.</p>
+<p>Legal holds override normal retention. If data may be needed for litigation, investigation, audit, or regulatory matter, deletion may be suspended until the hold is released. Systems should be able to mark held data, prevent deletion where required, and record who placed and released the hold. Legal holds require coordination among legal, compliance, records management, IT, data owners, and system custodians.</p>
+<p>Retention and deletion should be designed into systems early. Adding deletion controls after years of uncontrolled copying can be expensive and incomplete. New data products, pipelines, and applications should identify retention category, residency constraints, deletion behavior, backup treatment, and derived data handling as part of design.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-products-and-data-contracts">Data Products and Data Contracts</h2><a class="sl-anchor-link" href="#data-products-and-data-contracts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data Products and Data Contracts”</span></a></div>
+<p>A data product is a managed data asset designed for use by others. It may be a curated table, API, event stream, feature set, report, semantic model, or governed dataset. The term “product” emphasizes that the data has users, documentation, quality expectations, ownership, support, lifecycle management, and a defined purpose. It is not merely a file placed in a shared folder.</p>
+<p>A useful data product has clear boundaries. Users should know what it contains, what it does not contain, how fresh it is, how to access it, how quality is measured, who owns it, and what changes may occur. A customer profile data product might provide a trusted view of customer identifiers, contact status, segment, account lifecycle state, and allowed-use rules. An inventory data product might provide current stock position, location, product identifiers, and update frequency.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Data product characteristic</th><th>Practical meaning</th></tr></thead><tbody><tr><td>Ownership</td><td>A named team is accountable for the data product</td></tr><tr><td>Documentation</td><td>Users can understand meaning, fields, limitations, and examples</td></tr><tr><td>Quality expectations</td><td>Freshness, completeness, uniqueness, and validity rules are defined</td></tr><tr><td>Access model</td><td>Users know how to request and use access appropriately</td></tr><tr><td>Interface stability</td><td>Changes are communicated and versioned where needed</td></tr><tr><td>Support path</td><td>Consumers know how to report issues or ask questions</td></tr><tr><td>Lifecycle management</td><td>The product can be improved, deprecated, or retired intentionally</td></tr></tbody></table>
+<p>Data products are sometimes associated with data mesh architecture, where domain teams publish and own data for others to consume. The broader idea is useful even without adopting a formal architecture: teams that produce widely used data should treat it as a service with consumers, expectations, and change management.</p>
+<p>A data contract defines expectations between data producers and consumers. It may specify schema, field meanings, data types, allowed values, freshness, delivery method, quality rules, compatibility rules, versioning, and notification requirements. Data contracts help prevent accidental breakage when producers change systems. They also make dependencies explicit.</p>
+<p>A simple data contract might include:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">contract_name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">order-submitted-events</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">producer</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">commerce-platform</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">consumers</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">fulfillment-analytics</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">fraud-monitoring</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">customer-notifications</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">schema_version</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">2.1.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">delivery</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">event-stream</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">freshness_expectation</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">events available within 2 minutes of order submission</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">required_fields</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">order_id</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">customer_id</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">order_timestamp</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">order_status</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">quality_rules</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">order_id must be globally unique</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">order_timestamp must be in UTC</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">order_status must use approved order status reference values</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">change_policy</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">backward_compatible_changes</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">allowed with notification</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#111111">breaking_changes</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">require new major version and consumer migration plan</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">owner</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">commerce-data-product-team</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="contract_name: order-submitted-eventsproducer: commerce-platformconsumers:  - fulfillment-analytics  - fraud-monitoring  - customer-notificationsschema_version: 2.1.0delivery: event-streamfreshness_expectation: &#x22;events available within 2 minutes of order submission&#x22;required_fields:  - order_id  - customer_id  - order_timestamp  - order_statusquality_rules:  - order_id must be globally unique  - order_timestamp must be in UTC  - order_status must use approved order status reference valueschange_policy:  backward_compatible_changes: allowed with notification  breaking_changes: require new major version and consumer migration planowner: commerce-data-product-team"><div></div></button></div></figure></div>
+<p>This contract is not meant to show a universal format. It shows the types of expectations that reduce surprises. A strong contract also includes testable rules. If a producer says <code dir="auto">order_id</code> is required, pipeline tests can reject or quarantine events that do not include it.</p>
+<p>Data contracts can apply to batch tables, APIs, files, and event streams. They are especially important for streaming and event-driven systems because downstream consumers may react immediately to producer changes. A field removal, renamed value, new null behavior, or changed timestamp meaning can break consumers or silently corrupt metrics.</p>
+<p>Data products and contracts do not remove the need for communication. A producer may need to negotiate changes with consumers. A consumer may need to explain why a field matters. A governance body may need to resolve disagreements about definitions. The contract provides a shared artifact for those conversations.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Data contracts increase reliability, but they also require maintenance. They are most valuable for data interfaces with multiple consumers, critical business use, regulatory importance, or frequent change.</p>
+</blockquote>
+<p>Data products should also be retired. An old dataset that remains available after it is no longer maintained can mislead users. Deprecation notices, migration paths, usage tracking, and retirement dates help reduce dependence on stale data. A catalog should show whether a data product is active, deprecated, experimental, or retired.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="governance-anti-patterns">Governance Anti-Patterns</h2><a class="sl-anchor-link" href="#governance-anti-patterns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Governance Anti-Patterns”</span></a></div>
+<p>Governance can fail when it becomes either too weak to change behavior or too heavy to support work. A common anti-pattern is governance theater: committees, policies, and templates exist, but important data remains ownerless, definitions remain unclear, access is not reviewed, and quality issues are not remediated. This creates the appearance of control without practical benefit.</p>
+<p>Another anti-pattern is treating data governance as an IT-only function. Technical teams are essential, but they usually cannot define business meaning alone. If a data platform team is asked to govern customer, finance, employee, and product data without business ownership, it may document field names but not resolve meaning or accountability.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Anti-pattern</th><th>Why it fails</th><th>Healthier alternative</th></tr></thead><tbody><tr><td>Governance theater</td><td>Produces documents without changing data behavior</td><td>Tie governance work to datasets, owners, controls, and measurable outcomes</td></tr><tr><td>Catalog graveyard</td><td>Catalog exists but metadata is stale or incomplete</td><td>Integrate catalog updates into publishing, access, and pipeline workflows</td></tr><tr><td>IT owns all data</td><td>Technical teams cannot decide all business definitions and quality priorities</td><td>Assign business owners and technical custodians with clear responsibilities</td></tr><tr><td>Committee bottleneck</td><td>Every decision waits for a central group</td><td>Use policies and delegated authority for routine decisions</td></tr><tr><td>Everything is critical</td><td>Teams cannot prioritize governance effort</td><td>Identify critical data elements and high-risk data first</td></tr><tr><td>Security by obscurity</td><td>Sensitive data is hidden in unknown locations</td><td>Use discovery, classification, access controls, and monitoring</td></tr><tr><td>Cleansing only downstream</td><td>Reports look better while source problems persist</td><td>Fix root causes where practical and document compensating controls</td></tr><tr><td>Unmanaged extracts</td><td>Spreadsheets and downloads become unofficial systems of record</td><td>Provide governed workspaces, export controls, and approved data products</td></tr></tbody></table>
+<p>A catalog graveyard is especially common. An organization buys a catalog tool, scans thousands of tables, and declares success. Users then find cryptic table names, no owners, stale descriptions, and no guidance on which dataset to use. Catalogs need stewardship, prioritization, and integration with real workflows.</p>
+<p>Over-centralization is another failure mode. If every data change requires a governance council meeting, teams will route around the process. Governance should define principles, standards, and escalation paths, but routine decisions should be delegated to owners and stewards. A small number of high-risk decisions may need central review; most should follow clear policy.</p>
+<p>Over-restriction can also harm governance. If users cannot access approved data through official channels, they may create unofficial copies. If privacy or security controls are explained only as “no,” teams may not learn how to achieve their goals safely. Effective governance provides safe alternatives, such as masked datasets, approved sandboxes, aggregated views, or reviewed access paths.</p>
+<p>Metric proliferation is another anti-pattern. Different teams create their own versions of revenue, active users, churn, conversion, defect rate, or customer satisfaction. Each version may be reasonable in context, but if they share the same name, decision-makers become confused. A metric registry and business glossary can distinguish official enterprise metrics from local analytical variations.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Good governance does not mean every dataset must become an enterprise-standard data product. Exploratory analysis, prototypes, and local datasets can exist, but their status, risk, and limitations should be clear.</p>
+</blockquote>
+<p>Governance should be pragmatic. Start with the data that causes the most confusion, creates the greatest risk, supports the most important decisions, or has the highest reuse. Improve definitions, ownership, quality, access, and lineage where they matter most. Then expand as governance practices mature.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that data governance is mainly about compliance. Compliance is important, but governance also supports analytics, operations, automation, customer experience, incident response, artificial intelligence, and everyday decision-making. A governed dataset is easier to find, understand, trust, and use responsibly.</p>
+<p>Another misunderstanding is that metadata is optional documentation that can be added after the technical work is finished. In practice, metadata is part of the data product. Without ownership, definitions, lineage, quality indicators, access rules, and freshness information, a dataset may be technically available but not reliably usable.</p>
+<p>Some teams assume that a data catalog automatically creates governance. A catalog is a tool. It can support governance, but it does not decide ownership, fix quality, classify data correctly, approve access, or resolve conflicting business definitions by itself. People, process, policy, and technical integration are still required.</p>
+<p>It is also common to confuse access with appropriate use. A user may be technically able to query a dataset, but that does not mean every use is approved. Sensitive data may have purpose restrictions, contractual limits, privacy obligations, or ethical concerns that require additional governance.</p>
+<p>Another misunderstanding is that data quality means data must be perfect. Quality means fit for purpose. A dataset may be sufficient for trend analysis but not for individual customer decisions. A quality rule that matters for payroll may be unnecessary for exploratory product analytics.</p>
+<p>Finally, beginners sometimes assume deletion is simple. In modern data environments, data exists in source systems, derived tables, logs, caches, backups, exports, reports, notebooks, and third-party services. Defensible deletion requires policy, inventory, lineage, technical capability, and evidence.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Data governance has direct security implications. Sensitive data should be discovered, classified, protected, monitored, and retained according to policy. Governance metadata helps security teams understand which datasets require stronger controls, which users have access, which pipelines move sensitive fields, and where high-risk data is copied.</p>
+<p>Access reviews should include both people and non-human identities. Analysts, engineers, service accounts, pipelines, notebooks, dashboards, and applications may all access data. Privileged access to data platforms should be limited and monitored. Administrative access to a data warehouse, lakehouse, catalog, or object store can expose large amounts of information.</p>
+<p>Data catalogs require their own security model. A catalog may reveal sensitive dataset names, field names, lineage paths, business initiatives, internal system architecture, and quality issues. Sample data in a catalog can be especially risky. Some organizations allow users to discover that a dataset exists while restricting details until access is approved.</p>
+<p>Operationally, governance depends on integration with data pipelines and platforms. Metadata should be captured during ingestion and transformation where practical. Quality checks should run automatically. Lineage should be generated from actual jobs when possible. Access requests should connect to identity systems. Retention rules should be enforceable through storage lifecycle policies, database procedures, archive systems, and deletion workflows.</p>
+<p>Data used for testing and development deserves attention. Copying production data into nonproduction environments can expose sensitive information to weaker controls. Safer approaches include synthetic data, masked data, minimized extracts, tokenization, or tightly controlled secure sandboxes. The right approach depends on the sensitivity of the data and the realism needed for testing.</p>
+<p>Artificial intelligence increases the importance of governance. Training datasets, prompts, embeddings, vector indexes, feature stores, and model outputs may all contain or reveal sensitive information. Data lineage, consent or purpose limitations, retention, quality, and access controls become important for responsible AI systems. A model built on poorly governed data can reproduce errors, expose sensitive patterns, or create decisions no one can explain.</p>
+<p>Governance also affects incident response. If a sensitive dataset is exposed, responders need to know what the dataset contains, where it came from, who accessed it, which downstream copies exist, what retention rules apply, and which owners must be involved. Catalogs, lineage, classification, and access logs can reduce investigation time.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Metadata can reduce risk by making data visible, but it can also create risk if sensitive context is exposed to unauthorized users. Govern the governance data itself.</p>
+</blockquote>
+<p>Operational governance should include lifecycle management. Datasets should have states such as experimental, active, deprecated, and retired. Deprecated datasets should have migration guidance. Retired datasets should be removed or archived according to policy. This prevents old data assets from becoming hidden dependencies or misleading sources.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Data governance</td><td>The discipline of defining how data is owned, described, protected, shared, retained, improved, and used.</td></tr><tr><td>Data owner</td><td>A role accountable for data meaning, quality expectations, access policy, and lifecycle decisions.</td></tr><tr><td>Data steward</td><td>A role responsible for maintaining definitions, metadata, quality rules, issue triage, and user guidance.</td></tr><tr><td>Data custodian</td><td>A technical role or team responsible for operating and protecting systems that store or process data.</td></tr><tr><td>Metadata</td><td>Data that describes other data, including structure, meaning, origin, quality, ownership, and controls.</td></tr><tr><td>Data catalog</td><td>A searchable inventory of data assets and metadata used for discovery, context, access, and governance.</td></tr><tr><td>Business glossary</td><td>A collection of shared business terms, definitions, owners, and usage guidance.</td></tr><tr><td>Data dictionary</td><td>Technical field-level documentation for a dataset, such as column names, types, allowed values, and descriptions.</td></tr><tr><td>Data lineage</td><td>Information about where data came from, how it moved, how it changed, and where it is used.</td></tr><tr><td>Critical data element</td><td>A data field or concept important enough that error or misuse could materially affect decisions, operations, compliance, or risk.</td></tr><tr><td>Master data</td><td>Shared business entity data such as customers, products, employees, suppliers, or locations.</td></tr><tr><td>Reference data</td><td>Controlled lists of allowed values, such as status codes, country codes, currency codes, or risk ratings.</td></tr><tr><td>Golden record</td><td>An authoritative or best-available representation of an entity assembled from one or more sources.</td></tr><tr><td>Data quality</td><td>The degree to which data is fit for its intended use.</td></tr><tr><td>Data classification</td><td>The assignment of sensitivity and handling categories to data.</td></tr><tr><td>Row-level security</td><td>A control that limits which rows a user can access based on identity, role, or attributes.</td></tr><tr><td>Column-level security</td><td>A control that limits access to specific fields within a dataset.</td></tr><tr><td>Retention schedule</td><td>A policy mapping categories of data to retention periods and disposal actions.</td></tr><tr><td>Data residency</td><td>Requirements or expectations about where data is stored, processed, replicated, or accessed.</td></tr><tr><td>Defensible deletion</td><td>Deletion performed according to documented policy, legal requirements, and evidence of execution.</td></tr><tr><td>Data product</td><td>A managed data asset designed for use by others, with ownership, documentation, quality expectations, and lifecycle management.</td></tr><tr><td>Data contract</td><td>An agreement or specification that defines schema, meaning, quality, freshness, compatibility, and change expectations between data producers and consumers.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show a governed data asset in the center, surrounded by owner, steward, custodian, catalog metadata, lineage, quality rules, access policy, retention policy, and consumers. The purpose is to show that governance is a set of connected practices rather than a single document.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show data lineage from source application to ingestion, raw storage, transformation, curated table, dashboard, model feature, and export. Include field-level lineage for one metric such as <code dir="auto">net_revenue</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram:</strong> Show the relationship among business glossary, data catalog, data dictionary, data quality rules, and access governance. The purpose is to distinguish metadata artifacts that are often confused.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why does data governance become more important when data is shared across teams and systems?</li>
+<li>How is a data owner different from a data steward and a data custodian?</li>
+<li>What kinds of metadata are useful beyond table names and column types?</li>
+<li>How does a data catalog differ from a business glossary?</li>
+<li>Why is data lineage useful for troubleshooting and change management?</li>
+<li>What is the difference between master data and reference data?</li>
+<li>Why can a golden record be difficult to create correctly?</li>
+<li>Name four data quality dimensions and give an example rule for each.</li>
+<li>Why is access governance for data more complicated than application login access?</li>
+<li>How do retention, residency, and defensible deletion reduce organizational risk?</li>
+<li>What makes a dataset a data product rather than just a table or file?</li>
+<li>What problem does a data contract solve between producers and consumers?</li>
+<li>Give two examples of governance anti-patterns and explain how they can be improved.</li>
+<li>Why can metadata itself require security controls?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Create a lightweight governance profile for an important dataset and identify the ownership, metadata, quality, access, lineage, and lifecycle controls it needs.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a realistic dataset, such as customer profiles, sales orders, support tickets, employee records, inventory items, application logs, or website events.</li>
+<li>Identify the likely data owner, steward, custodian, producers, and consumers.</li>
+<li>Write five business glossary terms that would help users interpret the dataset.</li>
+<li>Create a short data dictionary for at least eight fields, including type, meaning, sensitivity, and allowed values where relevant.</li>
+<li>Sketch a simple lineage path from source system to at least two downstream uses.</li>
+<li>Define five data quality rules and classify them as preventive, detective, or corrective.</li>
+<li>Propose an access model, including which users should see raw data, masked data, aggregated data, or no data.</li>
+<li>Define a retention and deletion expectation for the dataset, including any backup, archive, or legal-hold concerns.</li>
+<li>Write a short data contract for one interface that publishes or consumes the dataset.</li>
+<li>Identify one governance anti-pattern that could affect this dataset and explain how to avoid it.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain how governance practices turn a dataset from an unmanaged technical asset into a trusted, documented, protected, and maintainable data product.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Data governance makes data understandable, accountable, secure, and fit for purpose. It exists because data crosses organizational and technical boundaries. Without governance, teams may disagree about definitions, rely on unknown sources, miss quality problems, expose sensitive information, retain data unnecessarily, or break downstream consumers through unmanaged change.</p>
+<p>Ownership and stewardship create accountability. Data owners define business meaning and policy expectations, stewards maintain definitions and quality practices, and custodians operate the technical systems that store and process data. These roles work together; none of them can govern important data alone.</p>
+<p>Metadata gives data context. Data catalogs, business glossaries, data dictionaries, quality indicators, classifications, lineage, and usage metadata help people discover, understand, and responsibly use data. Catalogs are useful only when metadata is accurate, maintained, and integrated into real workflows.</p>
+<p>Lineage shows how data moves and changes. It supports troubleshooting, impact analysis, quality investigation, incident response, and change management. Master data and reference data provide shared identifiers, entity definitions, and controlled values that allow systems and reports to remain consistent.</p>
+<p>Data quality should be defined through measurable rules connected to business impact. Access governance should address not only who can log in, but who can use, export, transform, and share data for approved purposes. Retention, residency, and defensible deletion reduce risk by controlling where data lives and how long it remains.</p>
+<p>Data products and data contracts make shared data more reliable. They define ownership, interfaces, quality expectations, documentation, access paths, and change rules. Effective governance avoids both chaos and bureaucracy by focusing first on the data that matters most and by making safe, trusted data use easier for legitimate users.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Data Analytics and Processing</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Artificial Intelligence Fundamentals</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

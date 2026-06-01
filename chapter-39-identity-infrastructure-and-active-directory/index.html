@@ -1,0 +1,1031 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Identity Infrastructure and Active Directory | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Identity Infrastructure and Active Directory"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VII — Enterprise Infrastructure and Operations / Chapter 39</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#enterprise-directories-and-identity-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Enterprise Directories and Identity Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#domains-and-forests" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Domains and Forests</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#kerberos-ntlm-and-authentication-flow" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Kerberos, NTLM, and Authentication Flow</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#group-policy" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Group Policy</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dns-in-active-directory-environments" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">DNS in Active Directory Environments</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#organizational-units-and-delegation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Organizational Units and Delegation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#microsoft-entra-id-and-hybrid-identity" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Microsoft Entra ID and Hybrid Identity</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identity-synchronization-and-common-failure-modes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identity Synchronization and Common Failure Modes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#enterprise-directories-and-identity-infrastructure" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Enterprise Directories and Identity Infrastructure</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#domains-and-forests" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Domains and Forests</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#kerberos-ntlm-and-authentication-flow" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Kerberos, NTLM, and Authentication Flow</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#group-policy" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Group Policy</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dns-in-active-directory-environments" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">DNS in Active Directory Environments</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#organizational-units-and-delegation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Organizational Units and Delegation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#microsoft-entra-id-and-hybrid-identity" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Microsoft Entra ID and Hybrid Identity</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#identity-synchronization-and-common-failure-modes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Identity Synchronization and Common Failure Modes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-39--identity-infrastructure-and-active-directory">Chapter 39 — Identity Infrastructure and Active Directory</h1><a class="sl-anchor-link" href="#chapter-39--identity-infrastructure-and-active-directory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 39 — Identity Infrastructure and Active Directory”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Identity infrastructure is one of the most important parts of enterprise computing. In a small home environment, a user account may exist only on one laptop or in one cloud service. In an enterprise, identities must work across many systems: laptops, servers, file shares, printers, databases, line-of-business applications, remote access services, cloud applications, collaboration platforms, and administrative tools. Users expect to sign in once and reach the resources they are allowed to use. Administrators expect to manage accounts, devices, groups, and policies centrally. Security teams expect identity activity to be logged, monitored, and controlled.</p>
+<p>Active Directory Domain Services, commonly shortened to <strong>AD DS</strong>, has been the central identity infrastructure in many Windows-based enterprises for decades. It stores user accounts, computer accounts, groups, service identities, and directory information. It supports domain sign-in, Kerberos authentication, legacy NTLM authentication, Group Policy, domain-joined computers, directory queries, and authorization data used by many infrastructure services.</p>
+<p>This chapter builds on Chapter 30, which introduced identity and access management concepts such as accounts, authentication, authorization, federation, privileged access, passwordless technologies, and identity lifecycle. Here, the focus shifts from IAM as a general discipline to the practical infrastructure that runs identity in many organizations. Active Directory is both a directory and a security system. It is also a dependency for many other enterprise systems. When AD DS is healthy, many users may barely notice it. When it fails, sign-ins, file access, application access, administrative tools, and automated services can fail at once.</p>
+<p>Modern enterprises often operate in hybrid identity environments. They may still use AD DS for on-premises servers, Windows device management, Kerberos, NTLM, LDAP, and legacy applications while also using Microsoft Entra ID for Microsoft 365, SaaS applications, Conditional Access, modern authentication, identity governance, and cloud workloads. Understanding the boundary between AD DS and Microsoft Entra ID is essential. They are related in many organizations, but they are not the same system and do not use identical protocols or management models.</p>
+<p>The goal of this chapter is not to make the reader a domain administrator. The goal is to build a correct mental model of enterprise identity infrastructure: what directories store, what domains and forests mean, how Kerberos and NTLM differ, how Group Policy reaches computers and users, why DNS is critical to AD DS, how organizational units support delegation and policy scope, how hybrid identity connects on-premises and cloud identity, and why synchronization failures can cause confusing access problems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="enterprise-directories-and-identity-infrastructure">Enterprise Directories and Identity Infrastructure</h2><a class="sl-anchor-link" href="#enterprise-directories-and-identity-infrastructure"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Enterprise Directories and Identity Infrastructure”</span></a></div>
+<p>An enterprise directory is a structured store of identity and resource information. It answers questions such as: Who is this user? Which groups is this account a member of? Which computers belong to the organization? Which servers provide authentication? Which service account is allowed to run this application? Which certificate, email address, phone number, department, manager, or employee identifier belongs to this account?</p>
+<p>A directory is different from an ordinary database because it is optimized for identity and lookup use cases. It stores objects with attributes and makes those objects available to systems that need to authenticate users, authorize access, find resources, or apply management settings. In AD DS, common object types include users, groups, computers, organizational units, printers, contacts, and service-related objects.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Directory object</th><th>What it represents</th><th>Practical example</th></tr></thead><tbody><tr><td>User account</td><td>A person or sometimes a non-human identity</td><td><code dir="auto">j.santos</code> signs in to a domain-joined workstation</td></tr><tr><td>Computer account</td><td>A domain-joined device with its own identity</td><td><code dir="auto">LON-WKS-023$</code> authenticates to the domain</td></tr><tr><td>Group</td><td>A collection of security principals or distribution members</td><td><code dir="auto">Finance-FileShare-Read</code> grants access to a folder</td></tr><tr><td>Organizational unit</td><td>A container used for administration and policy scope</td><td><code dir="auto">OU=Workstations,OU=London</code> receives workstation policies</td></tr><tr><td>Service account</td><td>An identity used by a service or application</td><td>A database service runs under a managed service account</td></tr><tr><td>Contact</td><td>A directory entry that may not be able to sign in</td><td>External support contact appears in an address list</td></tr></tbody></table>
+<p>The directory is only one part of identity infrastructure. A complete identity environment includes directory databases, domain controllers, authentication protocols, password and key storage, replication, DNS records, administrative tools, policy systems, monitoring, backup and recovery, certificate services in many environments, synchronization tools, and connections to cloud identity providers.</p>
+<p>In AD DS, a <strong>domain controller</strong> is a server that hosts the directory database for a domain and provides authentication services. Domain controllers process sign-in requests, issue Kerberos tickets, validate NTLM authentication when required, replicate directory changes, publish service records in DNS, and provide access to the SYSVOL share used by Group Policy. Most production domains have multiple domain controllers so authentication and directory services can continue if one server is unavailable.</p>
+<p>AD DS is a distributed system. A change made on one writable domain controller is replicated to other domain controllers. This allows organizations to place domain controllers near users and services while still maintaining a common directory. Replication improves availability, but it also introduces operational complexity. Administrators must think about replication latency, conflicting changes, network connectivity, domain controller health, and what happens when an object is changed on one domain controller but another has not received the update yet.</p>
+<p>Directory identity becomes the control plane for many systems. A file server may rely on AD DS group membership to decide who can read a folder. A Windows workstation may use AD DS to validate sign-in and apply Group Policy. A database may allow access to a Windows security group. A VPN service may check domain credentials. A monitoring tool may query LDAP to find contact information or groups. Because so many systems depend on identity, compromise of the directory can become compromise of the enterprise.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> In many organizations, AD DS is a high-value security target. An attacker who gains control of domain controllers, privileged groups, or key identity data may be able to impersonate users, access systems, change policies, and persist across the environment.</p>
+</blockquote>
+<p>Enterprise identity infrastructure must support several competing goals. It must be available enough for users and services to sign in. It must be secure enough to resist credential theft and privilege escalation. It must be manageable enough for administrators to add, remove, and change accounts at scale. It must integrate with legacy systems and modern cloud systems. It must also remain recoverable after mistakes, malware, ransomware, or domain controller failure.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Identity infrastructure concern</th><th>Why it matters</th></tr></thead><tbody><tr><td>Availability</td><td>Users, devices, services, and applications may depend on authentication before work can continue.</td></tr><tr><td>Integrity</td><td>Incorrect group membership, policy links, or account attributes can grant or deny access improperly.</td></tr><tr><td>Confidentiality</td><td>Password hashes, authentication secrets, and sensitive attributes must be protected.</td></tr><tr><td>Replication</td><td>Directory changes must reach the right domain controllers without corrupting or losing state.</td></tr><tr><td>Delegation</td><td>Routine administration should be possible without granting excessive privileges.</td></tr><tr><td>Monitoring</td><td>Suspicious sign-ins, privilege changes, and replication events must be visible.</td></tr><tr><td>Recovery</td><td>The organization must be able to restore identity services after severe failure or compromise.</td></tr></tbody></table>
+<p>A directory should not be viewed only as an address book. In enterprise operations, it is a security authority, an administrative boundary system, a policy distribution mechanism, and a dependency for many business services.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="domains-and-forests">Domains and Forests</h2><a class="sl-anchor-link" href="#domains-and-forests"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Domains and Forests”</span></a></div>
+<p>AD DS uses a logical structure that organizes identity data into forests, domains, trees, and organizational units. These terms are often used casually, but each has a specific role.</p>
+<p>A <strong>forest</strong> is the top-level logical container in AD DS. It contains one or more domains that share a common schema, configuration, and global catalog. The schema defines the types of objects and attributes that can exist in the directory. The configuration partition contains forest-wide configuration information. The global catalog allows users and applications to search for objects across domains in the forest and supports some logon scenarios, such as universal group membership lookup.</p>
+<p>A <strong>domain</strong> is a partition within a forest. It contains users, groups, computers, and other domain objects. It has a DNS name such as <code dir="auto">corp.example.com</code>. Domain controllers for that domain store and replicate the domain partition. Domains provide an authentication realm and an administrative scope, but in most security discussions the forest is treated as the primary security boundary. A domain administrator in one domain may not automatically administer every domain in the forest, but forest-level trust, shared schema, shared configuration, and privileged administrative paths mean domains in the same forest are not fully isolated from one another.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Structure</th><th>Plain meaning</th><th>What it affects</th></tr></thead><tbody><tr><td>Forest</td><td>Top-level AD DS structure</td><td>Schema, configuration, global catalog, forest trusts, forest-wide administration</td></tr><tr><td>Domain</td><td>Partition and authentication realm within a forest</td><td>Users, groups, computers, password policies, domain controllers, replication scope</td></tr><tr><td>Tree</td><td>One or more domains in a contiguous DNS namespace</td><td>Parent and child domain naming, such as <code dir="auto">example.com</code> and <code dir="auto">emea.example.com</code></td></tr><tr><td>Organizational unit</td><td>Container inside a domain</td><td>Delegation of administration and Group Policy scope</td></tr><tr><td>Site</td><td>Physical or network topology object</td><td>Domain controller discovery, replication behavior, and service locality</td></tr></tbody></table>
+<p>A domain tree is a set of domains that share a contiguous DNS namespace. For example, <code dir="auto">example.com</code>, <code dir="auto">emea.example.com</code>, and <code dir="auto">apac.example.com</code> may be domains in the same tree. A forest may contain more than one tree, and trees in the same forest may use different DNS namespaces.</p>
+<p>Trust relationships allow authentication to cross domain or forest boundaries. When a child domain is created under a parent domain in the same forest, AD DS automatically creates a two-way transitive trust between the parent and child. This allows accounts in one domain to be recognized in another domain, subject to authorization on the target resource. A forest trust can connect two separate forests, usually to support mergers, shared services, or collaboration.</p>
+<p>A trust does not mean everyone has access to everything. Authentication and authorization are different. A trust may allow a server to recognize that an identity from another domain or forest is genuine, but the resource still needs permissions that grant access to that identity or to a group containing that identity.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A trust relationship allows identity recognition across boundaries. It does not automatically grant access to files, databases, servers, or applications. Access still depends on permissions, group membership, and authorization checks.</p>
+</blockquote>
+<p>The forest and domain design of an organization should not be changed casually. Early Active Directory designs often used many domains to represent countries, business units, or administrative teams. Modern designs often use fewer domains and rely more heavily on organizational units, groups, delegation, and identity governance. Extra domains and forests increase operational complexity because they introduce more replication, DNS, trust, administration, and recovery considerations.</p>
+<p>Domain controllers are mostly peers for normal directory writes, but some operations are handled by special roles. These are commonly called <strong>Flexible Single Master Operations</strong> roles, or <strong>FSMO</strong> roles. Some roles are forest-wide, such as schema master and domain naming master. Others are domain-specific, such as relative ID master, primary domain controller emulator, and infrastructure master. A beginner does not need to memorize every role immediately, but should understand that certain directory changes depend on specific role holders.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>FSMO role</th><th>Scope</th><th>Beginner-level purpose</th></tr></thead><tbody><tr><td>Schema master</td><td>Forest</td><td>Controls updates to the AD DS schema.</td></tr><tr><td>Domain naming master</td><td>Forest</td><td>Controls adding and removing domains and application partitions.</td></tr><tr><td>Relative ID master</td><td>Domain</td><td>Allocates pools of relative identifiers used to create security identifiers.</td></tr><tr><td>Primary domain controller emulator</td><td>Domain</td><td>Supports password-change behavior, time hierarchy, and certain legacy compatibility functions.</td></tr><tr><td>Infrastructure master</td><td>Domain</td><td>Maintains references to objects in other domains in some scenarios.</td></tr></tbody></table>
+<p>Domain design also interacts with replication. Domain controllers replicate the domain partition for their own domain. Forest-wide data, such as schema and configuration, replicates more broadly. The global catalog stores a partial, searchable copy of objects from other domains. This design allows large organizations to scale directory data while keeping authentication and search usable across the forest.</p>
+<p>Sites are not part of the domain hierarchy, but they matter operationally. An AD DS site represents a well-connected network location, usually defined by IP subnets. Sites help clients find nearby domain controllers and help AD DS control replication across slower wide-area links. A computer in London should normally authenticate against a nearby London domain controller rather than unnecessarily crossing a WAN link to another region.</p>
+<p>Good forest and domain design is intentionally conservative. A design should support security boundaries, administrative ownership, replication, DNS, application dependencies, disaster recovery, and future cloud integration. Poor design can create years of operational friction.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="kerberos-ntlm-and-authentication-flow">Kerberos, NTLM, and Authentication Flow</h2><a class="sl-anchor-link" href="#kerberos-ntlm-and-authentication-flow"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Kerberos, NTLM, and Authentication Flow”</span></a></div>
+<p>Authentication in AD DS environments commonly involves Kerberos and NTLM. Both are Windows authentication technologies, but they work differently and have different security properties.</p>
+<p><strong>Kerberos</strong> is the preferred authentication protocol for domain environments. It is a ticket-based protocol. Instead of sending a password to every service, a user or computer authenticates to a trusted authority and receives tickets that can be presented to services. In AD DS, the Kerberos Key Distribution Center, or KDC, runs on domain controllers.</p>
+<p>At a high level, Kerberos authentication involves three parties: the client, the domain controller, and the service. The client first proves its identity to the KDC and receives a <strong>ticket-granting ticket</strong>. Later, when the client wants to access a service such as a file share or web application, it asks the KDC for a service ticket for that specific service. The client presents the service ticket to the service. The service validates the ticket and then decides what the user is allowed to do based on permissions.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">sequenceDiagram</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">participant User as User or computer</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">participant KDC as Domain controller / KDC</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">participant Service as File server or application</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">User->>KDC: Request ticket-granting ticket after sign-in</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">KDC-->>User: Return ticket-granting ticket</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">User->>KDC: Request service ticket for target service</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">KDC-->>User: Return service ticket</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">User->>Service: Present service ticket</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Service-->>User: Allow or deny based on authorization</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="sequenceDiagram  participant User as User or computer  participant KDC as Domain controller / KDC  participant Service as File server or application  User->>KDC: Request ticket-granting ticket after sign-in  KDC-->>User: Return ticket-granting ticket  User->>KDC: Request service ticket for target service  KDC-->>User: Return service ticket  User->>Service: Present service ticket  Service-->>User: Allow or deny based on authorization"><div></div></button></div></figure></div>
+<p>This diagram is simplified. Real Kerberos includes cryptographic keys, ticket lifetimes, authenticators, encryption types, pre-authentication, service principal names, delegation options, and authorization data. The important beginner concept is that Kerberos separates the act of proving identity to the domain from the act of accessing a service.</p>
+<p>A <strong>service principal name</strong>, or <strong>SPN</strong>, identifies a service instance for Kerberos. For example, a file service, SQL Server instance, or HTTP service may need an SPN associated with the account under which the service runs. If the SPN is missing or duplicated, clients may fail to obtain a Kerberos service ticket and may fall back to NTLM or fail authentication entirely.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Kerberos concept</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>KDC</td><td>Authentication service running on domain controllers</td><td>Domain controllers must be reachable and healthy.</td></tr><tr><td>Ticket-granting ticket</td><td>Ticket used to request other tickets</td><td>TGT lifetime and theft affect security.</td></tr><tr><td>Service ticket</td><td>Ticket presented to a specific service</td><td>Requires correct SPNs and service account keys.</td></tr><tr><td>SPN</td><td>Name that maps a service to an account</td><td>Missing or duplicate SPNs cause authentication problems.</td></tr><tr><td>PAC</td><td>Authorization data included in many Windows Kerberos tickets</td><td>Group membership changes may require new tickets or sign-in refresh.</td></tr><tr><td>Delegation</td><td>Allows a service to act on behalf of a user in controlled scenarios</td><td>Misconfiguration can create serious privilege escalation risk.</td></tr></tbody></table>
+<p>Kerberos depends on supporting infrastructure. DNS must help clients find domain controllers and services. Time must be reasonably synchronized because Kerberos uses timestamps to reduce replay attacks. Domain controllers must have current account keys and replication state. Services must run under the account associated with their SPNs. When Kerberos fails, the root cause may be DNS, time, SPNs, service account passwords, domain controller connectivity, encryption type configuration, trust relationships, or delegation settings.</p>
+<p><strong>NTLM</strong> is an older challenge-response authentication protocol. It is still supported because legacy systems, workgroup computers, older applications, IP-address-based access, missing SPNs, or cross-boundary scenarios may require it. NTLM does not use Kerberos tickets. In a domain scenario, the server typically asks a domain controller to validate the client’s response to a challenge.</p>
+<p>NTLM should not be described as sending the user’s cleartext password across the network. It does not normally do that. The problem is that NTLM has security weaknesses and operational limitations compared with Kerberos. It is more exposed to relay attacks when not protected by additional controls, and NTLM hash material can be abused in pass-the-hash scenarios. It also provides less rich authentication behavior than Kerberos in modern domain environments.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Kerberos</th><th>NTLM</th></tr></thead><tbody><tr><td>Preferred in AD DS domains</td><td>Yes</td><td>No, usually legacy or fallback</td></tr><tr><td>Basic model</td><td>Ticket-based</td><td>Challenge-response</td></tr><tr><td>Main authority</td><td>KDC on domain controllers</td><td>Domain controller or local account database validates response</td></tr><tr><td>Service identity</td><td>Uses SPNs</td><td>Does not require SPNs in the same way</td></tr><tr><td>Delegation support</td><td>Supports controlled delegation models</td><td>More limited and generally less preferred</td></tr><tr><td>Common causes of use</td><td>Domain sign-in and domain services with proper SPNs</td><td>Legacy apps, missing SPNs, workgroups, IP access, fallback paths</td></tr></tbody></table>
+<p>Authentication and authorization must remain separate in the reader’s mind. Kerberos or NTLM may prove that a user is who they claim to be. Authorization determines whether that identity can open a file, read a database row, modify a printer, start a service, or administer a server. In Windows environments, authorization often depends on security identifiers, group membership, and access control lists.</p>
+<p>A practical example is a user opening a shared folder. The user signs in to a domain-joined workstation and receives Kerberos tickets. When the user connects to <code dir="auto">\\fileserver\finance</code>, the workstation obtains a service ticket for the file server’s CIFS service. The file server validates the ticket and then checks the folder’s access control list. If the user’s security identifier or group membership matches an allowed entry, access is granted. If not, authentication succeeded but authorization failed.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When a user can sign in but cannot access a resource, do not assume authentication failed. The user may be authenticated correctly but lack the required authorization on the target resource.</p>
+</blockquote>
+<p>Kerberos and NTLM troubleshooting often begins by identifying which protocol was actually used. Administrators may inspect event logs, application logs, security logs, SPNs, DNS records, and client behavior. A common failure pattern is an application expected to use Kerberos but falling back to NTLM because the SPN is not configured correctly. Another common pattern is a user recently added to a group but still using an old ticket that does not yet include the new authorization data.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="group-policy">Group Policy</h2><a class="sl-anchor-link" href="#group-policy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Group Policy”</span></a></div>
+<p><strong>Group Policy</strong> is a Windows management technology that centrally applies configuration settings to users and computers in an AD DS environment. It can configure security settings, password policies, Windows Firewall rules, mapped drives, scripts, registry settings, software installation behavior, desktop restrictions, browser settings, audit policies, and many other operating system or application settings.</p>
+<p>A Group Policy setting is stored in a <strong>Group Policy Object</strong>, or <strong>GPO</strong>. A GPO has two major parts. The <strong>Group Policy container</strong> is stored in Active Directory and contains metadata. The <strong>Group Policy template</strong> is stored in SYSVOL, a replicated folder shared by domain controllers. Clients need both directory access and SYSVOL access to apply policies correctly.</p>
+<p>GPOs do not apply merely because they exist. They must be linked to a scope such as a site, domain, or organizational unit. The policy then applies to users or computers within that scope, subject to inheritance, security filtering, WMI filtering, link order, enforced links, block inheritance, and whether the settings are under Computer Configuration or User Configuration.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Group Policy concept</th><th>Meaning</th><th>Operational concern</th></tr></thead><tbody><tr><td>GPO</td><td>Collection of policy settings</td><td>Should be named, documented, tested, and backed up.</td></tr><tr><td>Link</td><td>Association between a GPO and a site, domain, or OU</td><td>A single GPO can be linked to multiple places.</td></tr><tr><td>Scope</td><td>The users or computers that can receive the GPO</td><td>Determined by link location, filters, and permissions.</td></tr><tr><td>Inheritance</td><td>Policy flow from higher containers to lower containers</td><td>Later policy processing can override earlier settings.</td></tr><tr><td>Security filtering</td><td>Restricts which principals apply the GPO</td><td>Incorrect filtering can over-apply or under-apply settings.</td></tr><tr><td>WMI filtering</td><td>Applies policy based on a query about the target computer</td><td>Powerful but can slow processing and complicate troubleshooting.</td></tr><tr><td>SYSVOL</td><td>Replicated share containing GPO template data</td><td>Replication or access problems can break policy application.</td></tr></tbody></table>
+<p>The default processing order is often summarized as <strong>LSDOU</strong>: Local, Site, Domain, Organizational Unit. Local policy is processed first, then site-linked GPOs, then domain-linked GPOs, then OU-linked GPOs. In nested OUs, parent OU policies are processed before child OU policies. Later settings can override earlier settings when there is a conflict, although enforced links, block inheritance, loopback processing, and policy-specific behavior can change the result.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Local policy</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Site-linked GPOs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Domain-linked GPOs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Parent OU-linked GPOs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Child OU-linked GPOs closest to the object</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Local policy  ↓Site-linked GPOs  ↓Domain-linked GPOs  ↓Parent OU-linked GPOs  ↓Child OU-linked GPOs closest to the object"><div></div></button></div></figure></div>
+<p>Computer settings generally apply when the computer starts and during background refresh. User settings apply when the user signs in and during background refresh. Some settings require a restart, sign-out, network connectivity, or synchronous processing. Group Policy is not an instant configuration mechanism. Changes must replicate, clients must refresh policy, and some settings do not take effect until a later event.</p>
+<p>Group Policy includes both policies and preferences. Policies are usually enforced settings that the user or local administrator cannot easily override without changing the applied policy. Preferences can configure default values such as drive mappings, shortcuts, local groups, printers, or registry values. Preferences are useful but should not be treated as a secure secret store. Historically, some preference mechanisms were misused to distribute passwords, which created serious security exposure.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Group Policy can improve security at scale, but a poorly scoped GPO can weaken many systems at once. Changes to security baselines, firewall settings, local administrators, scripts, or credential-related settings should be tested before broad deployment.</p>
+</blockquote>
+<p>Group Policy troubleshooting often uses a layered approach. First confirm that the user or computer object is in the expected OU. Then confirm that the GPO is linked to the expected container. Then check whether inheritance, enforced links, block inheritance, security filtering, WMI filtering, or loopback processing changes the result. Finally, check whether SYSVOL replication and client-side processing completed successfully.</p>
+<p>Common tools and commands include Group Policy Management Console, Group Policy Results, Group Policy Modeling, <code dir="auto">gpupdate</code>, and <code dir="auto">gpresult</code>. These should be used carefully in production environments because changing policy scope can have broad effects.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">gpresult </span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">r</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">gpupdate </span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">force</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="gpresult /rgpupdate /force"><div></div></button></div></figure></div>
+<p>These commands are shown only as examples. <code dir="auto">gpresult /r</code> summarizes applied policy for the current user or computer context. <code dir="auto">gpupdate /force</code> asks the computer to reapply policy. In a production environment, administrators should understand the impact before forcing policy refresh broadly, especially for settings that can trigger software installation, restarts, drive mappings, or security changes.</p>
+<p>A good Group Policy design is simple, documented, and predictable. Organizations should avoid creating many overlapping GPOs with unclear names and conflicting settings. They should separate broad security baselines from specialized exceptions, minimize unnecessary WMI filters, avoid overusing enforced links and block inheritance, and document why each important GPO exists.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="dns-in-active-directory-environments">DNS in Active Directory Environments</h2><a class="sl-anchor-link" href="#dns-in-active-directory-environments"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “DNS in Active Directory Environments”</span></a></div>
+<p>DNS is not optional in an AD DS environment. Active Directory uses DNS names and DNS service records so clients and servers can locate domain controllers, Kerberos services, LDAP services, global catalog servers, and domain-related resources. Many AD DS problems that look like authentication or replication failures are actually DNS problems.</p>
+<p>A domain has a DNS name, such as <code dir="auto">corp.example.com</code>. Domain controllers register service records under that namespace, including records in the <code dir="auto">_msdcs</code> area. These records help clients locate domain controllers and services. When a domain-joined computer starts, signs in, or needs a domain service, it uses DNS to locate an appropriate domain controller.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>DNS element</th><th>Role in AD DS</th></tr></thead><tbody><tr><td>Domain DNS zone</td><td>Holds records for the AD DS domain namespace.</td></tr><tr><td>SRV records</td><td>Advertise services such as LDAP, Kerberos, and global catalog.</td></tr><tr><td><code dir="auto">_msdcs</code> records</td><td>Help locate domain controllers and replication-related services.</td></tr><tr><td>Dynamic updates</td><td>Allow domain members and domain controllers to register records.</td></tr><tr><td>AD-integrated zones</td><td>Store DNS zone data in AD DS and replicate it through directory replication.</td></tr><tr><td>Sites and subnets</td><td>Help clients find domain controllers near their network location.</td></tr></tbody></table>
+<p>A common beginner mistake is configuring domain-joined computers to use public DNS resolvers directly. A workstation that uses only an internet DNS service may be able to resolve public websites but fail to find domain controllers. Domain-joined clients should normally use DNS servers that know about the AD DS namespace. Those internal DNS servers can forward unknown public queries to external resolvers as appropriate.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Domain-joined client</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ DNS query for domain services</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Internal AD-aware DNS server</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ if public name is needed</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Forwarder or recursive DNS path</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Internet DNS</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Domain-joined client  ↓ DNS query for domain servicesInternal AD-aware DNS server  ↓ if public name is neededForwarder or recursive DNS path  ↓Internet DNS"><div></div></button></div></figure></div>
+<p>AD-integrated DNS zones are common because they store DNS data in Active Directory and replicate it among domain controllers that host DNS. This improves consistency and allows secure dynamic updates. Secure dynamic update helps prevent unauthorized systems from registering or changing records in the domain zone.</p>
+<p>DNS also interacts with AD DS sites. If sites and subnets are configured correctly, a client can discover a domain controller in or near its site. If sites and subnets are missing or incorrect, clients may authenticate across slow links, apply Group Policy slowly, or use remote domain controllers unnecessarily. This may appear as slow logon, intermittent authentication failures, or uneven domain controller load.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>DNS failure pattern</th><th>Possible result</th></tr></thead><tbody><tr><td>Client uses external DNS only</td><td>Cannot locate domain controllers or domain services.</td></tr><tr><td>Missing or stale SRV records</td><td>Authentication and domain join failures.</td></tr><tr><td>Incorrect site/subnet mapping</td><td>Clients use distant domain controllers.</td></tr><tr><td>Broken dynamic updates</td><td>Computer records become missing or stale.</td></tr><tr><td>Misconfigured forwarders</td><td>Public name resolution fails from domain clients.</td></tr><tr><td>Split-brain DNS mistakes</td><td>Internal and external names resolve inconsistently.</td></tr><tr><td>Stale domain controller records</td><td>Clients try to contact removed or failed domain controllers.</td></tr></tbody></table>
+<p>Because DNS is foundational, domain controller changes must include DNS planning. Promoting a new domain controller, removing an old one, changing IP addresses, moving services between sites, or changing network subnets can all affect how clients find identity services. Administrators should validate DNS records and domain controller health after such changes.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When AD DS authentication, domain join, Group Policy, or replication behaves strangely, check DNS early. Correct credentials cannot compensate for a client that cannot locate the right domain services.</p>
+</blockquote>
+<p>DNS security matters as well. Attackers may attempt to abuse name resolution to redirect clients, capture authentication attempts, or disrupt services. Internal DNS zones should use secure dynamic updates where appropriate, restrict zone transfers, control administrative permissions, monitor unusual changes, and remove stale records through a managed process.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="organizational-units-and-delegation">Organizational Units and Delegation</h2><a class="sl-anchor-link" href="#organizational-units-and-delegation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Organizational Units and Delegation”</span></a></div>
+<p>An <strong>organizational unit</strong>, or <strong>OU</strong>, is a container inside an AD DS domain. OUs are used mainly for two purposes: delegating administration and scoping Group Policy. They help administrators organize users, computers, groups, and service accounts in a way that supports management.</p>
+<p>An OU is not the same thing as a security group. Putting a user into an OU does not grant access to a file share, database, printer, or application. Access control normally depends on security groups and permissions. OUs affect management scope and policy processing. Groups affect authorization and membership-based access.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Structure</th><th>Main purpose</th><th>Example</th></tr></thead><tbody><tr><td>OU</td><td>Organize objects for management and policy</td><td><code dir="auto">OU=Workstations,OU=London</code> receives workstation policies.</td></tr><tr><td>Security group</td><td>Grant access or assign rights</td><td><code dir="auto">Finance-Reports-Read</code> is allowed to read a reporting folder.</td></tr><tr><td>Distribution group</td><td>Email distribution in mail systems</td><td><code dir="auto">All London Staff</code> receives announcements.</td></tr><tr><td>Domain</td><td>Authentication and directory partition</td><td><code dir="auto">corp.example.com</code> contains users, computers, and groups.</td></tr></tbody></table>
+<p>Delegation allows a central AD DS team to grant limited administrative authority without making every administrator a Domain Admin. For example, help desk staff may be allowed to reset passwords for ordinary users in a specific OU. A desktop team may be allowed to join computers to the domain or manage workstation objects. A regional IT team may manage users and computers for one location. Delegation is implemented through access control on directory objects and containers.</p>
+<p>Good delegation follows least privilege. A person responsible for resetting passwords in one department should not automatically be able to modify privileged groups, change domain controller settings, edit all GPOs, or administer servers. Delegated permissions should be documented, reviewed, and tested. Over time, delegated rights can accumulate and create hidden privilege paths.</p>
+<p>OU design often has to balance competing needs. One team may want OUs organized by geography. Another may want them organized by department. A security team may want separate OUs for privileged accounts, servers, workstations, kiosks, and service accounts. A desktop team may want OUs aligned with different software or policy baselines. A clean design usually reflects administrative ownership and policy requirements rather than the company org chart alone.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>OU design question</th><th>Why it matters</th></tr></thead><tbody><tr><td>Who administers these objects?</td><td>Supports delegation without excessive privileges.</td></tr><tr><td>Which Group Policies should apply?</td><td>Determines policy inheritance and scope.</td></tr><tr><td>Are these users or computers?</td><td>Separating object types can simplify policy design.</td></tr><tr><td>Are these privileged identities?</td><td>Privileged objects need stricter control and monitoring.</td></tr><tr><td>Are these servers, workstations, or special-purpose devices?</td><td>Different system types require different baselines.</td></tr><tr><td>Will this structure survive reorganization?</td><td>Frequent business changes should not require constant directory redesign.</td></tr></tbody></table>
+<p>A common pattern is to separate users and computers into different OU branches, then further separate workstations, servers, privileged accounts, service accounts, disabled accounts, and administrative groups. The exact structure depends on the organization. A small company may need a simple structure. A large enterprise may need carefully documented delegation and policy boundaries.</p>
+<p>Group design is separate from OU design but closely related to authorization. Many Windows environments use group nesting strategies so access can be managed clearly. One common principle is to place user accounts into role or department groups, place those groups into resource access groups, and apply permissions to the resource groups. This avoids assigning permissions directly to individual users and makes access review easier.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User account</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ member of</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Business role group</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ member of</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Resource access group</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ granted permission on</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">File share, application, or system</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User account  ↓ member ofBusiness role group  ↓ member ofResource access group  ↓ granted permission onFile share, application, or system"><div></div></button></div></figure></div>
+<p>Privileged groups require special care. Built-in groups such as Domain Admins, Enterprise Admins, Administrators, Account Operators, Server Operators, Backup Operators, and groups with delegated rights can create powerful access paths. Some groups may seem harmless until their rights are understood. Backup rights, for example, can allow access to protected data. Rights to modify GPOs or add members to local administrators groups can become broad administrative power.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> OU structure is easier to change than domain or forest structure, but it is still operationally important. Moving a user or computer to a different OU can change applied policies, delegated administrators, scripts, software deployment, firewall settings, and security baseline behavior.</p>
+</blockquote>
+<p>Delegation should be tested with accounts that have only the delegated rights, not with Domain Admin accounts. This confirms that the intended task works and unintended tasks remain blocked. It is also wise to keep privileged administrative accounts in protected OUs with restricted delegation and carefully controlled policy inheritance.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="microsoft-entra-id-and-hybrid-identity">Microsoft Entra ID and Hybrid Identity</h2><a class="sl-anchor-link" href="#microsoft-entra-id-and-hybrid-identity"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Microsoft Entra ID and Hybrid Identity”</span></a></div>
+<p>Microsoft Entra ID is a cloud identity and access management service used for Microsoft 365, Azure, SaaS applications, modern authentication, Conditional Access, identity governance, and many cloud application scenarios. It is historically related to the name Azure Active Directory, but it is not simply “Active Directory in the cloud.” It does not behave like a traditional domain controller and does not natively provide the same LDAP, Kerberos, NTLM, domain join, or Group Policy model as AD DS.</p>
+<p>The distinction matters because many organizations use both systems. AD DS may remain authoritative for on-premises accounts, domain-joined Windows devices, file servers, legacy applications, Kerberos, NTLM, and LDAP-based integrations. Microsoft Entra ID may be the control plane for Microsoft 365, cloud apps, Conditional Access, MFA, OAuth, OpenID Connect, SAML, application assignments, device compliance signals, and external collaboration.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capability</th><th>AD DS</th><th>Microsoft Entra ID</th></tr></thead><tbody><tr><td>Primary environment</td><td>On-premises and domain-based infrastructure</td><td>Cloud identity and application access</td></tr><tr><td>Common protocols</td><td>Kerberos, NTLM, LDAP, SMB-related Windows authentication</td><td>OAuth 2.0, OpenID Connect, SAML, WS-Federation, modern auth flows</td></tr><tr><td>Device model</td><td>Domain join and Group Policy</td><td>Microsoft Entra join, hybrid join, device compliance with management tools</td></tr><tr><td>Application fit</td><td>Legacy and intranet applications</td><td>SaaS, cloud apps, modern line-of-business apps</td></tr><tr><td>Policy model</td><td>Group Policy and access control lists</td><td>Conditional Access, app assignments, identity governance</td></tr><tr><td>Administrative model</td><td>Domains, OUs, groups, delegated rights</td><td>Roles, administrative units, groups, Conditional Access, governance workflows</td></tr></tbody></table>
+<p><strong>Hybrid identity</strong> connects AD DS and Microsoft Entra ID so users can have a consistent identity across on-premises and cloud services. The most common model synchronizes user, group, and device-related attributes from on-premises AD DS to Microsoft Entra ID. Users then access cloud services using accounts that are connected to their on-premises identities.</p>
+<p>Hybrid identity does not mean every attribute and password flows in every direction. Synchronization is configured. Some objects may be in scope and others out of scope. Some attributes may be mastered on-premises, and some may be cloud-managed. Some features support writeback from cloud to on-premises, but writeback is not the same as full bidirectional replication. Source of authority is a central design concept.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hybrid identity concept</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>Source of authority</td><td>The system where an identity or attribute is mastered</td><td>Editing the wrong side may fail or be overwritten.</td></tr><tr><td>Synchronization scope</td><td>Which objects and attributes are synchronized</td><td>Incorrect scope can omit users or expose unwanted objects.</td></tr><tr><td>Password hash synchronization</td><td>Enables cloud sign-in using synchronized password-derived data</td><td>Does not mean plaintext passwords are copied to the cloud.</td></tr><tr><td>Pass-through authentication</td><td>Cloud sign-in is validated by on-premises agents</td><td>Agent availability and on-premises dependency matter.</td></tr><tr><td>Federation</td><td>Authentication is redirected to another identity provider such as AD FS</td><td>Adds flexibility but also operational dependency.</td></tr><tr><td>Seamless SSO</td><td>Allows domain-joined users to access cloud resources with reduced prompts</td><td>Requires correct configuration and security monitoring.</td></tr><tr><td>Hybrid join</td><td>Connects Windows device identity to both AD DS and Microsoft Entra ID</td><td>Device registration and synchronization must work correctly.</td></tr></tbody></table>
+<p>Microsoft Entra Connect Sync and Microsoft Entra Cloud Sync are synchronization technologies used in different scenarios. Connect Sync has historically been widely used for complex hybrid identity synchronization from AD DS to Microsoft Entra ID. Cloud Sync uses lightweight agents and cloud-managed configuration for many synchronization scenarios. The correct choice depends on topology, feature requirements, source-of-authority model, writeback needs, multi-forest design, operational constraints, and current vendor support.</p>
+<p>A simple hybrid identity flow may look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Human resources system</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ creates or updates employee record</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">On-premises identity process</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ creates AD DS user account</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">AD DS</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ synchronization tool exports scoped attributes</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Microsoft Entra ID</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ user accesses</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Microsoft 365, SaaS, Azure, and cloud applications</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Human resources system  ↓ creates or updates employee recordOn-premises identity process  ↓ creates AD DS user accountAD DS  ↓ synchronization tool exports scoped attributesMicrosoft Entra ID  ↓ user accessesMicrosoft 365, SaaS, Azure, and cloud applications"><div></div></button></div></figure></div>
+<p>A more mature design ties identity lifecycle to business processes. Hiring creates accounts. Role changes update group memberships and access packages. Leave events disable access quickly. Termination removes or disables accounts, revokes sessions, rotates credentials where needed, and preserves records according to policy. Hybrid identity is most reliable when lifecycle ownership is clear.</p>
+<p>Microsoft Entra Domain Services is another related service that often causes confusion. It provides managed domain services such as domain join, LDAP, Kerberos, NTLM, and Group Policy for certain Azure-hosted workloads that still require AD DS-compatible behavior. It is not the same as Microsoft Entra ID, and it is not simply an on-premises domain controller moved to the cloud. It is a managed domain with specific synchronization and administration behavior. It can be useful for legacy workloads, but new cloud-native applications should generally use modern identity protocols directly.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Microsoft Entra ID, AD DS, and Microsoft Entra Domain Services are three different identity options. Their names are similar, but their protocols, administration models, and best-use scenarios differ.</p>
+</blockquote>
+<p>Hybrid identity security requires careful design. If on-premises AD DS is compromised and synchronized to Microsoft Entra ID, attackers may be able to affect cloud identity. If cloud privileged roles are compromised, attackers may affect cloud resources and potentially hybrid management paths. The boundary between on-premises and cloud identity should be treated as a high-risk integration, not as a simple convenience feature.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="identity-synchronization-and-common-failure-modes">Identity Synchronization and Common Failure Modes</h2><a class="sl-anchor-link" href="#identity-synchronization-and-common-failure-modes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Identity Synchronization and Common Failure Modes”</span></a></div>
+<p>Identity synchronization is the process of moving selected identity data from one system to another according to rules. In hybrid Microsoft environments, synchronization commonly moves objects and attributes from AD DS to Microsoft Entra ID. This may include user identities, group objects, group membership, device-related objects, contact information, user principal names, proxy addresses, and selected credential-related data depending on configuration.</p>
+<p>Synchronization seems simple when described as “copy users to the cloud,” but production identity synchronization is rule-based and stateful. The synchronization engine needs to know which objects are in scope, how to join existing cloud and on-premises objects, which attributes win in conflicts, how deletions are handled, which attributes are transformed, and how to recover from errors.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Synchronization element</th><th>Purpose</th><th>Failure risk</th></tr></thead><tbody><tr><td>Scope filtering</td><td>Determines which objects synchronize</td><td>Users missing from cloud or unintended objects synchronized.</td></tr><tr><td>Attribute mapping</td><td>Defines how source attributes become target attributes</td><td>Incorrect names, addresses, or identifiers.</td></tr><tr><td>Source anchor</td><td>Stable identifier linking source and target objects</td><td>Duplicate or disconnected cloud accounts.</td></tr><tr><td>Join rules</td><td>Match source objects to existing target objects</td><td>Wrong account matched or duplicate account created.</td></tr><tr><td>Password-related sync</td><td>Supports sign-in methods such as password hash synchronization</td><td>Users cannot sign in after password change or sync failure.</td></tr><tr><td>Deletion handling</td><td>Controls what happens when objects leave scope or are deleted</td><td>Accidental mass deletion or stale accounts.</td></tr><tr><td>Scheduler and agents</td><td>Run synchronization cycles and connect systems</td><td>Delayed updates or complete sync outage.</td></tr><tr><td>Error quarantine</td><td>Protects the system from repeated bad changes</td><td>Updates stop for affected objects until errors are resolved.</td></tr></tbody></table>
+<p>A frequent failure is a user not appearing in Microsoft Entra ID. Possible causes include OU filtering, disabled sync rules, unsupported attributes, invalid characters, duplicate values, licensing assumptions, sync service failure, or the object being outside the configured scope. Another frequent failure is a user appearing but being unable to sign in because password synchronization, pass-through authentication, federation, or account status is not working as expected.</p>
+<p>Identity attributes often have uniqueness requirements. A user principal name, email address, proxy address, or immutable identifier may conflict with another object. Duplicate attributes can prevent synchronization or cause confusing access behavior. Organizations that have gone through mergers, domain migrations, renames, or tenant consolidations are especially likely to encounter duplicate or inconsistent attributes.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Symptom</th><th>Possible causes</th><th>First checks</th></tr></thead><tbody><tr><td>User missing from cloud directory</td><td>Object out of scope, sync service stopped, filtering, invalid attribute</td><td>Sync scope, connector status, error logs, object attributes</td></tr><tr><td>User exists twice</td><td>Join rule failure, changed source anchor, prior cloud-only account</td><td>Immutable ID/source anchor, UPN, proxy addresses, match history</td></tr><tr><td>Password works on-premises but not in cloud</td><td>Password sync delay, PTA agent issue, federation issue, account status mismatch</td><td>Sign-in method, sync health, agent health, recent password change</td></tr><tr><td>Group membership not reflected</td><td>Sync delay, nested group limitation, group out of scope, stale token</td><td>Group object scope, membership rules, token/session refresh</td></tr><tr><td>Attribute cannot be edited in cloud</td><td>Object is mastered on-premises</td><td>Source of authority and synchronized attribute rules</td></tr><tr><td>User cannot access SaaS app after group change</td><td>App assignment delay, token cache, group claim limits, sync delay</td><td>Assignment, token refresh, group sync, application logs</td></tr><tr><td>Hybrid joined device missing</td><td>Device registration failure, SCP or sync issue, network or policy issue</td><td>Device registration status, sync scope, event logs, join state</td></tr><tr><td>Mass deletion warning</td><td>OU filtering or source deletion removed many objects</td><td>Recent changes, deletion threshold, staging or rollback plan</td></tr></tbody></table>
+<p>Synchronization latency is normal. A change in AD DS may need to replicate to the domain controller used by the synchronization tool, be processed by the sync cycle, be exported to Microsoft Entra ID, and then be reflected in application tokens or sessions. A user added to a group may still need to sign out and back in or wait for token refresh before an application sees the new authorization data.</p>
+<p>A dangerous failure mode is accidental deletion or de-scoping. If an administrator changes OU filtering, moves many objects, or deletes a source OU, the synchronization system may interpret the objects as deleted or removed from scope. Mature environments use accidental deletion protection, staging changes, monitoring, change approvals, and recovery procedures for synchronization changes.</p>
+<p>Another failure mode is source-of-authority confusion. A help desk technician may try to edit a synchronized user’s email address in the cloud admin portal, only to find the field unavailable or overwritten later. This is not necessarily a bug. It may be a sign that the attribute is mastered in AD DS and synchronized to the cloud. Operational teams need clear instructions about where each common identity attribute is edited.</p>
+<p>Identity synchronization should be monitored like production infrastructure. It should have owners, health checks, alerting, change control, documented topology, emergency contacts, and recovery procedures. The organization should know what happens if synchronization stops for an hour, a day, or longer. It should also understand which services depend on synchronized objects and which continue working temporarily with cached data or existing sessions.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Synchronization is not a backup. It may copy mistakes, deletions, and bad attributes from one system to another. Directory backup, recycle bin features, change history, staging, and recovery procedures remain necessary.</p>
+</blockquote>
+<p>A practical troubleshooting sequence for hybrid identity begins with the affected identity and follows the path of authority. Determine whether the object is cloud-only or synchronized. Check whether the on-premises object exists and is in scope. Check relevant attributes and uniqueness constraints. Check synchronization health and recent errors. Check sign-in logs or application logs. Check whether the user’s token or session needs to refresh. Avoid changing multiple systems at once without understanding which one is authoritative.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that Active Directory is only a user database. AD DS stores user accounts, but it also supports computer identities, groups, service accounts, authentication, authorization data, Group Policy, domain controller discovery, replication, and infrastructure integration. Treating it as a simple account table leads to poor operational decisions.</p>
+<p>Another misunderstanding is that a domain controller is only an LDAP server. Domain controllers can answer LDAP queries, but they also provide Kerberos, NTLM validation, DNS in many deployments, replication, Group Policy support through SYSVOL, global catalog functions when configured, and domain management roles. Losing domain controllers affects far more than directory search.</p>
+<p>Many beginners assume that OUs grant access. OUs organize objects and scope administration or Group Policy. Security groups and access control lists normally grant access to resources. Moving a user to a different OU may change policies or delegated administrators, but it does not automatically grant the user access to a file share.</p>
+<p>It is also common to assume that Group Policy applies instantly. In reality, policy depends on replication, client refresh, startup, sign-in, background processing, filtering, and client-side extensions. Some settings require a reboot or sign-out. Troubleshooting Group Policy requires examining scope and processing, not just checking whether a GPO exists.</p>
+<p>A fifth misunderstanding is that Microsoft Entra ID is simply cloud-hosted Active Directory. Microsoft Entra ID is a cloud identity service with modern application authentication, Conditional Access, cloud roles, and SaaS integration. AD DS is a domain-based directory and authentication service that supports Kerberos, NTLM, LDAP, domain join, and Group Policy. Hybrid identity can connect them, but it does not make them identical.</p>
+<p>Another misunderstanding is that synchronization means two systems are always the same. Synchronization has scope, rules, filters, latency, conflicts, and source-of-authority behavior. Some objects are cloud-only, some are synchronized, and some features write back selected data. Assuming perfect bidirectional equality can cause mistakes.</p>
+<p>Finally, some teams assume that if cloud MFA is enabled, on-premises AD DS is automatically secure. MFA can greatly improve many cloud sign-in paths, but AD DS still needs privileged access controls, domain controller protection, tiered administration, patching, monitoring, secure configuration, backup, recovery testing, NTLM reduction, Kerberos hygiene, and service account management.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>AD DS security begins with domain controllers. Domain controllers should be treated as highly sensitive servers. They should not be used for ordinary browsing, email, unrelated applications, or administrative convenience tools. They should be patched, monitored, backed up, physically or logically protected, and administered only by trusted personnel using controlled administrative workstations or equivalent hardened access paths.</p>
+<p>Privileged groups require strict control. Membership in Domain Admins, Enterprise Admins, Administrators, Account Operators, Backup Operators, Server Operators, DNSAdmins, groups that can edit powerful GPOs, and groups with delegated rights should be reviewed regularly. Many real compromises escalate through excessive group membership, stale administrative accounts, delegated rights that no one remembers, or service accounts with broad privileges.</p>
+<p>Privileged administration should use separate accounts. A user who reads email and browses the web should not use the same account for domain administration. Administrative accounts should have limited use, strong authentication where supported, logging, just-in-time controls where available, and clear ownership. Some organizations use an administrative tiering model that separates domain controller administration, server administration, workstation administration, and cloud administration.</p>
+<p>Service accounts need lifecycle management. Applications often run under accounts that have passwords, SPNs, delegation settings, or local privileges. Unmanaged service accounts may have passwords that never rotate, excessive privileges, unclear owners, and no monitoring. Group Managed Service Accounts, or gMSAs, can reduce some password-management risk for supported services, but they still require correct scoping, SPN management, and application support.</p>
+<p>Kerberos delegation is powerful and risky. It allows services to access other services on behalf of users in defined scenarios. Unconstrained delegation, overly broad constrained delegation, and resource-based constrained delegation misconfiguration can create serious attack paths. Delegation should be used only where needed, documented, and reviewed.</p>
+<p>NTLM should be reduced where practical, but it cannot always be disabled immediately. Many environments still contain legacy applications or systems that depend on NTLM. A responsible NTLM reduction program inventories NTLM use, identifies owners, updates applications, configures protections against relay where possible, and phases changes carefully. Abruptly disabling NTLM without testing can break production access.</p>
+<p>DNS and time synchronization are operational foundations. Domain-joined systems should use appropriate internal DNS. Domain controllers should register correct records. Sites and subnets should be maintained. Time hierarchy should be healthy because Kerberos depends on reasonable time agreement. A broken time source can become an authentication incident.</p>
+<p>Backups and recovery planning are essential. AD DS recovery is not the same as restoring an ordinary file server. Administrators must understand system state backup, domain controller restore behavior, the Active Directory Recycle Bin where enabled, authoritative and non-authoritative restore concepts, FSMO role recovery, SYSVOL recovery, DNS recovery, and how to rebuild identity services after a severe compromise. Recovery procedures should be tested in a lab or recovery environment.</p>
+<p>Monitoring should include changes to privileged groups, GPOs, domain controller configuration, replication health, DNS records, service account behavior, suspicious Kerberos activity, NTLM usage, account lockouts, unusual logon patterns, and synchronization health. Logs are useful only if they are collected, retained, protected, and reviewed.</p>
+<p>Hybrid identity adds another security layer. Synchronization servers, cloud sync agents, federation servers, pass-through authentication agents, privileged cloud roles, application registrations, and Conditional Access policies all become part of the trusted identity environment. A compromised synchronization server or overprivileged cloud admin can affect many users.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Control area</th><th>Practical action</th></tr></thead><tbody><tr><td>Domain controllers</td><td>Harden, patch, monitor, restrict logon, and back up.</td></tr><tr><td>Privileged groups</td><td>Minimize membership and review changes.</td></tr><tr><td>Administrative accounts</td><td>Separate from daily-use accounts and monitor closely.</td></tr><tr><td>Service accounts</td><td>Assign owners, minimize privileges, rotate or manage credentials.</td></tr><tr><td>Group Policy</td><td>Test, document, back up, and restrict editing rights.</td></tr><tr><td>DNS</td><td>Use secure dynamic updates and monitor critical records.</td></tr><tr><td>NTLM</td><td>Inventory, protect, reduce, and replace where practical.</td></tr><tr><td>Synchronization</td><td>Monitor health, protect agents, stage changes, and document source of authority.</td></tr><tr><td>Recovery</td><td>Test AD DS and hybrid identity recovery procedures.</td></tr></tbody></table>
+<p>Operational discipline matters because identity changes often have broad impact. A mistaken GPO can weaken every workstation. A bad DNS change can prevent domain logon. A group membership error can expose confidential files. A sync filtering mistake can remove many users from cloud services. Identity infrastructure should be managed through documented change processes, tested changes, and clear rollback plans.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Active Directory Domain Services</td><td>Microsoft’s domain-based directory service for storing identities, computers, groups, policy data, and authentication information in many Windows enterprise environments.</td></tr><tr><td>Domain controller</td><td>A server that hosts AD DS directory data for a domain and provides authentication, replication, and related domain services.</td></tr><tr><td>Forest</td><td>The top-level AD DS logical structure containing one or more domains that share schema, configuration, and global catalog.</td></tr><tr><td>Domain</td><td>A partition and authentication realm within an AD DS forest, commonly associated with a DNS name.</td></tr><tr><td>Global catalog</td><td>A forest-wide searchable catalog containing information about objects across domains.</td></tr><tr><td>Schema</td><td>The set of definitions that controls which object classes and attributes can exist in AD DS.</td></tr><tr><td>Trust</td><td>A relationship that allows identities from one domain or forest to be recognized by another, subject to authorization.</td></tr><tr><td>Organizational unit</td><td>A container within a domain used to organize objects for delegation and Group Policy scope.</td></tr><tr><td>Group Policy Object</td><td>A collection of configuration settings that can be linked to sites, domains, or OUs and applied to users or computers.</td></tr><tr><td>SYSVOL</td><td>A replicated domain controller share that stores Group Policy template data and scripts.</td></tr><tr><td>Kerberos</td><td>A ticket-based authentication protocol used as the preferred authentication method in AD DS domain environments.</td></tr><tr><td>Key Distribution Center</td><td>The Kerberos service, running on domain controllers, that issues ticket-granting tickets and service tickets.</td></tr><tr><td>Ticket-granting ticket</td><td>A Kerberos ticket that allows a client to request service tickets without re-entering credentials.</td></tr><tr><td>Service principal name</td><td>A name that identifies a service instance for Kerberos authentication.</td></tr><tr><td>NTLM</td><td>An older Windows challenge-response authentication protocol still used for legacy and fallback scenarios.</td></tr><tr><td>LDAP</td><td>Lightweight Directory Access Protocol, commonly used to query and interact with directory services.</td></tr><tr><td>SRV record</td><td>A DNS record type that advertises the location of services, including AD DS domain services.</td></tr><tr><td>FSMO role</td><td>A special AD DS operations master role used for tasks that are not handled as ordinary multi-master updates.</td></tr><tr><td>Microsoft Entra ID</td><td>Microsoft’s cloud identity and access management service for modern applications, Microsoft 365, Azure, and SaaS access.</td></tr><tr><td>Hybrid identity</td><td>An identity architecture that connects on-premises identity systems such as AD DS with cloud identity systems such as Microsoft Entra ID.</td></tr><tr><td>Microsoft Entra Connect Sync</td><td>A synchronization technology commonly used to synchronize identities from AD DS to Microsoft Entra ID.</td></tr><tr><td>Microsoft Entra Cloud Sync</td><td>A cloud-managed, agent-based synchronization option for selected hybrid identity scenarios.</td></tr><tr><td>Source of authority</td><td>The system where an identity object or attribute is considered mastered and should be changed.</td></tr><tr><td>Group Managed Service Account</td><td>A domain account type designed to help supported Windows services use automatically managed passwords.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an AD DS logical hierarchy with a forest at the top, two domains beneath it, OUs inside each domain, and users, groups, computers, and service accounts inside OUs. Include a note that groups grant access while OUs organize administration and policy.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show Kerberos authentication from a domain-joined client to a domain controller and then to a file server or application. Label the ticket-granting ticket, service ticket, SPN, and authorization check.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a hybrid identity flow from HR system to AD DS, then through Microsoft Entra Connect Sync or Microsoft Entra Cloud Sync to Microsoft Entra ID, then onward to Microsoft 365, SaaS applications, and cloud resources. Mark where source of authority and synchronization scope apply.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why is enterprise identity infrastructure more than a simple user database?</li>
+<li>What role does a domain controller play in an AD DS environment?</li>
+<li>How does a forest differ from a domain?</li>
+<li>Why is the forest usually treated as the main AD DS security boundary?</li>
+<li>What does a trust relationship allow, and what does it not automatically grant?</li>
+<li>How does Kerberos authentication differ from NTLM authentication?</li>
+<li>Why are service principal names important for Kerberos?</li>
+<li>What is the default Group Policy processing order, and why does order matter?</li>
+<li>Why is DNS a critical dependency for Active Directory?</li>
+<li>What is the difference between an OU and a security group?</li>
+<li>Why should privileged group membership be reviewed carefully?</li>
+<li>How is Microsoft Entra ID different from AD DS?</li>
+<li>What does source of authority mean in a hybrid identity environment?</li>
+<li>Why is identity synchronization not the same as backup?</li>
+<li>Name three common causes of hybrid identity synchronization failures.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design and analyze a small enterprise identity structure without making changes to a production directory.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="safety-and-setup">Safety and Setup</h3><a class="sl-anchor-link" href="#safety-and-setup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safety and Setup”</span></a></div>
+<p>Use a paper design, a classroom lab, or a nonproduction training environment. Do not modify a real production domain, synchronization configuration, Group Policy, privileged group membership, or DNS zone for this exercise.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Create a fictional organization with three departments, two office locations, ordinary users, privileged administrators, workstations, servers, and at least two line-of-business applications.</li>
+<li>Sketch an AD DS logical structure with one forest, one domain, and an OU structure that separates users, workstations, servers, service accounts, privileged accounts, and disabled accounts.</li>
+<li>Define at least five security groups for resource access. Explain which resources each group controls.</li>
+<li>Define at least four GPOs, such as workstation baseline, server baseline, browser configuration, and restricted local administrators. Identify where each GPO should be linked.</li>
+<li>Identify which administrative tasks could be delegated to help desk staff without making them Domain Admins.</li>
+<li>Draw a simple Kerberos flow for a user accessing a file server.</li>
+<li>Define a hybrid identity flow from AD DS to Microsoft Entra ID. Identify which attributes are mastered on-premises and which cloud services consume the synchronized identity.</li>
+<li>List five failure scenarios, such as DNS misconfiguration, missing SPN, broken sync agent, accidental OU filtering change, or stale group membership. For each, write the first three checks you would perform.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to distinguish domains, forests, OUs, groups, GPOs, and hybrid synchronization components; explain how AD DS supports authentication and policy; and reason about common operational failures without treating identity infrastructure as a black box.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Enterprise identity infrastructure provides the directory, authentication, authorization data, policy mechanisms, and administrative structures that allow users, devices, services, and applications to operate together. In many organizations, Active Directory Domain Services remains a central part of this infrastructure, especially for Windows domains, legacy applications, Kerberos, NTLM, LDAP, domain-joined systems, Group Policy, and on-premises resource access.</p>
+<p>AD DS uses forests, domains, trusts, domain controllers, organizational units, groups, and sites to organize identity and infrastructure. The forest is the top-level logical structure and is usually treated as the main security boundary. Domains partition identity data and provide authentication realms. OUs organize objects for delegation and Group Policy scope, while security groups are used for access control.</p>
+<p>Kerberos is the preferred authentication protocol in AD DS domain environments. It uses tickets issued by a Key Distribution Center on domain controllers. NTLM remains available for legacy and fallback scenarios, but it has weaker security properties and should be reduced where practical. Authentication proves identity; authorization determines access.</p>
+<p>Group Policy centrally applies configuration to users and computers. It depends on GPO links, scope, inheritance, filtering, replication, SYSVOL, and client-side processing. DNS is a critical dependency because clients use DNS records to locate domain controllers and domain services. Misconfigured DNS can appear as authentication, domain join, Group Policy, or replication failure.</p>
+<p>Modern enterprises often combine AD DS with Microsoft Entra ID. Hybrid identity synchronizes selected objects and attributes so users can access both on-premises and cloud resources. This design requires careful attention to source of authority, synchronization scope, password and sign-in methods, cloud roles, and operational monitoring. Synchronization is powerful, but it can also copy errors and expose design weaknesses.</p>
+<p>Identity infrastructure should be managed as critical production infrastructure. Domain controllers, privileged groups, service accounts, Group Policy, DNS, synchronization tools, and hybrid identity agents all require protection, monitoring, documentation, change control, and tested recovery procedures. When identity fails, the failure often affects the entire enterprise.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Governance, Risk, Compliance, and Privacy</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Endpoint and Client Management</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

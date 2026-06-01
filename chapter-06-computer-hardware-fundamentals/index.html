@@ -1,0 +1,879 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Computer Hardware Fundamentals | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Computer Hardware Fundamentals"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part II — Hardware and Physical Infrastructure / Chapter 6</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#motherboards-buses-and-chipsets" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Motherboards, Buses, and Chipsets</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cpus-and-processor-architectures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">CPUs and Processor Architectures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#memory-technologies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Memory Technologies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#storage-devices" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Storage Devices</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#graphics-processing-units-and-accelerators" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Graphics Processing Units and Accelerators</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#firmware-bios-and-uefi" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Firmware, BIOS, and UEFI</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cooling-power-and-physical-reliability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cooling, Power, and Physical Reliability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#peripheral-devices-and-expansion" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Peripheral Devices and Expansion</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#trusted-platform-modules-and-hardware-roots-of-trust" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Trusted Platform Modules and Hardware Roots of Trust</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hardware-security-modules-and-secure-elements" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hardware Security Modules and Secure Elements</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-hardware-examples" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Hardware Examples</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-identify-and-map-hardware-components" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Identify and Map Hardware Components</span> </a>  </li> </ul> </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#motherboards-buses-and-chipsets" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Motherboards, Buses, and Chipsets</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cpus-and-processor-architectures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">CPUs and Processor Architectures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#memory-technologies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Memory Technologies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#storage-devices" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Storage Devices</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#graphics-processing-units-and-accelerators" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Graphics Processing Units and Accelerators</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#firmware-bios-and-uefi" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Firmware, BIOS, and UEFI</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cooling-power-and-physical-reliability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cooling, Power, and Physical Reliability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#peripheral-devices-and-expansion" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Peripheral Devices and Expansion</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#trusted-platform-modules-and-hardware-roots-of-trust" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Trusted Platform Modules and Hardware Roots of Trust</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hardware-security-modules-and-secure-elements" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hardware Security Modules and Secure Elements</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-hardware-examples" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Hardware Examples</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-identify-and-map-hardware-components" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Identify and Map Hardware Components</span> </a>  </li> </ul> </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-6--computer-hardware-fundamentals">Chapter 6 — Computer Hardware Fundamentals</h1><a class="sl-anchor-link" href="#chapter-6--computer-hardware-fundamentals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 6 — Computer Hardware Fundamentals”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Physical computing begins with hardware. Every application, operating system service, database, virtual machine, network packet, and automation script eventually depends on electrical signals moving through physical components. Earlier chapters described how instructions are represented, executed, and managed by operating systems. This chapter connects those ideas to the machines that perform the work.</p>
+<p>Computer hardware is not a single part. It is a coordinated system of processors, memory, storage, buses, firmware, power delivery, cooling, and peripheral interfaces. Some of these parts are visible, such as storage drives or graphics cards. Others are hidden inside circuit boards and firmware settings. Together they define what a computer can do, how quickly it can do it, how reliably it can run, and how easily it can be maintained.</p>
+<p>For a beginner, hardware can appear to be a collection of product names and specifications. A more useful mental model is to ask what role each component plays in the flow of computation. The processor performs instructions. Memory holds active working data. Storage keeps data when power is removed. Buses and controllers move data between components. Firmware initializes the machine before the operating system takes control. Power and cooling systems keep the machine stable enough to operate.</p>
+<p>This chapter introduces the major hardware components found in personal computers, workstations, servers, and many embedded systems. Later chapters build on this foundation when discussing enterprise servers, data centers, storage systems, virtualization, cloud platforms, endpoint management, monitoring, and disaster recovery.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="motherboards-buses-and-chipsets">Motherboards, Buses, and Chipsets</h2><a class="sl-anchor-link" href="#motherboards-buses-and-chipsets"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Motherboards, Buses, and Chipsets”</span></a></div>
+<p>The motherboard is the main circuit board of a computer. It provides the physical and electrical foundation that allows the processor, memory, storage, expansion cards, firmware, and external ports to work together. In a desktop computer, the motherboard is usually a large replaceable board. In laptops, tablets, and embedded systems, many components may be soldered directly onto a compact board. In servers, motherboards are designed for high reliability, multiple processors, larger memory capacity, remote management, and redundant components.</p>
+<p>A motherboard is not merely a place where parts are attached. It defines many of the system’s limits. The type of central processing unit (CPU) that can be installed depends on the CPU socket and firmware support. The amount and type of memory depend on the memory slots and memory controller. The number of available expansion cards depends on Peripheral Component Interconnect Express (PCIe) slots and available PCIe lanes. Storage options depend on connectors such as Serial ATA (SATA), M.2, U.2, or PCIe-based interfaces.</p>
+<p>At the center of this design is the question of communication. Components must exchange data in a controlled way. A bus is a communication pathway used to transfer data, control signals, or power between components. Older computer designs often used shared parallel buses, where many devices communicated over the same electrical pathway. Modern systems increasingly use high-speed serial links, point-to-point connections, and controller-based interconnects that reduce contention and improve performance.</p>
+<p>Common motherboard communication paths include memory channels between the CPU and random access memory, PCIe links between the CPU or chipset and expansion devices, SATA links for storage drives, Universal Serial Bus (USB) controllers for external devices, and platform management connections used by firmware and monitoring systems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Component or Interface</th><th>Main Purpose</th><th>Common Examples</th></tr></thead><tbody><tr><td>CPU socket</td><td>Physically and electrically connects the processor</td><td>Desktop, workstation, and server CPU sockets</td></tr><tr><td>Memory slots</td><td>Hold system memory modules</td><td>DIMM, SO-DIMM</td></tr><tr><td>PCIe slots</td><td>Connect high-speed expansion devices</td><td>Graphics cards, network adapters, storage controllers</td></tr><tr><td>Storage connectors</td><td>Attach persistent storage devices</td><td>SATA, M.2, U.2, PCIe storage</td></tr><tr><td>Firmware chip</td><td>Stores startup firmware</td><td>BIOS or UEFI firmware storage</td></tr><tr><td>Power connectors</td><td>Supply regulated power to the board and CPU</td><td>ATX, EPS, server power connectors</td></tr><tr><td>External I/O ports</td><td>Connect peripherals outside the system</td><td>USB, audio, display, Ethernet</td></tr></tbody></table>
+<p>The chipset is the supporting logic that connects the CPU to many other parts of the system. In older designs, chipsets were often described as having a northbridge and southbridge. The northbridge handled high-speed communication with memory and graphics, while the southbridge handled slower input/output devices. Modern systems have changed this arrangement. Memory controllers and some PCIe lanes are commonly integrated directly into the CPU, while a separate platform controller hub or chipset handles many storage, USB, networking, and management functions.</p>
+<p>This distinction matters because not all motherboard connections have the same path to the CPU. A high-performance graphics card may connect directly to CPU PCIe lanes, while a secondary storage controller or USB controller may connect through the chipset. The difference affects latency, bandwidth, expansion planning, and troubleshooting. A device may physically fit into a slot but not operate at the maximum possible speed if fewer lanes are available or if the slot is routed through a slower path.</p>
+<p>A practical example is a workstation used for video editing. It may include a powerful CPU, a graphics processing unit (GPU), multiple solid-state drives, capture cards, and high-speed network adapters. The motherboard must provide enough PCIe lanes and physical slots for these devices. If several devices compete for limited lanes through the chipset, the system may still work, but some devices may run at reduced bandwidth. Understanding the motherboard layout helps avoid performance surprises.</p>
+<p>Motherboard form factor also matters. A form factor defines the board’s physical size, mounting points, power connector placement, and general compatibility with cases or chassis. Desktop examples include ATX, microATX, and Mini-ITX. Servers often use custom boards designed for a specific chassis. Smaller systems trade expandability for compactness, while larger systems provide more slots, connectors, and cooling capacity.</p>
+<p>From an operational perspective, motherboards are also important because they contain firmware settings, hardware identifiers, sensors, and sometimes security hardware. A failed motherboard can make an otherwise healthy CPU, memory, and storage devices unusable until they are moved to compatible replacement hardware. In enterprise environments, compatibility and supportability are often more important than choosing the highest specification available.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cpus-and-processor-architectures">CPUs and Processor Architectures</h2><a class="sl-anchor-link" href="#cpus-and-processor-architectures"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CPUs and Processor Architectures”</span></a></div>
+<p>The central processing unit is the component that executes machine instructions. It performs arithmetic, compares values, moves data, follows branches, handles interrupts, and coordinates work with memory and input/output devices. The CPU is often described as the “brain” of the computer, but the analogy has limits. A CPU is not aware or intelligent. It is a highly organized electronic system that executes defined instructions extremely quickly.</p>
+<p>A processor architecture describes the model of computation that software targets. More precisely, an instruction set architecture (ISA) defines the instructions, registers, memory behavior, and programming model visible to machine code. Examples include x86-64, Arm, and RISC-V. Software compiled for one ISA generally cannot run directly on another ISA unless it is recompiled, interpreted, virtualized, or translated through an emulation layer.</p>
+<p>A CPU implementation is different from an architecture. Two processors may support the same ISA but have different internal designs, cache sizes, power characteristics, core counts, and performance behavior. This internal design is often called a microarchitecture. For example, two x86-64 CPUs may run the same operating system and applications, yet one may perform better because it has more cores, larger caches, wider execution units, or better branch prediction.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th><th>Why It Matters</th></tr></thead><tbody><tr><td>Instruction set architecture</td><td>The machine-level instruction model software targets</td><td>Determines binary compatibility</td></tr><tr><td>Microarchitecture</td><td>The internal design of a processor implementation</td><td>Affects speed, power use, and efficiency</td></tr><tr><td>Core</td><td>An independent execution unit within a CPU</td><td>More cores can run more work in parallel</td></tr><tr><td>Thread</td><td>A schedulable stream of execution</td><td>Hardware threads may improve utilization but are not the same as full cores</td></tr><tr><td>Cache</td><td>Small, fast memory near the CPU</td><td>Reduces delay when accessing frequently used data</td></tr><tr><td>Clock speed</td><td>Number of cycles per second</td><td>Influences performance but does not determine it alone</td></tr><tr><td>Thermal design power</td><td>Approximate heat output a cooling system must handle under expected workloads</td><td>Affects cooling, system design, and sustained performance</td></tr></tbody></table>
+<p>Modern CPUs contain multiple cores. A core can execute its own stream of instructions, allowing several tasks to run at the same time. Operating systems schedule processes and threads across available cores. Some CPUs also support simultaneous multithreading, where one physical core presents two or more logical processors to the operating system. This can improve utilization when one thread is waiting on memory or other resources, but it does not double performance in all workloads.</p>
+<p>CPU performance depends on several interacting factors. Clock speed is one factor, measured in cycles per second. However, a processor that completes more useful work per cycle may outperform another processor with a higher clock speed. Cache design, memory latency, instruction-level parallelism, branch prediction, vector instructions, core count, power limits, and workload type all matter. This is why a simple comparison such as “3.5 GHz is faster than 3.0 GHz” is often misleading.</p>
+<p>A processor also communicates constantly with memory. When a program needs data, the CPU first checks its caches. If the data is not present, it must wait while the data is fetched from system memory. Accessing memory is much slower than accessing CPU registers or cache. Many performance problems are therefore not caused by raw computation but by moving data efficiently. Database queries, scientific computing, media processing, and virtualized workloads can all be limited by memory bandwidth or cache behavior.</p>
+<p>Different processor architectures are common in different environments. x86-64 has long been dominant in desktop, laptop, workstation, and server systems. Arm processors are common in smartphones, tablets, embedded systems, and increasingly in laptops and servers where power efficiency is valuable. RISC-V is an open instruction set architecture used in research, embedded devices, and some commercial designs. The choice of architecture affects software compatibility, compiler support, power consumption, vendor ecosystem, and operational tooling.</p>
+<p>A practical example is a company choosing hardware for a fleet of developer laptops. If its applications and tools are built for x86-64, moving to Arm-based laptops may require checking compiler support, virtualization tools, container images, drivers, and security software. The machines may offer excellent battery life and performance, but compatibility testing becomes part of the deployment process.</p>
+<p>In servers, CPU selection often focuses on workload fit rather than general speed. A virtualization host may need many cores and large memory capacity. A database server may need strong single-thread performance, large caches, fast memory, and high input/output bandwidth. A cryptographic gateway may benefit from specific instruction extensions for encryption. A machine learning system may rely more on GPUs or specialized accelerators than on the CPU itself.</p>
+<p>Security is also part of CPU design. Processors include privilege levels, memory protection features, virtualization extensions, and sometimes trusted execution technologies. These features help operating systems isolate processes, run virtual machines, and protect sensitive operations. At the same time, modern CPUs are complex enough that hardware-level vulnerabilities can occur. Side-channel attacks, speculative execution issues, and firmware-level flaws show that hardware security is not separate from software security.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="memory-technologies">Memory Technologies</h2><a class="sl-anchor-link" href="#memory-technologies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Memory Technologies”</span></a></div>
+<p>Memory provides the active workspace for running programs and operating systems. When a process executes, its code and data must be available in memory so the CPU can access them quickly. Storage devices can hold data for years without power, but they are much slower than system memory. Memory is therefore used for the working set of active computation.</p>
+<p>The main system memory in most computers is random access memory (RAM). Random access means that the system can access memory locations directly rather than reading sequentially from the beginning. In modern systems, the most common form of system RAM is dynamic random access memory (DRAM). DRAM stores data using tiny capacitors that must be refreshed repeatedly. It is dense and relatively affordable, which makes it suitable for large memory capacities.</p>
+<p>CPU caches use static random access memory (SRAM). SRAM is faster than DRAM and does not require the same refresh process, but it uses more physical space and is more expensive per bit. This is why cache sizes are measured in kilobytes or megabytes, while system RAM is measured in gigabytes or terabytes.</p>
+<p>Memory technologies can be compared by speed, capacity, cost, volatility, and location in the system.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Memory Type</th><th>Volatile</th><th>Typical Role</th><th>Relative Speed</th><th>Typical Capacity</th></tr></thead><tbody><tr><td>CPU registers</td><td>Yes</td><td>Immediate values used by instructions</td><td>Fastest</td><td>Very small</td></tr><tr><td>CPU cache</td><td>Yes</td><td>Recently or frequently used data</td><td>Very fast</td><td>Small</td></tr><tr><td>System RAM</td><td>Yes</td><td>Active programs and operating system data</td><td>Fast</td><td>Medium to large</td></tr><tr><td>Video memory</td><td>Yes</td><td>Graphics and accelerator workloads</td><td>Fast, workload-specific</td><td>Medium to large</td></tr><tr><td>Firmware storage</td><td>Usually non-volatile</td><td>Startup code and settings</td><td>Slow compared with RAM</td><td>Small</td></tr><tr><td>Persistent storage</td><td>No</td><td>Files, applications, databases, operating system installation</td><td>Slower than RAM</td><td>Large</td></tr></tbody></table>
+<p>Volatile memory loses its contents when power is removed. This is why unsaved work disappears when a computer unexpectedly shuts down. Non-volatile storage, such as solid-state drives and hard disk drives, retains data without power. Some technologies blur the boundary, but the basic distinction remains useful: memory is for active work; storage is for persistence.</p>
+<p>Modern RAM is usually installed as memory modules. Desktop and server systems commonly use dual in-line memory modules (DIMMs), while laptops often use smaller SO-DIMMs or soldered memory. Memory modules have a generation, speed rating, capacity, and electrical design. Double Data Rate (DDR) memory generations, such as DDR4 and DDR5, are not generally interchangeable. A motherboard designed for one generation cannot usually accept another because the electrical and physical designs differ.</p>
+<p>Memory channels are another important concept. A memory channel is a pathway between the CPU’s memory controller and memory modules. Systems with multiple memory channels can transfer more data in parallel. For example, a system with two populated channels can often provide more memory bandwidth than the same system with only one channel populated. Server platforms may support many channels to feed large numbers of CPU cores.</p>
+<p>Capacity and speed are not the same. A computer with more RAM can keep more applications, files, virtual machines, or database pages active at once. A computer with faster memory may move data more quickly between RAM and the CPU. A system that lacks enough RAM may use storage as an overflow area through paging or swapping. This can keep the system running, but performance often drops sharply because storage is much slower than RAM.</p>
+<p>Error-correcting code (ECC) memory can detect and correct certain memory errors. Memory errors may be caused by electrical noise, manufacturing defects, cosmic rays, overheating, or failing hardware. In a home laptop, a rare memory error may be inconvenient. In a database server, scientific computing cluster, financial system, or virtualization host, memory integrity can be critical. ECC memory is common in servers and workstations where reliability matters.</p>
+<p>Some server platforms use registered or buffered memory. Registered DIMMs include additional circuitry that reduces electrical load on the memory controller, allowing larger total memory capacity. This can add a small amount of latency but improves scalability. Consumer desktops generally use unbuffered memory because they do not need the same capacity or reliability features.</p>
+<p>A practical example is a small business running several virtual machines on one physical server. Each virtual machine needs memory for its operating system and applications. If the server has enough CPU capacity but not enough RAM, performance will suffer because the system will constantly move memory pages between RAM and storage. Adding memory may improve performance more than replacing the CPU.</p>
+<p>Memory also has security implications. Sensitive data such as encryption keys, passwords, session tokens, and personal information may exist in RAM while applications are running. Operating systems isolate memory between processes, but bugs, misconfigurations, malware, or hardware vulnerabilities can expose memory contents. Enterprise systems may also use memory encryption or secure boot chains to reduce specific risks.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="storage-devices">Storage Devices</h2><a class="sl-anchor-link" href="#storage-devices"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Storage Devices”</span></a></div>
+<p>Storage devices retain data when power is removed. They hold operating systems, applications, user files, databases, logs, virtual machine images, backups, and configuration data. Storage is slower than memory but much larger and persistent. Understanding storage is essential because many real-world performance, reliability, and recovery problems involve storage behavior.</p>
+<p>Two major categories of storage devices are hard disk drives and solid-state drives. A hard disk drive (HDD) stores data magnetically on spinning platters. A mechanical arm moves read/write heads over the platters to access data. This design provides large capacity at relatively low cost, but mechanical movement introduces latency. HDDs are especially affected by random access patterns because the drive must physically move to different locations on the disk.</p>
+<p>A solid-state drive (SSD) stores data in flash memory. It has no spinning platters or moving heads. SSDs usually provide much lower latency and higher input/output operations per second than HDDs, especially for random reads and writes. This makes SSDs valuable for operating systems, databases, virtual machines, development environments, and interactive workloads.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Characteristic</th><th>Hard Disk Drive</th><th>Solid-State Drive</th></tr></thead><tbody><tr><td>Storage medium</td><td>Magnetic spinning platters</td><td>NAND flash memory</td></tr><tr><td>Moving parts</td><td>Yes</td><td>No</td></tr><tr><td>Random access latency</td><td>Higher</td><td>Lower</td></tr><tr><td>Sequential throughput</td><td>Often good for large continuous transfers</td><td>Usually high, depending on interface and drive class</td></tr><tr><td>Shock resistance</td><td>More vulnerable while operating</td><td>More resistant</td></tr><tr><td>Cost per unit of capacity</td><td>Often lower</td><td>Often higher, though the gap changes over time</td></tr><tr><td>Common use</td><td>Bulk storage, archives, backup targets</td><td>Operating systems, applications, databases, virtual machines</td></tr></tbody></table>
+<p>Storage devices connect to the system through different interfaces. SATA is common for many HDDs and some SSDs. Non-Volatile Memory Express (NVMe) is a protocol designed for SSDs connected over PCIe. NVMe drives can provide much higher parallelism and lower latency than older storage protocols designed around mechanical disks. Some enterprise drives use U.2, U.3, EDSFF, or other form factors designed for serviceability, airflow, and high-density servers.</p>
+<p>Storage performance is often described using several measurements. Sequential throughput measures how much data can be read or written in large continuous blocks. Input/output operations per second (IOPS) measures how many individual read or write operations can be performed. Latency measures how long an operation takes to complete. Queue depth describes how many operations are waiting or being processed concurrently. A drive may have excellent sequential throughput but perform poorly under small random writes.</p>
+<p>A practical example is the difference between copying one large video file and running a database. Copying a large file depends heavily on sequential throughput. A database serving many users may depend more on random I/O latency and IOPS. The “faster” drive depends on the workload.</p>
+<p>Flash-based storage has its own behavior. NAND flash memory must be erased before it can be rewritten, and erase operations occur in larger blocks than individual writes. SSD controllers manage this through wear leveling, garbage collection, over-provisioning, and error correction. Wear leveling spreads writes across flash cells to avoid wearing out one area prematurely. This is why enterprise SSDs are often rated for endurance as well as capacity and performance.</p>
+<p>Storage capacity planning must consider more than total size. Systems need free space for operating system updates, logs, temporary files, snapshots, virtual memory, database growth, and recovery operations. A drive that is nearly full can become slower or less reliable depending on the filesystem, storage technology, and workload. In production environments, storage monitoring is a basic operational requirement.</p>
+<p>Storage also affects security. Drives may contain sensitive data even after files are deleted. Deletion usually removes references to data rather than immediately erasing every underlying block. Secure disposal, encryption, and media sanitization are therefore important. Full-disk encryption helps protect data if a laptop or drive is stolen, but it does not replace access control, backup, or secure key management.</p>
+<p>Storage redundancy and data protection are introduced later in Chapter 9, but one point belongs here: a storage device is not a backup. A second drive in the same computer, a mirrored disk, or a redundant array can protect against some hardware failures, but it may not protect against accidental deletion, malware, theft, fire, or corruption that is replicated. Hardware storage choices and backup architecture solve different problems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="graphics-processing-units-and-accelerators">Graphics Processing Units and Accelerators</h2><a class="sl-anchor-link" href="#graphics-processing-units-and-accelerators"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Graphics Processing Units and Accelerators”</span></a></div>
+<p>A graphics processing unit is a specialized processor originally designed to render images, video, and graphical interfaces. Modern GPUs are also widely used for general-purpose parallel computation. They are especially effective at workloads that can be divided into many similar operations performed at the same time.</p>
+<p>A CPU is designed for flexible, general-purpose execution. It handles operating system tasks, branching logic, interactive applications, and a wide range of workloads. A GPU is designed around parallelism. Instead of a small number of powerful general-purpose cores, a GPU contains many smaller execution units optimized for throughput. This makes GPUs useful for graphics rendering, video encoding, scientific simulation, machine learning, image processing, and some cryptographic or data analytics workloads.</p>
+<p>The difference is not that one is simply “faster” than the other. A GPU can be dramatically faster for a workload that matches its parallel architecture. It can be inefficient or unusable for work that requires complex branching, sequential decision-making, or low-latency coordination.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Workload</th><th>CPU Suitability</th><th>GPU or Accelerator Suitability</th></tr></thead><tbody><tr><td>Operating system scheduling</td><td>High</td><td>Low</td></tr><tr><td>Web browsing and office applications</td><td>High</td><td>Moderate for display acceleration</td></tr><tr><td>3D rendering</td><td>Moderate</td><td>High</td></tr><tr><td>Video encoding and decoding</td><td>Moderate</td><td>High with dedicated hardware support</td></tr><tr><td>Machine learning training</td><td>Moderate</td><td>High for supported models and frameworks</td></tr><tr><td>Small sequential scripts</td><td>High</td><td>Low</td></tr><tr><td>Large matrix operations</td><td>Moderate</td><td>High</td></tr><tr><td>Database transaction processing</td><td>High</td><td>Usually low, except specialized analytics cases</td></tr></tbody></table>
+<p>GPUs may be integrated or discrete. An integrated GPU is built into the CPU package or system-on-chip and shares system memory. It is common in laptops and small desktops. A discrete GPU is a separate device with its own processor, memory, cooling system, and power requirements. Discrete GPUs may connect through PCIe in desktops and servers or be built into specialized workstation and laptop designs.</p>
+<p>Video memory, often called VRAM, stores textures, frame buffers, model data, and computational data used by the GPU. For graphics workloads, insufficient VRAM can cause stuttering or failure to load complex scenes. For machine learning workloads, VRAM can limit model size, batch size, and training or inference throughput. A GPU with a powerful compute engine but insufficient memory may not be suitable for a given workload.</p>
+<p>Accelerators are specialized hardware devices designed to perform certain operations more efficiently than a general-purpose CPU. Examples include tensor processing units for machine learning, neural processing units in client devices, field-programmable gate arrays (FPGAs), digital signal processors, smart network adapters, cryptographic accelerators, and storage offload devices. Some accelerators are separate cards; others are integrated into CPUs, GPUs, or system-on-chip designs.</p>
+<p>A practical example is a laptop used for video conferencing. The CPU could decode video, process background blur, and encode outgoing video in software. However, dedicated media engines in the GPU or system-on-chip can perform those tasks more efficiently, reducing CPU load and improving battery life. In a data center, the same principle applies at larger scale: offloading suitable tasks can improve throughput and reduce power consumption.</p>
+<p>Accelerators introduce operational complexity. They require drivers, firmware, runtime libraries, monitoring tools, and application support. A machine learning application may depend on a specific GPU driver, compute runtime, and library version. A storage or network accelerator may improve performance but make troubleshooting harder because some work happens outside the ordinary CPU path.</p>
+<p>Security also applies to GPUs and accelerators. Drivers often run with high privilege, and firmware vulnerabilities can affect system integrity. Shared accelerators in virtualized or cloud environments must be isolated carefully so one workload cannot access another workload’s data. As hardware acceleration becomes more common, administrators must treat accelerators as managed computing resources rather than optional accessories.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="firmware-bios-and-uefi">Firmware, BIOS, and UEFI</h2><a class="sl-anchor-link" href="#firmware-bios-and-uefi"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Firmware, BIOS, and UEFI”</span></a></div>
+<p>Before an operating system can run, the hardware must be initialized. Firmware is software stored in non-volatile memory on a device. It provides low-level control for hardware components. Many devices have firmware, including motherboards, storage drives, network adapters, GPUs, keyboards, monitors, and embedded controllers.</p>
+<p>At the system level, firmware starts the computer, tests and initializes hardware, discovers bootable devices, applies configuration settings, and launches the bootloader that starts the operating system. Historically, this role was performed by the Basic Input/Output System (BIOS) on personal computers. Modern systems typically use Unified Extensible Firmware Interface (UEFI), which provides a more flexible boot environment, support for larger disks, richer configuration options, and security features such as Secure Boot.</p>
+<p>BIOS and UEFI are often casually used as if they mean the same thing. In many conversations, people say “enter the BIOS” even when the machine actually uses UEFI firmware. For precise technical writing, BIOS refers to the older firmware interface, while UEFI refers to the modern firmware standard used by most current systems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Traditional BIOS</th><th>UEFI</th></tr></thead><tbody><tr><td>Boot model</td><td>Older, limited boot process</td><td>More flexible boot manager model</td></tr><tr><td>Disk partitioning commonly associated</td><td>Master Boot Record (MBR)</td><td>GUID Partition Table (GPT)</td></tr><tr><td>User interface</td><td>Usually text-based</td><td>Text or graphical, depending on vendor</td></tr><tr><td>Extensibility</td><td>Limited</td><td>More extensible</td></tr><tr><td>Secure Boot support</td><td>Not part of traditional BIOS</td><td>Commonly supported</td></tr><tr><td>Modern system prevalence</td><td>Legacy systems</td><td>Most modern PCs and servers</td></tr></tbody></table>
+<p>The boot process begins when power is applied or the system is reset. The firmware initializes the CPU, memory, chipset, and essential devices. It performs a power-on self-test, often abbreviated as POST. If the hardware passes basic checks, firmware identifies a boot device and transfers control to a bootloader. The bootloader then starts the operating system kernel.</p>
+<p>Firmware settings can affect system behavior significantly. They may control boot order, virtualization extensions, Secure Boot, trusted platform module settings, storage controller modes, memory profiles, fan behavior, power management, and hardware security features. In servers, firmware settings may also control remote management, error reporting, redundancy features, and hardware inventory.</p>
+<p>Secure Boot is a UEFI feature that helps ensure the system starts only trusted bootloaders and operating system components. It uses cryptographic signatures to reduce the risk of bootkits and unauthorized low-level code. Secure Boot is not a complete security solution, but it strengthens the early boot chain when properly configured. It can also create operational issues if an administrator needs to boot unsigned tools, older operating systems, or custom kernels.</p>
+<p>The Trusted Platform Module (TPM) is a hardware or firmware-based security component used to protect cryptographic keys, measure boot integrity, and support features such as disk encryption. A TPM does not make a system secure by itself. It provides a protected place for certain operations and measurements, which operating systems and security tools can use.</p>
+<p>Firmware updates are necessary but sensitive. They may fix hardware bugs, improve compatibility, address security vulnerabilities, or support new processors and memory. However, a failed firmware update can leave a system unbootable. In managed environments, firmware updates should be tested, scheduled, documented, and recoverable. Servers often provide redundant firmware images or management controllers to reduce update risk.</p>
+<p>A practical example is enabling virtualization on a workstation. A developer may install a hypervisor but find that virtual machines cannot start because CPU virtualization extensions are disabled in firmware. The operating system appears healthy, but the required hardware feature is turned off before the OS even boots. The fix is not in the application or operating system; it is in firmware configuration.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cooling-power-and-physical-reliability">Cooling, Power, and Physical Reliability</h2><a class="sl-anchor-link" href="#cooling-power-and-physical-reliability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cooling, Power, and Physical Reliability”</span></a></div>
+<p>Computers convert electrical energy into computation, movement, light, radio signals, and heat. Heat is unavoidable. If components become too hot, they may reduce performance, shut down, produce errors, or fail prematurely. Cooling and power are therefore not secondary details. They are part of system design and reliability.</p>
+<p>The CPU, GPU, voltage regulators, memory, storage devices, and power supply all produce heat. Cooling systems move that heat away from components and out of the chassis. Common cooling methods include heatsinks, fans, heat pipes, vapor chambers, and liquid cooling. Small devices may use passive cooling with no fan, while servers use high-speed airflow through carefully designed chassis.</p>
+<p>Thermal design must account for sustained workloads. A computer may perform well in a short benchmark but slow down during long processing because it reaches thermal or power limits. This reduction in performance is called thermal throttling when caused by temperature. Throttling protects the hardware, but it can create inconsistent performance.</p>
+<p>Airflow is a practical engineering issue. Cool air must reach hot components, and warm air must leave the system. Dust buildup, blocked vents, failed fans, poor cable management, missing chassis panels, or incorrect rack airflow can all cause temperature problems. In data centers, airflow design becomes a facility-level concern, but the same principle applies inside a laptop or desktop.</p>
+<p>Power delivery is equally important. The power supply converts incoming electrical power into regulated voltages used by system components. A desktop power supply, server power supply, laptop charger, battery, and motherboard voltage regulator all participate in power delivery. If power is unstable, undersized, or poorly regulated, the system may crash, corrupt data, or damage components.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Reliability Factor</th><th>What Can Go Wrong</th><th>Typical Mitigation</th></tr></thead><tbody><tr><td>Heat</td><td>Throttling, shutdowns, reduced component lifespan</td><td>Adequate heatsinks, fans, airflow, monitoring</td></tr><tr><td>Power quality</td><td>Crashes, corruption, hardware damage</td><td>Quality power supplies, surge protection, UPS systems</td></tr><tr><td>Dust and debris</td><td>Blocked airflow, overheating</td><td>Regular cleaning and filtered intake where appropriate</td></tr><tr><td>Mechanical stress</td><td>Loose connectors, cracked boards, damaged ports</td><td>Proper mounting, strain relief, careful handling</td></tr><tr><td>Vibration</td><td>Drive wear, connector issues</td><td>Appropriate chassis design, solid mounting</td></tr><tr><td>Humidity and corrosion</td><td>Electrical faults, connector degradation</td><td>Environmental control</td></tr><tr><td>Aging components</td><td>Capacitor failure, fan failure, battery wear</td><td>Lifecycle management and preventive replacement</td></tr></tbody></table>
+<p>A power supply should be sized for the system’s realistic load, including CPU, GPU, drives, expansion cards, and transient power spikes. More wattage is not automatically better; quality, efficiency, voltage stability, protection circuitry, and appropriate connectors matter. In servers, redundant power supplies allow a system to continue operating if one power supply fails, assuming the remaining power supplies and power feeds can carry the load.</p>
+<p>Batteries add another reliability dimension. Laptops use batteries as both a mobility feature and a short-term power buffer. Uninterruptible power supply (UPS) systems provide temporary power to desktops, servers, network equipment, and storage systems during outages or voltage events. A UPS is not a long-term generator. Its purpose is usually to ride through short interruptions, allow clean shutdown, or bridge the time until generator power becomes available.</p>
+<p>Physical reliability also includes connectors, ports, fans, cables, and replaceable parts. Many failures are not dramatic chip failures. A loose memory module, failing fan bearing, damaged USB port, worn laptop hinge, degraded battery, or poor cable can cause real operational problems. Hardware troubleshooting often begins with simple physical inspection because physical faults are common and sometimes visible.</p>
+<p>Monitoring helps convert hardware reliability from guesswork into operations. Modern systems expose temperature sensors, fan speeds, voltage readings, storage health data, battery health, memory errors, and system event logs. Servers typically provide more extensive telemetry through baseboard management controllers, which are introduced in Chapter 7. Client devices may expose less data, but endpoint management tools can still collect battery, disk, and hardware health information.</p>
+<p>From a security perspective, physical reliability and physical access overlap. A stable system can still be compromised if an attacker can remove drives, attach malicious peripherals, reset firmware settings, or boot from external media. Hardware security therefore includes both environmental reliability and physical control.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="peripheral-devices-and-expansion">Peripheral Devices and Expansion</h2><a class="sl-anchor-link" href="#peripheral-devices-and-expansion"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Peripheral Devices and Expansion”</span></a></div>
+<p>Peripheral devices extend a computer’s input, output, communication, and storage capabilities. Some peripherals are external, such as keyboards, mice, webcams, printers, scanners, headsets, external drives, and monitors. Others are internal expansion devices, such as graphics cards, network adapters, sound cards, storage controllers, capture cards, and specialized accelerators.</p>
+<p>Peripherals connect through interfaces. USB is common for external devices because it supports many device types, power delivery, and hot plugging. Display connections include HDMI, DisplayPort, USB-C display modes, and older interfaces. Network connections may use Ethernet, Wi-Fi, Bluetooth, cellular modems, or specialized industrial communication interfaces. Internal expansion commonly uses PCIe.</p>
+<p>The operating system communicates with peripherals through drivers. A driver is software that allows the operating system to control a hardware device. Some devices use standard class drivers built into the operating system. For example, many keyboards, mice, mass storage devices, and webcams work without installing vendor-specific drivers. Other devices require vendor drivers to expose full functionality or performance.</p>
+<p>Peripheral compatibility involves several layers. The connector must physically fit. The interface must support the required protocol and speed. The operating system must have a compatible driver. The application must understand how to use the device. Power requirements must be met. Security policies must allow the device. A failure at any layer can make the device unusable even if the hardware itself is functional.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Peripheral Category</th><th>Common Devices</th><th>Key Considerations</th></tr></thead><tbody><tr><td>Input</td><td>Keyboard, mouse, scanner, microphone</td><td>Driver support, accessibility, latency</td></tr><tr><td>Output</td><td>Monitor, printer, speakers</td><td>Resolution, color accuracy, print drivers, audio support</td></tr><tr><td>Storage</td><td>External SSD, USB drive, card reader</td><td>Encryption, speed, removable media controls</td></tr><tr><td>Communication</td><td>Ethernet adapter, Wi-Fi adapter, Bluetooth, modem</td><td>Driver support, security configuration, antenna placement</td></tr><tr><td>Expansion</td><td>GPU, capture card, storage controller</td><td>PCIe lanes, power, cooling, firmware, workload support</td></tr><tr><td>Human interface</td><td>Webcam, headset, smart card reader</td><td>Privacy, authentication, collaboration software support</td></tr></tbody></table>
+<p>External peripheral management is an operational and security issue. USB drives can introduce malware or enable data exfiltration. Printers may store documents internally and expose network services. Webcams and microphones create privacy concerns. Bluetooth devices can introduce pairing and proximity risks. Smart card readers and biometric devices are part of authentication workflows and must be managed carefully.</p>
+<p>Expansion also matters for lifecycle planning. A desktop workstation may be upgraded with more storage, memory, or a faster GPU. A thin laptop with soldered memory and storage may be nearly impossible to upgrade. A server may support specific network cards or storage controllers only if they are validated by the vendor. Hardware flexibility is therefore a procurement decision as much as a technical one.</p>
+<p>A practical example is an employee using a USB-C docking station. The dock may carry power, display output, USB peripherals, Ethernet, and audio through one cable. If the laptop, dock, cable, and monitor do not support the same USB-C capabilities, only some functions may work. A cable that charges the laptop may not support high-resolution display output. A dock that works well with one model may behave differently with another because USB-C can carry several different protocols over the same connector shape.</p>
+<p>Peripheral troubleshooting often benefits from layered thinking. Check physical connection first, then power, then operating system recognition, then driver status, then application configuration, then policy restrictions. This mirrors the broader troubleshooting approach used later in the textbook: start with the simplest observable layer and move toward more complex explanations only when evidence supports them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="trusted-platform-modules-and-hardware-roots-of-trust">Trusted Platform Modules and Hardware Roots of Trust</h2><a class="sl-anchor-link" href="#trusted-platform-modules-and-hardware-roots-of-trust"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Trusted Platform Modules and Hardware Roots of Trust”</span></a></div>
+<p>A <strong>Trusted Platform Module (TPM)</strong> is a hardware security component used to store cryptographic material and support platform integrity checks. TPMs are commonly used for disk encryption, measured boot, device identity, and protection of sensitive keys. The TPM does not make a system automatically secure, but it gives the system a protected place to perform or store certain cryptographic operations.</p>
+<p>A broader concept is a <strong>hardware root of trust</strong>. This is a trusted starting point from which later trust decisions are built. During secure boot, for example, firmware may verify the bootloader, which verifies the operating system loader, which helps protect the operating system startup path. The chain is only as strong as its implementation, configuration, key management, and recovery process.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capability</th><th>Practical use</th></tr></thead><tbody><tr><td>Measured boot</td><td>Records evidence about boot components for later verification</td></tr><tr><td>Secure boot support</td><td>Helps prevent unauthorized bootloaders from starting</td></tr><tr><td>Key protection</td><td>Stores or protects keys used by disk encryption and device identity</td></tr><tr><td>Attestation</td><td>Allows a system to report evidence about its state to another system</td></tr></tbody></table>
+<p>TPMs are operationally important because losing access to protected keys can make encrypted data unrecoverable. Organizations that use TPM-backed disk encryption need recovery key storage, replacement procedures, and processes for motherboard changes. Security controls must be paired with maintainable operations.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="hardware-security-modules-and-secure-elements">Hardware Security Modules and Secure Elements</h2><a class="sl-anchor-link" href="#hardware-security-modules-and-secure-elements"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hardware Security Modules and Secure Elements”</span></a></div>
+<p>Some systems need stronger protection for cryptographic keys than ordinary storage can provide. A <strong>hardware security module (HSM)</strong> is a specialized device or service designed to generate, store, and use cryptographic keys in a protected environment. HSMs are used for certificate authorities, payment systems, code signing, database encryption, cloud key management, and other high-value cryptographic operations.</p>
+<p>A <strong>secure element</strong> is a smaller protected component often found in smart cards, phones, payment devices, and embedded systems. Secure elements are designed to resist key extraction and to perform sensitive operations in a controlled environment. They may support authentication, payment, identity, or device integrity functions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Component</th><th>Typical environment</th><th>Example use</th></tr></thead><tbody><tr><td>TPM</td><td>General-purpose computers and servers</td><td>Disk encryption, measured boot, device trust</td></tr><tr><td>HSM</td><td>Enterprise, cloud, payment, and PKI environments</td><td>Protecting signing keys or encryption master keys</td></tr><tr><td>Secure element</td><td>Smart cards, phones, embedded devices</td><td>Payment credentials or device identity</td></tr></tbody></table>
+<p>Hardware-backed key protection is not a substitute for good key management. Access policies, backup procedures, administrator separation, audit logging, rotation, and disaster recovery still matter. If an HSM cluster fails or an administrator deletes a key, the affected data or signatures may be unrecoverable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Hardware provides the foundation on which security and operations depend. Software controls cannot fully compensate for unreliable hardware, uncontrolled physical access, or unmanaged firmware. At the same time, well-designed hardware controls are only effective when they are configured, monitored, and included in operational processes.</p>
+<p>Asset visibility is the first operational requirement. An organization cannot secure or maintain hardware it does not know exists. Hardware inventory should track device type, serial number, owner, location, warranty status, firmware level, operating system, storage encryption state, and lifecycle stage. For servers and critical endpoints, inventory should also include memory, storage, network interfaces, and support contracts.</p>
+<p>Firmware management is often overlooked. Firmware vulnerabilities may affect motherboards, storage devices, network adapters, management controllers, and peripherals. Updating firmware can reduce risk, but firmware changes can also affect stability. Mature operations balance both concerns through testing, staged deployment, maintenance windows, rollback planning, and documentation.</p>
+<p>Physical access remains one of the most powerful forms of access. A person with unsupervised access to a machine may be able to remove storage, attach malicious devices, reset firmware settings, boot alternate media, or tamper with components. Controls may include locked rooms, cable locks, chassis intrusion detection, port control, full-disk encryption, firmware passwords, Secure Boot, TPM-backed key protection, and documented chain-of-custody procedures.</p>
+<p>Hardware failure should be expected rather than treated as exceptional. Drives wear out. Fans fail. Batteries degrade. Power supplies age. Connectors loosen. Memory errors occur. Operational planning should include monitoring, spare parts, warranty processes, standard replacement models, configuration backups, and tested recovery procedures.</p>
+<p>Environmental conditions affect reliability. Heat, humidity, dust, vibration, and unstable power can shorten component life. Data centers manage these conditions formally, but smaller offices and home environments still need basic care. A network closet without ventilation can overheat equipment just as surely as a poorly cooled server rack.</p>
+<p>Secure disposal is part of hardware lifecycle management. Retired laptops, drives, phones, printers, and servers may contain sensitive data. Disposal processes should include data wiping, cryptographic erasure, physical destruction where appropriate, documentation, and vendor accountability. A device that is obsolete from a performance perspective may still be sensitive from a data perspective.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>One common misunderstanding is that the CPU alone determines how fast a computer is. In practice, performance depends on the workload and the balance among CPU, memory, storage, GPU, network, cooling, and software. A machine with a strong CPU but insufficient memory or slow storage may feel slower than a more balanced system.</p>
+<p>Another misunderstanding is that more cores always mean better performance. More cores help when work can be divided into parallel tasks. They do less for single-threaded workloads, poorly parallelized applications, or tasks waiting on storage, memory, or network access.</p>
+<p>A third misunderstanding is that RAM and storage are the same because both are measured in gigabytes. RAM is volatile working memory used by active programs. Storage is persistent capacity used to keep data when power is off. A system can have abundant storage and still perform poorly if it lacks enough RAM.</p>
+<p>It is also common to assume that SSDs are all equivalent. SSDs vary by interface, controller, NAND type, endurance, cache behavior, firmware quality, and sustained performance. A low-cost consumer SSD may perform well for light desktop use but poorly under sustained write-heavy server workloads.</p>
+<p>Many users also assume that firmware is irrelevant once the operating system starts. Firmware affects boot security, device initialization, virtualization support, power behavior, and hardware compatibility. Firmware bugs or misconfiguration can appear as operating system or application problems.</p>
+<p>Finally, some people treat physical access as harmless because accounts and passwords exist. Physical access can bypass or weaken many software controls if encryption, firmware settings, boot controls, and device policies are not properly configured.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="practical-hardware-examples">Practical Hardware Examples</h3><a class="sl-anchor-link" href="#practical-hardware-examples"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Practical Hardware Examples”</span></a></div>
+<p>A general office laptop is usually designed for portability, battery life, quiet operation, and enough performance for productivity software. It may use an efficient CPU, integrated graphics, soldered memory, NVMe storage, Wi-Fi, a webcam, and USB-C charging. Its main limitations are upgradeability, cooling capacity, and repair complexity.</p>
+<p>A developer workstation emphasizes CPU performance, memory capacity, fast storage, and possibly multiple monitors or virtualization support. It may include 32 GB or more of RAM, a multi-core CPU, high-speed NVMe storage, and a discrete GPU if the work involves graphics, machine learning, or media processing.</p>
+<p>A small office file server emphasizes reliability and storage. It may use ECC memory, multiple drives, redundant power, a server-grade network interface, remote management, and a chassis designed for continuous operation. Its CPU may be less important than storage design, backup integration, and monitoring.</p>
+<p>A gaming desktop emphasizes GPU performance, CPU performance, cooling, and power delivery. While the goal is entertainment, the hardware principles are the same as in professional visualization or simulation systems: sustained performance requires balanced compute, memory, storage, power, and cooling.</p>
+<p>An industrial controller or embedded system emphasizes reliability, predictable behavior, environmental tolerance, and long lifecycle support. It may have modest processing power but be designed to operate in heat, vibration, dust, or remote locations.</p>
+<p>These examples show that there is no single “best” hardware configuration. Hardware should be selected for workload, environment, lifecycle, supportability, and risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Accelerator</td><td>Specialized hardware designed to perform certain workloads more efficiently than a general-purpose CPU.</td></tr><tr><td>BIOS</td><td>Basic Input/Output System; older PC firmware used to initialize hardware and start the boot process.</td></tr><tr><td>Bus</td><td>A communication pathway that transfers data, control signals, or power between components.</td></tr><tr><td>Cache</td><td>Small, fast memory used to reduce the delay of accessing frequently used data.</td></tr><tr><td>Chipset</td><td>Supporting logic that connects the CPU to storage, USB, expansion, and other system components.</td></tr><tr><td>CPU</td><td>Central processing unit; the processor that executes machine instructions.</td></tr><tr><td>DIMM</td><td>Dual in-line memory module; a common form factor for desktop and server memory.</td></tr><tr><td>Driver</td><td>Software that allows an operating system to communicate with and control a hardware device.</td></tr><tr><td>ECC memory</td><td>Error-correcting code memory that can detect and correct certain memory errors.</td></tr><tr><td>Firmware</td><td>Low-level software stored in non-volatile memory that controls hardware initialization and behavior.</td></tr><tr><td>Form factor</td><td>The physical size, shape, and layout standard of a component or system.</td></tr><tr><td>GPU</td><td>Graphics processing unit; a processor optimized for graphics and many parallel computation workloads.</td></tr><tr><td>HDD</td><td>Hard disk drive; a storage device that uses magnetic spinning platters.</td></tr><tr><td>Instruction set architecture</td><td>The machine-level programming model supported by a processor.</td></tr><tr><td>Motherboard</td><td>The main circuit board that connects and coordinates system components.</td></tr><tr><td>NVMe</td><td>Non-Volatile Memory Express; a high-performance storage protocol commonly used by PCIe SSDs.</td></tr><tr><td>PCIe</td><td>Peripheral Component Interconnect Express; a high-speed expansion interconnect used by GPUs, storage, and network devices.</td></tr><tr><td>POST</td><td>Power-on self-test; firmware checks performed during startup.</td></tr><tr><td>RAM</td><td>Random access memory; volatile memory used as the active workspace for running software.</td></tr><tr><td>Secure Boot</td><td>A UEFI feature that verifies boot components using cryptographic signatures.</td></tr><tr><td>SSD</td><td>Solid-state drive; a storage device that uses flash memory rather than spinning platters.</td></tr><tr><td>Thermal throttling</td><td>Automatic reduction in performance to prevent overheating.</td></tr><tr><td>TPM</td><td>Trusted Platform Module; hardware or firmware-based security component used for protected cryptographic operations and boot measurements.</td></tr><tr><td>UEFI</td><td>Unified Extensible Firmware Interface; the modern firmware interface used by most current PCs and servers.</td></tr><tr><td>UPS</td><td>Uninterruptible power supply; a device that provides temporary power during electrical interruptions.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>A professional illustration for this chapter should help readers connect component names to data flow. Useful diagrams include:</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<ol>
+<li>A simplified motherboard layout showing CPU, memory slots, PCIe slots, chipset, firmware storage, storage connectors, power connectors, and external I/O.</li>
+</ol>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<ol start="2">
+<li>A data path diagram showing CPU registers, cache, RAM, storage, and peripheral I/O with relative speed differences.</li>
+</ol>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<ol start="3">
+<li>A boot sequence diagram showing power-on, firmware initialization, POST, bootloader, kernel loading, and operating system startup.</li>
+</ol>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<ol start="4">
+<li>A cooling airflow diagram showing intake, component heat generation, heatsinks, fans, and exhaust.</li>
+</ol>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<ol start="5">
+<li>A hardware troubleshooting flow showing physical connection, power, firmware recognition, operating system driver, and application configuration.</li>
+</ol>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Computer hardware is the physical platform that makes software execution possible. The motherboard connects major components and defines many expansion and compatibility limits. Buses, chipsets, and controllers determine how data moves through the system.</p>
+<p>The CPU executes instructions, but its real-world performance depends on architecture, cores, caches, memory behavior, power limits, and workload characteristics. Memory provides the fast volatile workspace for active computation, while storage provides persistent capacity for operating systems, applications, and data.</p>
+<p>GPUs and accelerators extend computing beyond general-purpose CPU execution by improving throughput for suitable parallel or specialized workloads. Firmware initializes hardware before the operating system starts and plays a central role in boot behavior, security, and compatibility.</p>
+<p>Cooling, power, and physical reliability are essential to stable operation. A technically powerful system can still fail if it overheats, receives unstable power, or lacks proper maintenance. Peripheral devices and expansion interfaces extend the system but introduce compatibility, driver, lifecycle, and security considerations.</p>
+<p>For professional practice, hardware should be understood as part of a managed lifecycle. Selection, configuration, monitoring, firmware updates, physical security, disposal, and recovery planning all affect how reliably and securely computing services operate.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>
+<p>What role does the motherboard play in a computer system beyond physically holding components?</p>
+</li>
+<li>
+<p>Why can two CPUs with the same clock speed perform differently?</p>
+</li>
+<li>
+<p>What is the difference between an instruction set architecture and a microarchitecture?</p>
+</li>
+<li>
+<p>Why is cache memory useful if a computer already has RAM?</p>
+</li>
+<li>
+<p>How does volatile memory differ from persistent storage?</p>
+</li>
+<li>
+<p>Why might a server use ECC memory when a typical consumer laptop does not?</p>
+</li>
+<li>
+<p>What storage workload characteristics make SSDs especially useful compared with HDDs?</p>
+</li>
+<li>
+<p>Why is an SSD not automatically appropriate for every enterprise workload?</p>
+</li>
+<li>
+<p>What kinds of workloads are well suited to GPUs or accelerators?</p>
+</li>
+<li>
+<p>How does UEFI differ from traditional BIOS?</p>
+</li>
+<li>
+<p>What is Secure Boot intended to protect against, and what are its limits?</p>
+</li>
+<li>
+<p>Why are cooling and power delivery part of reliability engineering?</p>
+</li>
+<li>
+<p>What risks are introduced by removable peripheral devices?</p>
+</li>
+<li>
+<p>Why does physical access to a computer create security concerns?</p>
+</li>
+<li>
+<p>How can firmware settings affect virtualization or operating system behavior?</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="lab-identify-and-map-hardware-components">Lab: Identify and Map Hardware Components</h3><a class="sl-anchor-link" href="#lab-identify-and-map-hardware-components"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Lab: Identify and Map Hardware Components”</span></a></div>
+<p>This lab can be completed on a personal computer, spare workstation, virtual lab machine, or documented hardware inventory. If using a managed work device, do not open the chassis or change firmware settings unless explicitly authorized.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="objectives">Objectives</h4><a class="sl-anchor-link" href="#objectives"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objectives”</span></a></div>
+<p>By the end of this exercise, the learner should be able to:</p>
+<ul>
+<li>
+<p>Identify the CPU, memory, storage, firmware mode, and major peripheral interfaces of a system.</p>
+</li>
+<li>
+<p>Distinguish between RAM capacity and storage capacity.</p>
+</li>
+<li>
+<p>Recognize whether the system uses HDD, SATA SSD, or NVMe SSD storage.</p>
+</li>
+<li>
+<p>Locate basic hardware health or configuration information.</p>
+</li>
+<li>
+<p>Explain how the observed hardware affects likely performance, upgradeability, and operational risk.</p>
+</li>
+</ul>
+<div class="sl-heading-wrapper level-h4"><h4 id="safety-and-permission-notes">Safety and Permission Notes</h4><a class="sl-anchor-link" href="#safety-and-permission-notes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safety and Permission Notes”</span></a></div>
+<p>Do not disassemble equipment without permission. Do not change firmware settings unless instructed in a controlled lab. Do not run commands that modify disks, firmware, encryption, or boot settings. This lab is observational.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="windows-powershell-commands">Windows PowerShell Commands</h4><a class="sl-anchor-link" href="#windows-powershell-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Windows PowerShell Commands”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-ComputerInfo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> CsManufacturer</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> CsModel</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> CsProcessors</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> CsTotalPhysicalMemory</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-CimInstance</span><span style="--0:#D6DEEB;--1:#403F53"> Win32_BIOS </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> Manufacturer</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> SMBIOSBIOSVersion</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> ReleaseDate</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-PhysicalDisk</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> FriendlyName</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> MediaType</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> Size</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> HealthStatus</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-CimInstance</span><span style="--0:#D6DEEB;--1:#403F53"> Win32_VideoController </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> Name</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> AdapterRAM</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-PnpDevice</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">Where-Object</span><span style="--0:#D6DEEB;--1:#403F53"> Status </span><span style="--0:#C792EA;--1:#8844AE">-eq</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">OK</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">First </span><span style="--0:#F78C6C;--1:#AA0982">20</span><span style="--0:#D6DEEB;--1:#403F53"> FriendlyName</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> Class</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Get-ComputerInfo | Select-Object CsManufacturer, CsModel, CsProcessors, CsTotalPhysicalMemoryGet-CimInstance Win32_BIOS | Select-Object Manufacturer, SMBIOSBIOSVersion, ReleaseDateGet-PhysicalDisk | Select-Object FriendlyName, MediaType, Size, HealthStatusGet-CimInstance Win32_VideoController | Select-Object Name, AdapterRAMGet-PnpDevice | Where-Object Status -eq &#x22;OK&#x22; | Select-Object -First 20 FriendlyName, Class"><div></div></button></div></figure></div>
+<p>Some PowerShell results vary depending on Windows edition, hardware vendor, and permissions.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="linux-commands">Linux Commands</h4><a class="sl-anchor-link" href="#linux-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Linux Commands”</span></a></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">lscpu</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">free</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-h</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">lsblk</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-o</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">NAME,SIZE,TYPE,MODEL</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">lspci</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">sudo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">dmidecode</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-t</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">bios</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="lscpufree -hlsblk -o NAME,SIZE,TYPE,MODELlspcisudo dmidecode -t bios"><div></div></button></div></figure></div>
+<p>The <code dir="auto">dmidecode</code> command usually requires administrative privileges. On systems where <code dir="auto">sudo</code> is not available, skip that command.</p>
+<div class="sl-heading-wrapper level-h4"><h4 id="macos-commands">macOS Commands</h4><a class="sl-anchor-link" href="#macos-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “macOS Commands”</span></a></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">system_profiler</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">SPHardwareDataType</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">system_profiler</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">SPStorageDataType</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">system_profiler</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">SPDisplaysDataType</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="system_profiler SPHardwareDataTypesystem_profiler SPStorageDataTypesystem_profiler SPDisplaysDataType"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h4"><h4 id="reflection-questions">Reflection Questions</h4><a class="sl-anchor-link" href="#reflection-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Reflection Questions”</span></a></div>
+<ol>
+<li>
+<p>What CPU architecture does the system use?</p>
+</li>
+<li>
+<p>How much RAM is installed, and is it likely upgradeable?</p>
+</li>
+<li>
+<p>What type of storage does the system use?</p>
+</li>
+<li>
+<p>Is the system better suited for office work, development, media work, virtualization, or another workload?</p>
+</li>
+<li>
+<p>What hardware component would most likely limit performance for the chosen workload?</p>
+</li>
+<li>
+<p>What hardware or firmware information would be useful for support or asset inventory?</p>
+</li>
+<li>
+<p>What security controls would matter if this device were lost, stolen, or retired?</p>
+</li>
+</ol> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">The Command Line and System Interaction</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Enterprise Servers and Infrastructure</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

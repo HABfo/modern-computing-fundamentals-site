@@ -1,0 +1,982 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Cryptography and Secure Communication | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Cryptography and Secure Communication"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A foundational chapter on cryptography and secure communication, including encryption, hashing, signatures, public key infrastructure, TLS, key exchange, randomness, key lifecycle management, algorithm transition, crypto-agility, and quantum threats to classical cryptography."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A foundational chapter on cryptography and secure communication, including encryption, hashing, signatures, public key infrastructure, TLS, key exchange, randomness, key lifecycle management, algorithm transition, crypto-agility, and quantum threats to classical cryptography."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VI — Cybersecurity and Information Security / Chapter 33</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-cryptography-solves" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Cryptography Solves</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#symmetric-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Symmetric Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#asymmetric-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Asymmetric Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hash-functions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hash Functions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#digital-signatures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Digital Signatures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#public-key-infrastructure-and-certificates" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Public Key Infrastructure and Certificates</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#transport-layer-security-and-https" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Transport Layer Security and HTTPS</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-exchange-and-key-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Exchange and Key Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#randomness-entropy-and-nonces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Randomness, Entropy, and Nonces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-cryptography-mistakes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Cryptography Mistakes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cryptographic-inventory-and-algorithm-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cryptographic Inventory and Algorithm Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#crypto-agility" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Crypto-Agility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-threats-to-classical-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Threats to Classical Cryptography</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-cryptography-solves" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Cryptography Solves</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#symmetric-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Symmetric Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#asymmetric-encryption" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Asymmetric Encryption</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hash-functions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hash Functions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#digital-signatures" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Digital Signatures</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#public-key-infrastructure-and-certificates" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Public Key Infrastructure and Certificates</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#transport-layer-security-and-https" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Transport Layer Security and HTTPS</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-exchange-and-key-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Exchange and Key Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#randomness-entropy-and-nonces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Randomness, Entropy, and Nonces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-cryptography-mistakes" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Cryptography Mistakes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cryptographic-inventory-and-algorithm-lifecycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cryptographic Inventory and Algorithm Lifecycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#crypto-agility" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Crypto-Agility</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#quantum-threats-to-classical-cryptography" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Quantum Threats to Classical Cryptography</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-33--cryptography-and-secure-communication">Chapter 33 — Cryptography and Secure Communication</h1><a class="sl-anchor-link" href="#chapter-33--cryptography-and-secure-communication"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 33 — Cryptography and Secure Communication”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Cryptography is the discipline of protecting information and communication using mathematical techniques. It helps systems keep information confidential, detect unauthorized change, prove possession of secrets, authenticate messages, establish secure channels across untrusted networks, and verify software or documents. Cryptography is not the whole of cybersecurity, but many security controls depend on it.</p>
+<p>Everyday computing relies on cryptography constantly. Web browsers use Transport Layer Security (TLS) to protect connections to websites. Phones encrypt local storage. Password managers protect stored credentials. Operating systems verify software updates. Messaging applications protect conversations. Cloud platforms encrypt disks, backups, databases, and object storage. Identity systems sign tokens. Developers sign packages and container images. Administrators manage certificates and keys for internal services.</p>
+<p>Cryptography is powerful because it can provide strong security properties even when communication travels across networks that are not trusted. A user can send a password, payment card number, or session token through many routers and network providers without each intermediate system being able to read or change the protected data, provided the protocol is designed and implemented correctly. This does not make the entire system safe. It means that one important part of the system, the communication channel or protected data object, has defined cryptographic protections.</p>
+<p>A central theme of this chapter is separation of roles. Encryption is not the same as hashing. Hashing is not the same as password storage. A digital signature is not the same as a handwritten signature. A certificate is not the same as encryption. A secure TLS connection is not proof that a website is honest. A strong algorithm does not help if the key is exposed. Cryptography fails most often at the boundaries: bad key management, unsafe modes, weak randomness, incorrect validation, obsolete algorithms, or misunderstanding what a primitive actually provides.</p>
+<p>This chapter introduces the major cryptographic concepts needed for later security chapters. It explains what cryptography solves, how symmetric and asymmetric techniques differ, how hash functions and digital signatures are used, how public key infrastructure supports certificates, how TLS protects web communication, why key management is difficult, how randomness and nonces affect security, and why algorithm lifecycle planning matters. It also introduces crypto-agility and the high-level impact of quantum computing on classical public-key cryptography.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Cryptography does not automatically make a system secure. It protects specific properties under specific assumptions. A system can use strong encryption and still fail because access control is wrong, keys are exposed, endpoints are compromised, logs contain secrets, or users are tricked into sending data to the wrong place.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-cryptography-solves">What Cryptography Solves</h2><a class="sl-anchor-link" href="#what-cryptography-solves"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What Cryptography Solves”</span></a></div>
+<p>Cryptography solves several recurring security problems. The most familiar is <strong>confidentiality</strong>, which means preventing unauthorized parties from reading protected information. Encryption supports confidentiality by transforming readable plaintext into ciphertext that should be unreadable without the correct key. Confidentiality matters for web sessions, stored files, backups, databases, mobile devices, cloud storage, private messages, and many other systems.</p>
+<p>Cryptography can also support <strong>integrity</strong>, which means detecting whether data has been changed. A cryptographic hash, message authentication code, authenticated encryption mode, or digital signature can help detect unauthorized modification. Integrity is essential for software updates, financial transactions, audit logs, configuration files, legal documents, and communication protocols. Without integrity, an attacker may not need to read a message to cause harm; changing it may be enough.</p>
+<p>Cryptography supports <strong>authentication</strong>, but the word has a specific meaning in this context. Cryptographic authentication means proving that a message, key, device, server, user, or software artifact is associated with an expected identity or secret. A web browser authenticates a server certificate to decide whether it is really talking to the holder of a private key for a domain. A signed software package lets the operating system verify that the package was signed by a trusted publisher. A message authentication code lets a system verify that a message was produced by someone who knows a shared secret.</p>
+<p>Cryptography can also support <strong>key establishment</strong>. Two systems that have never communicated before may need to create a shared secret over an untrusted network. Modern secure protocols use public-key cryptography, key exchange algorithms, or key encapsulation mechanisms to create short-lived symmetric session keys. Those session keys then protect the actual data because symmetric encryption is efficient for large volumes of traffic.</p>
+<p>A further property is often called <strong>nonrepudiation</strong>, though the term should be used carefully. Digital signatures can provide evidence that a private key was used to sign a document, transaction, certificate, or software artifact. In legal and operational contexts, whether that evidence proves a particular human approved an action depends on identity proofing, key custody, process controls, audit logs, policy, and law. A mathematical signature proves key use; organizational nonrepudiation requires more context.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Security need</th><th>Cryptographic mechanism</th><th>Example use</th></tr></thead><tbody><tr><td>Keep data private</td><td>Encryption</td><td>Encrypting a laptop drive or HTTPS session</td></tr><tr><td>Detect modification</td><td>Hash, message authentication code, authenticated encryption, or signature</td><td>Verifying that a software update was not altered</td></tr><tr><td>Authenticate a sender or server</td><td>Digital signature, certificate, or message authentication code</td><td>Browser validates a website certificate</td></tr><tr><td>Establish a shared secret</td><td>Key exchange or key encapsulation</td><td>TLS creates session keys during a handshake</td></tr><tr><td>Protect stored passwords</td><td>Password hashing with salt and work factor</td><td>Storing password verifiers in an authentication database</td></tr><tr><td>Support audit evidence</td><td>Digital signatures and timestamping</td><td>Signing a release artifact or business document</td></tr></tbody></table>
+<p>Cryptography does not solve every security problem. It cannot decide who should be authorized to access a file. It cannot prevent an authorized user from copying data after decryption. It cannot make a malicious website trustworthy. It cannot protect plaintext that an application logs by mistake. It cannot recover a lost key unless recovery was designed in advance. It cannot compensate for a compromised endpoint that reads data after it is decrypted in memory.</p>
+<p>The difference between data states is important. <strong>Data in transit</strong> moves across a network. <strong>Data at rest</strong> is stored on disk, tape, object storage, databases, or backups. <strong>Data in use</strong> is being processed by an application, CPU, or memory. Cryptography is widely used for data in transit and data at rest. Protecting data in use is harder because software usually needs to decrypt data before operating on it. Specialized techniques such as trusted execution environments, secure enclaves, and homomorphic encryption exist, but they are not general replacements for ordinary application security.</p>
+<p>Cryptography also depends on trust assumptions. A browser trusts a set of certificate authorities. An organization trusts an internal key management service. A user trusts an operating system to protect private keys. A cloud service may manage encryption keys on behalf of customers. A signed update system trusts a publisher key. Understanding cryptography in real systems means asking not only “which algorithm is used?” but also “who controls the key, who is trusted, and what happens if that trust is misplaced?”</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="symmetric-encryption">Symmetric Encryption</h2><a class="sl-anchor-link" href="#symmetric-encryption"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Symmetric Encryption”</span></a></div>
+<p><strong>Symmetric encryption</strong> uses the same secret key, or closely related keys derived from the same secret, for encryption and decryption. If Alice encrypts data with a symmetric key, Bob must have that same key to decrypt it. This makes symmetric encryption efficient and widely used for protecting large amounts of data, including network traffic, files, database fields, backups, disk volumes, and cloud storage objects.</p>
+<p>The main strength of symmetric encryption is performance. Algorithms such as the Advanced Encryption Standard (AES) can protect large data streams efficiently, especially when hardware acceleration is available. ChaCha20 is another modern symmetric cipher commonly used in secure protocols, especially on devices where AES hardware acceleration may not be available or when a protocol suite selects it for performance and implementation reasons.</p>
+<p>Symmetric encryption also has a central challenge: key distribution. If both parties need the same secret key, how do they share it securely in the first place? If the key is sent over the same untrusted network that needs protection, an attacker may steal it. Modern protocols usually solve this by using asymmetric cryptography during setup to establish a temporary symmetric session key, then using symmetric encryption for the bulk data.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Symmetric concept</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>Plaintext</td><td>Readable original data</td><td>Must be protected before encryption and after decryption</td></tr><tr><td>Ciphertext</td><td>Encrypted output</td><td>May still need integrity protection and metadata controls</td></tr><tr><td>Key</td><td>Secret value used to encrypt and decrypt</td><td>Must be generated, stored, rotated, backed up, and destroyed safely</td></tr><tr><td>Mode of operation</td><td>Method for applying a block cipher to data</td><td>Unsafe modes can leak patterns or allow tampering</td></tr><tr><td>Initialization vector or nonce</td><td>Per-message value used by many modes</td><td>Often must be unique and sometimes unpredictable</td></tr><tr><td>Authenticated encryption</td><td>Encryption that also detects tampering</td><td>Preferred for many modern designs</td></tr></tbody></table>
+<p>A common beginner mistake is to think that encryption by itself automatically detects tampering. Some encryption modes hide content but do not reliably detect modification. An attacker who changes ciphertext may cause predictable or unpredictable changes after decryption. Modern systems usually prefer <strong>authenticated encryption with associated data (AEAD)</strong> modes, such as AES-GCM or ChaCha20-Poly1305, because they provide confidentiality and integrity together when used correctly.</p>
+<p>Block ciphers such as AES operate on fixed-size blocks. To encrypt longer messages, the block cipher must be used with a mode of operation. Modes matter. Electronic Codebook (ECB) mode is a classic example of a dangerous mode because identical plaintext blocks encrypt to identical ciphertext blocks under the same key, exposing patterns. Cipher Block Chaining (CBC) can be used safely only with correct padding, initialization vector handling, and authentication, and many practical failures have come from getting those details wrong. Modern application designs should usually use well-reviewed library interfaces that provide authenticated encryption rather than assemble modes manually.</p>
+<p>A simplified authenticated encryption flow looks like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Plaintext + key + unique nonce + optional associated data</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Authenticated encryption algorithm</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Ciphertext + authentication tag</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Plaintext + key + unique nonce + optional associated data  ↓Authenticated encryption algorithm  ↓Ciphertext + authentication tag"><div></div></button></div></figure></div>
+<p>The authentication tag is checked during decryption. If the tag does not verify, the system should reject the data rather than return unauthenticated plaintext. This behavior matters because it prevents attackers from silently modifying encrypted data.</p>
+<p>Nonce handling is critical. In many AEAD modes, using the same key and nonce combination more than once can seriously weaken or break confidentiality and integrity. A nonce does not always need to be secret, but it often must be unique for a given key. The exact requirement depends on the algorithm and mode. Developers should follow library and protocol guidance rather than improvise nonce generation.</p>
+<p>Symmetric encryption protects content, not all metadata. Encrypting a file may hide its contents but not necessarily its name, size, owner, modification time, access pattern, or location. Encrypting a network connection hides application payloads but may still reveal source and destination IP addresses, timing, packet sizes, and the fact that a connection exists. This distinction matters in privacy, traffic analysis, and operational security.</p>
+<p>Symmetric encryption is common in storage systems. Full-disk encryption protects data on a powered-off or locked device. Database encryption may protect files, tablespaces, columns, or application-level fields. Cloud storage services may encrypt objects with data keys that are themselves protected by higher-level keys. Backup systems may encrypt backup sets before writing them to storage. In each case, the encryption is only as strong as the key management, recovery process, access control, and operational discipline around it.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Symmetric encryption is efficient and strong when implemented correctly, but it moves much of the security burden to key management. If the key is exposed, lost, reused unsafely, or stored next to the ciphertext without protection, the algorithm’s strength may not matter.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="asymmetric-encryption">Asymmetric Encryption</h2><a class="sl-anchor-link" href="#asymmetric-encryption"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Asymmetric Encryption”</span></a></div>
+<p><strong>Asymmetric cryptography</strong>, also called public-key cryptography, uses a mathematically related key pair: a public key and a private key. The public key may be distributed broadly. The private key must remain secret. Depending on the algorithm and protocol, public-key cryptography can support encryption, digital signatures, key exchange, and key encapsulation.</p>
+<p>The key-pair model solves a problem that symmetric cryptography cannot solve by itself. With symmetric encryption, both parties need a shared secret before they can communicate securely. With asymmetric cryptography, a party can publish a public key while protecting the private key. Others can use the public key in protocols that allow secure communication or verification without first sharing a secret through a private channel.</p>
+<p>It is important not to treat all asymmetric algorithms as interchangeable. Some are used for signatures. Some are used for key establishment. Some older designs allowed RSA encryption to transport keys directly, but modern secure protocols generally prefer key exchange or key encapsulation designs that provide stronger security properties. Elliptic-curve cryptography is widely used for key exchange and signatures because it can provide strong security with smaller keys than traditional RSA at comparable security levels.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Asymmetric use</th><th>How it works conceptually</th><th>Example</th></tr></thead><tbody><tr><td>Public-key encryption</td><td>Public key encrypts; private key decrypts</td><td>Encrypting a small secret to a recipient’s key in some protocols</td></tr><tr><td>Digital signature</td><td>Private key signs; public key verifies</td><td>Signing software updates or certificates</td></tr><tr><td>Key exchange</td><td>Two parties combine private and public values to derive a shared secret</td><td>Elliptic-curve Diffie-Hellman in secure protocols</td></tr><tr><td>Key encapsulation</td><td>One party encapsulates a shared secret to a public key; private key decapsulates</td><td>Post-quantum key establishment designs</td></tr></tbody></table>
+<p>Asymmetric operations are usually slower than symmetric operations and are not typically used to encrypt large data directly. Instead, systems often use a hybrid pattern. A random symmetric data key encrypts the actual data. The data key is then protected using an asymmetric mechanism or a key management service. This approach combines the efficiency of symmetric encryption with the distribution advantages of public-key systems.</p>
+<p>A simplified hybrid encryption pattern looks like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Generate random data key</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Encrypt large data with the data key</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Protect the data key using recipient public key or key management service</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Store or transmit encrypted data plus protected data key</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Generate random data key  ↓Encrypt large data with the data key  ↓Protect the data key using recipient public key or key management service  ↓Store or transmit encrypted data plus protected data key"><div></div></button></div></figure></div>
+<p>Asymmetric cryptography introduces a trust problem: how does a user know that a public key belongs to the expected person, server, organization, device, or service? If an attacker can trick a user into using the attacker’s public key, the mathematics may work perfectly while security fails. Public key infrastructure, certificates, trusted key directories, key fingerprints, transparency logs, and manual verification methods all try to solve variations of this binding problem.</p>
+<p>Private key protection is crucial. A private key used for a web server certificate, code-signing certificate, identity token issuer, certificate authority, or administrative system can become a high-value target. If a signing key is stolen, attackers may sign malicious software or fraudulent certificates. If a server private key is stolen, attackers may impersonate the server in some scenarios or decrypt traffic in older or poorly configured protocols. Private keys should be protected with appropriate storage, access control, hardware-backed protection when needed, logging, rotation, and incident response plans.</p>
+<p>Asymmetric cryptography also has algorithm-lifecycle concerns. RSA, Diffie-Hellman, and elliptic-curve systems depend on mathematical problems believed to be hard for classical computers at appropriate key sizes. They are threatened by sufficiently capable future quantum computers. This does not mean current systems are immediately broken, but it does mean organizations need inventory, planning, and migration paths for systems that protect long-lived sensitive data.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> The public key is not secret. The security of a public-key system depends on protecting the private key and correctly binding the public key to the intended identity or use.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="hash-functions">Hash Functions</h2><a class="sl-anchor-link" href="#hash-functions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hash Functions”</span></a></div>
+<p>A <strong>cryptographic hash function</strong> takes input data of arbitrary length and produces a fixed-size output called a hash value, digest, or message digest. A good cryptographic hash function is deterministic: the same input produces the same digest. It is also designed so that it is infeasible to recover the original input from the digest, find a different input with the same digest, or deliberately create two different inputs with the same digest.</p>
+<p>Hash functions are used to identify data, verify integrity, build digital signatures, support message authentication, derive keys in controlled constructions, and create fingerprints for files or certificates. If a software vendor publishes a SHA-256 hash for an installer, a user can compute the hash of the downloaded file and compare it to detect accidental corruption or certain forms of tampering. If the attacker can alter both the file and the published hash, however, the comparison no longer proves trust. Integrity mechanisms must protect the reference value too.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hash property</th><th>Meaning</th><th>Why it matters</th></tr></thead><tbody><tr><td>Deterministic</td><td>Same input gives same output</td><td>Allows repeatable verification</td></tr><tr><td>Preimage resistance</td><td>Hard to recover input from digest</td><td>Prevents digest from revealing the original message</td></tr><tr><td>Second-preimage resistance</td><td>Hard to find another input with the same digest as a chosen input</td><td>Protects integrity checks for a specific object</td></tr><tr><td>Collision resistance</td><td>Hard to find any two different inputs with the same digest</td><td>Important for signatures, certificates, and content identity</td></tr><tr><td>Avalanche behavior</td><td>Small input change strongly changes output</td><td>Helps prevent visible relationships between similar inputs</td></tr></tbody></table>
+<p>Hash functions are not encryption. Hashing is one-way for practical purposes. There is no key and no decryption step. If a system hashes a document, it has not protected the document’s confidentiality. Anyone who has the document can compute the same hash. Anyone who only has the hash may still guess likely inputs and compare their hashes, especially if the input is short, predictable, or drawn from a small set.</p>
+<p>This distinction is critical for password storage. Passwords should not be stored using ordinary fast hash functions such as SHA-256 alone. Fast hash functions are designed to be efficient, which helps attackers test large numbers of password guesses quickly. Password storage needs a password hashing or key derivation function that uses a unique salt and a tunable work factor. Common designs include Argon2id, bcrypt, scrypt, and PBKDF2 depending on platform, compliance requirements, and implementation support.</p>
+<p>A salt is a unique, non-secret value stored with each password hash. It prevents attackers from using one precomputed table against many users and ensures that identical passwords do not produce identical stored verifiers. The work factor controls how expensive each password guess is. The goal is not to make legitimate login impossible; it is to slow offline guessing if the password database is stolen.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Password + unique salt + work factor</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Password hashing function</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Stored password verifier</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Password + unique salt + work factor  ↓Password hashing function  ↓Stored password verifier"><div></div></button></div></figure></div>
+<p>Hash functions can also be used with keys. A <strong>Hash-based Message Authentication Code (HMAC)</strong> combines a cryptographic hash function with a secret key to authenticate messages. An ordinary hash of a message proves only that someone with the message can compute the digest. An HMAC proves that the digest was produced by someone who knows the shared secret key, assuming the key is protected and the algorithm is used correctly.</p>
+<p>Older hash functions such as MD5 and SHA-1 should not be used for collision-resistant security purposes. They may still appear in legacy systems, file identifiers, or non-security contexts, but relying on them for digital signatures, certificate integrity, or new security designs is unsafe. Modern systems commonly use SHA-256, SHA-384, SHA-512, or SHA-3 family algorithms depending on requirements and library support.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A hash does not hide a password well merely because it is one-way. If the password is weak and the hash is fast, attackers can guess the password offline by hashing guesses and comparing results.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="digital-signatures">Digital Signatures</h2><a class="sl-anchor-link" href="#digital-signatures"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Digital Signatures”</span></a></div>
+<p>A <strong>digital signature</strong> is a cryptographic mechanism that uses a private key to sign data and a corresponding public key to verify the signature. Digital signatures support integrity and authenticity. If verification succeeds, the verifier has evidence that the signed data has not changed and that the signature was produced by the private key corresponding to the public key being used.</p>
+<p>Digital signatures are used throughout computing. Software update systems use signatures to verify updates before installation. Certificate authorities sign certificates. Developers sign packages, container images, commits, or release artifacts. Identity providers sign security tokens. Secure email systems may sign messages. Firmware images may be signed so devices can reject unauthorized code during boot.</p>
+<p>A simplified signature flow looks like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Data to be signed</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Hash data</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Sign hash with private key</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Signature travels with data</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Verifier checks signature using public key</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Data to be signed  ↓Hash data  ↓Sign hash with private key  ↓Signature travels with data  ↓Verifier checks signature using public key"><div></div></button></div></figure></div>
+<p>In practice, signature algorithms define the exact hashing, padding, encoding, and verification steps. Implementers should use well-reviewed library APIs rather than combine primitives manually. The details matter. Historical RSA signature failures often involved incorrect padding, weak hash functions, or accepting malformed signatures.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Signature concept</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>Signing key</td><td>Private key used to create signatures</td><td>Must be protected from theft and misuse</td></tr><tr><td>Verification key</td><td>Public key used to verify signatures</td><td>Must be bound to the correct identity or trust anchor</td></tr><tr><td>Signature</td><td>Cryptographic value attached to data</td><td>Must cover the exact data and metadata that matter</td></tr><tr><td>Timestamp</td><td>Evidence of when signing occurred</td><td>Useful when certificates expire or keys are rotated</td></tr><tr><td>Revocation</td><td>Process for marking a key or certificate as no longer trusted</td><td>Requires verification systems to check or receive status information</td></tr></tbody></table>
+<p>A digital signature is not encryption. Signing data does not hide it. Anyone with the signed data can read it unless it is separately encrypted. Encryption protects confidentiality. Signatures protect integrity and authenticity. Many secure systems use both: data may be encrypted for confidentiality and signed or authenticated for integrity.</p>
+<p>Digital signatures also depend on trust in the public key. If a user verifies a software package with the attacker’s public key, the signature may verify successfully while proving the wrong thing. This is why package managers, operating systems, browsers, and certificate systems maintain trust stores, keyrings, signing policies, or certificate chains. The signature proves that a private key signed the data; the trust system decides whether that key is acceptable for the purpose.</p>
+<p>Signing key protection is a major operational issue. A code-signing key may allow attackers to distribute malware that appears to come from a trusted publisher. A token-signing key may allow attackers to forge identity tokens. A certificate authority key may allow attackers to issue fraudulent certificates. High-value signing keys are often protected with hardware security modules, strict approval workflows, separation of duties, audit logging, and limited signing services rather than being stored on ordinary developer workstations.</p>
+<p>Digital signatures can support accountability, but they do not automatically prove intent. A private key may have been stolen, misused by automation, accessed by multiple administrators, or used by malware running under an authorized account. For high-value signatures, organizations combine cryptography with process: identity proofing, approval workflows, timestamping, audit logs, key custody controls, and incident response procedures.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> A signing system should protect not only the private key, but also the path to signing. If attackers can submit malicious artifacts to a trusted signing pipeline, they may not need to steal the signing key directly.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="public-key-infrastructure-and-certificates">Public Key Infrastructure and Certificates</h2><a class="sl-anchor-link" href="#public-key-infrastructure-and-certificates"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Public Key Infrastructure and Certificates”</span></a></div>
+<p><strong>Public Key Infrastructure (PKI)</strong> is the set of roles, systems, policies, certificates, keys, and procedures used to bind public keys to identities or purposes. PKI helps solve the public-key trust problem. A public key is useful only if verifiers can decide whose key it is and what it is allowed to do.</p>
+<p>A <strong>digital certificate</strong> is a structured document that contains a public key and identity information, signed by a certificate authority or another trusted issuer. The most common certificate format on the public web is X.509. A website certificate typically binds a public key to one or more domain names. Other certificates may identify users, devices, services, code-signing publishers, email addresses, internal systems, or certificate authorities.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>PKI component</th><th>Role</th><th>Example</th></tr></thead><tbody><tr><td>Root certificate authority</td><td>Trust anchor at the top of a certificate hierarchy</td><td>Public root CA trusted by browsers or internal enterprise root</td></tr><tr><td>Intermediate certificate authority</td><td>Issues certificates under a root</td><td>Public TLS issuing CA or internal issuing CA</td></tr><tr><td>End-entity certificate</td><td>Certificate used by a server, user, device, or application</td><td>Website TLS certificate for <code dir="auto">www.example.com</code></td></tr><tr><td>Certificate chain</td><td>Ordered path from end-entity certificate to trusted root</td><td>Server certificate, intermediate CA, root CA</td></tr><tr><td>Trust store</td><td>Collection of trusted root certificates</td><td>Browser, operating system, Java runtime, or application trust store</td></tr><tr><td>Certificate policy</td><td>Rules for issuing and managing certificates</td><td>Identity verification, key protection, validity, revocation</td></tr></tbody></table>
+<p>When a browser connects to an HTTPS website, it receives a server certificate and usually one or more intermediate certificates. The browser validates the chain to a trusted root certificate in its trust store. It checks that the certificate is valid for the requested domain name, is within its validity period, uses acceptable algorithms and key sizes, and is appropriate for server authentication. If validation fails, the browser warns or blocks the connection.</p>
+<p>Certificate validation is more than checking that a certificate exists. A self-signed certificate may encrypt traffic, but unless the client already trusts that certificate or its issuer, it does not authenticate the server in the usual public-web sense. An expired certificate may belong to the correct domain but no longer be valid. A certificate for <code dir="auto">example.net</code> does not authenticate <code dir="auto">example.com</code>. A certificate signed by an untrusted authority does not establish the expected chain of trust.</p>
+<p>Revocation is the process of marking a certificate as no longer trustworthy before its scheduled expiration. A certificate may be revoked because the private key was compromised, the certificate was issued incorrectly, the subject no longer controls the name, or the certificate should no longer be used. Common revocation mechanisms include Certificate Revocation Lists (CRLs) and the Online Certificate Status Protocol (OCSP). In practice, revocation checking has operational and privacy tradeoffs, and many systems use additional mechanisms such as short-lived certificates, stapled status responses, or certificate transparency.</p>
+<p>Certificate Transparency (CT) helps make public certificate issuance observable by requiring publicly trusted certificates to be logged in append-only public logs. CT does not prevent every mistake or compromise by itself, but it helps domain owners and the ecosystem detect unexpected or misissued certificates. For organizations, monitoring certificate issuance can reveal unauthorized certificates for owned domains.</p>
+<p>Internal PKI is common in enterprises. An organization may operate its own certificate authorities for internal servers, device certificates, Wi-Fi authentication, VPN authentication, code signing, document signing, or service-to-service authentication. Internal PKI gives organizations control, but also creates responsibility. Root keys must be strongly protected. Issuing practices must be documented. Certificate templates must not grant inappropriate capabilities. Expiration, renewal, revocation, and trust store deployment must be managed.</p>
+<p>Certificate lifecycle is a frequent operational source of outages. Certificates expire. Private keys are misplaced. Intermediate certificates are omitted from server configuration. Hostnames change. Automation fails. A service uses a certificate trusted by one client platform but not another. A root or intermediate CA is rotated without updating dependent systems. Good certificate management includes inventory, ownership, renewal automation, monitoring, private key protection, and emergency replacement procedures.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Certificate expiration is one of the most preventable causes of security-related outages. Every production certificate should have an owner, renewal path, monitoring alert, and documented dependency list.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="transport-layer-security-and-https">Transport Layer Security and HTTPS</h2><a class="sl-anchor-link" href="#transport-layer-security-and-https"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Transport Layer Security and HTTPS”</span></a></div>
+<p><strong>Transport Layer Security (TLS)</strong> is the primary protocol used to protect many network connections. It provides a secure channel over an underlying transport such as TCP. <strong>HTTPS</strong> is HTTP carried over TLS. When a browser displays an HTTPS connection, TLS is protecting the communication between the browser and the web server or the next terminating proxy in the connection path.</p>
+<p>TLS provides several important properties when configured correctly. It authenticates the server to the client using certificates. It establishes shared symmetric session keys. It encrypts application data. It protects the integrity of records so tampering is detected. Depending on the version and configuration, it can also provide forward secrecy, meaning that compromise of a long-term private key does not automatically decrypt previously recorded sessions.</p>
+<p>A simplified TLS connection setup looks like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client connects to server</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client and server negotiate protocol parameters</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Server presents certificate chain</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client validates certificate and domain name</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Key exchange establishes shared session secrets</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Application data is encrypted and authenticated with session keys</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client connects to server  ↓Client and server negotiate protocol parameters  ↓Server presents certificate chain  ↓Client validates certificate and domain name  ↓Key exchange establishes shared session secrets  ↓Application data is encrypted and authenticated with session keys"><div></div></button></div></figure></div>
+<p>Modern TLS separates authentication from bulk data protection. Public-key cryptography helps authenticate the server and establish keys. Symmetric authenticated encryption protects the actual application data. This hybrid design is efficient and allows new session keys to be created for each connection.</p>
+<p>TLS 1.3 simplified and improved many parts of the protocol compared with older versions. It removed support for many legacy algorithms and handshake patterns, requires forward-secret key exchange for ordinary handshakes, and reduces negotiation complexity. TLS 1.2 is still widely encountered in environments with older systems, but it requires careful configuration to avoid weak cipher suites and legacy behavior. TLS 1.0 and TLS 1.1 should not be used for modern secure systems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>TLS concept</th><th>Meaning</th><th>Practical concern</th></tr></thead><tbody><tr><td>Certificate validation</td><td>Client verifies the server certificate chain and name</td><td>Broken validation enables impersonation</td></tr><tr><td>Cipher suite</td><td>Set of algorithms used for key exchange and record protection</td><td>Weak or obsolete suites reduce security</td></tr><tr><td>Session key</td><td>Symmetric key used to protect connection data</td><td>Should be unique to the session and protected in memory</td></tr><tr><td>Forward secrecy</td><td>Past sessions remain protected if long-term keys are later compromised</td><td>Requires appropriate key exchange design</td></tr><tr><td>Server Name Indication</td><td>Client indicates the hostname it wants during handshake</td><td>Allows one server to host multiple TLS certificates</td></tr><tr><td>TLS termination</td><td>A proxy or load balancer decrypts TLS before forwarding traffic</td><td>Plaintext exists after termination unless re-encrypted or otherwise protected</td></tr></tbody></table>
+<p>HTTPS does not mean the website is safe, honest, or free of malware. It means the browser has established a TLS-protected connection to a server authenticated for the domain, subject to the browser’s validation rules. A phishing site can use HTTPS. A compromised legitimate site can use HTTPS. A vulnerable web application can use HTTPS. TLS protects the channel; it does not evaluate business legitimacy or application correctness.</p>
+<p>TLS termination is common in enterprise and cloud architectures. A load balancer, reverse proxy, API gateway, ingress controller, or web application firewall may terminate TLS and forward traffic to backend services. This can simplify certificate management and allow traffic inspection, routing, or security enforcement. It also means plaintext exists inside the terminating component and possibly on the backend network. Sensitive environments may use TLS from client to proxy and then TLS again from proxy to backend service, often called re-encryption or end-to-end TLS depending on architecture.</p>
+<p>Mutual TLS, often shortened to mTLS, authenticates both sides of a connection with certificates. Instead of only the server presenting a certificate, the client also presents one. mTLS is common in service-to-service communication, device authentication, internal APIs, and some high-security user or administrator access patterns. It can be powerful, but it depends on certificate issuance, private key protection, revocation or short lifetimes, and operational tooling.</p>
+<p>TLS configuration must be maintained. Protocol versions, cipher suites, certificate chains, certificate validity periods, hostname coverage, intermediate certificates, trusted roots, and library behavior all change over time. A server that was considered well configured several years ago may become weak as standards evolve and clients deprecate older behavior. TLS is therefore an operational lifecycle concern, not a one-time installation task.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> HTTPS protects the connection to a domain; it does not prove that the organization behind the site is trustworthy, that the page content is safe, or that the web application has proper authorization controls.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-exchange-and-key-management">Key Exchange and Key Management</h2><a class="sl-anchor-link" href="#key-exchange-and-key-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Exchange and Key Management”</span></a></div>
+<p><strong>Key exchange</strong> is the process of establishing shared secret material between parties. In secure communication, key exchange allows systems to create symmetric session keys without sending those keys directly across the network. Diffie-Hellman and elliptic-curve Diffie-Hellman are classical key exchange families used in many protocols. Post-quantum key establishment uses different mathematical designs, often expressed as key encapsulation mechanisms.</p>
+<p>The security goal is not merely to create a shared key. The protocol must also prevent impersonation, downgrade attacks, replay attacks, and manipulation of negotiation parameters. In TLS, for example, the handshake authenticates the server certificate and binds negotiated parameters into the key schedule so that attackers cannot silently force weaker choices without detection.</p>
+<p>Forward secrecy is an important key exchange property. If each session uses fresh ephemeral key material, a later compromise of the server’s long-term private key should not reveal old session keys from recorded traffic. This matters because attackers may capture encrypted traffic now and try to decrypt it later after stealing keys. Forward secrecy does not protect data if the endpoint itself is compromised during the session, but it reduces exposure from long-term key compromise.</p>
+<p><strong>Key management</strong> is broader than key exchange. It covers the full lifecycle of cryptographic keys: generation, classification, storage, distribution, access control, activation, use, rotation, backup, escrow where appropriate, suspension, revocation, expiration, destruction, and audit. Many cryptographic failures are key management failures rather than failures of the underlying algorithm.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Key lifecycle stage</th><th>Purpose</th><th>Common failure</th></tr></thead><tbody><tr><td>Generation</td><td>Create keys with adequate randomness and algorithm parameters</td><td>Predictable keys or weak key sizes</td></tr><tr><td>Storage</td><td>Protect keys at rest</td><td>Keys stored in source code, logs, scripts, or unencrypted files</td></tr><tr><td>Distribution</td><td>Deliver keys to approved systems or users</td><td>Keys copied through insecure channels</td></tr><tr><td>Use</td><td>Apply keys only for intended operations</td><td>Same key used for unrelated purposes or environments</td></tr><tr><td>Rotation</td><td>Replace keys according to risk, policy, or incident needs</td><td>Rotation breaks systems because dependencies are unknown</td></tr><tr><td>Backup and recovery</td><td>Preserve access to encrypted data when required</td><td>Lost keys make data unrecoverable</td></tr><tr><td>Revocation or disablement</td><td>Stop trusting a key before normal expiration</td><td>Compromised key remains accepted</td></tr><tr><td>Destruction</td><td>Remove keys when no longer needed</td><td>Old keys continue to decrypt retained data</td></tr></tbody></table>
+<p>Key separation is a useful principle. A key should have a defined purpose and scope. A key used to encrypt backups should not also sign software releases. A development key should not decrypt production data. A tenant-specific data key should not protect every customer. A short-lived session key should not be reused as a long-term storage key. Separation limits blast radius when a key is exposed.</p>
+<p>Envelope encryption is a common storage pattern. Data is encrypted with a data encryption key. That data key is then encrypted, or wrapped, by a key encryption key managed in a key management system. This allows many data objects to have separate data keys while centralizing protection and rotation of higher-level keys.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Data</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ encrypted by</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Data encryption key</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ wrapped by</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Key encryption key in KMS or HSM</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓ controlled by</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Access policy, audit logging, and rotation process</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Data  ↓ encrypted byData encryption key  ↓ wrapped byKey encryption key in KMS or HSM  ↓ controlled byAccess policy, audit logging, and rotation process"><div></div></button></div></figure></div>
+<p>A <strong>Key Management Service (KMS)</strong> provides centralized creation, storage, policy enforcement, and use of keys. A <strong>Hardware Security Module (HSM)</strong> is a hardened physical or virtual device designed to protect cryptographic keys and perform cryptographic operations without exposing key material directly. Cloud platforms, payment systems, certificate authorities, identity providers, and high-value signing systems often use KMS or HSM capabilities.</p>
+<p>Key rotation is often misunderstood. Rotating a key means replacing it with a new key and ensuring systems can use the new key safely. For stored data, rotation may mean changing the wrapping key, re-encrypting data keys, or re-encrypting all protected data depending on architecture. For certificates, rotation means issuing and deploying a new certificate and key pair before expiration. For signing keys, rotation may require trust store updates, timestamping, compatibility windows, and archival verification. Rotation without inventory and testing can cause outages.</p>
+<p>Key backup and escrow require careful risk decisions. If a storage encryption key is lost and no recovery mechanism exists, the protected data may be permanently unrecoverable. If too many people or systems can recover the key, confidentiality is weakened. High-value environments use separation of duties, split knowledge, approval workflows, hardware-backed controls, and audit logs to balance recovery with protection.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Treat key management systems as high-value security infrastructure. If attackers gain permission to use a key, they may not need to export it. They can ask the service to decrypt, sign, or unwrap data on their behalf unless access policy and monitoring prevent it.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="randomness-entropy-and-nonces">Randomness, Entropy, and Nonces</h2><a class="sl-anchor-link" href="#randomness-entropy-and-nonces"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Randomness, Entropy, and Nonces”</span></a></div>
+<p>Cryptography depends heavily on high-quality randomness. Keys, nonces, initialization vectors, salts, session identifiers, challenge values, and some signature algorithms require values that attackers cannot predict or repeat in unsafe ways. Weak randomness can undermine strong algorithms.</p>
+<p><strong>Entropy</strong> is a measure of unpredictability. A cryptographic system needs enough entropy to generate secrets that attackers cannot guess. A value that looks random to a human may have little entropy if it was generated from a timestamp, process ID, username, or predictable counter. A strong key generated by a cryptographically secure random number generator should be infeasible to guess. A “random” key generated by a weak function may be vulnerable even if it has the right length.</p>
+<p>A <strong>cryptographically secure pseudorandom number generator (CSPRNG)</strong> expands unpredictable seed material into random-looking outputs suitable for cryptographic use. Operating systems provide cryptographic random sources for applications. Developers should use those approved system or library interfaces rather than ordinary programming-language random functions intended for games, simulations, or sampling.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Value type</th><th align="right">Usually secret?</th><th>Main requirement</th><th>Example use</th></tr></thead><tbody><tr><td>Encryption key</td><td align="right">Yes</td><td>Unpredictable and protected</td><td>AES key for stored data</td></tr><tr><td>Session identifier</td><td align="right">Yes or hard to guess</td><td>Unpredictable</td><td>Web session token</td></tr><tr><td>Salt</td><td align="right">No</td><td>Unique per password or object</td><td>Password hashing</td></tr><tr><td>Nonce</td><td align="right">Usually no</td><td>Unique or random as required by algorithm</td><td>AEAD encryption</td></tr><tr><td>Initialization vector</td><td align="right">Usually no, sometimes unpredictable</td><td>Depends on mode</td><td>Block cipher mode input</td></tr><tr><td>Challenge</td><td align="right">No before use, unpredictable before generation</td><td>Freshness</td><td>Authentication protocol</td></tr></tbody></table>
+<p>A <strong>nonce</strong> is a value intended to be used once in a specific context. Nonces are not necessarily secret. Their security requirement depends on the algorithm. Some modes require unique nonces. Some require random nonces. Some require unpredictability. Reusing a nonce with the same key in certain algorithms can reveal plaintext relationships, allow message forgery, or fully compromise security.</p>
+<p>Salts and nonces are often confused. A salt is commonly used with password hashing or key derivation to ensure uniqueness and prevent precomputed attacks. A nonce is commonly used in encryption or authentication protocols to ensure freshness or uniqueness. Both may be stored in plaintext. Neither should be reused in ways that violate the construction’s requirements.</p>
+<p>Randomness failures can be subtle. Virtual machines, containers, embedded devices, and newly booted systems may have limited entropy early in startup if the operating system or hardware random sources are not properly initialized. Internet of Things devices have historically failed when many units generated the same keys because their random number generators were poorly seeded. Secure systems need reliable entropy sources and validated cryptographic random generation mechanisms appropriate to their environment.</p>
+<p>Some signature algorithms are sensitive to per-signature randomness. If the random value used during signing is repeated or predictable, the private signing key may be recoverable. Modern libraries and deterministic signature schemes can reduce this risk, but developers should still avoid low-level cryptographic implementation unless they have specialized expertise.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Random-looking is not the same as cryptographically random. A value produced by a general-purpose random function may be predictable to an attacker even if it appears irregular in a short sample.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-cryptography-mistakes">Common Cryptography Mistakes</h2><a class="sl-anchor-link" href="#common-cryptography-mistakes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Cryptography Mistakes”</span></a></div>
+<p>Cryptographic systems often fail because of design, implementation, or operational mistakes rather than because attackers break the core mathematics. Mature security engineering therefore avoids custom cryptography and relies on well-reviewed algorithms, protocols, libraries, and configurations. The safest cryptographic code is often the code an application team does not write directly.</p>
+<p>One of the most serious mistakes is inventing a custom algorithm or protocol. Cryptographic design is specialized. A scheme that looks clever may fail under chosen-ciphertext attacks, replay, downgrade, key substitution, padding oracles, timing leaks, nonce reuse, or implementation side channels. Teams should use standard protocols and high-level library interfaces unless there is a strong, reviewed reason not to.</p>
+<p>Another mistake is using encryption without authentication. If ciphertext can be modified without detection, attackers may be able to manipulate decrypted data or exploit error behavior. Authenticated encryption or a correct encrypt-then-MAC construction is usually needed. Developers should not simply encrypt data with a block cipher mode and assume integrity is solved.</p>
+<p>Unsafe key handling is a frequent source of failure. Keys are sometimes hard-coded in source code, committed to repositories, stored in container images, copied into configuration files, printed to logs, shared in chat, embedded in mobile applications, or reused across environments. Once a key is widely copied, rotation becomes difficult and the blast radius increases. Secrets should be stored in approved secret managers or key management systems and accessed through controlled identity-based mechanisms.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Mistake</th><th>Why it is dangerous</th><th>Safer approach</th></tr></thead><tbody><tr><td>Designing a custom cipher or protocol</td><td>Hidden weaknesses are likely</td><td>Use standard protocols and reviewed libraries</td></tr><tr><td>Using ECB mode</td><td>Reveals repeated plaintext patterns</td><td>Use authenticated encryption modes through high-level APIs</td></tr><tr><td>Reusing nonce and key pairs</td><td>Can break confidentiality or integrity in many modes</td><td>Follow algorithm-specific nonce requirements</td></tr><tr><td>Hashing passwords with fast hashes</td><td>Enables rapid offline guessing</td><td>Use salted password hashing with a work factor</td></tr><tr><td>Disabling certificate validation</td><td>Enables man-in-the-middle attacks</td><td>Fix trust configuration and hostname validation</td></tr><tr><td>Storing keys with encrypted data</td><td>Attackers who get storage may get both</td><td>Use KMS, HSM, secret manager, or separated key storage</td></tr><tr><td>Ignoring algorithm deprecation</td><td>Leaves systems dependent on weak primitives</td><td>Maintain cryptographic inventory and transition plans</td></tr><tr><td>Logging plaintext secrets</td><td>Exposes data through monitoring and support systems</td><td>Redact logs and classify observability data</td></tr></tbody></table>
+<p>Certificate validation mistakes are especially common in development and internal systems. Developers may disable validation to make a test environment work with a self-signed certificate, then accidentally carry that behavior into production. Proper solutions include using a trusted internal certificate authority, installing the correct trust anchor in the test environment, using environment-specific certificates, and ensuring hostname validation remains enabled.</p>
+<p>Compression and encryption can interact in risky ways when an attacker can influence plaintext and observe ciphertext sizes. This has affected some web and protocol designs. Beginners do not need to memorize every historical attack, but they should understand the general lesson: cryptography is not just an algorithm. It is a protocol operating in a context, and side channels such as size, timing, errors, and metadata can matter.</p>
+<p>Using obsolete algorithms is another common problem. MD5 and SHA-1 appear in many old systems. RC4, DES, 3DES, small RSA keys, weak Diffie-Hellman groups, and old TLS versions may persist because systems were never inventoried or upgraded. Compatibility pressure can keep weak cryptography alive long after it should have been removed. Organizations need planned transitions rather than emergency migrations after a failure.</p>
+<p>Side-channel resistance is a deeper topic, but the concept matters. A cryptographic operation may leak information through timing, power use, cache behavior, error messages, or response differences. Application developers usually rely on library and platform implementations to manage these risks. Writing low-level cryptographic routines in ordinary application code can introduce side channels that are difficult to detect.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Many cryptographic exceptions start as temporary compatibility fixes. Every exception to modern cryptographic policy should have an owner, business justification, compensating control, expiration date, and migration plan.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="cryptographic-inventory-and-algorithm-lifecycle">Cryptographic Inventory and Algorithm Lifecycle</h2><a class="sl-anchor-link" href="#cryptographic-inventory-and-algorithm-lifecycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cryptographic Inventory and Algorithm Lifecycle”</span></a></div>
+<p>Cryptographic algorithms and protocols have lifecycles. An algorithm may be considered strong when introduced, acceptable for many years, then deprecated as research improves, computing power increases, implementation attacks emerge, or standards change. Cryptographic systems must therefore be maintained like other security-critical technology.</p>
+<p>A <strong>cryptographic inventory</strong> records where cryptography is used and what it depends on. This includes protocols, certificates, keys, algorithms, libraries, hardware devices, applications, cloud services, data stores, backups, code-signing systems, identity systems, and third-party products. Without inventory, an organization may not know where old TLS versions are enabled, where SHA-1 signatures remain, which systems use hard-coded certificates, or which data would need post-quantum protection.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Inventory item</th><th>Example question</th></tr></thead><tbody><tr><td>Protocols</td><td>Which services still allow TLS 1.0, TLS 1.1, or weak cipher suites?</td></tr><tr><td>Certificates</td><td>Which certificates expire in the next 90 days and who owns them?</td></tr><tr><td>Keys</td><td>Where are high-value encryption and signing keys stored?</td></tr><tr><td>Algorithms</td><td>Which systems use RSA, ECDSA, AES-GCM, SHA-256, or legacy algorithms?</td></tr><tr><td>Libraries</td><td>Which applications depend on vulnerable or outdated cryptographic libraries?</td></tr><tr><td>Data protection</td><td>Which datasets are encrypted, with which keys, and by which services?</td></tr><tr><td>Signing systems</td><td>Which keys can sign software, tokens, firmware, or documents?</td></tr><tr><td>Third parties</td><td>Which vendors terminate TLS, manage keys, or sign code on behalf of the organization?</td></tr></tbody></table>
+<p>Algorithm lifecycle management includes monitoring guidance from standards bodies, vendors, regulators, industry frameworks, and internal security architecture. It also includes deciding which algorithms are approved, restricted, deprecated, or prohibited for different use cases. A legacy system may be allowed to decrypt old archives with an older algorithm while being prohibited from using that algorithm for new data.</p>
+<p>Key length is part of lifecycle management, but it is not the only part. A long key used with a poor mode, weak random generation, bad certificate validation, or vulnerable implementation may still be insecure. Similarly, algorithm names can be misleading without configuration details. “RSA” could refer to different key sizes, padding schemes, and uses. “AES” could be used in a safe authenticated mode or in an unsafe mode. Inventory must capture enough detail to support decisions.</p>
+<p>Cryptographic libraries also require lifecycle attention. Applications may depend on OpenSSL, BoringSSL, LibreSSL, platform TLS libraries, Java security providers, .NET cryptography APIs, browser engines, hardware modules, or embedded firmware. A vulnerability in a library may affect many applications. Upgrading the library may require compatibility testing. Static linking can leave old versions hidden inside applications long after the operating system library has been patched.</p>
+<p>Certificates need their own lifecycle process. Shorter certificate lifetimes reduce some risks but increase the need for automation. Automated certificate management can reduce outages, but automation itself must be monitored. Organizations should track certificate owners, names, issuers, trust chains, private key locations, renewal methods, and services that depend on each certificate.</p>
+<p>Cryptographic lifecycle planning is especially important for long-lived data. A short web session may need protection for minutes or hours. A medical record, legal document, government secret, trade secret, or long-term backup may need confidentiality for years or decades. Algorithm choices should consider how long the data must remain protected, who may record it now, and what future capabilities may exist.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Cryptographic inventory is becoming more important because post-quantum migration depends on knowing where vulnerable public-key algorithms are used. Organizations cannot migrate systems they cannot find.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="crypto-agility">Crypto-Agility</h2><a class="sl-anchor-link" href="#crypto-agility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Crypto-Agility”</span></a></div>
+<p><strong>Crypto-agility</strong> is the ability to change cryptographic algorithms, protocols, parameters, keys, certificates, and libraries without redesigning an entire system. It does not mean changing cryptography casually. It means designing systems so that necessary transitions are possible when algorithms age, standards change, vulnerabilities are found, or new requirements appear.</p>
+<p>Lack of crypto-agility creates operational risk. A system may hard-code one algorithm into a database format, one certificate into a mobile application, one TLS library into firmware, or one key length into a protocol. When that choice must change, the organization may face a costly migration, customer disruption, or inability to patch. Crypto-agility reduces this risk by making cryptographic choices configurable, versioned, observable, and testable.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Crypto-agility practice</th><th>Benefit</th></tr></thead><tbody><tr><td>Use standard libraries and protocols</td><td>Avoids custom designs and benefits from ecosystem updates</td></tr><tr><td>Centralize cryptographic policy</td><td>Makes approved algorithms and parameters easier to change</td></tr><tr><td>Version encrypted data formats</td><td>Allows old and new protection formats to coexist during migration</td></tr><tr><td>Separate key management from application code</td><td>Allows key rotation and policy enforcement without code changes</td></tr><tr><td>Automate certificate renewal</td><td>Reduces expiration outages and emergency manual changes</td></tr><tr><td>Avoid unnecessary certificate pinning</td><td>Prevents applications from breaking when legitimate certificates rotate</td></tr><tr><td>Maintain test coverage for cryptographic changes</td><td>Detects compatibility failures before production migration</td></tr><tr><td>Track dependencies and algorithms</td><td>Supports planned transition rather than emergency discovery</td></tr></tbody></table>
+<p>Data format versioning is a practical example. An encrypted record can include metadata indicating the algorithm, key identifier, nonce, tag length, and format version. This does not expose the plaintext, but it helps the system know how to decrypt old records and how to write new records with updated protection. Without versioning, a future algorithm change may require guessing how each record was encrypted.</p>
+<p>Crypto-agility also matters in protocols. Secure protocols usually negotiate supported versions and algorithms. Negotiation must be designed carefully because attackers may try to force weaker options through downgrade attacks. A protocol should not simply accept the weakest mutually supported algorithm without protection. Modern protocols bind negotiation into authentication and key derivation so that tampering is detected.</p>
+<p>Certificate pinning illustrates a tradeoff. Pinning means an application accepts only specific certificates or public keys instead of relying only on the platform trust store. Pinning can reduce some risks in narrow scenarios, but it can also cause outages when certificates rotate, keys are replaced after compromise, certificate authorities change, or emergency migration is needed. Many organizations prefer managed trust, certificate transparency monitoring, short-lived certificates, and careful domain control unless pinning is justified and operationally mature.</p>
+<p>Post-quantum migration is a major driver for crypto-agility. Classical public-key algorithms such as RSA, finite-field Diffie-Hellman, and elliptic-curve cryptography may need replacement or hybrid operation in systems that require long-term confidentiality or signatures. The transition will affect protocols, certificates, hardware, embedded systems, libraries, performance, message sizes, compliance, and interoperability. Systems designed with algorithm agility will be easier to migrate.</p>
+<p>Crypto-agility should not become algorithm chaos. Allowing every team to choose arbitrary cryptography can increase risk. A mature organization defines approved choices, safe defaults, transition timelines, exception processes, and testing requirements. The goal is controlled flexibility, not uncontrolled variation.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Crypto-agility requires abstraction and metadata, but too much flexibility can create misconfiguration risk. Good designs provide safe defaults, limited approved options, and clear migration paths.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="quantum-threats-to-classical-cryptography">Quantum Threats to Classical Cryptography</h2><a class="sl-anchor-link" href="#quantum-threats-to-classical-cryptography"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Quantum Threats to Classical Cryptography”</span></a></div>
+<p>Quantum computing matters to cryptography because some quantum algorithms could weaken or break important classical cryptographic systems if large, fault-tolerant quantum computers become practical. This is a future-oriented risk, not a claim that ordinary current attackers can break modern public-key cryptography at scale today. The concern is significant because cryptographic migrations can take many years, and some data must remain confidential for a long time.</p>
+<p>The most important high-level distinction is between public-key and symmetric cryptography. Shor’s algorithm, running on a sufficiently capable quantum computer, would threaten widely used public-key systems based on integer factorization and discrete logarithms. This includes RSA, finite-field Diffie-Hellman, elliptic-curve Diffie-Hellman, ECDSA, and related systems. These algorithms are used for key exchange, digital signatures, certificates, identity systems, software signing, and secure communication.</p>
+<p>Symmetric cryptography is affected differently. Grover’s algorithm provides a quadratic speedup for brute-force search, which effectively reduces the security margin of symmetric keys. This does not break AES in the same way Shor’s algorithm threatens RSA or elliptic curves. Larger symmetric keys, such as AES-256, are commonly considered a practical mitigation against this class of quantum search advantage. Hash functions may also need output lengths chosen with adequate security margins.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Cryptographic area</th><th>Quantum concern</th><th>Practical implication</th></tr></thead><tbody><tr><td>RSA encryption and signatures</td><td>Threatened by sufficiently capable quantum computers using Shor’s algorithm</td><td>Needs long-term migration planning</td></tr><tr><td>Diffie-Hellman and elliptic-curve key exchange</td><td>Threatened by sufficiently capable quantum computers using Shor’s algorithm</td><td>Affects TLS, VPNs, service communication, and many protocols</td></tr><tr><td>ECDSA and similar signatures</td><td>Threatened by sufficiently capable quantum computers using Shor’s algorithm</td><td>Affects certificates, code signing, identity tokens, and firmware signing</td></tr><tr><td>Symmetric encryption</td><td>Weakened by Grover-style search, not broken in the same way</td><td>Use adequate key sizes and approved algorithms</td></tr><tr><td>Hash functions</td><td>Security margins may be reduced for some properties</td><td>Use modern hash functions with sufficient output length</td></tr><tr><td>Long-lived confidential data</td><td>Vulnerable to “harvest now, decrypt later” scenarios</td><td>Prioritize migration where confidentiality lifetime is long</td></tr></tbody></table>
+<p>“Harvest now, decrypt later” describes a risk where attackers record encrypted traffic today and store it until future capabilities allow decryption. This matters most for data that remains sensitive for many years. A short-lived session token may not matter after it expires. A medical record, diplomatic communication, intellectual property file, or long-term personal data may still matter long after capture.</p>
+<p>Post-quantum cryptography refers to algorithms designed to resist attacks by both classical and quantum computers. These algorithms run on ordinary computers; they are not quantum communication systems. Standardized post-quantum mechanisms include key establishment and digital signature algorithms based on mathematical problems believed to be hard for quantum computers. The transition from classical public-key cryptography to post-quantum cryptography will be gradual because protocols, certificates, hardware, embedded devices, compliance requirements, and interoperability all need updates.</p>
+<p>Hybrid approaches may combine classical and post-quantum mechanisms during migration. The goal is to preserve classical security while gaining protection against future quantum-capable adversaries. Hybrid designs can increase message sizes, CPU usage, memory use, and protocol complexity. They also require careful standardization and testing because combining algorithms incorrectly can introduce new problems.</p>
+<p>Quantum risk is not uniform. A public marketing page using HTTPS has different long-term confidentiality needs from a government archive. A firmware-signing key embedded in millions of devices may be harder to replace than a web server certificate. A cloud API can be updated more easily than an industrial controller deployed for twenty years. Prioritization should consider data sensitivity lifetime, system replaceability, cryptographic inventory, vendor support, and operational risk.</p>
+<p>Chapter 34 examines quantum computing and post-quantum resilience in greater depth. For this chapter, the operational lesson is straightforward: cryptographic choices age, public-key systems need transition planning, and organizations should avoid designs that make algorithm migration impossible.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> The quantum threat is not a reason to invent custom cryptography. It is a reason to maintain cryptographic inventory, follow standards-based post-quantum migration work, and design systems that can change algorithms safely.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that encryption and hashing are similar because both produce unreadable-looking output. Encryption is reversible with the correct key. Hashing is designed to be one-way and is used for integrity, identification, and password verification constructions. Using one where the other is required can break security.</p>
+<p>Another misunderstanding is that HTTPS means a site is safe. HTTPS protects the connection to a domain after certificate validation succeeds. It does not prove that the website is honest, that the organization is legitimate, that the page content is safe, or that the application has correct authorization logic. Attackers can operate HTTPS phishing sites.</p>
+<p>A third misunderstanding is that a strong algorithm is enough. AES, SHA-256, ECDSA, or TLS can be used badly. Unsafe modes, nonce reuse, weak random generation, disabled certificate validation, bad key storage, obsolete protocol versions, and excessive permissions can undermine otherwise strong cryptography.</p>
+<p>Beginners also sometimes think that public keys must be hidden. Public keys are meant to be shared. The security challenge is protecting the private key and ensuring that the public key is correctly associated with the intended identity or purpose.</p>
+<p>It is also common to confuse digital signatures with confidentiality. Signing a file proves something about integrity and key use. It does not hide the file. A signed document can still be public. An encrypted document can still be unsigned. Many systems need both protections.</p>
+<p>Another misunderstanding is that key rotation is always simple. Rotating a TLS certificate may be straightforward if automation is mature. Rotating a database encryption hierarchy, code-signing key, embedded device trust anchor, or token-signing key can require careful migration, compatibility windows, and recovery planning.</p>
+<p>Finally, quantum computing is sometimes described as making all encryption useless. That is inaccurate. The most serious known threat is to widely used public-key systems from sufficiently capable future quantum computers. Symmetric encryption and hashing are affected differently, and larger key sizes or output lengths can preserve security margins. The transition is serious, but it is not the same as all cryptography suddenly failing.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Cryptography must be operated, not merely selected. A secure design depends on algorithms, implementations, keys, protocols, configuration, identity, monitoring, recovery, and lifecycle management. Organizations should prefer standard protocols, high-level library APIs, platform cryptography, managed key services, and documented policies over custom designs.</p>
+<p>Key storage deserves special attention. Keys should not be committed to source control, embedded in container images, left in configuration files, printed in logs, shared through chat, or stored next to the data they protect without separation. Key access should be controlled by identity and role, logged, reviewed, and limited to approved use. High-value keys may need HSM-backed protection and approval workflows.</p>
+<p>Cryptographic systems need monitoring. Certificate expiration, certificate misissuance, failed renewal jobs, disabled TLS validation, weak cipher suites, outdated libraries, exposed secrets, anomalous KMS use, and failed decryption events can all indicate operational risk. Monitoring should connect cryptographic events to service ownership and incident response processes.</p>
+<p>Backups and recovery are part of key management. If encrypted backups cannot be decrypted during a crisis because keys were lost, access was removed, or the KMS dependency is unavailable, the backup strategy has failed. Recovery testing should include key access, certificate dependencies, HSM availability, and procedures for restoring encrypted data in a controlled environment.</p>
+<p>Cryptographic policy should define approved algorithms, protocols, key lengths, certificate lifetimes, random number sources, password hashing methods, TLS versions, signing requirements, and exception handling. Policy should be specific enough to guide implementation but flexible enough to evolve as standards change. Exceptions should be tracked with owners, review dates, and compensating controls.</p>
+<p>Developers and administrators need safe defaults. Application teams should not be expected to assemble low-level primitives unless they have cryptographic expertise and review support. Frameworks should provide approved encryption helpers, password storage functions, certificate validation behavior, secure random generation, and secrets integration. Platform teams can reduce mistakes by making the secure path easier than the unsafe path.</p>
+<p>Cryptographic changes require testing. Upgrading TLS settings may break old clients. Rotating certificates may expose missing trust anchors. Changing a password hashing work factor may increase login CPU load. Re-encrypting stored data may affect performance and recovery. Migrating signing algorithms may require client updates. Security improvements should be planned with compatibility, observability, rollback, and communication.</p>
+<p>Privacy and compliance also matter. Encryption can reduce exposure, but it does not remove obligations to classify data, minimize collection, control access, define retention, respond to data subject requests where applicable, or report incidents. Regulators and auditors often ask not only whether data is encrypted, but how keys are managed, who can access them, and whether controls are evidenced.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A cryptographic control should have an owner. Ownerless certificates, undocumented keys, unknown encryption libraries, and untracked signing systems eventually become outages, compliance findings, or incident response surprises.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Asymmetric cryptography</td><td>Cryptography that uses a public key and a private key for operations such as signatures, key exchange, or encryption.</td></tr><tr><td>Authenticated encryption</td><td>Encryption that also provides integrity protection so tampering can be detected.</td></tr><tr><td>Certificate authority</td><td>A trusted issuer that signs certificates binding public keys to identities or purposes.</td></tr><tr><td>Ciphertext</td><td>Encrypted data produced from plaintext using an encryption algorithm and key.</td></tr><tr><td>Cryptographic hash function</td><td>A one-way function that maps input data to a fixed-size digest used for integrity, identification, and other constructions.</td></tr><tr><td>Crypto-agility</td><td>The ability to change cryptographic algorithms, keys, certificates, libraries, or protocols without redesigning an entire system.</td></tr><tr><td>Data encryption key</td><td>A key used to encrypt actual data, often protected by another key in envelope encryption.</td></tr><tr><td>Digital certificate</td><td>A signed data structure that binds a public key to an identity or purpose.</td></tr><tr><td>Digital signature</td><td>A cryptographic value created with a private key and verified with a public key to provide integrity and authenticity evidence.</td></tr><tr><td>Entropy</td><td>Unpredictability used as a source for generating cryptographic random values.</td></tr><tr><td>Forward secrecy</td><td>A property where compromise of a long-term private key does not automatically reveal past session keys.</td></tr><tr><td>HMAC</td><td>Hash-based Message Authentication Code, a keyed construction used to authenticate messages.</td></tr><tr><td>Initialization vector</td><td>A value used with some encryption modes to ensure distinct outputs or correct operation.</td></tr><tr><td>Key encapsulation mechanism</td><td>A public-key mechanism that allows one party to establish a shared secret with another party’s public key.</td></tr><tr><td>Key management</td><td>The lifecycle management of cryptographic keys, including generation, storage, use, rotation, recovery, revocation, and destruction.</td></tr><tr><td>Key Management Service</td><td>A centralized service that manages keys and enforces policy around cryptographic operations.</td></tr><tr><td>Nonce</td><td>A value intended to be used once in a particular cryptographic context.</td></tr><tr><td>Password hashing</td><td>A specialized process for storing password verifiers using salts and a tunable work factor.</td></tr><tr><td>Plaintext</td><td>Readable original data before encryption or after successful decryption.</td></tr><tr><td>Public Key Infrastructure</td><td>The systems, roles, certificates, policies, and procedures used to bind public keys to identities or purposes.</td></tr><tr><td>Salt</td><td>A unique non-secret value used with password hashing or key derivation to prevent precomputed attacks and duplicate outputs.</td></tr><tr><td>Symmetric encryption</td><td>Encryption where the same secret key, or related derived key material, is used to encrypt and decrypt data.</td></tr><tr><td>Transport Layer Security</td><td>A protocol that protects network communication by authenticating endpoints, establishing session keys, and encrypting traffic.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the difference between encryption, hashing, and digital signatures. Encryption should show plaintext becoming ciphertext and returning to plaintext with a key. Hashing should show data becoming a fixed digest with no reverse arrow. Digital signatures should show data signed with a private key and verified with a public key.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a TLS handshake at a high level: client hello, server certificate, certificate validation, key exchange, session key derivation, and encrypted application data. The purpose is to separate certificate authentication from symmetric data protection.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a certificate chain from website certificate to intermediate certificate authority to trusted root certificate authority, with the trust store on the client side. Include hostname validation and validity-period checks.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show envelope encryption: data encrypted with a data encryption key, the data key wrapped by a key encryption key, and the key encryption key protected by a KMS or HSM with access policy and audit logs.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show cryptographic lifecycle management as a loop: inventory, approved policy, deployment, monitoring, rotation, deprecation, migration, and retirement. Include crypto-agility as the ability to move through the loop safely.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What security properties can cryptography help provide, and what problems does it not solve by itself?</li>
+<li>How does symmetric encryption differ from asymmetric cryptography?</li>
+<li>Why is authenticated encryption preferred for many modern designs?</li>
+<li>What is the key distribution problem in symmetric cryptography?</li>
+<li>Why is a hash function not the same as encryption?</li>
+<li>Why should ordinary fast hashes not be used alone for password storage?</li>
+<li>What does a digital signature prove, and what does it not prove?</li>
+<li>Why does a public key need a trust mechanism such as a certificate or verified key directory?</li>
+<li>What role does a certificate authority play in public key infrastructure?</li>
+<li>What does HTTPS protect, and why does it not prove that a website is trustworthy?</li>
+<li>What is forward secrecy, and why is it useful?</li>
+<li>Why is key management often harder than selecting an encryption algorithm?</li>
+<li>How do salts, nonces, and encryption keys differ?</li>
+<li>Give three examples of common cryptographic implementation or operational mistakes.</li>
+<li>Why is cryptographic inventory important for algorithm lifecycle management?</li>
+<li>What does crypto-agility mean, and why is it important for post-quantum migration?</li>
+<li>How do quantum threats affect public-key cryptography differently from symmetric encryption?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Analyze the cryptographic design of a familiar service or application at a conceptual level without handling real secrets or performing intrusive testing.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>Choose a system such as a school portal, small business website, internal API, password manager, file-sharing service, mobile application, or backup platform. The goal is to identify where cryptography is used, what security property it provides, and what operational risks remain.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Identify at least four places where the system likely uses cryptography, such as HTTPS, password storage, disk encryption, signed updates, encrypted backups, API tokens, or certificates.</li>
+<li>For each use, classify the main security property: confidentiality, integrity, authentication, key establishment, or audit evidence.</li>
+<li>Identify which uses depend on symmetric cryptography, asymmetric cryptography, hashing, digital signatures, or certificates.</li>
+<li>Draw a simple trust chain for one certificate or signing process used by the system.</li>
+<li>List the keys or certificates that would need owners, rotation plans, and recovery procedures.</li>
+<li>Identify one place where randomness, nonces, salts, or session tokens are likely important.</li>
+<li>Identify at least three common cryptographic mistakes that could affect the system.</li>
+<li>Create a small cryptographic inventory table with columns for asset, algorithm or mechanism, owner, data protected, expiration or rotation trigger, and migration concern.</li>
+<li>Explain how a future algorithm transition, such as moving away from a deprecated TLS version or preparing for post-quantum key establishment, might affect the system.</li>
+<li>Write a short recommendation for improving crypto-agility without inventing custom cryptography.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to distinguish encryption, hashing, signatures, certificates, and key exchange; connect each mechanism to a security property; identify operational dependencies such as keys and certificates; and explain why cryptographic inventory and crypto-agility are necessary for long-term security.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Cryptography protects specific security properties using mathematical techniques. It can provide confidentiality, integrity, authentication, key establishment, and evidence that a private key signed data. It cannot, by itself, determine authorization, make endpoints trustworthy, prevent users from mishandling decrypted data, or compensate for exposed keys and poor system design.</p>
+<p>Symmetric encryption uses a shared secret key and is efficient for protecting large amounts of data. Modern systems often use authenticated encryption so tampering is detected as well as content being hidden. Symmetric encryption depends heavily on correct key management, nonce handling, and safe modes of operation.</p>
+<p>Asymmetric cryptography uses public and private key pairs. It supports key exchange, key encapsulation, signatures, and some encryption designs. Its main advantage is that public keys can be distributed openly, but those public keys must still be bound to trusted identities or purposes. Private keys require strong protection because their compromise can undermine certificates, signatures, tokens, or secure communication.</p>
+<p>Hash functions produce fixed-size digests used for integrity and identification, but they are not encryption. Password storage requires specialized password hashing with salts and work factors because ordinary fast hashes are too easy to guess offline. Digital signatures use private keys to sign data and public keys to verify integrity and authenticity evidence.</p>
+<p>Public key infrastructure binds public keys to identities using certificates and certificate authorities. TLS and HTTPS rely on certificates, key exchange, and symmetric session protection to secure network communication. HTTPS protects the connection to a validated domain, but it does not prove that a website is honest or that the application is secure.</p>
+<p>Key management covers the full lifecycle of cryptographic keys. Secure systems must generate keys with strong randomness, store them safely, control access, rotate them, recover them when appropriate, revoke them after compromise, and destroy them when no longer needed. Randomness, entropy, nonces, salts, and initialization values all have different roles and must be handled according to the algorithm’s requirements.</p>
+<p>Cryptographic mistakes often occur at the edges: custom algorithms, weak modes, nonce reuse, disabled certificate validation, exposed keys, poor password hashing, obsolete algorithms, and untracked exceptions. Organizations reduce these risks through standard protocols, approved libraries, managed key services, cryptographic inventory, monitoring, and policy.</p>
+<p>Cryptographic algorithms age. Crypto-agility allows systems to migrate algorithms, protocols, keys, and certificates when standards change or new threats emerge. Quantum computing increases the importance of inventory and agility because sufficiently capable future quantum computers would threaten widely used classical public-key algorithms. The right response is planned, standards-based transition rather than panic or custom cryptography.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Endpoint and Device Security</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Quantum Computing and Post-Quantum Resilience</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

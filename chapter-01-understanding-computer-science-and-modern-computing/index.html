@@ -1,0 +1,649 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Understanding Computer Science and Modern Computing | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Understanding Computer Science and Modern Computing"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part I — Foundations of Computing / Chapter 1</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-computer-science-actually-covers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Computer Science Actually Covers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#computing-information-technology-and-software-engineering" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Computing, Information Technology, and Software Engineering</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-evolution-from-mechanical-to-digital-computing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Evolution from Mechanical to Digital Computing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-information-and-knowledge" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data, Information, and Knowledge</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#computational-thinking-and-technical-disciplines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Computational Thinking and Technical Disciplines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#human-centered-computing-and-usability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Human-Centered Computing and Usability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#computing-careers-and-professional-context" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Computing Careers and Professional Context</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-example-an-online-store-as-a-computing-system" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Example: An Online Store as a Computing System</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-map-a-familiar-computing-system" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Map a Familiar Computing System</span> </a>  </li> </ul> </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#what-computer-science-actually-covers" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">What Computer Science Actually Covers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#computing-information-technology-and-software-engineering" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Computing, Information Technology, and Software Engineering</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-evolution-from-mechanical-to-digital-computing" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Evolution from Mechanical to Digital Computing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#data-information-and-knowledge" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Data, Information, and Knowledge</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#computational-thinking-and-technical-disciplines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Computational Thinking and Technical Disciplines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#human-centered-computing-and-usability" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Human-Centered Computing and Usability</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#computing-careers-and-professional-context" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Computing Careers and Professional Context</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-example-an-online-store-as-a-computing-system" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Example: An Online Store as a Computing System</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-map-a-familiar-computing-system" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Map a Familiar Computing System</span> </a>  </li> </ul> </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-1--understanding-computer-science-and-modern-computing">Chapter 1 — Understanding Computer Science and Modern Computing</h1><a class="sl-anchor-link" href="#chapter-1--understanding-computer-science-and-modern-computing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 1 — Understanding Computer Science and Modern Computing”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Computing is now part of nearly every modern organization, product, and public service. Banks process transactions through distributed systems. Hospitals rely on electronic health records, imaging systems, and connected medical devices. Small businesses use cloud-based accounting, websites, collaboration tools, and payment platforms. Individuals carry powerful networked computers in their pockets and interact daily with systems they rarely see directly.</p>
+<p>This textbook begins by establishing what computing is and how the major technical disciplines fit together. Before studying processors, operating systems, networks, programming, databases, cloud platforms, cybersecurity, and artificial intelligence, it is useful to understand the broader field that connects them.</p>
+<p>Computer science is not simply “learning to code.” Coding is one practical activity within a larger discipline concerned with computation, information, automation, problem solving, and system design. Likewise, modern computing is not limited to desktop computers or software applications. It includes physical hardware, data centers, embedded devices, mobile platforms, enterprise systems, cloud infrastructure, security controls, and the human processes used to operate them safely.</p>
+<p>This chapter introduces the major ideas that will reappear throughout the textbook: computation, data, information, abstraction, automation, systems thinking, and technical tradeoffs.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-computer-science-actually-covers">What Computer Science Actually Covers</h2><a class="sl-anchor-link" href="#what-computer-science-actually-covers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “What Computer Science Actually Covers”</span></a></div>
+<p>Computer science is the study of computation: how information can be represented, processed, stored, transmitted, and transformed by machines. It includes both theoretical questions and practical engineering concerns. Some areas of computer science ask what problems can be solved at all. Others ask how a problem can be solved efficiently, securely, reliably, or at large scale.</p>
+<p>A useful way to think about computer science is that it studies both <strong>the instructions</strong> and <strong>the machine executing them</strong>. Instructions may be written as software, expressed as algorithms, or implemented directly in hardware. The machine may be a laptop, a server, a smartphone, a router, a cloud platform, or a tiny embedded controller inside a thermostat or industrial sensor.</p>
+<p>Computer science includes many areas, each with its own focus.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Area</th><th>Main Concern</th><th>Example Question</th></tr></thead><tbody><tr><td>Algorithms</td><td>Step-by-step methods for solving problems</td><td>How can a route-planning system find the shortest path efficiently?</td></tr><tr><td>Data structures</td><td>Ways to organize information for use by programs</td><td>Should customer records be stored in a list, table, tree, or hash map?</td></tr><tr><td>Computer architecture</td><td>How processors, memory, and hardware execute instructions</td><td>Why does cache memory improve performance?</td></tr><tr><td>Operating systems</td><td>Managing hardware resources and running programs safely</td><td>How does one computer run many applications at the same time?</td></tr><tr><td>Networks</td><td>Communication between systems</td><td>How does a request from a browser reach a website across the internet?</td></tr><tr><td>Databases</td><td>Structured storage, retrieval, and consistency of data</td><td>How can many users update records without corrupting information?</td></tr><tr><td>Software engineering</td><td>Building maintainable software systems</td><td>How do teams design, test, deploy, and update applications?</td></tr><tr><td>Cybersecurity</td><td>Protecting systems, data, and users from harm</td><td>How can unauthorized access be prevented or detected?</td></tr><tr><td>Artificial intelligence</td><td>Systems that perform tasks associated with learning or reasoning</td><td>How can a model classify images, generate text, or detect anomalies?</td></tr><tr><td>Human-computer interaction</td><td>How people use and experience computing systems</td><td>Why is one application easier and safer to use than another?</td></tr></tbody></table>
+<p>These areas overlap in real systems. A banking application, for example, involves software design, databases, networks, operating systems, security, user interfaces, and operational monitoring. No single layer can be understood completely in isolation.</p>
+<p>Computer science also studies limits. Some problems are easy for computers, some are difficult, and some cannot be solved exactly by any known practical method. Searching a sorted list can be done quickly. Predicting every possible failure in a large distributed system is far harder. Breaking modern encryption by brute force is usually impractical when the cryptography is implemented correctly. These limits shape the design of real systems.</p>
+<p>Programming is one of the most visible activities in computer science, but it is not the whole discipline. A programmer writes instructions. A computer scientist or computing professional also asks whether those instructions are correct, efficient, secure, understandable, maintainable, and appropriate for the environment where they will run.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="computing-information-technology-and-software-engineering">Computing, Information Technology, and Software Engineering</h2><a class="sl-anchor-link" href="#computing-information-technology-and-software-engineering"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Computing, Information Technology, and Software Engineering”</span></a></div>
+<p>The terms <strong>computer science</strong>, <strong>computing</strong>, <strong>information technology</strong>, and <strong>software engineering</strong> are often used casually, but they do not mean exactly the same thing. Their boundaries vary between schools, companies, and countries, yet the distinctions are useful.</p>
+<p><strong>Computer science</strong> focuses on computation and the principles behind software and systems. It includes algorithms, data representation, programming languages, operating systems, networks, databases, artificial intelligence, and theoretical foundations.</p>
+<p><strong>Information technology</strong>, often shortened to <strong>IT</strong>, focuses on selecting, deploying, supporting, securing, and operating technology in practical environments. IT professionals manage computers, networks, accounts, servers, cloud services, endpoint devices, collaboration platforms, backups, monitoring tools, and support processes.</p>
+<p><strong>Software engineering</strong> focuses on building software systems in a disciplined way. It applies engineering practices to software design, development, testing, deployment, maintenance, and team coordination. Software engineering is especially concerned with managing complexity over time.</p>
+<p>The differences can be illustrated through a simple example: an organization wants an internal web application for tracking equipment.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Perspective</th><th>Typical Focus</th></tr></thead><tbody><tr><td>Computer science</td><td>What algorithms and data structures should the application use? How should data be represented and processed?</td></tr><tr><td>Software engineering</td><td>How should the application be designed, tested, versioned, deployed, and maintained by a team?</td></tr><tr><td>Information technology</td><td>Where will the application run? Who gets access? How is it monitored, backed up, patched, and supported?</td></tr><tr><td>Cybersecurity</td><td>How are users authenticated? What data is sensitive? How are attacks prevented, detected, and investigated?</td></tr><tr><td>Business operations</td><td>What problem does the application solve? What workflow does it support? What happens if it is unavailable?</td></tr></tbody></table>
+<p>In professional environments, these roles often blend. A cloud engineer may write automation scripts. A software developer may need to understand networking and identity systems. A security analyst may inspect application logs and understand how an API works. A systems administrator may design infrastructure that affects application performance and reliability.</p>
+<p>Modern computing rewards people who can reason across boundaries. A slow application may not be caused by bad code alone. The cause might be a missing database index, network latency, insufficient memory, overloaded storage, poor caching, a misconfigured load balancer, or an external service dependency. Troubleshooting requires an understanding of how layers interact.</p>
+<p>A beginner does not need to master every area at once. The goal is to build a mental map. Each later chapter will add detail to one part of that map.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-evolution-from-mechanical-to-digital-computing">The Evolution from Mechanical to Digital Computing</h2><a class="sl-anchor-link" href="#the-evolution-from-mechanical-to-digital-computing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The Evolution from Mechanical to Digital Computing”</span></a></div>
+<p>Computing did not begin with laptops, smartphones, or cloud platforms. The basic desire to calculate, record, automate, and communicate is much older than electronic computers.</p>
+<p>Early computing tools were mechanical or manual. Devices such as the abacus helped people perform arithmetic. Mechanical calculators later used gears, levers, and wheels to represent numbers and operations. These machines were limited compared with modern computers, but they introduced an enduring idea: a physical device can manipulate symbols according to rules.</p>
+<p>In the nineteenth century, Charles Babbage designed mechanical computing machines such as the Difference Engine and the Analytical Engine. Although these machines were not completed in the modern sense during his lifetime, they anticipated important ideas: stored values, control flow, arithmetic units, and programmable behavior. Ada Lovelace, who wrote notes on the Analytical Engine, is often associated with one of the earliest descriptions of a machine-executable algorithm.</p>
+<p>The twentieth century brought electromechanical and electronic computing. Relays and vacuum tubes made it possible to build machines that switched electrical signals instead of moving purely mechanical parts. During and after the Second World War, electronic computers were developed for codebreaking, ballistics, scientific calculation, and administrative processing. These machines were large, expensive, difficult to program, and often operated by specialists.</p>
+<p>The invention of the transistor changed computing dramatically. Transistors were smaller, more reliable, and more efficient than vacuum tubes. Integrated circuits then placed many electronic components onto a single chip. Over time, microprocessors combined the central processing functions of a computer onto compact, mass-produced hardware. This made personal computers, embedded devices, mobile phones, and modern servers possible.</p>
+<p>A simplified timeline shows the progression.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Era</th><th>Typical Technology</th><th>Main Significance</th></tr></thead><tbody><tr><td>Manual and mechanical calculation</td><td>Abacus, mechanical calculators</td><td>Physical tools assist human calculation</td></tr><tr><td>Programmable mechanical concepts</td><td>Analytical Engine designs</td><td>Early ideas of general-purpose programmable machines</td></tr><tr><td>Electromechanical computing</td><td>Relays, punched cards</td><td>Automation of calculation and data processing</td></tr><tr><td>Early electronic computing</td><td>Vacuum tubes</td><td>Faster computation for scientific and military problems</td></tr><tr><td>Transistor and mainframe era</td><td>Transistors, magnetic storage</td><td>More reliable machines for business and research</td></tr><tr><td>Microprocessor era</td><td>Integrated circuits, personal computers</td><td>Computing becomes smaller, cheaper, and widely available</td></tr><tr><td>Networked computing era</td><td>Internet, client-server systems</td><td>Computers communicate globally</td></tr><tr><td>Cloud and mobile era</td><td>Virtualization, smartphones, cloud platforms</td><td>Computing becomes elastic, distributed, and service-based</td></tr><tr><td>AI and automation era</td><td>Machine learning models, large-scale data systems</td><td>Software increasingly supports prediction, generation, and decision assistance</td></tr></tbody></table>
+<p>This history matters because modern systems still reflect earlier design pressures. Computers are built from switching circuits. Programs are still sequences of instructions, even when written in high-level languages. Data must still be represented physically, whether in memory cells, storage devices, radio signals, or optical fiber. Systems still fail when assumptions about power, timing, data, communication, or human behavior are wrong.</p>
+<p>Modern computing is digital because it represents information using discrete values, most commonly binary digits: 0 and 1. Physical systems are often messy and continuous, but digital systems use thresholds to interpret signals as distinct states. This makes storage, copying, error detection, and logical operations more reliable than they would be in a purely analog system.</p>
+<p>The move from isolated machines to networked systems also changed the meaning of computing. A computer is no longer just a single box on a desk. Many applications are distributed across user devices, web servers, databases, identity providers, content delivery networks, monitoring systems, and third-party services. When a person opens a banking app, the visible interface is only the front edge of a much larger technical system.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="data-information-and-knowledge">Data, Information, and Knowledge</h2><a class="sl-anchor-link" href="#data-information-and-knowledge"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Data, Information, and Knowledge”</span></a></div>
+<p>Computing systems operate on data. The word <strong>data</strong> refers to recorded symbols, measurements, observations, or values. Data can be numbers, text, images, audio samples, video frames, sensor readings, log entries, database records, or network packets.</p>
+<p>Data by itself does not always have meaning. The value <code dir="auto">42</code> might be an age, an error code, a temperature, a quantity in stock, a building floor, or part of a product identifier. Meaning comes from context.</p>
+<p><strong>Information</strong> is data interpreted within a meaningful context. A spreadsheet column labeled “Temperature in °C” turns a number into information. A timestamped log entry showing a failed login from an unfamiliar country gives operational or security information. A database record linking a customer ID to an order, shipping address, and payment status gives business information.</p>
+<p><strong>Knowledge</strong> goes a step further. Knowledge is the ability to use information to understand, decide, or act. If a support team sees repeated failed logins for many accounts and understands that this pattern may indicate credential stuffing, they have moved beyond isolated information toward operational knowledge.</p>
+<p>The distinction can be summarized as follows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Description</th><th>Example</th></tr></thead><tbody><tr><td>Data</td><td>Raw recorded values or symbols</td><td><code dir="auto">2026-05-23</code>, <code dir="auto">17</code>, <code dir="auto">FAILED_LOGIN</code></td></tr><tr><td>Information</td><td>Data with context and meaning</td><td>User 17 had a failed login on May 23, 2026</td></tr><tr><td>Knowledge</td><td>Interpreted information that supports action</td><td>The pattern suggests a possible password attack and should be investigated</td></tr></tbody></table>
+<p>Computers do not automatically understand meaning the way humans do. A computer can store the text “high priority,” compare it with other text, display it, transmit it, or use it in a rule. But the meaning comes from software design, data definitions, human interpretation, and organizational process.</p>
+<p>This distinction is central to many later topics. Databases organize data so it can become reliable information. Analytics systems transform large collections of data into reports and decisions. Artificial intelligence systems identify patterns in data and produce predictions or generated outputs. Cybersecurity systems collect logs and telemetry so analysts can detect suspicious behavior. Governance and privacy programs define which data is sensitive, who may use it, and how long it should be retained.</p>
+<p>Data quality matters because poor data can produce poor information and poor decisions. If a customer database contains duplicate records, missing addresses, outdated phone numbers, or inconsistent country names, software built on that database may behave incorrectly. If monitoring data is incomplete, an operations team may miss an outage. If training data for a machine learning model is biased or inaccurate, the model may produce unreliable results.</p>
+<p>A practical computing professional must therefore ask several questions about data:</p>
+<ul>
+<li>
+<p>What does this data represent?</p>
+</li>
+<li>
+<p>Where did it come from?</p>
+</li>
+<li>
+<p>How accurate and complete is it?</p>
+</li>
+<li>
+<p>Who is allowed to access it?</p>
+</li>
+<li>
+<p>How long should it be kept?</p>
+</li>
+<li>
+<p>What could go wrong if it is lost, leaked, corrupted, or misunderstood?</p>
+</li>
+</ul>
+<p>These questions connect technical design to security, privacy, operations, and business responsibility.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="computational-thinking-and-technical-disciplines">Computational Thinking and Technical Disciplines</h2><a class="sl-anchor-link" href="#computational-thinking-and-technical-disciplines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Computational Thinking and Technical Disciplines”</span></a></div>
+<p><strong>Computational thinking</strong> is a disciplined way of solving problems so that they can be understood, automated, analyzed, or implemented using computing systems. It is not limited to programming. It is useful in troubleshooting, system design, security analysis, process improvement, data work, and infrastructure operations.</p>
+<p>Computational thinking usually involves several related habits.</p>
+<p><strong>Decomposition</strong> means breaking a problem into smaller parts. Instead of trying to understand an entire enterprise network at once, an engineer may separate the problem into user devices, wireless access, switching, routing, firewall policy, DNS, identity, and application behavior.</p>
+<p><strong>Abstraction</strong> means focusing on the relevant details while temporarily hiding unnecessary complexity. A user can think of cloud storage as “a place to store files,” while an engineer may later examine replication, permissions, encryption, metadata, durability, and cost. Both views can be valid at different levels.</p>
+<p><strong>Pattern recognition</strong> means noticing similarities between problems. A login failure, an email delivery issue, and a file access problem may all involve identity and permissions. A slow website, a delayed report, and a timeout in an API may all involve resource contention or network latency.</p>
+<p><strong>Algorithmic thinking</strong> means defining step-by-step procedures. A password reset workflow, a backup process, a software deployment pipeline, and a security incident playbook are all forms of procedural reasoning.</p>
+<p><strong>Evaluation</strong> means checking whether a solution works and whether it has acceptable tradeoffs. A system can be correct but too slow, secure but difficult to use, cheap but unreliable, or highly available but expensive. Computing often involves choosing between competing goals.</p>
+<p>The following table connects computational thinking to practical work.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Computational Thinking Skill</th><th>Technical Example</th></tr></thead><tbody><tr><td>Decomposition</td><td>Breaking a failed web request into DNS lookup, network connection, TLS negotiation, server processing, and database query</td></tr><tr><td>Abstraction</td><td>Treating a virtual machine as a “server” before studying the physical host and hypervisor underneath</td></tr><tr><td>Pattern recognition</td><td>Identifying that repeated account lockouts may come from an old saved password on a mobile device</td></tr><tr><td>Algorithmic thinking</td><td>Writing a script that checks disk usage, archives old logs, and reports remaining capacity</td></tr><tr><td>Evaluation</td><td>Comparing whether a manual process, script, managed service, or full application is the best solution</td></tr></tbody></table>
+<p>Technical disciplines apply computational thinking in different ways. A developer uses it to design software behavior. A network engineer uses it to trace communication paths. A cybersecurity analyst uses it to reason about threats and controls. A database administrator uses it to understand queries, indexes, backups, and consistency. A cloud architect uses it to balance availability, cost, performance, and security.</p>
+<p>A mature technical approach also recognizes that systems exist in human environments. An access control policy that is theoretically secure may fail if users cannot perform their work. A monitoring system that sends too many alerts may train operators to ignore warnings. An automation script that saves time may cause damage if it runs against the wrong environment. Good computing practice requires technical reasoning and operational judgment.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="human-centered-computing-and-usability">Human-Centered Computing and Usability</h2><a class="sl-anchor-link" href="#human-centered-computing-and-usability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Human-Centered Computing and Usability”</span></a></div>
+<p>Computing systems are built for people, even when the user is not obvious. A payroll system serves employees and administrators. A monitoring system serves operators who need to notice problems quickly. A command-line tool serves technical users who need precision and repeatability. <strong>Human-centered computing</strong> studies how people interact with technology and how systems can be designed to support real human goals, limitations, workflows, and environments.</p>
+<p>Usability is not cosmetic. A system that is difficult to understand can cause mistakes, delays, support tickets, security workarounds, or unsafe decisions. For example, a confusing permission prompt may train users to approve every request. A poorly designed incident dashboard may hide the signal that an operator needs during an outage. A form that rejects valid names, addresses, or characters may exclude users or corrupt data.</p>
+<p>Human-centered design includes accessibility, clear language, error prevention, useful feedback, and an understanding of the context in which the system is used. Accessibility is especially important because users may rely on screen readers, keyboard navigation, captions, high-contrast displays, reduced-motion settings, or other assistive technologies. Designing for accessibility often improves usability for everyone.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design concern</th><th>Practical question</th></tr></thead><tbody><tr><td>Usability</td><td>Can users complete the task accurately and efficiently?</td></tr><tr><td>Accessibility</td><td>Can people with different abilities and assistive technologies use the system?</td></tr><tr><td>Learnability</td><td>Can new users understand what to do without excessive training?</td></tr><tr><td>Error recovery</td><td>Can users recognize and correct mistakes safely?</td></tr><tr><td>Workflow fit</td><td>Does the system match the real work people need to perform?</td></tr></tbody></table>
+<p>Human-centered computing connects technical design with professional responsibility. Later chapters cover web accessibility, mobile applications, enterprise systems, AI, documentation, ethics, and professional practice. Each of those areas depends not only on whether the system works internally, but also on whether people can use it safely and effectively.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="computing-careers-and-professional-context">Computing Careers and Professional Context</h2><a class="sl-anchor-link" href="#computing-careers-and-professional-context"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Computing Careers and Professional Context”</span></a></div>
+<p>Modern computing work is divided across many roles. Some people design software, some operate infrastructure, some protect systems, some analyze data, and some coordinate requirements, budgets, vendors, and service quality. The boundaries are not always strict. A software engineer may need to understand cloud deployment. A system administrator may write automation scripts. A security analyst may need networking knowledge. A data engineer may need database, programming, and operations skills.</p>
+<p>Common career areas include software development, infrastructure operations, networking, cybersecurity, data analytics, cloud engineering, platform engineering, technical support, architecture, product management, and governance. These areas share foundations but emphasize different kinds of judgment.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role area</th><th>Typical focus</th></tr></thead><tbody><tr><td>Software development</td><td>Building and maintaining applications, services, and integrations</td></tr><tr><td>Infrastructure and operations</td><td>Running servers, endpoints, networks, storage, and cloud platforms</td></tr><tr><td>Cybersecurity</td><td>Reducing risk, detecting threats, protecting data, and responding to incidents</td></tr><tr><td>Data and analytics</td><td>Collecting, modeling, processing, analyzing, and governing data</td></tr><tr><td>Architecture</td><td>Making design decisions across systems, constraints, and tradeoffs</td></tr><tr><td>Product and service management</td><td>Aligning technology work with user needs, service quality, and business outcomes</td></tr></tbody></table>
+<p>Professional context matters because technical decisions have consequences beyond the immediate task. A fast deployment process must still consider change risk. A useful analytics report must still respect privacy and data quality. A security control must still support legitimate work. A reliable system must still be affordable and maintainable. Throughout the textbook, technical concepts are therefore connected to the people and organizations that depend on them.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="practical-example-an-online-store-as-a-computing-system">Practical Example: An Online Store as a Computing System</h3><a class="sl-anchor-link" href="#practical-example-an-online-store-as-a-computing-system"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Practical Example: An Online Store as a Computing System”</span></a></div>
+<p>Consider a simple online store. A customer opens a website, searches for a product, adds it to a cart, pays, and receives a confirmation email. This ordinary interaction involves many computing concepts.</p>
+<p>The customer’s browser displays the interface and sends requests over a network. The website may run on several application servers. Product data is retrieved from a database. Payment is handled through an external payment processor. Inventory may be updated in another system. The confirmation email is sent through an email service. Logs are collected for troubleshooting and security monitoring. Backups protect business data. Access controls prevent unauthorized users from viewing orders or changing prices.</p>
+<p>At first glance, the system appears to be “a website.” In practice, it is a collection of cooperating components.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Component</th><th>Role in the System</th></tr></thead><tbody><tr><td>Browser</td><td>Displays the user interface and sends requests</td></tr><tr><td>Web application</td><td>Handles product search, carts, checkout, and account behavior</td></tr><tr><td>Database</td><td>Stores products, customers, orders, and inventory</td></tr><tr><td>Payment service</td><td>Processes card or digital payments</td></tr><tr><td>Identity system</td><td>Manages user login and account access</td></tr><tr><td>Email service</td><td>Sends receipts and order notifications</td></tr><tr><td>Network infrastructure</td><td>Carries communication between users and services</td></tr><tr><td>Monitoring system</td><td>Tracks performance, errors, and availability</td></tr><tr><td>Security controls</td><td>Protect data, accounts, and administrative access</td></tr><tr><td>Backup and recovery systems</td><td>Support restoration after data loss or failure</td></tr></tbody></table>
+<p>This example shows why a broad foundation matters. A software bug may affect checkout. A database issue may slow product search. A network outage may make the site unreachable. A weak password policy may expose customer accounts. Poor logging may make incidents difficult to investigate. Lack of backups may turn a small mistake into a business crisis.</p>
+<p>The same pattern appears in hospitals, schools, factories, governments, and small businesses. Modern computing systems are layered, interconnected, and operationally dependent on many components working together.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that computer science is mainly about using computers. In reality, using applications is different from understanding how computation works. A person can be skilled at spreadsheets, design tools, or office software without studying algorithms, systems, networks, or data representation.</p>
+<p>Another misunderstanding is that programming and computer science are identical. Programming is an essential practical skill, but computer science also includes the study of computation, data, systems, complexity, security, and design principles. A person can write code without deeply understanding operating systems or networks, just as a person can drive a car without understanding combustion, electronics, or traffic engineering.</p>
+<p>It is also easy to assume that digital systems are precise and objective simply because they are mathematical. Computers follow instructions exactly, but the instructions may be wrong. Data may be incomplete. Requirements may be misunderstood. Models may be trained on biased data. Security assumptions may fail. Human decisions are embedded in technical systems.</p>
+<p>A fourth misunderstanding is that “the cloud” removes the need to understand infrastructure. Cloud computing changes who owns and operates parts of the infrastructure, but it does not remove the underlying concepts. Compute, storage, networking, identity, monitoring, backup, and security still exist. They are exposed through services, APIs, contracts, and shared-responsibility models.</p>
+<p>Finally, beginners sometimes think technical knowledge is a collection of unrelated facts. In practice, computing is highly connected. File permissions relate to operating systems and security. Network ports relate to applications and firewalls. Databases relate to software design and recovery planning. Identity systems relate to user experience, access control, auditing, and incident response.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Security and operations should not be treated as separate concerns added after a system is built. They are part of how computing systems function in the real world.</p>
+<p>From the beginning, every system involves questions of access, trust, reliability, and accountability. Who can use the system? Who can administer it? What data does it process? What happens when it fails? How can errors be detected? How can unauthorized activity be investigated? How can the system be restored after damage?</p>
+<p>The three classic security goals are <strong>confidentiality</strong>, <strong>integrity</strong>, and <strong>availability</strong>. Confidentiality means protecting information from unauthorized disclosure. Integrity means protecting information and systems from unauthorized or accidental change. Availability means ensuring systems and data are usable when needed.</p>
+<p>These goals often interact. A hospital system must protect patient confidentiality, but it must also remain available to clinicians. A banking system must prevent unauthorized transactions, but it must also process legitimate transactions quickly. A backup system must protect against data loss, but it must also prevent attackers from deleting or corrupting the backups.</p>
+<p>Operational concerns include monitoring, patching, documentation, capacity planning, incident response, and support. A technically correct system that nobody can operate safely is incomplete. A script that works only when its author is present is fragile. A server that has no monitoring may fail silently. A database that is backed up but never tested for restoration may provide false confidence.</p>
+<p>As this textbook progresses, security and operations will appear repeatedly. They are not specialist topics reserved for later chapters. They are part of the foundation of responsible computing.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Algorithm</td><td>A step-by-step method for solving a problem or performing a task.</td></tr><tr><td>Abstraction</td><td>A simplified view that hides unnecessary detail while preserving what matters for a given purpose.</td></tr><tr><td>Computer science</td><td>The study of computation, information processing, algorithms, systems, and their limits.</td></tr><tr><td>Computing</td><td>The broad use of computational systems, including hardware, software, networks, data, and operations.</td></tr><tr><td>Data</td><td>Recorded values, symbols, measurements, or observations.</td></tr><tr><td>Information</td><td>Data interpreted within a meaningful context.</td></tr><tr><td>Knowledge</td><td>Interpreted information that supports understanding, decisions, or action.</td></tr><tr><td>Information technology</td><td>The practical deployment, operation, support, and management of computing systems.</td></tr><tr><td>Software engineering</td><td>The disciplined design, development, testing, deployment, and maintenance of software.</td></tr><tr><td>Computational thinking</td><td>A structured approach to problem solving using decomposition, abstraction, pattern recognition, algorithmic thinking, and evaluation.</td></tr><tr><td>Digital system</td><td>A system that represents information using discrete values, commonly binary values.</td></tr><tr><td>System</td><td>A set of interacting components that work together to produce behavior or provide a service.</td></tr><tr><td>Tradeoff</td><td>A design choice where improving one quality may reduce or complicate another.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<p>A professional illustration set for this chapter could include two diagrams.</p>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show overlapping circles for <strong>Computer Science</strong>, <strong>Information Technology</strong>, <strong>Software Engineering</strong>, <strong>Cybersecurity</strong>, and <strong>Data/AI</strong>, with shared areas such as systems, automation, infrastructure, and governance. The purpose is to show that the disciplines are distinct but interconnected.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a layered view of a common online service. At the top is the user interface, followed by application logic, data storage, identity, network communication, infrastructure, monitoring, and security controls. The purpose is to introduce the idea that visible software depends on many hidden layers.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Computer science studies computation: how information is represented, processed, stored, transmitted, and transformed. Programming is an important part of this field, but it is not the entire field. Modern computing also includes hardware, operating systems, networks, databases, cloud platforms, cybersecurity, artificial intelligence, operations, and professional practices.</p>
+<p>Information technology focuses on deploying and operating systems in real environments. Software engineering focuses on building maintainable software systems. These disciplines overlap in practice, especially in modern organizations where applications depend on infrastructure, security, data, and operational reliability.</p>
+<p>Computing has evolved from manual and mechanical tools to electronic, digital, networked, cloud-based, and AI-assisted systems. Despite this evolution, many foundational ideas remain stable: data must be represented, instructions must be executed, systems must communicate, and failures must be anticipated.</p>
+<p>The distinction between data, information, and knowledge is central. Computers store and process data, but meaning depends on context, interpretation, and use. Good computing practice requires attention to data quality, security, privacy, reliability, and operational consequences.</p>
+<p>Computational thinking provides a practical foundation for the rest of the textbook. By decomposing problems, using abstraction, recognizing patterns, designing procedures, and evaluating tradeoffs, readers can begin to reason about complex technical systems without needing to master every detail at once.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>
+<p>What is the difference between computer science and programming?</p>
+</li>
+<li>
+<p>How does information technology differ from software engineering?</p>
+</li>
+<li>
+<p>Why is it useful to distinguish between data, information, and knowledge?</p>
+</li>
+<li>
+<p>Give an example of raw data becoming information through context.</p>
+</li>
+<li>
+<p>What is abstraction, and why is it useful in computing?</p>
+</li>
+<li>
+<p>Why can a system be technically correct but operationally weak?</p>
+</li>
+<li>
+<p>What are the three classic goals of information security?</p>
+</li>
+<li>
+<p>How did the invention of transistors and integrated circuits affect the development of computing?</p>
+</li>
+<li>
+<p>Why does cloud computing not eliminate the need to understand infrastructure?</p>
+</li>
+<li>
+<p>In the online store example, identify at least five technical components involved in a customer purchase.</p>
+</li>
+<li>
+<p>Describe a situation where improving security might affect usability or availability.</p>
+</li>
+<li>
+<p>Choose a familiar application and explain how it likely depends on networks, databases, identity, and monitoring.</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="lab-map-a-familiar-computing-system">Lab: Map a Familiar Computing System</h3><a class="sl-anchor-link" href="#lab-map-a-familiar-computing-system"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Lab: Map a Familiar Computing System”</span></a></div>
+<p>Choose one familiar digital service, such as online banking, a school learning platform, a streaming service, a workplace chat application, or an online store. Create a simple system map that identifies the visible and hidden components involved.</p>
+<p>Your map should include:</p>
+<ul>
+<li>
+<p>The user device or interface</p>
+</li>
+<li>
+<p>The main application or service</p>
+</li>
+<li>
+<p>Any likely database or storage system</p>
+</li>
+<li>
+<p>How users sign in</p>
+</li>
+<li>
+<p>How the system communicates over a network</p>
+</li>
+<li>
+<p>What data the system stores or processes</p>
+</li>
+<li>
+<p>At least three possible failure points</p>
+</li>
+<li>
+<p>At least three security or privacy concerns</p>
+</li>
+<li>
+<p>One operational concern, such as monitoring, backup, support, or updates</p>
+</li>
+</ul>
+<p>After completing the map, write a short paragraph explaining which part of the system you understand best and which part you would need to study further. This exercise is not about producing a perfect architecture diagram. Its purpose is to begin seeing everyday software as a set of interacting computing components.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr">  <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">How Computers Execute Instructions</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

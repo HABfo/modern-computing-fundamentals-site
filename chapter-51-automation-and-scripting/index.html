@@ -1,0 +1,971 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Automation and Scripting | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Automation and Scripting"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VIII — Data, Artificial Intelligence, and Automation / Chapter 51</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-automation-matters" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Automation Matters</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#shell-scripting-compared-with-full-programs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Shell Scripting Compared with Full Programs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#powershell-and-bash" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">PowerShell and Bash</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#python-for-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Python for Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#scheduled-tasks-and-jobs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Scheduled Tasks and Jobs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-and-workflow-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure and Workflow Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#safe-automation-idempotency-error-handling-and-approvals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Safe Automation: Idempotency, Error Handling, and Approvals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-automation-matters" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why Automation Matters</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#shell-scripting-compared-with-full-programs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Shell Scripting Compared with Full Programs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#powershell-and-bash" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">PowerShell and Bash</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#python-for-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Python for Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#scheduled-tasks-and-jobs" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Scheduled Tasks and Jobs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-and-workflow-automation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure and Workflow Automation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#safe-automation-idempotency-error-handling-and-approvals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Safe Automation: Idempotency, Error Handling, and Approvals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-51--automation-and-scripting">Chapter 51 — Automation and Scripting</h1><a class="sl-anchor-link" href="#chapter-51--automation-and-scripting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 51 — Automation and Scripting”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Automation is the practice of using software to perform tasks that would otherwise require manual effort. A script may rename files, collect system information, process a report, rotate logs, call an API, check a configuration, deploy a service, or notify a team when a condition changes. In professional computing environments, automation connects many areas introduced earlier in this textbook: operating systems, command lines, networks, APIs, cloud services, identity, cybersecurity, DevOps, monitoring, data processing, and reliability engineering.</p>
+<p>Automation exists because modern systems are too large, dynamic, and interconnected to manage entirely by hand. A small organization may have dozens of devices and cloud services. A larger organization may have thousands of endpoints, many applications, multiple identity systems, many SaaS platforms, network segments, data pipelines, security tools, and scheduled business processes. Manual work does not scale well across that complexity. It is slow, inconsistent, difficult to audit, and prone to mistakes, especially when repeated under pressure.</p>
+<p>Scripting is one of the most accessible forms of automation. A script is a text file containing commands or program logic that can be executed by an interpreter, shell, runtime, or automation platform. Scripts are used by system administrators, developers, security analysts, data analysts, platform engineers, support teams, and business operations teams. They can be small one-purpose tools or components of larger automated workflows.</p>
+<p>Automation is powerful, but it is not automatically safe. A manual mistake may affect one system. A poorly designed script can affect hundreds of systems quickly. An automation account with excessive privileges can become a high-value target. A scheduled job that fails silently can hide operational risk for months. A script that assumes the wrong environment can change production when the author intended to test in development.</p>
+<p>This chapter introduces automation and scripting as professional engineering practices rather than merely shortcuts. It explains why automation matters, how shell scripts differ from full programs, how PowerShell and Bash approach system automation, why Python is widely used for automation, how scheduled jobs work, how infrastructure and workflow automation differ, and how to design automation safely through idempotency, error handling, validation, approvals, and monitoring.</p>
+<p>A useful starting point is this: automation should not simply make work faster. It should make good work more repeatable, observable, reviewable, and recoverable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-automation-matters">Why Automation Matters</h2><a class="sl-anchor-link" href="#why-automation-matters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why Automation Matters”</span></a></div>
+<p>Automation matters because repeated manual work is a source of cost, delay, and risk. The first time a person follows a procedure, manual execution may be reasonable. The tenth time, the procedure may be tedious. The hundredth time, variation becomes likely. The thousandth time, the organization should usually ask whether the task should be automated, redesigned, delegated through self-service, or eliminated.</p>
+<p>Automation is especially valuable when a task is frequent, rule-based, time-sensitive, error-prone, or needs to run across many systems. Examples include creating user accounts, collecting disk usage, generating reports, deploying application updates, checking certificate expiration, rotating logs, validating configuration, creating cloud resources, sending reminders, processing files, or responding to routine alerts.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Automation goal</th><th>Practical benefit</th><th>Example</th></tr></thead><tbody><tr><td>Consistency</td><td>The same steps run the same way each time</td><td>A script applies the same baseline settings to each test server.</td></tr><tr><td>Speed</td><td>Routine work completes faster</td><td>A pipeline builds and tests code after every commit.</td></tr><tr><td>Scale</td><td>One process can affect many systems</td><td>An endpoint management platform deploys a package to thousands of devices.</td></tr><tr><td>Auditability</td><td>Actions can be logged and reviewed</td><td>A workflow records who approved access and when it was granted.</td></tr><tr><td>Reliability</td><td>Scheduled or event-driven tasks run without waiting for a person</td><td>A nightly job checks backups and reports failures.</td></tr><tr><td>Safety</td><td>Guardrails reduce common mistakes</td><td>A deployment script refuses to run against production without explicit approval.</td></tr><tr><td>Self-service</td><td>Users can request approved actions without manual tickets</td><td>A developer creates a temporary test environment through a portal.</td></tr></tbody></table>
+<p>Automation can also improve learning. Writing a script forces the author to define the task precisely. Ambiguous instructions such as “clean up old files” must become explicit rules: which files, how old, in which directory, according to which timestamp, with what exception handling, and with what logging. This precision often reveals hidden assumptions in manual procedures.</p>
+<p>A simple automation flow usually contains a trigger, input, validation, action, verification, and logging. The trigger may be a person running a command, a schedule, an event, an API call, or a pipeline stage. Input may come from arguments, files, environment variables, forms, databases, or other systems. Validation checks whether the task is safe to perform. The action changes or reads something. Verification checks whether the result matches expectations. Logging creates evidence for troubleshooting and accountability.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Trigger[Trigger] --> Input[Input]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Input --> Validate[Validate]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Validate --> Action[Perform action]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Action --> Verify[Verify result]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Verify --> Log[Log and notify]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  Trigger[Trigger] --> Input[Input]  Input --> Validate[Validate]  Validate --> Action[Perform action]  Action --> Verify[Verify result]  Verify --> Log[Log and notify]"><div></div></button></div></figure></div>
+<p>This pattern is useful because many automation failures occur when one of these steps is missing. A script that accepts input without validation may run against the wrong target. A job that performs an action without verification may report success even when the system remains unchanged. A workflow that logs nothing may be difficult to investigate after a failure.</p>
+<p>Automation is not limited to technical infrastructure. Business workflows can also be automated. A purchase request may route through approval, budget check, vendor review, and fulfillment. A support ticket may be categorized, assigned, escalated, and closed according to rules. A compliance process may collect evidence from systems and attach it to an audit record. The same engineering concerns apply: identity, permissions, error handling, evidence, ownership, and change control.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Automation does not remove responsibility. It moves responsibility into the design, review, monitoring, and maintenance of the automated process.</p>
+</blockquote>
+<p>Automation should be prioritized by value and risk. A script that saves ten minutes once may not be worth maintaining. A script that prevents a common production mistake may be valuable even if it runs rarely. A workflow that handles thousands of records may justify testing, approvals, and monitoring. The right level of engineering discipline depends on the consequence of failure.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="shell-scripting-compared-with-full-programs">Shell Scripting Compared with Full Programs</h2><a class="sl-anchor-link" href="#shell-scripting-compared-with-full-programs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Shell Scripting Compared with Full Programs”</span></a></div>
+<p>A shell script is a file containing commands that are interpreted by a shell such as Bash, Zsh, PowerShell, or another command interpreter. Shell scripts are often used to glue existing tools together. They can call commands, pass output through pipelines, inspect files, set environment variables, loop over items, and make simple decisions.</p>
+<p>A full program is usually written in a general-purpose programming language such as Python, Java, C#, Go, JavaScript, Rust, or C++. Full programs are better suited for complex data structures, larger codebases, advanced error handling, testing frameworks, packaging, performance-sensitive work, and long-term maintainability.</p>
+<p>The boundary between a script and a program is not absolute. A Bash script can become large and complex. A Python automation tool may begin as a small script and grow into a maintained application. The distinction is still useful because shells and full programming languages are optimized for different kinds of work.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Task characteristic</th><th>Shell scripting is often suitable</th><th>Full program is often better</th></tr></thead><tbody><tr><td>Main work is calling existing command-line tools</td><td>Yes</td><td>Sometimes</td></tr><tr><td>Logic is short and linear</td><td>Yes</td><td>Yes</td></tr><tr><td>Data is mostly files, lines, paths, or command output</td><td>Yes</td><td>Sometimes</td></tr><tr><td>Data is nested JSON, API responses, or complex records</td><td>Sometimes</td><td>Yes</td></tr><tr><td>Error handling must be detailed and recoverable</td><td>Limited</td><td>Yes</td></tr><tr><td>Many developers must maintain the code</td><td>Sometimes</td><td>Yes</td></tr><tr><td>Unit tests and packaging are required</td><td>Limited</td><td>Yes</td></tr><tr><td>Performance or concurrency matters</td><td>Sometimes</td><td>Often</td></tr><tr><td>Cross-platform behavior is important</td><td>Depends on shell and commands</td><td>Often easier with the right language</td></tr></tbody></table>
+<p>Shells are strong at orchestration. A shell script can call tools that already exist on the system. For example, a Bash script can combine <code dir="auto">find</code>, <code dir="auto">grep</code>, <code dir="auto">awk</code>, <code dir="auto">sed</code>, <code dir="auto">tar</code>, <code dir="auto">curl</code>, <code dir="auto">ssh</code>, and other utilities. A PowerShell script can combine cmdlets that inspect services, events, registry entries, processes, users, files, certificates, and cloud resources.</p>
+<p>A small Bash script that counts log files might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#919F9F;--1:#5F636F">#!/usr/bin/env bash</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">set</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-euo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pipefail</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">target_dir</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D7DBE0;--1:#403F53">${1</span><span style="--0:#7FDBCA;--1:#096E72">:-</span><span style="--0:#ECC48D;--1:#984E4D">.</span><span style="--0:#D7DBE0;--1:#403F53">}</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> [[ </span><span style="--0:#C792EA;--1:#8844AE">!</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-d</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C5E478;--1:#3B61B0">$target_dir</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> ]]; </span><span style="--0:#C792EA;--1:#8844AE">then</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">echo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Path is not a directory: </span><span style="--0:#C5E478;--1:#3B61B0">$target_dir</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">>&#x26;2</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#C5E478;--1:#3B61B0">exit</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">fi</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">find</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C5E478;--1:#3B61B0">$target_dir</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-type</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">f</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-name</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">*.log</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-print</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">wc</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-l</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="#!/usr/bin/env bashset -euo pipefailtarget_dir=&#x22;${1:-.}&#x22;if [[ ! -d &#x22;$target_dir&#x22; ]]; then  echo &#x22;Path is not a directory: $target_dir&#x22; >&#x26;2  exit 1fifind &#x22;$target_dir&#x22; -type f -name &#x22;*.log&#x22; -print | wc -l"><div></div></button></div></figure></div>
+<p>This example demonstrates several important habits. It declares an interpreter, enables stricter error behavior, reads a path argument, validates that the path is a directory, writes errors to standard error, and exits with a nonzero status when validation fails. The script is intentionally small because shell scripts become harder to reason about as complexity grows.</p>
+<p>The same idea in PowerShell might look like this:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">param</span><span style="--0:#D6DEEB;--1:#403F53">(</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">[</span><span style="--0:#C792EA;--1:#8844AE">string</span><span style="--0:#D6DEEB;--1:#403F53">]</span><span style="--0:#82AAFF;--1:#3B61B0">$Path</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">.</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> (</span><span style="--0:#C792EA;--1:#8844AE">-not</span><span style="--0:#D6DEEB;--1:#403F53"> (</span><span style="--0:#7FDBCA;--1:#096E72">Test-Path</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Path </span><span style="--0:#82AAFF;--1:#3B61B0">$Path</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">PathType Container)) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Write-Error</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Path is not a directory: </span><span style="--0:#82AAFF;--1:#3B61B0">$Path</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">exit</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-ChildItem</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Path </span><span style="--0:#82AAFF;--1:#3B61B0">$Path</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Filter </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">*.log</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">File </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Recurse </span><span style="--0:#7FDBCA;--1:#096E72">|</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Measure-Object</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">ExpandProperty Count</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="param(    [string]$Path = &#x22;.&#x22;)if (-not (Test-Path -Path $Path -PathType Container)) {    Write-Error &#x22;Path is not a directory: $Path&#x22;    exit 1}Get-ChildItem -Path $Path -Filter &#x22;*.log&#x22; -File -Recurse |    Measure-Object |    Select-Object -ExpandProperty Count"><div></div></button></div></figure></div>
+<p>This example uses PowerShell parameters, a path validation check, an error output mechanism, and a pipeline of objects. Unlike traditional Unix-style shells, PowerShell pipelines pass structured objects between commands rather than only plain text. That difference becomes important in the next section.</p>
+<p>Shell scripts are not ideal for everything. Parsing complex formats through fragile text operations can create bugs. For example, extracting a field from JSON with <code dir="auto">grep</code> may work for one example and fail when spacing, escaping, order, or nesting changes. In those cases, a language with a JSON parser is safer.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Shell script weakness</th><th>Practical consequence</th><th>Better approach</th></tr></thead><tbody><tr><td>Fragile text parsing</td><td>Output format changes break the script</td><td>Use structured parsers such as JSON, XML, or CSV libraries.</td></tr><tr><td>Weak abstraction for large codebases</td><td>Repeated functions and global variables become hard to maintain</td><td>Move complex logic into a general-purpose language.</td></tr><tr><td>Inconsistent platform commands</td><td>A script works on one operating system but not another</td><td>Use cross-platform libraries or explicitly document platform assumptions.</td></tr><tr><td>Difficult testing</td><td>Behavior depends on environment and installed commands</td><td>Add test harnesses or move logic into testable functions.</td></tr><tr><td>Unsafe quoting</td><td>Spaces, wildcards, or user input are mishandled</td><td>Quote variables carefully and validate input.</td></tr></tbody></table>
+<p>A useful rule is to start with the shape of the task. If the task is “run these three commands in a safe order,” a shell script may be appropriate. If the task is “read data from an API, compare it with a database, apply business rules, retry failures, write an audit record, and produce a report,” a full program or workflow system is usually better.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> A short shell script can be clearer than a full program. A long shell script with complex parsing, branching, and state management can be more fragile than a small program in Python or another general-purpose language.</p>
+</blockquote>
+<p>The best automation engineers are not attached to one tool. They choose the tool that fits the task, the operating environment, the team’s skills, the risk level, and the expected lifetime of the automation.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="powershell-and-bash">PowerShell and Bash</h2><a class="sl-anchor-link" href="#powershell-and-bash"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “PowerShell and Bash”</span></a></div>
+<p>PowerShell and Bash are two of the most important shells in modern computing. Both can run commands, define variables, use conditionals and loops, redirect output, call scripts, and automate systems. They differ in design, ecosystem, and the operating environments where they are most common.</p>
+<p>Bash is a Unix shell and scripting language widely used on Linux, macOS, and many server environments. It is deeply connected to the Unix tradition of composing small tools through text streams. Bash works well with commands that read from standard input and write text to standard output. Many Linux administration tasks, deployment scripts, container entrypoints, and build scripts use Bash or a closely related shell.</p>
+<p>PowerShell is a command shell and scripting language designed around .NET objects and administrative automation. It is common in Windows administration and is also available on Linux and macOS. PowerShell cmdlets generally emit structured objects rather than plain text. This allows scripts to sort, filter, select, group, and export properties without fragile text parsing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Bash</th><th>PowerShell</th></tr></thead><tbody><tr><td>Common environment</td><td>Linux, macOS, Unix-like systems, containers</td><td>Windows, Microsoft 365, Azure, cross-platform administration</td></tr><tr><td>Pipeline model</td><td>Text streams by default</td><td>Objects by default</td></tr><tr><td>Command style</td><td>External commands and shell built-ins</td><td>Cmdlets, functions, aliases, and external commands</td></tr><tr><td>Data handling</td><td>Strong with text, files, and process pipelines</td><td>Strong with structured objects, properties, and APIs</td></tr><tr><td>Remote administration</td><td>Commonly through SSH and system tools</td><td>PowerShell Remoting, SSH, modules, and service APIs</td></tr><tr><td>Script extension</td><td><code dir="auto">.sh</code> is common</td><td><code dir="auto">.ps1</code></td></tr><tr><td>Typical strength</td><td>Composing Unix tools and automation around files/processes</td><td>Administrative automation over systems, services, and cloud resources</td></tr></tbody></table>
+<p>The Bash pipeline is based on text. A command writes text lines, and the next command reads those lines. This makes pipelines simple and portable when commands agree on text conventions.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">ps</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-eo</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pid,comm,%mem</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--sort=-%mem</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">head</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-n</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">6</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ps -eo pid,comm,%mem --sort=-%mem | head -n 6"><div></div></button></div></figure></div>
+<p>This command asks for a process list, sorts by memory percentage, and shows the first lines. It is compact, but downstream logic depends on the text layout produced by <code dir="auto">ps</code>.</p>
+<p>A similar PowerShell command works with process objects:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-Process</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Sort-Object</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Property WorkingSet </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Descending </span><span style="--0:#7FDBCA;--1:#096E72">|</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">First </span><span style="--0:#F78C6C;--1:#AA0982">5</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Property Name</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> Id</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> WorkingSet</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Get-Process |    Sort-Object -Property WorkingSet -Descending |    Select-Object -First 5 -Property Name, Id, WorkingSet"><div></div></button></div></figure></div>
+<p>Here, <code dir="auto">Get-Process</code> returns objects with properties such as <code dir="auto">Name</code>, <code dir="auto">Id</code>, and <code dir="auto">WorkingSet</code>. <code dir="auto">Sort-Object</code> sorts by a property rather than by a text column. <code dir="auto">Select-Object</code> selects specific properties for display or export. This object model makes PowerShell effective for administrative automation where resources have structured attributes.</p>
+<p>PowerShell can export structured results directly:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-Service</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Where-Object</span><span style="--0:#D6DEEB;--1:#403F53"> Status </span><span style="--0:#C792EA;--1:#8844AE">-eq</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Running</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Select-Object</span><span style="--0:#D6DEEB;--1:#403F53"> Name</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> DisplayName</span><span style="--0:#7FDBCA;--1:#096E72">,</span><span style="--0:#D6DEEB;--1:#403F53"> Status </span><span style="--0:#7FDBCA;--1:#096E72">|</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">Export-Csv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">Path </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">running-services.csv</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">NoTypeInformation</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Get-Service |    Where-Object Status -eq &#x22;Running&#x22; |    Select-Object Name, DisplayName, Status |    Export-Csv -Path &#x22;running-services.csv&#x22; -NoTypeInformation"><div></div></button></div></figure></div>
+<p>Bash can also handle structured data, but it often relies on external tools. For JSON, a tool such as <code dir="auto">jq</code> is commonly used. For CSV, text processing must account for quoting and commas inside fields. For XML, specialized parsers are safer than line-based matching.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">printf</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">%s\n</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">{"service":"web","status":"running"}</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">|</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">jq</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-r</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">.status</span><span style="--0:#D9F5DD;--1:#111111">'</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="printf &#x27;%s\n&#x27; &#x27;{&#x22;service&#x22;:&#x22;web&#x22;,&#x22;status&#x22;:&#x22;running&#x22;}&#x27; | jq -r &#x27;.status&#x27;"><div></div></button></div></figure></div>
+<p>Both shells require careful quoting. In Bash, unquoted variables can be split by spaces or expanded as wildcards. In PowerShell, quoting rules differ between expandable strings, literal strings, and external command arguments. Many script bugs are not caused by complex algorithms; they are caused by assumptions about paths, spaces, special characters, empty values, or current working directory.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concern</th><th>Bash habit</th><th>PowerShell habit</th></tr></thead><tbody><tr><td>Variable expansion</td><td>Quote variables such as <code dir="auto">"$path"</code> unless word splitting is intended.</td><td>Use parameters and typed values where practical.</td></tr><tr><td>Error behavior</td><td>Check exit codes and consider <code dir="auto">set -euo pipefail</code> carefully.</td><td>Use <code dir="auto">-ErrorAction Stop</code>, <code dir="auto">try</code>/<code dir="auto">catch</code>, and <code dir="auto">$ErrorActionPreference</code> deliberately.</td></tr><tr><td>Output streams</td><td>Use standard output for data and standard error for errors.</td><td>Distinguish success output, error records, warning, verbose, and information streams.</td></tr><tr><td>Path handling</td><td>Avoid assuming <code dir="auto">/</code> paths work everywhere.</td><td>Use cmdlets such as <code dir="auto">Join-Path</code> for platform-aware paths.</td></tr><tr><td>Modules and dependencies</td><td>Check required commands are installed.</td><td>Check required modules and versions are available.</td></tr></tbody></table>
+<p>Bash and PowerShell both support functions, parameters, loops, conditionals, and exit codes. Both can become difficult to maintain when scripts grow without structure. Naming, comments, parameter validation, small functions, consistent output, and examples help future maintainers understand the script.</p>
+<p>PowerShell execution policy is sometimes misunderstood. It is a configuration feature that can reduce accidental script execution in some environments, but it should not be treated as a complete security boundary. Real script security also depends on code signing where appropriate, source control, least privilege, constrained permissions, endpoint protection, logging, and administrative discipline.</p>
+<p>Bash scripts are common in containers and CI/CD pipelines. Many container images use shell commands as entrypoints or startup scripts. This is convenient, but it can hide failure when scripts ignore exit codes or assume environment variables exist. A container startup script should fail clearly if required configuration is missing.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> When a script behaves differently in an automation platform than it does in an interactive terminal, compare the current working directory, environment variables, shell version, permissions, installed commands, profile loading, and path resolution.</p>
+</blockquote>
+<p>Choosing between Bash and PowerShell often depends on the ecosystem. For Linux server and container workflows, Bash is often natural. For Windows, Microsoft 365, Active Directory, Exchange, SharePoint, Teams, Azure, and endpoint administration, PowerShell is often the most direct tool. For cross-platform workflows with complex logic, Python or another general-purpose language may be better.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="python-for-automation">Python for Automation</h2><a class="sl-anchor-link" href="#python-for-automation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Python for Automation”</span></a></div>
+<p>Python is widely used for automation because it is readable, cross-platform, supported by a large standard library, and surrounded by a large ecosystem of third-party packages. It is used for file processing, API clients, data cleanup, test automation, infrastructure tooling, cloud operations, security scripts, report generation, and glue code between systems.</p>
+<p>Python is not a shell. It does not automatically provide the same command pipeline behavior as Bash or PowerShell. Its strength is writing logic with data structures, modules, functions, classes, libraries, exceptions, tests, and reusable packages. Python is often a better choice when automation involves JSON, CSV, XML, HTTP APIs, databases, complex validation, or multi-step workflows.</p>
+<p>A simple Python automation script might read an inventory CSV file and report rows that do not have an owner. This kind of task is common in asset management, cloud governance, security operations, and data quality work.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">from</span><span style="--0:#D6DEEB;--1:#403F53"> pathlib </span><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> Path</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> csv</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> sys</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">find_assets_without_owner</span><span style="--0:#D9F5DD;--1:#111111">(</span><span style="--0:#7FDBCA;--1:#096E72">path</span><span style="--0:#D6DEEB;--1:#403F53">: Path</span><span style="--0:#D9F5DD;--1:#111111">)</span><span style="--0:#D6DEEB;--1:#403F53"> -> list[dict[</span><span style="--0:#C5E478;--1:#3B61B0">str</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#C5E478;--1:#3B61B0">str</span><span style="--0:#D6DEEB;--1:#403F53">]]:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">with</span><span style="--0:#D6DEEB;--1:#403F53"> path.</span><span style="--0:#B2CCD6;--1:#096E72">open</span><span style="--1:#403F53"><span style="--0:#D6DEEB">(</span><span style="--0:#D7DBE0">newline</span></span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">""</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D7DBE0;--1:#403F53">encoding</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">utf-8</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">as</span><span style="--0:#D6DEEB;--1:#403F53"> inventory_file:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">reader </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> csv.</span><span style="--0:#B2CCD6;--1:#096E72">DictReader</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">inventory_file</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">required_columns </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> {</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">asset_id</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">asset_name</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">owner</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">not</span><span style="--0:#D6DEEB;--1:#403F53"> required_columns.</span><span style="--0:#B2CCD6;--1:#096E72">issubset</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">reader.fieldnames </span><span style="--0:#C792EA;--1:#8844AE">or</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D9F5DD;--1:#111111">[]</span><span style="--0:#D6DEEB;--1:#403F53">):</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">            </span></span><span style="--0:#D6DEEB;--1:#403F53">missing </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> required_columns.</span><span style="--0:#B2CCD6;--1:#096E72">difference</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">reader.fieldnames </span><span style="--0:#C792EA;--1:#8844AE">or</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D9F5DD;--1:#111111">[]</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">            </span><span style="--0:#C792EA;--1:#8844AE">raise</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">ValueError</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">f</span><span style="--0:#ECC48D;--1:#984E4D">"Missing required columns: </span><span style="--0:#82AAFF;--1:#3B61B0">{</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">, </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#82AAFF;--1:#3B61B0">.</span><span style="--0:#B2CCD6;--1:#096E72">join</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C5E478;--1:#3B61B0">sorted</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">missing</span><span style="--0:#D6DEEB;--1:#403F53">))</span><span style="--0:#82AAFF;--1:#3B61B0">}</span><span style="--0:#ECC48D;--1:#984E4D">"</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">[</span><span style="--0:#D6DEEB;--1:#403F53">row </span><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> row </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> reader </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">not</span><span style="--0:#D6DEEB;--1:#403F53"> row.</span><span style="--0:#B2CCD6;--1:#096E72">get</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">owner</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D9F5DD;--1:#111111">""</span><span style="--0:#D6DEEB;--1:#403F53">).</span><span style="--0:#B2CCD6;--1:#096E72">strip</span><span style="--0:#D6DEEB;--1:#403F53">()</span><span style="--0:#D9F5DD;--1:#111111">]</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">def</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">main</span><span style="--0:#D9F5DD;--1:#111111">()</span><span style="--0:#D6DEEB;--1:#403F53"> -> </span><span style="--0:#C5E478;--1:#3B61B0">int</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">len</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">sys.argv</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">!=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Usage: python inventory_check.py inventory.csv</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D7DBE0;--1:#403F53">file</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#82AAFF;--1:#3B61B0">sys.stderr</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">inventory_path </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#096E72">Path</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">sys.argv</span><span style="--0:#D6DEEB;--1:#403F53">[</span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53">])</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">not</span><span style="--0:#D6DEEB;--1:#403F53"> inventory_path.</span><span style="--0:#B2CCD6;--1:#096E72">is_file</span><span style="--0:#D6DEEB;--1:#403F53">():</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">f</span><span style="--0:#ECC48D;--1:#984E4D">"Inventory file not found: </span><span style="--0:#82AAFF;--1:#3B61B0">{inventory_path}</span><span style="--0:#ECC48D;--1:#984E4D">"</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D7DBE0;--1:#403F53">file</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#82AAFF;--1:#3B61B0">sys.stderr</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">try</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">        </span></span><span style="--0:#D6DEEB;--1:#403F53">missing_owner </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#096E72">find_assets_without_owner</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">inventory_path</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">except</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">ValueError</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C792EA;--1:#8844AE">as</span><span style="--0:#D6DEEB;--1:#403F53"> error:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">f</span><span style="--0:#ECC48D;--1:#984E4D">"Invalid inventory file: </span><span style="--0:#82AAFF;--1:#3B61B0">{error}</span><span style="--0:#ECC48D;--1:#984E4D">"</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#D7DBE0;--1:#403F53">file</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#82AAFF;--1:#3B61B0">sys.stderr</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">for</span><span style="--0:#D6DEEB;--1:#403F53"> asset </span><span style="--0:#C792EA;--1:#8844AE">in</span><span style="--0:#D6DEEB;--1:#403F53"> missing_owner:</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#C5E478;--1:#3B61B0">print</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#C792EA;--1:#8844AE">f</span><span style="--0:#ECC48D;--1:#984E4D">"</span><span style="--0:#82AAFF;--1:#3B61B0">{asset</span><span style="--0:#D6DEEB;--1:#403F53">[</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">asset_id</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53">]</span><span style="--0:#82AAFF;--1:#3B61B0">}</span><span style="--0:#ECC48D;--1:#984E4D">: </span><span style="--0:#82AAFF;--1:#3B61B0">{asset</span><span style="--0:#D6DEEB;--1:#403F53">[</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">asset_name</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53">]</span><span style="--0:#82AAFF;--1:#3B61B0">}</span><span style="--0:#ECC48D;--1:#984E4D"> has no owner"</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">return</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">if</span><span style="--0:#D6DEEB;--1:#403F53"> __name__ </span><span style="--0:#C792EA;--1:#8844AE">==</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">__main__</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#C792EA;--1:#8844AE">raise</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">SystemExit</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#B2CCD6;--1:#096E72">main</span><span style="--0:#D6DEEB;--1:#403F53">())</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="from pathlib import Pathimport csvimport sysdef find_assets_without_owner(path: Path) -> list[dict[str, str]]:    with path.open(newline=&#x22;&#x22;, encoding=&#x22;utf-8&#x22;) as inventory_file:        reader = csv.DictReader(inventory_file)        required_columns = {&#x22;asset_id&#x22;, &#x22;asset_name&#x22;, &#x22;owner&#x22;}        if not required_columns.issubset(reader.fieldnames or []):            missing = required_columns.difference(reader.fieldnames or [])            raise ValueError(f&#x22;Missing required columns: {&#x27;, &#x27;.join(sorted(missing))}&#x22;)        return [row for row in reader if not row.get(&#x22;owner&#x22;, &#x22;&#x22;).strip()]def main() -> int:    if len(sys.argv) != 2:        print(&#x22;Usage: python inventory_check.py inventory.csv&#x22;, file=sys.stderr)        return 2    inventory_path = Path(sys.argv[1])    if not inventory_path.is_file():        print(f&#x22;Inventory file not found: {inventory_path}&#x22;, file=sys.stderr)        return 1    try:        missing_owner = find_assets_without_owner(inventory_path)    except ValueError as error:        print(f&#x22;Invalid inventory file: {error}&#x22;, file=sys.stderr)        return 1    for asset in missing_owner:        print(f&#x22;{asset[&#x27;asset_id&#x27;]}: {asset[&#x27;asset_name&#x27;]} has no owner&#x22;)    return 0if __name__ == &#x22;__main__&#x22;:    raise SystemExit(main())"><div></div></button></div></figure></div>
+<p>This example is longer than a one-line shell command, but it demonstrates useful habits: using <code dir="auto">pathlib</code> for paths, parsing CSV with a library rather than by splitting strings, validating required columns, returning exit codes, writing errors to standard error, and separating logic into functions. Those habits matter when scripts are used repeatedly or maintained by more than one person.</p>
+<p>Python automation often interacts with APIs. An API-driven script might retrieve open tickets, check cloud resources, query a monitoring platform, create a report, or update a configuration record. API automation requires authentication, rate-limit handling, retries, pagination, input validation, and careful logging. A script that works for five records may fail when an API returns five thousand records across many pages.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Python automation use</th><th>Why Python fits</th><th>Practical concern</th></tr></thead><tbody><tr><td>File and report processing</td><td>Standard libraries support CSV, JSON, paths, dates, compression, and text</td><td>Validate input formats and encodings.</td></tr><tr><td>API clients</td><td>Libraries and data structures make HTTP and JSON workflows manageable</td><td>Handle authentication, pagination, timeouts, and rate limits.</td></tr><tr><td>Data cleanup</td><td>Lists, dictionaries, regular expressions, and data libraries support transformation</td><td>Preserve original data and log changes.</td></tr><tr><td>Security tooling</td><td>Scripts can parse logs, enrich alerts, or call threat-intelligence APIs</td><td>Protect credentials and avoid unsafe automated actions.</td></tr><tr><td>Cloud automation</td><td>SDKs can manage infrastructure and services</td><td>Use least-privilege identities and dry-run patterns where available.</td></tr><tr><td>Testing and validation</td><td>Python has mature testing frameworks</td><td>Keep tests realistic and separate from production credentials.</td></tr></tbody></table>
+<p>Dependency management is an important part of Python automation. A script that imports third-party libraries should document how those libraries are installed and which versions are expected. Virtual environments are commonly used to isolate dependencies for a project. Without dependency control, a script may work on one workstation and fail on another because a package is missing or a version changed.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">venv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">.venv</span></div></div><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">source</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">.venv/bin/activate</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pip</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">install</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-r</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">requirements.txt</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="python -m venv .venvsource .venv/bin/activatepython -m pip install -r requirements.txt"><div></div></button></div></figure></div>
+<p>On Windows PowerShell, activating the virtual environment uses a different command:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">python </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">m venv .venv</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">.\.venv\Scripts\Activate.ps1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">python </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">m pip install </span><span style="--0:#C792EA;--1:#8844AE">-</span><span style="--0:#D6DEEB;--1:#403F53">r requirements.txt</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="python -m venv .venv.\.venv\Scripts\Activate.ps1python -m pip install -r requirements.txt"><div></div></button></div></figure></div>
+<p>Python scripts should not hide important configuration inside the code. Values such as API endpoints, input paths, environment names, and dry-run flags should usually be parameters, configuration files, or environment variables. Secrets such as passwords, tokens, private keys, and client secrets should not be hardcoded. They should come from approved secret stores, managed identity systems, or secure runtime injection.</p>
+<p>Logging is also important. A script that prints only “done” is difficult to troubleshoot. Useful automation records what it attempted, which target it used, what changed, what failed, and where to find details. For sensitive workflows, logs should avoid printing secrets or unnecessary personal data.</p>
+<p>Testing Python automation does not require testing every library call. It means testing the parts of the script that make decisions. For example, a function that chooses which records need remediation can be tested with sample input. A function that formats an API request can be tested without calling production. External systems can be mocked or tested in a sandbox environment.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> When a script becomes critical to a business process, treat it like production software. Give it an owner, version control, documentation, testing, dependency management, logging, monitoring, and a recovery plan.</p>
+</blockquote>
+<p>Python is often the right choice when automation needs to outgrow shell scripting. It is not automatically better for every task. A two-line Bash or PowerShell script may be clearer for simple command orchestration. The best choice depends on maintainability, environment, team skill, and risk.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="scheduled-tasks-and-jobs">Scheduled Tasks and Jobs</h2><a class="sl-anchor-link" href="#scheduled-tasks-and-jobs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scheduled Tasks and Jobs”</span></a></div>
+<p>A scheduled task or job is automation that runs at a planned time or interval. Scheduling is used for backups, reports, data imports, health checks, cleanup tasks, synchronization, certificate checks, monitoring probes, maintenance workflows, and batch processing. Some jobs run every few minutes. Others run nightly, weekly, monthly, or only at specific business dates.</p>
+<p>Scheduling turns a script into an operational responsibility. A command that succeeds once when run manually may fail when scheduled because it uses a different account, different working directory, different environment variables, different network access, or different permissions. Scheduled jobs need logs, alerting, ownership, and clear failure behavior.</p>
+<p>Common scheduling mechanisms include <code dir="auto">cron</code> on Unix-like systems, systemd timers on many Linux systems, Windows Task Scheduler on Windows, CI/CD scheduled workflows, Kubernetes CronJobs, cloud scheduler services, database job schedulers, and enterprise workload automation platforms.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Scheduling mechanism</th><th>Common environment</th><th>Typical use</th></tr></thead><tbody><tr><td><code dir="auto">cron</code></td><td>Unix-like systems</td><td>Simple recurring commands or scripts.</td></tr><tr><td>systemd timers</td><td>Many Linux distributions</td><td>Service-integrated scheduled tasks with logs and dependencies.</td></tr><tr><td>Windows Task Scheduler</td><td>Windows clients and servers</td><td>Administrative scripts, maintenance, and application tasks.</td></tr><tr><td>CI/CD scheduled workflow</td><td>Development platforms</td><td>Periodic builds, scans, reports, or repository maintenance.</td></tr><tr><td>Kubernetes CronJob</td><td>Kubernetes clusters</td><td>Scheduled containerized jobs.</td></tr><tr><td>Cloud scheduler</td><td>Cloud platforms</td><td>Trigger functions, workflows, or HTTP endpoints on a schedule.</td></tr><tr><td>Enterprise workload automation</td><td>Large organizations</td><td>Coordinated jobs across mainframes, databases, applications, and file transfers.</td></tr></tbody></table>
+<p>A simple <code dir="auto">cron</code> entry has fields for minute, hour, day of month, month, and day of week. The following example runs a script at 02:15 every day:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">15 2 * * * /opt/example/check-backups.sh</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="15 2 * * * /opt/example/check-backups.sh"><div></div></button></div></figure></div>
+<p>This example is intentionally small. In a real environment, the job would need a known shell, controlled environment variables, log output, error handling, and notification if the backup check fails. It would also need an owner who knows what to do when the job reports a problem.</p>
+<p>Scheduled jobs have recurring failure modes. Time zones and daylight saving changes can cause confusion. Jobs can overlap when one run takes longer than the interval before the next run. A job can fail silently if output is not captured. A job can run with different permissions than expected. A job can depend on a network service that is unavailable during maintenance. A job can process the same records twice if it is not idempotent.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Scheduling risk</th><th>Example</th><th>Mitigation</th></tr></thead><tbody><tr><td>Wrong identity</td><td>Job runs as a local account without network access</td><td>Use a documented service account or managed identity with least privilege.</td></tr><tr><td>Missing environment</td><td>Script depends on an interactive user profile</td><td>Set required variables and paths explicitly.</td></tr><tr><td>Overlapping runs</td><td>A job starts every hour but sometimes takes two hours</td><td>Use locks, queues, or scheduler concurrency controls.</td></tr><tr><td>Silent failure</td><td>Job writes errors to a file nobody reads</td><td>Send alerts and centralize logs.</td></tr><tr><td>Time-zone confusion</td><td>Report runs according to server time, not business time</td><td>Document and configure the intended time zone.</td></tr><tr><td>Partial processing</td><td>Job fails halfway through a batch</td><td>Track checkpoints and design safe reruns.</td></tr><tr><td>Unbounded growth</td><td>Logs or output files fill storage</td><td>Apply retention and monitoring.</td></tr></tbody></table>
+<p>A scheduled job should have a clear lifecycle. It should start, validate prerequisites, perform work, record results, report failures, and exit with a meaningful status. Jobs that never finish, hang indefinitely, or always return success are difficult to operate.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart TD</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Start[Job starts] --> Precheck[Validate prerequisites]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Precheck --> Work[Process work]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Work --> Verify[Verify result]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Verify --> Report[Log and notify]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Report --> End[Exit with status]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Precheck -->|failed| Report</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Work -->|failed| Report</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Verify -->|failed| Report</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart TD  Start[Job starts] --> Precheck[Validate prerequisites]  Precheck --> Work[Process work]  Work --> Verify[Verify result]  Verify --> Report[Log and notify]  Report --> End[Exit with status]  Precheck -->|failed| Report  Work -->|failed| Report  Verify -->|failed| Report"><div></div></button></div></figure></div>
+<p>Some scheduled automation is batch-oriented. A batch job processes a set of records or files. It may import transactions, generate invoices, produce reports, or update a data warehouse. Batch jobs often need restartability. If processing fails after record 10,000 of 100,000, the system should not require a person to guess which records were completed.</p>
+<p>Other automation is event-driven rather than scheduled. An event-driven workflow starts when something happens: a file arrives, a ticket is created, a cloud resource changes, a monitoring alert fires, or a user submits a form. Event-driven systems still need many of the same controls: identity, validation, logging, retry behavior, ownership, and monitoring.</p>
+<blockquote>
+<p><strong>Troubleshooting tip:</strong> For scheduled job failures, first compare the manual execution environment with the scheduled execution environment. Check account identity, working directory, permissions, environment variables, path resolution, network access, secrets, and output capture.</p>
+</blockquote>
+<p>Scheduled work should be visible. A job inventory should record the job name, purpose, owner, schedule, system, identity used, dependencies, expected duration, logs, alerts, and recovery instructions. Unknown scheduled jobs are a common source of operational surprises.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="infrastructure-and-workflow-automation">Infrastructure and Workflow Automation</h2><a class="sl-anchor-link" href="#infrastructure-and-workflow-automation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Infrastructure and Workflow Automation”</span></a></div>
+<p>Infrastructure automation uses scripts, tools, and platforms to provision, configure, deploy, maintain, and retire technical resources. It may create virtual machines, configure networks, manage cloud resources, deploy containers, update packages, rotate certificates, apply security baselines, or validate compliance. Infrastructure as code, introduced in Chapter 28, is one major form of infrastructure automation.</p>
+<p>Workflow automation coordinates steps across people, systems, approvals, data, and events. It may route requests, create tickets, trigger notifications, call APIs, wait for approvals, update records, or escalate exceptions. Workflow automation often spans technical and business processes. For example, granting access to an application may involve a manager approval, identity governance rule, group membership update, notification to the requester, and an audit record.</p>
+<p>The distinction matters because infrastructure automation is often centered on system state, while workflow automation is often centered on process state. Infrastructure automation asks, “Should this resource exist and have these settings?” Workflow automation asks, “What stage is this request in, who must act next, and what evidence should be recorded?”</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Automation area</th><th>Example</th><th>Main concern</th></tr></thead><tbody><tr><td>Provisioning</td><td>Create a cloud storage account with encryption and tags</td><td>Correct defaults, naming, ownership, and policy.</td></tr><tr><td>Configuration management</td><td>Apply a server baseline</td><td>Drift detection, rollback, and exception handling.</td></tr><tr><td>Deployment</td><td>Release a new application version</td><td>Health checks, staged rollout, and recovery.</td></tr><tr><td>Patch automation</td><td>Install approved updates</td><td>Maintenance windows, compatibility, and restart planning.</td></tr><tr><td>Security response</td><td>Disable a compromised account after alert validation</td><td>Authorization, evidence, and false-positive handling.</td></tr><tr><td>Access workflow</td><td>Route elevated access request for approval</td><td>Segregation of duties, time limits, and audit logs.</td></tr><tr><td>Data workflow</td><td>Move files from intake to processing to archive</td><td>Validation, lineage, retry behavior, and retention.</td></tr><tr><td>Business process</td><td>Approve purchase requests under policy</td><td>Policy rules, exceptions, and accountability.</td></tr></tbody></table>
+<p>Infrastructure automation often works through APIs. Modern cloud platforms, identity systems, monitoring tools, ticketing systems, repositories, and SaaS platforms expose APIs that allow authorized software to read and change state. API automation is more reliable than screen scraping because the API provides an intended interface for machine access. However, APIs still require authentication, authorization, version management, error handling, rate-limit awareness, and logging.</p>
+<p>Configuration management is a common infrastructure automation pattern. A configuration management tool may ensure that a package is installed, a service is running, a file has expected content, or a setting matches policy. The useful mental model is desired state: the tool compares current state with intended state and changes only what is necessary.</p>
+<p>Workflow automation may use a workflow engine, service management platform, CI/CD platform, serverless function, robotic process automation tool, or custom application. Some workflows are fully automated. Others include human approval steps. A simple conceptual workflow definition might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">name</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">access-review-reminder</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">trigger</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">every_weekday_at_09_00</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">steps</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">get_pending_reviews</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">filter_reviews_due_within_three_days</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">notify_review_owners</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">record_notification_result</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">on_failure</span><span style="--0:#D6DEEB;--1:#403F53">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">create_support_ticket</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">- </span><span style="--0:#ECC48D;--1:#3B61B0">notify_identity_operations</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="name: access-review-remindertrigger: every_weekday_at_09_00steps:  - get_pending_reviews  - filter_reviews_due_within_three_days  - notify_review_owners  - record_notification_resulton_failure:  - create_support_ticket  - notify_identity_operations"><div></div></button></div></figure></div>
+<p>This is not syntax for a specific product. It shows the structure of many workflow automations: trigger, steps, and failure handling. A real implementation would need credentials, input validation, retry rules, logging, ownership, and testing.</p>
+<p>Runbooks and playbooks are closely related to automation. A runbook documents steps for an operational task. A playbook documents a response pattern, often for incidents or security operations. Automation can implement parts of a runbook, but not every step should be automated immediately. Some steps require judgment, context, or approval.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Manual runbook step</th><th>Candidate automation</th><th>Remaining human responsibility</th></tr></thead><tbody><tr><td>Check whether disk usage exceeds threshold</td><td>Monitoring alert or scheduled check</td><td>Decide whether growth is expected or abnormal.</td></tr><tr><td>Collect diagnostic logs</td><td>Scripted evidence collection</td><td>Interpret the logs and choose mitigation.</td></tr><tr><td>Restart a failed service</td><td>Controlled remediation action</td><td>Confirm restart is appropriate and not hiding a deeper problem.</td></tr><tr><td>Notify stakeholders</td><td>Automated status message template</td><td>Provide accurate impact and recovery expectations.</td></tr><tr><td>Create post-incident ticket</td><td>Workflow action</td><td>Analyze causes and assign improvement work.</td></tr></tbody></table>
+<p>Robotic process automation, often shortened to RPA, automates interactions with user interfaces when APIs are unavailable or insufficient. RPA can be useful for legacy systems, but it is often fragile because user interfaces change, timing varies, and error states are hard to model. When a supported API exists, API-based automation is usually more reliable and easier to govern.</p>
+<p>ChatOps is another pattern where automation is triggered and observed through a collaboration tool. For example, an authorized engineer might request a deployment status, run a safe diagnostic command, or start a pre-approved workflow from a team channel. ChatOps can improve visibility, but it must enforce identity, authorization, approvals, and audit logging. A chat message should not become an uncontrolled administrative interface.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Workflow automation often crosses system boundaries. Each connector, token, service account, webhook, and API permission becomes part of the security boundary.</p>
+</blockquote>
+<p>Infrastructure and workflow automation should be treated as products when they become widely used. They need documentation, owners, version history, support procedures, and retirement plans. A workflow that creates accounts, provisions systems, or changes production state is not merely a convenience script; it is part of the organization’s operating model.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="safe-automation-idempotency-error-handling-and-approvals">Safe Automation: Idempotency, Error Handling, and Approvals</h2><a class="sl-anchor-link" href="#safe-automation-idempotency-error-handling-and-approvals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safe Automation: Idempotency, Error Handling, and Approvals”</span></a></div>
+<p>Safe automation is automation designed to behave predictably under normal conditions, failure conditions, repeated execution, and human mistakes. It does not assume perfect input, perfect networks, perfect credentials, perfect timing, or perfect operators. It uses validation, limited privileges, dry runs, idempotency, error handling, logging, approvals, and monitoring to reduce the chance that automation causes harm.</p>
+<p><strong>Idempotency</strong> is a key concept. An idempotent operation can be performed multiple times with the same intended result. For example, “ensure this directory exists” is idempotent. Running it once creates the directory; running it again leaves the directory in the desired state. “Append this line to a file” is not idempotent unless the script first checks whether the line already exists. Running it repeatedly may create duplicates.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Automation intention</th><th>Idempotent design</th><th>Non-idempotent risk</th></tr></thead><tbody><tr><td>Create a directory</td><td>Ensure directory exists if missing</td><td>Error or duplicate behavior when rerun.</td></tr><tr><td>Add a configuration line</td><td>Add the line only if it is not already present</td><td>Duplicate lines appear on every run.</td></tr><tr><td>Create a user group</td><td>Check whether the group already exists</td><td>Repeated failures or conflicting objects.</td></tr><tr><td>Send a notification</td><td>Record whether notification was already sent for this event</td><td>Users receive duplicate messages.</td></tr><tr><td>Process records</td><td>Mark completed records and resume safely</td><td>Records are skipped or processed twice after failure.</td></tr><tr><td>Deploy a resource</td><td>Compare desired and current state</td><td>Repeated runs create duplicate resources or overwrite changes unexpectedly.</td></tr></tbody></table>
+<p>Idempotency supports safe reruns. Automation often fails halfway because of network interruption, service outage, rate limiting, or bad input. If the automation can be rerun safely, recovery is easier. If it cannot, a human may need to inspect partial state and perform manual repair.</p>
+<p>Dry-run or plan mode is another safety pattern. A dry run shows what would change without applying the change. Infrastructure-as-code tools often produce plans. Scripts can implement similar behavior by calculating intended actions and printing them before execution. A dry run is not a guarantee of safety because real state may change between the plan and apply phases, but it is still useful.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Automation safety flow</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">1. Read target and requested action.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">2. Validate input and permissions.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">3. Inspect current state.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">4. Compute planned changes.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">5. Show plan or require approval for risky changes.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">6. Apply changes.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">7. Verify final state.</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">8. Log result and notify responsible parties.</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Automation safety flow1. Read target and requested action.2. Validate input and permissions.3. Inspect current state.4. Compute planned changes.5. Show plan or require approval for risky changes.6. Apply changes.7. Verify final state.8. Log result and notify responsible parties."><div></div></button></div></figure></div>
+<p>Error handling must distinguish expected and unexpected failures. An expected failure might be “record already exists,” “API returned rate limit,” or “file not found.” An unexpected failure might be a malformed response, authentication failure, permission denial, missing dependency, or database error. Good automation handles expected conditions deliberately and fails clearly for unexpected ones.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Error-handling pattern</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Input validation</td><td>Stop unsafe or meaningless requests early</td><td>Refuse an empty environment name or unknown region.</td></tr><tr><td>Explicit exit codes</td><td>Help schedulers and pipelines detect failure</td><td>Return <code dir="auto">0</code> for success and nonzero for failure.</td></tr><tr><td>Try/catch or exception handling</td><td>Handle known failure cases cleanly</td><td>Retry a temporary API timeout but stop on permission denial.</td></tr><tr><td>Retry with backoff</td><td>Recover from transient failures without overwhelming systems</td><td>Wait longer between retries after a rate-limit response.</td></tr><tr><td>Timeout</td><td>Prevent automation from hanging forever</td><td>Stop waiting after a defined period and report failure.</td></tr><tr><td>Checkpointing</td><td>Resume large work safely</td><td>Record last processed item after each successful batch.</td></tr><tr><td>Compensation</td><td>Undo or counteract a completed step when later steps fail</td><td>Remove a temporary access grant if setup fails.</td></tr><tr><td>Alerting</td><td>Bring human attention to unresolved failure</td><td>Notify the owning team when a scheduled job fails.</td></tr></tbody></table>
+<p>Retries require care. Retrying a read-only status check is usually safe. Retrying a payment, account creation, email send, or destructive change can create duplicates or unintended side effects unless the operation has idempotency keys, unique request identifiers, or state checks. Blind retry loops are a common automation failure pattern.</p>
+<p>Approvals are needed when automation changes important systems, affects many users, handles sensitive data, or creates irreversible outcomes. Approval does not mean every script must wait for a human. Low-risk routine changes may run automatically. Higher-risk changes may require peer review, manager approval, change approval, security approval, or a break-glass process.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Automation risk level</th><th>Example</th><th>Possible control</th></tr></thead><tbody><tr><td>Low</td><td>Generate a local report from non-sensitive files</td><td>Run without approval and log output.</td></tr><tr><td>Medium</td><td>Update a nonproduction configuration</td><td>Require peer review or pipeline checks.</td></tr><tr><td>High</td><td>Change production firewall rules</td><td>Require change record, approval, validation, and rollback plan.</td></tr><tr><td>Critical</td><td>Disable many accounts or delete production data</td><td>Require strong authorization, staged execution, explicit confirmation, and emergency stop controls.</td></tr></tbody></table>
+<p>The approval should match the risk. Excessive approvals for low-risk work create delay and encourage bypasses. Missing approvals for high-risk work create operational and security exposure. The goal is risk-based control, not ritual.</p>
+<p>Environment targeting is another common source of harm. Automation should make it difficult to confuse development, testing, staging, and production. Useful safeguards include clear environment names, separate credentials, separate accounts or subscriptions, confirmation prompts for production, protected branches, deployment gates, and visible logging.</p>
+<p>Concurrency also matters. Two automation runs may conflict if they modify the same resource at the same time. Locks, queues, idempotent operations, optimistic concurrency checks, and scheduler limits can reduce this risk. For example, a job that rotates certificates should not run twice simultaneously against the same service.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> The safest automation usually verifies state before and after action. It does not merely assume that a command succeeded because it returned no visible output.</p>
+</blockquote>
+<p>Safe automation also includes documentation. Every important script or workflow should explain its purpose, owner, inputs, outputs, permissions, dependencies, logs, failure behavior, and recovery steps. A script that nobody understands becomes operational debt, even if it once saved time.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that automation is only for large organizations. Small teams also benefit from repeatable scripts, scheduled checks, and documented workflows. The difference is scale and formality. A small team may use a simple script and a short README. A larger organization may need approvals, service accounts, monitoring, and audit evidence.</p>
+<p>Another misunderstanding is that automation always saves time. Automation has a cost: design, testing, documentation, maintenance, and troubleshooting. Automating a rare, simple task may waste effort. Automating a frequent, risky, or time-sensitive task can produce significant value. The decision should consider lifetime value and failure impact.</p>
+<p>Beginners sometimes assume that a script that works once is finished. A one-time success proves only that the script worked in one environment with one input at one moment. Reusable automation must handle missing inputs, permissions, unexpected data, changed dependencies, partial failure, and repeat execution.</p>
+<p>It is also common to treat scripts as less important than applications. In many environments, scripts create users, deploy software, change infrastructure, process data, or respond to incidents. A small script with production credentials can create serious risk. Critical scripts deserve version control, review, logging, and ownership.</p>
+<p>Another misunderstanding is that scheduled jobs can be forgotten after they are created. A scheduled job needs monitoring like any other operational process. It can fail silently, run too long, lose permissions, depend on expired credentials, fill disks with logs, or continue running long after its business purpose has ended.</p>
+<p>Finally, some people think automation removes the need to understand the underlying system. In reality, automation often requires deeper understanding. A person writing automation must understand states, failure modes, permissions, inputs, outputs, timing, and consequences well enough to encode them safely.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Automation changes the security posture of an environment because it concentrates authority. A script, pipeline, scheduler, or workflow engine may have permission to read data, change systems, deploy code, create accounts, rotate secrets, or respond to alerts. If that automation identity is compromised, the attacker may gain the same authority as the automation.</p>
+<p>Least privilege is essential. An automation account should have only the permissions needed for its task, and those permissions should be scoped to the correct environment. A script that reads monitoring data does not need administrator access. A workflow that creates tickets does not need permission to delete accounts. Separate identities for development, testing, and production reduce the risk of accidental cross-environment changes.</p>
+<p>Secrets must be handled carefully. Scripts should not contain hardcoded passwords, tokens, private keys, or connection strings. Secrets should not be printed in logs, written to temporary files, embedded in container images, or committed to source control. Approved secret stores, managed identities, short-lived credentials, and environment-specific injection mechanisms are safer patterns.</p>
+<p>Command injection is a major risk when scripts pass user input to shells or external commands. If user input is concatenated into a command string without validation and quoting, an attacker may cause the script to run unintended commands. The safer approach is to validate input, pass arguments as structured values where possible, avoid shell interpretation when it is not needed, and apply least privilege.</p>
+<p>Logging supports both operations and security. Automation logs should record what was attempted, by whom or by which service account, against which target, when it occurred, and what result followed. Logs should be protected from tampering and retained long enough for troubleshooting and audit needs. At the same time, logs should not expose secrets or unnecessary personal data.</p>
+<p>Source control and review matter for automation. Scripts stored only on an administrator’s desktop are difficult to audit, recover, or improve. Production automation should usually live in version control, with change history, peer review, and a way to identify which version ran. This is especially important for automation that changes infrastructure, access, security controls, or data.</p>
+<p>Operational monitoring should include automation health. Important jobs should alert when they fail, run too long, do not run at all, or produce abnormal output. Workflows should expose status so operators can see whether requests are stuck, approvals are pending, or downstream systems are failing. Automation that fails silently creates hidden risk.</p>
+<p>Dependency management is also operationally important. A script may depend on a shell version, Python package, PowerShell module, command-line tool, API version, certificate, service endpoint, or network path. These dependencies should be documented and monitored where failure would matter. When a dependency changes, automation may need review and testing.</p>
+<p>Destructive automation needs stronger controls. Tasks that delete data, disable accounts, revoke access, change firewall rules, modify production infrastructure, or process financial records should include explicit target selection, validation, approval, dry-run support where practical, backups or rollback plans, and strong logging. Deletion should often be staged or reversible.</p>
+<p>Automation should also have an owner and a retirement path. An owner maintains the script, responds to failures, reviews permissions, updates dependencies, and decides when the automation should be changed or removed. Without ownership, automation becomes invisible infrastructure that may continue running after the original need disappears.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Automation</td><td>The use of software to perform tasks that would otherwise require manual effort.</td></tr><tr><td>Script</td><td>A text file containing commands or program logic executed by a shell, interpreter, or runtime.</td></tr><tr><td>Shell</td><td>A command interpreter that lets users and scripts run commands, set variables, redirect output, and compose tools.</td></tr><tr><td>Bash</td><td>A Unix-style shell commonly used on Linux, macOS, and many server or container environments.</td></tr><tr><td>PowerShell</td><td>A cross-platform shell and scripting language designed around structured objects and administrative automation.</td></tr><tr><td>Python</td><td>A general-purpose programming language widely used for automation, APIs, data processing, and scripting.</td></tr><tr><td>Pipeline</td><td>A sequence where output from one command or step becomes input to another command or step.</td></tr><tr><td>Standard input</td><td>The default input stream available to a process.</td></tr><tr><td>Standard output</td><td>The default output stream used by a process for normal data.</td></tr><tr><td>Standard error</td><td>The default output stream used by a process for error messages.</td></tr><tr><td>Exit code</td><td>A numeric status returned by a process, commonly <code dir="auto">0</code> for success and nonzero for failure.</td></tr><tr><td>Scheduled job</td><td>Automation configured to run at a specific time, interval, or schedule.</td></tr><tr><td><code dir="auto">cron</code></td><td>A Unix-like scheduling system commonly used for recurring command execution.</td></tr><tr><td>Windows Task Scheduler</td><td>A Windows component for running tasks based on time, events, or other triggers.</td></tr><tr><td>Idempotency</td><td>The property that an operation can be run multiple times with the same intended result.</td></tr><tr><td>Dry run</td><td>A mode that shows or calculates intended changes without applying them.</td></tr><tr><td>Retry with backoff</td><td>A pattern that retries transient failures while increasing delay between attempts.</td></tr><tr><td>Runbook</td><td>Documentation describing how to perform or respond to an operational task.</td></tr><tr><td>Workflow automation</td><td>Automation that coordinates steps across systems, people, approvals, and records.</td></tr><tr><td>Infrastructure automation</td><td>Automation that provisions, configures, deploys, maintains, or retires technical resources.</td></tr><tr><td>Service account</td><td>A non-human identity used by software, scripts, jobs, or services to access systems.</td></tr><tr><td>Approval gate</td><td>A control that requires human or policy approval before an automation proceeds.</td></tr><tr><td>Robotic process automation</td><td>Automation that interacts with user interfaces, often used when APIs are unavailable.</td></tr><tr><td>ChatOps</td><td>A pattern where operational commands, workflows, or status checks are triggered and observed through collaboration tools.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a general automation lifecycle: trigger, input, validation, action, verification, logging, notification, and monitoring. The purpose is to show that automation is more than running a command.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the difference between text-based Bash pipelines and object-based PowerShell pipelines. The Bash side should show commands passing text lines. The PowerShell side should show cmdlets passing objects with properties.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a scheduled job lifecycle with trigger, precheck, work, checkpoint, verification, alerting, and retry or escalation. Include failure paths so readers understand operational behavior.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a safe automation pattern for a production change: request, validation, dry-run plan, approval, staged execution, verification, logging, and rollback or compensation.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why is automation valuable in modern computing environments?</li>
+<li>What risks can automation introduce if it is poorly designed?</li>
+<li>How does a shell script differ from a full program?</li>
+<li>When is Bash a good fit for automation, and when might Python be a better fit?</li>
+<li>How does PowerShell’s object pipeline differ from the text-stream pipeline common in Bash?</li>
+<li>Why is quoting and input validation important in shell scripts?</li>
+<li>What makes Python useful for API-based and data-processing automation?</li>
+<li>Why should scheduled jobs have logging, ownership, and alerting?</li>
+<li>What is the difference between infrastructure automation and workflow automation?</li>
+<li>Why is idempotency important for safe reruns after failure?</li>
+<li>What is a dry run, and what are its limitations?</li>
+<li>Why can blind retry logic be dangerous for some operations?</li>
+<li>When should automation require an approval gate?</li>
+<li>Why should automation accounts follow least privilege?</li>
+<li>What information should be documented for an important script or workflow?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design and implement a small, safe automation task that demonstrates input validation, dry-run behavior, logging, and idempotent operation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="safety-and-setup">Safety and Setup</h3><a class="sl-anchor-link" href="#safety-and-setup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safety and Setup”</span></a></div>
+<p>Use a local test directory or approved lab environment. Do not run the exercise against production systems, shared file shares, real user accounts, cloud resources, or sensitive data. The exercise can be completed with Bash, PowerShell, or Python.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Create a test directory containing several sample text files and a few files with another extension.</li>
+<li>Write a script that scans the directory and reports files matching a selected rule, such as files larger than a chosen size or files with a <code dir="auto">.log</code> extension.</li>
+<li>Add input validation so the script refuses to run if the target path does not exist or is not a directory.</li>
+<li>Add a dry-run mode that prints the planned action without changing files.</li>
+<li>Add an idempotent action, such as creating an <code dir="auto">archive</code> directory only if it does not already exist or writing a report file with a predictable name.</li>
+<li>Add basic logging that records start time, target path, number of files found, and result.</li>
+<li>Run the script twice and explain why the second run is safe.</li>
+<li>Write a short note describing what would need to change before scheduling this script in a real environment.</li>
+<li>Identify which identity or account would run the scheduled job and what permissions it would need.</li>
+<li>Describe how the owner would know if the scheduled job failed.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to design a small automation task that validates input, avoids unsafe assumptions, records useful output, and can be rerun safely. The learner should also be able to explain what additional controls are required before a script becomes an operational scheduled job.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Automation helps people operate modern systems consistently, quickly, and at scale. It is used across administration, software delivery, cloud operations, security, data processing, business workflows, and support. Its value comes not only from speed, but from repeatability, auditability, safety, and visibility.</p>
+<p>Shell scripting is well suited for composing existing command-line tools and automating short operational procedures. Bash is common in Unix-like systems, Linux servers, containers, and CI/CD workflows. PowerShell is especially strong for structured administrative automation, Windows environments, Microsoft services, and object-based pipelines. Python is often better when automation requires complex logic, structured data processing, API integration, dependency management, or testable reusable code.</p>
+<p>Scheduled tasks and jobs turn scripts into operational processes. They require attention to identity, environment, logs, alerts, time zones, concurrency, retries, and ownership. Infrastructure automation focuses on technical resources and desired state, while workflow automation coordinates process steps across systems, people, approvals, and records.</p>
+<p>Safe automation depends on careful design. Idempotency allows tasks to be rerun without unintended side effects. Error handling distinguishes transient failures from serious problems. Dry runs and validation reduce mistakes. Approval gates control high-risk actions. Least privilege, secret management, logging, version control, and monitoring make automation supportable and secure.</p>
+<p>Automation should be treated according to its impact. A small local helper script may need only simple documentation. A production workflow that changes access, infrastructure, data, or security controls should be engineered, reviewed, monitored, and owned like any other important system.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">AI Systems in Production</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Embedded Systems and the Internet of Things</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

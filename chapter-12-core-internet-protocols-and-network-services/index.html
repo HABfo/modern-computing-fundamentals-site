@@ -1,0 +1,878 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Core Internet Protocols and Network Services | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="Core Internet Protocols and Network Services"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part III — Networking and Internet Technologies / Chapter 12</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#domain-name-system" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Domain Name System</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dynamic-host-configuration-protocol" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Dynamic Host Configuration Protocol</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#address-resolution-protocol-and-neighbor-discovery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Address Resolution Protocol and Neighbor Discovery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hypertext-transfer-protocol-and-https" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hypertext Transfer Protocol and HTTPS</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#email-protocols" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Email Protocols</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-shell" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Shell</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-time-protocol" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Time Protocol</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#certificate-validation-and-revocation-dependencies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Certificate Validation and Revocation Dependencies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-observe-core-network-services-safely" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Observe Core Network Services Safely</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#suggested-commands" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Suggested Commands</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#domain-name-system" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Domain Name System</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#dynamic-host-configuration-protocol" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Dynamic Host Configuration Protocol</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#address-resolution-protocol-and-neighbor-discovery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Address Resolution Protocol and Neighbor Discovery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#hypertext-transfer-protocol-and-https" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Hypertext Transfer Protocol and HTTPS</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#email-protocols" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Email Protocols</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#secure-shell" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Secure Shell</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#network-time-protocol" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Network Time Protocol</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#certificate-validation-and-revocation-dependencies" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Certificate Validation and Revocation Dependencies</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-observe-core-network-services-safely" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Observe Core Network Services Safely</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#suggested-commands" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Suggested Commands</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-12--core-internet-protocols-and-network-services">Chapter 12 — Core Internet Protocols and Network Services</h1><a class="sl-anchor-link" href="#chapter-12--core-internet-protocols-and-network-services"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 12 — Core Internet Protocols and Network Services”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>The previous chapters introduced network communication as a layered process. Frames carry traffic across local links, packets move between IP networks, transport protocols identify conversations between applications, and routers and switches move traffic along the path. Those mechanisms make communication possible, but they do not by themselves make networks convenient to use.</p>
+<p>Most users do not type IP addresses to reach websites. Devices do not usually receive their addresses through manual configuration. Applications do not usually invent their own naming, addressing, time synchronization, remote access, or message delivery systems from scratch. Instead, modern networks depend on shared protocols and services that solve recurring problems.</p>
+<p>This chapter introduces several of the most important network services and application protocols: Domain Name System (DNS), Dynamic Host Configuration Protocol (DHCP), Address Resolution Protocol (ARP), IPv6 Neighbor Discovery, Hypertext Transfer Protocol (HTTP), HTTPS, email protocols, Secure Shell (SSH), and Network Time Protocol (NTP). These protocols are not interchangeable. Each solves a different problem at a different layer or boundary in the network stack.</p>
+<p>A practical way to understand this chapter is to follow what happens when a laptop joins a network and opens a secure website. The device may use DHCP to receive an IP address and network settings. It may use ARP or Neighbor Discovery to reach the local gateway. It may use DNS to translate a domain name into an IP address. It may use TCP or QUIC to establish a transport conversation. It may use TLS to secure communication. It may exchange HTTP messages with a web server. The user sees only a page loading, but many protocol decisions happen underneath.</p>
+<p>These services also affect security and operations. Incorrect DNS can make applications unreachable. Rogue DHCP can misconfigure clients. ARP spoofing can redirect local traffic. Weak HTTPS configuration can expose data. Mismanaged SSH keys can give unauthorized administrative access. Incorrect time synchronization can break authentication, logging, certificates, monitoring, and incident response. Core protocols are foundational not because they are simple, but because so many other systems depend on them.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="domain-name-system">Domain Name System</h2><a class="sl-anchor-link" href="#domain-name-system"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Domain Name System”</span></a></div>
+<p>The Domain Name System (DNS) translates human-readable names into information that computers can use. Its most familiar job is resolving domain names such as <code dir="auto">example.com</code> into IP addresses, but DNS does more than name-to-address lookup. It also supports mail routing, service discovery, reverse lookups, domain ownership verification, security policies, and other forms of distributed naming.</p>
+<p>DNS exists because names and addresses serve different purposes. A name such as <code dir="auto">www.example.com</code> is intended to be meaningful and stable for people and applications. An IP address identifies a network location that can change when services move between hosting providers, regions, load balancers, or content delivery networks. DNS provides a controlled indirection layer between names and current network endpoints.</p>
+<p>DNS is hierarchical. At the top is the root zone, followed by top-level domains such as <code dir="auto">.com</code>, <code dir="auto">.org</code>, and country-code domains. Below those are registered domains such as <code dir="auto">example.com</code>, and below those may be hostnames or service names such as <code dir="auto">www.example.com</code>, <code dir="auto">api.example.com</code>, or <code dir="auto">mail.example.com</code>. This hierarchy allows responsibility to be delegated. The root does not need to know every host on the internet; it needs to know which servers are authoritative for top-level domains. A top-level domain then delegates responsibility to authoritative name servers for registered domains.</p>
+<p>A DNS resolver is the component that performs lookup work on behalf of a client. Many home networks use the router or internet service provider as a resolver. Organizations may operate internal resolvers. Public resolvers are also available. An authoritative DNS server is responsible for answering for a specific zone, such as <code dir="auto">example.com</code>. The resolver asks authoritative servers or uses cached answers to respond to clients.</p>
+<p>A simplified DNS lookup for <code dir="auto">www.example.com</code> may involve several steps.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client asks resolver for www.example.com</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Resolver checks cache</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Resolver asks root servers where to find .com</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Resolver asks .com servers where to find example.com</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Resolver asks example.com authoritative servers for www.example.com</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Resolver returns the answer to the client</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Client asks resolver for www.example.com    ↓Resolver checks cache    ↓Resolver asks root servers where to find .com    ↓Resolver asks .com servers where to find example.com    ↓Resolver asks example.com authoritative servers for www.example.com    ↓Resolver returns the answer to the client"><div></div></button></div></figure></div>
+<p>In practice, caching usually shortens this process. DNS responses include a Time To Live (TTL), which tells resolvers how long they may cache the answer. A short TTL allows records to change more quickly, but it increases query load and may make caching less effective. A long TTL improves caching but can make changes take longer to propagate.</p>
+<p>Common DNS record types include the following.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Record Type</th><th>Purpose</th><th>Example Use</th></tr></thead><tbody><tr><td><code dir="auto">A</code></td><td>Maps a name to an IPv4 address</td><td><code dir="auto">www.example.com</code> to <code dir="auto">192.0.2.10</code></td></tr><tr><td><code dir="auto">AAAA</code></td><td>Maps a name to an IPv6 address</td><td><code dir="auto">www.example.com</code> to <code dir="auto">2001:db8::10</code></td></tr><tr><td><code dir="auto">CNAME</code></td><td>Creates an alias from one name to another name</td><td><code dir="auto">www.example.com</code> to <code dir="auto">web-prod.example.net</code></td></tr><tr><td><code dir="auto">MX</code></td><td>Identifies mail exchangers for a domain</td><td>Mail for <code dir="auto">example.com</code> delivered to <code dir="auto">mail.example.com</code></td></tr><tr><td><code dir="auto">NS</code></td><td>Identifies authoritative name servers for a zone</td><td>Delegating a domain to specific DNS servers</td></tr><tr><td><code dir="auto">TXT</code></td><td>Stores text values used by many systems</td><td>Domain verification, SPF, DKIM, DMARC-related records</td></tr><tr><td><code dir="auto">PTR</code></td><td>Maps an IP address back to a name</td><td>Reverse DNS lookup for logging or mail reputation</td></tr><tr><td><code dir="auto">SRV</code></td><td>Identifies service location by name, port, and priority</td><td>Directory, voice, or service discovery records</td></tr><tr><td><code dir="auto">CAA</code></td><td>Specifies which certificate authorities may issue certificates for a domain</td><td>Reducing unauthorized certificate issuance risk</td></tr></tbody></table>
+<p>DNS normally uses UDP port <code dir="auto">53</code> for many ordinary queries because UDP has low overhead. TCP port <code dir="auto">53</code> is also part of DNS and is used for zone transfers, responses that do not fit in UDP, and other cases where TCP is required or preferred. Modern environments may also use encrypted DNS transports such as DNS over TLS or DNS over HTTPS, but these do not change the basic purpose of DNS: resolving names and related records.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> DNS is not the same thing as the internet. DNS is a naming system used by many internet and private network services. A network can still move packets without DNS, but users and applications often become unable to find services by name.</p>
+</blockquote>
+<p>DNS is also used inside private networks. An enterprise may use internal DNS zones such as <code dir="auto">corp.example.com</code> or Active Directory-integrated DNS zones. Internal DNS records may identify domain controllers, file servers, application endpoints, printers, management systems, and private cloud services. Split-horizon DNS occurs when the same name returns different answers depending on where the query comes from, such as internal clients receiving private addresses and external clients receiving public addresses.</p>
+<p>DNS failures can be confusing because they often appear as application failures. A web browser may say that a site cannot be reached. An email server may fail to deliver mail. A domain-joined workstation may have authentication problems. The underlying issue may be missing DNS records, stale cached records, unreachable resolvers, broken delegation, firewall rules blocking DNS, incorrect search suffixes, expired domain registration, or misconfigured internal zones.</p>
+<p>DNS has important security implications. Attackers may try to poison caches, take over domains, alter records, create deceptive names, abuse wildcard records, or redirect users to malicious services. DNS Security Extensions (DNSSEC) can provide cryptographic validation that DNS data has not been altered between authoritative publication and validation, but DNSSEC does not encrypt the query itself and does not guarantee that the destination is trustworthy. It protects integrity of DNS data when properly deployed and validated.</p>
+<p>Operational DNS management requires discipline. DNS changes should be reviewed, especially for production services. TTLs should be planned before migrations. Critical domains should have redundant authoritative DNS providers or well-designed high availability. Administrative access to DNS providers should use strong authentication. DNS logs can be valuable during incident response because they show which systems attempted to resolve which names.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="dynamic-host-configuration-protocol">Dynamic Host Configuration Protocol</h2><a class="sl-anchor-link" href="#dynamic-host-configuration-protocol"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Dynamic Host Configuration Protocol”</span></a></div>
+<p>Dynamic Host Configuration Protocol (DHCP) automatically provides network configuration to hosts. Without DHCP, administrators or users would need to configure IP addresses, subnet masks or prefixes, default gateways, DNS servers, and other options manually on each device. Manual configuration is possible, but it is error-prone at scale.</p>
+<p>DHCP is most visible when a laptop, phone, printer, or server joins a network and receives an address. The device needs enough information to communicate beyond its local interface. For IPv4, this usually includes an IP address, subnet mask, default gateway, DNS server addresses, lease duration, and sometimes additional options such as domain suffixes, time servers, boot options, or vendor-specific settings.</p>
+<p>A DHCP server manages one or more address pools called scopes. A scope defines which addresses can be leased to clients on a particular network. The server tracks leases so it knows which addresses are already assigned and when they expire. A DHCP reservation maps a specific client identifier or hardware address to a specific address, allowing the device to receive the same address while still being managed through DHCP.</p>
+<p>The classic DHCPv4 exchange is often summarized as Discover, Offer, Request, Acknowledge.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="right">Step</th><th>DHCP Message</th><th>Basic Purpose</th></tr></thead><tbody><tr><td align="right">1</td><td>Discover</td><td>The client asks whether a DHCP server is available</td></tr><tr><td align="right">2</td><td>Offer</td><td>A DHCP server offers an address and configuration</td></tr><tr><td align="right">3</td><td>Request</td><td>The client requests one offered address and settings</td></tr><tr><td align="right">4</td><td>Acknowledge</td><td>The server confirms the lease</td></tr></tbody></table>
+<p>This is sometimes called the DORA process. It is a simplification, but it gives beginners a useful mental model. DHCPv4 uses UDP port <code dir="auto">68</code> on the client side and UDP port <code dir="auto">67</code> on the server side. Because a newly connected client may not yet have an IP address, the early messages often rely on broadcast behavior within the local network.</p>
+<p>DHCP messages usually do not cross routers by themselves. In enterprise networks, clients and DHCP servers are often on different subnets. A DHCP relay agent solves this by forwarding DHCP messages between the client subnet and the DHCP server. On many routers or Layer 3 switches, this is configured as a helper address. Without a working relay, clients on remote subnets may fail to receive addresses even when the DHCP server is healthy.</p>
+<p>DHCP leases are temporary. The lease duration tells the client how long it may use the assigned address. Before the lease expires, the client tries to renew it. Short leases are useful in environments with many transient devices, such as guest Wi-Fi networks. Longer leases reduce DHCP traffic and provide more stable address assignments in predictable environments. The correct lease duration depends on address pool size, device turnover, operational requirements, and troubleshooting needs.</p>
+<p>DHCP can provide many settings, not only the address. Common DHCP options include the following.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>DHCP Setting</th><th>Purpose</th><th>Operational Importance</th></tr></thead><tbody><tr><td>IP address</td><td>Gives the client an address on the local network</td><td>Required for normal IP communication</td></tr><tr><td>Subnet mask or prefix</td><td>Tells the client which destinations are local</td><td>Incorrect values cause routing and reachability problems</td></tr><tr><td>Default gateway</td><td>Tells the client where to send traffic for remote networks</td><td>Missing or wrong gateway prevents off-subnet communication</td></tr><tr><td>DNS servers</td><td>Tells the client which resolvers to use</td><td>Incorrect DNS can make applications appear broken</td></tr><tr><td>Domain search suffix</td><td>Helps resolve short names inside an organization</td><td>Misconfiguration can cause wrong-name lookups or delays</td></tr><tr><td>Lease duration</td><td>Defines how long the address assignment is valid</td><td>Affects address reuse and stability</td></tr><tr><td>Boot options</td><td>Supports network boot in managed environments</td><td>Used for deployment, imaging, and device provisioning</td></tr></tbody></table>
+<p>DHCPv6 provides configuration for IPv6 networks, but IPv6 also has Stateless Address Autoconfiguration (SLAAC), which allows hosts to create addresses based on router advertisements. Many IPv6 networks use a combination of router advertisements, SLAAC, and DHCPv6 depending on the desired behavior. This is one area where IPv6 is not simply “DHCP with larger addresses.” Neighbor Discovery and router advertisements play a larger role in IPv6 address and gateway discovery.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A device with an address is not necessarily correctly configured. If the subnet mask, prefix, gateway, DNS server, or routing information is wrong, the device may appear connected while still failing to reach important services.</p>
+</blockquote>
+<p>DHCP has security concerns because clients often trust the first valid configuration they receive. A rogue DHCP server can give clients incorrect gateways or DNS servers, redirecting traffic or causing outages. Enterprise switches may support DHCP snooping, which limits DHCP server responses to trusted ports and builds information used by other protections such as dynamic ARP inspection. Guest networks, shared office spaces, and unmanaged switches are common places where rogue or accidental DHCP servers cause problems.</p>
+<p>Troubleshooting DHCP begins by identifying whether the client received a lease, what settings were assigned, and which server provided them. On Windows, <code dir="auto">ipconfig /all</code> shows DHCP status and assigned options. On Linux, commands vary by distribution and network manager, but <code dir="auto">ip addr</code>, <code dir="auto">ip route</code>, resolver configuration, and DHCP client logs are useful. In managed networks, DHCP server lease tables and relay configuration are also important.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="address-resolution-protocol-and-neighbor-discovery">Address Resolution Protocol and Neighbor Discovery</h2><a class="sl-anchor-link" href="#address-resolution-protocol-and-neighbor-discovery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Address Resolution Protocol and Neighbor Discovery”</span></a></div>
+<p>IP addresses identify logical network destinations, but local delivery over Ethernet or Wi-Fi uses link-layer addresses. Address Resolution Protocol (ARP) connects these layers for IPv4. It maps an IPv4 address on the local network to a Media Access Control (MAC) address so that a device can build the local frame needed to deliver a packet.</p>
+<p>ARP is local. It is not used to resolve addresses across the entire internet. If a host wants to send traffic to another IP address in the same IPv4 subnet, it uses ARP to discover that host’s MAC address. If the destination is outside the local subnet, the host sends the packet to its default gateway. In that case, ARP is used to find the gateway’s MAC address, not the final remote server’s MAC address.</p>
+<p>A simplified ARP exchange looks like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Host A wants to send to 192.168.1.25</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Host A broadcasts: Who has 192.168.1.25?</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Host B replies: 192.168.1.25 is at aa:bb:cc:dd:ee:ff</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Host A stores the mapping in its ARP cache</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Host A sends frames to Host B's MAC address</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Host A wants to send to 192.168.1.25    ↓Host A broadcasts: Who has 192.168.1.25?    ↓Host B replies: 192.168.1.25 is at aa:bb:cc:dd:ee:ff    ↓Host A stores the mapping in its ARP cache    ↓Host A sends frames to Host B&#x27;s MAC address"><div></div></button></div></figure></div>
+<p>An ARP cache stores recently learned mappings so the host does not need to ask repeatedly. Cache entries expire after a period of time. Administrators can view ARP cache entries during troubleshooting. For example, if a host has no ARP entry for its default gateway, local delivery to the gateway may be failing. If the same IP address appears associated with unexpected MAC addresses, there may be a conflict, failover event, or spoofing issue.</p>
+<p>ARP has no ports because it is not a TCP or UDP application protocol. It operates directly at the local link layer for IPv4 networks. This distinction matters: firewall rules that block TCP ports do not block ARP in the same way, because ARP is not carried inside TCP or UDP.</p>
+<p>IPv6 does not use ARP. Instead, IPv6 uses Neighbor Discovery Protocol (NDP), often called Neighbor Discovery, which is based on Internet Control Message Protocol for IPv6 (ICMPv6). Neighbor Discovery handles several roles: discovering link-layer addresses for IPv6 neighbors, finding routers, supporting address autoconfiguration, detecting duplicate addresses, and determining whether neighbors are reachable.</p>
+<p>The relationship between ARP and Neighbor Discovery can be summarized as follows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Function</th><th>IPv4 Approach</th><th>IPv6 Approach</th></tr></thead><tbody><tr><td>Map IP to link-layer address</td><td>ARP</td><td>Neighbor Solicitation and Neighbor Advertisement</td></tr><tr><td>Find default routers</td><td>Usually DHCP or manual configuration plus routing</td><td>Router Advertisement messages</td></tr><tr><td>Address autoconfiguration</td><td>Usually DHCPv4 or manual configuration</td><td>SLAAC using Router Advertisements, often with DHCPv6 options</td></tr><tr><td>Duplicate address detection</td><td>Limited or platform-specific ARP behavior</td><td>Built into Neighbor Discovery behavior</td></tr><tr><td>Message basis</td><td>Link-layer ARP messages</td><td>ICMPv6 messages</td></tr></tbody></table>
+<p>Neighbor Discovery uses multicast rather than broadcast for many functions. This is one of many differences between IPv4 and IPv6 local network behavior. In practice, this means IPv6 depends heavily on ICMPv6 working correctly. Blocking all ICMPv6 because “ping should be disabled” can break essential IPv6 network functions.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> ARP and Neighbor Discovery do not find remote servers across the internet. They help a device deliver traffic on the local link, usually to a same-subnet neighbor or to the local default gateway.</p>
+</blockquote>
+<p>ARP and Neighbor Discovery have security implications. ARP was not designed with strong authentication. An attacker on the same local network may send misleading ARP messages, causing victims to associate an IP address with the attacker’s MAC address. This is often called ARP spoofing or ARP poisoning. It can support traffic interception, denial of service, or man-in-the-middle attacks when other protections are absent.</p>
+<p>IPv6 Neighbor Discovery has similar local-link risks, including rogue router advertisements. Switch features such as dynamic ARP inspection, DHCP snooping, IPv6 RA Guard, port security, and network segmentation can reduce certain local attacks. These controls must be configured carefully. They are not substitutes for end-to-end encryption, strong authentication, or secure application design.</p>
+<p>Operationally, ARP and Neighbor Discovery explain many “same network” problems. If two devices have duplicate IP addresses, ARP entries may change unpredictably. If a host has the wrong subnet mask, it may ARP for destinations that should be reached through a router. If a gateway is replaced but clients have stale cache entries, connectivity may fail briefly until entries expire or are refreshed. If IPv6 router advertisements are missing or blocked, IPv6 clients may fail to configure themselves correctly.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="hypertext-transfer-protocol-and-https">Hypertext Transfer Protocol and HTTPS</h2><a class="sl-anchor-link" href="#hypertext-transfer-protocol-and-https"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hypertext Transfer Protocol and HTTPS”</span></a></div>
+<p>Hypertext Transfer Protocol (HTTP) is the main application protocol used by the web. A browser uses HTTP to request resources such as pages, images, scripts, style sheets, API responses, and downloads. Web applications and APIs also use HTTP as a general request-response protocol, even when no human is viewing a traditional web page.</p>
+<p>HTTP is based on messages. A client sends a request. A server sends a response. The request identifies a method, a target, headers, and sometimes a body. The response includes a status code, headers, and sometimes a body. The transport underneath may differ by HTTP version, but the application-level idea remains request and response.</p>
+<p>A simplified HTTP request and response look like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">GET /docs/index.html HTTP/1.1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Host: example.com</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User-Agent: ExampleBrowser/1.0</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Accept: text/html</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">HTTP/1.1 200 OK</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Content-Type: text/html</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Content-Length: 1250</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">&#x3C;html>...&#x3C;/html></span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="GET /docs/index.html HTTP/1.1Host: example.comUser-Agent: ExampleBrowser/1.0Accept: text/htmlHTTP/1.1 200 OKContent-Type: text/htmlContent-Length: 1250<html>...</html>"><div></div></button></div></figure></div>
+<p>HTTP methods indicate the kind of action being requested. The method does not guarantee what an application actually does, but well-designed web systems use methods according to their intended semantics.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Method</th><th>Common Meaning</th><th>Example Use</th></tr></thead><tbody><tr><td><code dir="auto">GET</code></td><td>Retrieve a resource</td><td>Load a web page or fetch an API record</td></tr><tr><td><code dir="auto">POST</code></td><td>Submit data for processing or create subordinate data</td><td>Submit a form or create an order</td></tr><tr><td><code dir="auto">PUT</code></td><td>Replace or create a resource at a known target</td><td>Replace a profile document through an API</td></tr><tr><td><code dir="auto">PATCH</code></td><td>Partially modify a resource</td><td>Update one field in an API record</td></tr><tr><td><code dir="auto">DELETE</code></td><td>Request deletion of a resource</td><td>Delete an item through an API</td></tr><tr><td><code dir="auto">HEAD</code></td><td>Retrieve headers without the response body</td><td>Check metadata or caching behavior</td></tr><tr><td><code dir="auto">OPTIONS</code></td><td>Ask what methods or communication options are supported</td><td>Browser cross-origin preflight requests</td></tr></tbody></table>
+<p>HTTP status codes tell the client how the server handled the request. They are grouped by first digit.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status Range</th><th>Category</th><th>Meaning</th></tr></thead><tbody><tr><td><code dir="auto">1xx</code></td><td>Informational</td><td>Request is still being processed or protocol behavior is continuing</td></tr><tr><td><code dir="auto">2xx</code></td><td>Success</td><td>Request succeeded in some form</td></tr><tr><td><code dir="auto">3xx</code></td><td>Redirection</td><td>Client should look elsewhere or use cached information</td></tr><tr><td><code dir="auto">4xx</code></td><td>Client error</td><td>Request could not be processed as sent, or access is not allowed</td></tr><tr><td><code dir="auto">5xx</code></td><td>Server error</td><td>Server failed while attempting to handle a valid-looking request</td></tr></tbody></table>
+<p>Common examples include <code dir="auto">200 OK</code>, <code dir="auto">301 Moved Permanently</code>, <code dir="auto">302 Found</code>, <code dir="auto">400 Bad Request</code>, <code dir="auto">401 Unauthorized</code>, <code dir="auto">403 Forbidden</code>, <code dir="auto">404 Not Found</code>, <code dir="auto">429 Too Many Requests</code>, <code dir="auto">500 Internal Server Error</code>, and <code dir="auto">503 Service Unavailable</code>. A status code is not a complete diagnosis, but it provides a starting point. For example, <code dir="auto">404</code> usually means the requested resource was not found by the server, while <code dir="auto">503</code> often suggests that the service is unavailable or overloaded.</p>
+<p>HTTP is stateless at the protocol level. Each request is independent unless the application adds state through mechanisms such as cookies, tokens, sessions, or client-side storage. This stateless foundation is one reason HTTP scales well, but it also means web applications must design authentication, session handling, and state management carefully.</p>
+<p>HTTPS is HTTP protected by Transport Layer Security (TLS). It commonly uses TCP port <code dir="auto">443</code>, while unencrypted HTTP commonly uses TCP port <code dir="auto">80</code>. TLS provides encryption, integrity protection, and server authentication based on certificates. The browser verifies that the server presents a certificate valid for the requested name and trusted according to the client’s trust store.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> HTTPS does not mean the website is honest, safe, or well designed. HTTPS means the connection is encrypted and the server has presented a certificate that validates for the name being accessed. A malicious site can also use HTTPS.</p>
+</blockquote>
+<p>HTTPS protects against many network-level risks. Someone on the same Wi-Fi network should not be able to read the contents of a properly protected HTTPS session merely by capturing traffic. A network device should not be able to silently modify the page without breaking TLS protections, unless it is performing trusted interception with client-installed certificates or the endpoint itself is compromised.</p>
+<p>Modern HTTP has several versions. HTTP/1.1 is widely understood and uses text-oriented messages over TCP. HTTP/2 improves efficiency through multiplexing and binary framing while preserving HTTP semantics. HTTP/3 uses QUIC over UDP to improve connection behavior in some conditions. A beginner does not need to master every version immediately. The important point is that “HTTP” describes application semantics, while the transport details and performance behavior may vary by version.</p>
+<p>Operational web troubleshooting often begins by separating DNS, transport, TLS, and HTTP behavior. A failure to resolve the name is different from a refused TCP connection. A certificate warning is different from an HTTP <code dir="auto">403</code> response. A <code dir="auto">500</code> response means the client reached the server or a gateway, but the application or upstream service failed. Layered thinking from the previous chapter helps avoid treating every browser error as the same kind of network problem.</p>
+<p>HTTP and HTTPS are also central to APIs. Many modern applications communicate with backend services using JSON over HTTP. In that context, status codes, headers, authentication tokens, rate limits, caching headers, and request bodies become part of application design. Later chapters on APIs, web technologies, and application security build on these concepts.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="email-protocols">Email Protocols</h2><a class="sl-anchor-link" href="#email-protocols"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Email Protocols”</span></a></div>
+<p>Email is not one protocol. It is a set of protocols and conventions used to compose, submit, transfer, store, retrieve, and secure messages. The protocols most commonly introduced together are Simple Mail Transfer Protocol (SMTP), Internet Message Access Protocol (IMAP), and Post Office Protocol version 3 (POP3). Modern email also depends heavily on DNS, MIME, spam filtering, authentication, encryption, and domain reputation systems.</p>
+<p>SMTP is used to submit and transfer email. A user’s mail client or application may submit outgoing mail to a mail submission server, commonly using port <code dir="auto">587</code> with authentication and STARTTLS. Mail servers commonly exchange mail with each other using SMTP on port <code dir="auto">25</code>. Some systems also use implicit TLS on port <code dir="auto">465</code> for submission, depending on provider configuration and client support.</p>
+<p>IMAP is used by mail clients to access and synchronize mailbox contents stored on a server. It allows messages, folders, read/unread state, and server-side mailbox organization to remain available across multiple devices. IMAP commonly uses port <code dir="auto">143</code>, or port <code dir="auto">993</code> when protected by implicit TLS.</p>
+<p>POP3 is an older mailbox retrieval protocol. It commonly downloads messages from a server to a client. Depending on configuration, messages may be removed from the server after download. POP3 is simpler than IMAP but less suited to users who access the same mailbox from several devices. POP3 commonly uses port <code dir="auto">110</code>, or port <code dir="auto">995</code> with implicit TLS.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Protocol</th><th>Common Ports</th><th>Main Purpose</th><th>Typical Use</th></tr></thead><tbody><tr><td>SMTP</td><td><code dir="auto">25</code>, <code dir="auto">587</code>, <code dir="auto">465</code></td><td>Submit or transfer outgoing mail</td><td>Sending mail from clients and relaying mail between servers</td></tr><tr><td>IMAP</td><td><code dir="auto">143</code>, <code dir="auto">993</code></td><td>Access and synchronize mailbox contents</td><td>Reading mail across multiple devices while keeping server state</td></tr><tr><td>POP3</td><td><code dir="auto">110</code>, <code dir="auto">995</code></td><td>Retrieve mailbox contents</td><td>Downloading mail to a client, often with simpler server state</td></tr><tr><td>DNS MX</td><td>Uses DNS on <code dir="auto">53</code></td><td>Identify mail servers for a domain</td><td>Routing mail to the correct destination domain</td></tr><tr><td>MIME</td><td>Message format convention, not a transport port</td><td>Represent attachments, HTML, and content types</td><td>Sending rich messages and files inside email</td></tr></tbody></table>
+<p>A simplified email delivery path looks like this.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User writes message in mail client</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Client submits message to mail submission server using SMTP</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Sending mail server looks up recipient domain MX records in DNS</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Sending mail server transfers message to recipient mail server using SMTP</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Recipient mail system stores message in mailbox</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Recipient reads message using IMAP, webmail, or another access method</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User writes message in mail client    ↓Client submits message to mail submission server using SMTP    ↓Sending mail server looks up recipient domain MX records in DNS    ↓Sending mail server transfers message to recipient mail server using SMTP    ↓Recipient mail system stores message in mailbox    ↓Recipient reads message using IMAP, webmail, or another access method"><div></div></button></div></figure></div>
+<p>Email addressing also involves multiple concepts. The visible <code dir="auto">From</code> line in a message is not always the same as the authenticated sender, envelope sender, return path, or domain used for anti-spoofing checks. This complexity is one reason email is vulnerable to phishing and impersonation if domains are not protected carefully.</p>
+<p>Several domain-based controls help receiving systems evaluate whether mail is likely to be legitimate. Sender Policy Framework (SPF) uses DNS records to identify which servers are authorized to send mail for a domain. DomainKeys Identified Mail (DKIM) uses cryptographic signatures to help prove that a message was authorized by a domain and not modified in transit. Domain-based Message Authentication, Reporting, and Conformance (DMARC) builds on SPF and DKIM to define how receivers should handle messages that fail alignment checks and how reports should be sent.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Email security is partly a protocol problem and partly a human problem. SPF, DKIM, DMARC, TLS, filtering, and authentication reduce risk, but users can still be tricked by deceptive names, compromised accounts, malicious attachments, and convincing business process fraud.</p>
+</blockquote>
+<p>Encryption in email can be confusing. TLS between mail servers protects communication in transit when supported and negotiated, but ordinary server-to-server email delivery has historically involved varying levels of encryption enforcement. End-to-end email encryption is possible with technologies such as S/MIME or OpenPGP, but it requires key management and user support that many organizations find difficult. Webmail over HTTPS protects the browser-to-provider connection, but it is not the same as end-to-end encryption of the message content.</p>
+<p>Operational email troubleshooting often uses DNS, SMTP logs, message headers, mail queue status, and provider-specific dashboards. If mail is not delivered, the cause may be a missing MX record, DNS failure, spam rejection, authentication failure, full mailbox, blocked sending IP address, TLS negotiation issue, oversized attachment, incorrect routing rule, or a receiving system policy. Message headers can reveal the route a message took, but they require careful interpretation because some header values can be added by untrusted systems.</p>
+<p>Email is business-critical in many organizations, but it should not be treated as a perfectly reliable workflow engine. Messages can be delayed, filtered, quarantined, forwarded, misclassified, or sent to the wrong person. For high-risk processes such as payment changes, password resets, legal approvals, or incident response, organizations should design controls that do not rely only on a person receiving and trusting an email message.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="secure-shell">Secure Shell</h2><a class="sl-anchor-link" href="#secure-shell"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Secure Shell”</span></a></div>
+<p>Secure Shell (SSH) is a protocol for secure remote access and encrypted communication between systems. It is best known for remote command-line administration of Unix-like servers, network devices, cloud instances, and development environments. SSH commonly uses TCP port <code dir="auto">22</code>.</p>
+<p>SSH replaced older remote login tools that transmitted credentials and session data in clear text. With SSH, the client and server negotiate an encrypted session. The server proves its identity using a host key. The user authenticates using a password, public key, certificate, hardware-backed key, or another supported method. Once established, the session can carry shell commands, file transfers, port forwarding, or other secure channels.</p>
+<p>SSH has two identity concepts that beginners often confuse: server host identity and user identity. The server has a host key that helps the client verify it is connecting to the same server as before. The user has credentials or keys that help the server decide whether the user is allowed to log in.</p>
+<p>The first time an SSH client connects to a server, it may display a message asking whether to trust the server’s host key fingerprint. If accepted, the client stores the host key in a known hosts file. On later connections, if the server presents a different key, the client warns that the host identity changed. This may happen because the server was rebuilt, the address now points to a different host, or an attacker is attempting a man-in-the-middle attack. The warning should not be ignored casually.</p>
+<p>SSH authentication methods include the following.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Authentication Method</th><th>How It Works</th><th>Security Considerations</th></tr></thead><tbody><tr><td>Password</td><td>User enters an account password</td><td>Vulnerable to guessing, reuse, phishing, and brute force if exposed</td></tr><tr><td>Public key</td><td>User proves possession of a private key corresponding to an authorized public key</td><td>Strong when private keys are protected and access is reviewed</td></tr><tr><td>Certificate-based SSH</td><td>A trusted authority signs short-lived or managed SSH certificates</td><td>Useful at scale but requires identity and certificate infrastructure</td></tr><tr><td>Hardware-backed key</td><td>Private key operation is protected by a hardware device or security key</td><td>Reduces theft risk but requires lifecycle planning</td></tr><tr><td>Multi-factor or integrated access</td><td>SSH access is tied to additional identity controls</td><td>Improves assurance but depends on platform support and design</td></tr></tbody></table>
+<p>Public key authentication is common in professional environments. The public key is placed on the server in an authorized keys file or managed through a central access system. The private key remains with the user or automation system. If the private key is stolen and not protected by a passphrase or hardware device, an attacker may gain access wherever that key is trusted. Key inventory and rotation are therefore operational responsibilities, not optional cleanup tasks.</p>
+<p>SSH can also transfer files. Tools such as <code dir="auto">scp</code> and <code dir="auto">sftp</code> use SSH-based secure transport. SSH port forwarding can create encrypted tunnels from one system to another. This is useful for administration and development, but it can also bypass network controls if used without policy. Organizations should define when SSH tunneling is allowed and monitor administrative access appropriately.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> SSH is secure only when its keys, host verification, account permissions, and exposure are managed correctly. Exposing SSH to the internet with password authentication and weak monitoring creates unnecessary risk.</p>
+</blockquote>
+<p>SSH access should follow least privilege. Not every administrator needs direct root access. A safer model uses named accounts, key-based authentication, audited elevation through tools such as <code dir="auto">sudo</code>, restricted service accounts for automation, and logging of administrative activity. Shared accounts make accountability difficult. Long-lived unmanaged keys create hidden access paths.</p>
+<p>Operationally, SSH troubleshooting involves several layers. DNS or IP routing must reach the server. A firewall must allow the port. The SSH daemon must be running. The server must accept the client’s cryptographic algorithms. The user must authenticate successfully. The account must be allowed to log in. Files such as authorized key files must have correct permissions. A problem at any of these stages can produce a similar “cannot connect” experience unless logs and error messages are reviewed carefully.</p>
+<p>SSH is not limited to Linux. Many network devices, appliances, Git hosting platforms, cloud systems, and modern Windows environments support SSH. In later operations, cloud, DevOps, and security chapters, SSH will appear as a common administrative access path that must be controlled, logged, and integrated into broader identity and incident response practices.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="network-time-protocol">Network Time Protocol</h2><a class="sl-anchor-link" href="#network-time-protocol"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Network Time Protocol”</span></a></div>
+<p>Network Time Protocol (NTP) synchronizes clocks across computers and network devices. Accurate time may seem like a minor convenience, but it is fundamental to authentication, logging, certificate validation, monitoring, distributed systems, backups, databases, security investigations, and compliance evidence.</p>
+<p>Computers have local clocks, but those clocks drift. Hardware clocks are affected by oscillator quality, temperature, power behavior, virtualization, and system load. If every system kept time independently, logs would disagree, authentication tokens might appear expired or not yet valid, certificates might fail validation, and event timelines would be difficult to reconstruct.</p>
+<p>NTP allows clients to synchronize with time sources over the network. It commonly uses UDP port <code dir="auto">123</code>. NTP systems are often described using strata. A stratum <code dir="auto">0</code> source is a highly accurate reference clock, such as a GPS receiver or atomic clock source. A stratum <code dir="auto">1</code> server is directly connected to a reference source. Stratum <code dir="auto">2</code> servers synchronize from stratum <code dir="auto">1</code>, and so on. Lower stratum numbers are closer to reference clocks, but stratum alone does not guarantee quality, security, or availability.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Time Concept</th><th>Meaning</th><th>Practical Importance</th></tr></thead><tbody><tr><td>Clock drift</td><td>Gradual difference between local clock and accurate time</td><td>Causes systems to disagree unless corrected</td></tr><tr><td>Stratum</td><td>Distance from a reference time source in NTP hierarchy</td><td>Helps describe time source relationship, not complete trustworthiness</td></tr><tr><td>Offset</td><td>Difference between local time and reference time</td><td>Shows how far the local clock is from selected time sources</td></tr><tr><td>Jitter</td><td>Variation in time measurements</td><td>Affects synchronization quality</td></tr><tr><td>Monotonic time</td><td>A clock source that moves forward for measuring intervals</td><td>Useful for timeouts and duration measurement</td></tr><tr><td>Wall-clock time</td><td>Calendar time used for logs, schedules, and certificates</td><td>Must be synchronized for operational consistency</td></tr></tbody></table>
+<p>The distinction between wall-clock time and monotonic time matters. Wall-clock time is what users see: date and time on the calendar. It may be adjusted forward or backward by synchronization tools or administrators. Monotonic time is used by operating systems and applications to measure durations, such as “wait five seconds” or “timeout after thirty seconds.” If software measures durations using wall-clock time, sudden clock adjustments can cause bugs.</p>
+<p>NTP clients usually avoid large abrupt changes after startup. They may slew the clock, meaning they slightly speed up or slow down time until the local clock aligns with the reference. In some cases, especially when the clock is very wrong, a step adjustment may occur. Production systems should be configured so time is stable and predictable.</p>
+<p>Time synchronization affects security directly. Kerberos authentication is sensitive to clock skew. TLS certificates have validity start and end times. Multi-factor tokens and signed assertions may depend on time windows. Logs from firewalls, servers, identity providers, and applications must be aligned to reconstruct incidents. If a compromised system changes its clock, it may confuse logs or evade simple time-based detection logic.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Time synchronization should be treated as infrastructure. If domain controllers, servers, network devices, hypervisors, and security tools use inconsistent time sources, troubleshooting and incident response become much harder.</p>
+</blockquote>
+<p>NTP itself can be abused or attacked if exposed carelessly. Misconfigured public NTP servers have historically been used in amplification attacks. Attackers may also try to manipulate time if clients trust unauthenticated or inappropriate sources. Network Time Security (NTS) provides a way to add authentication to NTP in supported environments, but many networks still rely on traditional designs with trusted internal time sources and network access controls.</p>
+<p>In enterprise environments, time hierarchy should be deliberate. Domain-joined Windows systems commonly receive time through the domain hierarchy. Linux systems may use tools such as <code dir="auto">chrony</code>, <code dir="auto">systemd-timesyncd</code>, or <code dir="auto">ntpd</code>, depending on distribution and policy. Network devices, hypervisors, storage arrays, and security appliances should also be configured to use approved time sources. A monitoring system should alert when time drift exceeds acceptable thresholds.</p>
+<p>A practical example is incident investigation. Suppose a firewall log shows a connection at <code dir="auto">10:05:30</code>, an application log shows a failed login at <code dir="auto">10:02:10</code>, and an identity provider log shows a successful multi-factor prompt at <code dir="auto">10:09:45</code>. If system clocks are not synchronized, investigators may draw the wrong conclusion about sequence and causality. Accurate time does not solve the incident, but it makes evidence interpretable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="certificate-validation-and-revocation-dependencies">Certificate Validation and Revocation Dependencies</h2><a class="sl-anchor-link" href="#certificate-validation-and-revocation-dependencies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Certificate Validation and Revocation Dependencies”</span></a></div>
+<p>Secure communication on the web depends on more than encryption algorithms. When a browser connects to an HTTPS site, it must validate the server certificate. Validation normally checks whether the certificate is within its valid time period, whether the name matches the site being visited, whether the certificate chains to a trusted certificate authority, and whether required certificate properties are present.</p>
+<p>Certificate validation depends on several other services. The client needs accurate time because certificates have <code dir="auto">notBefore</code> and <code dir="auto">notAfter</code> validity dates. It often needs DNS to reach the intended host and sometimes to discover related validation information. It may use revocation mechanisms such as Certificate Revocation Lists (CRLs), Online Certificate Status Protocol (OCSP), or OCSP stapling to learn whether a certificate has been revoked before its normal expiration.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dependency</th><th>Why it matters</th></tr></thead><tbody><tr><td>DNS</td><td>Resolves the service name and may affect which certificate is presented</td></tr><tr><td>Time synchronization</td><td>Determines whether a certificate appears valid or expired</td></tr><tr><td>Trusted root store</td><td>Defines which certificate authorities the client trusts</td></tr><tr><td>Revocation service</td><td>Helps detect certificates that should no longer be trusted</td></tr><tr><td>Server configuration</td><td>Determines certificate chain, name coverage, and TLS behavior</td></tr></tbody></table>
+<p>Revocation is operationally difficult. A client may not always be able to reach a revocation responder, and different software handles failures differently. Some environments use short-lived certificates to reduce reliance on long revocation windows. Others use centralized TLS inspection or private certificate authorities, which add their own trust and operational requirements.</p>
+<p>Certificate problems are often reported as generic connection failures, but the cause may be expired certificates, missing intermediates, wrong names, broken time synchronization, untrusted roots, or blocked revocation checks. Understanding these dependencies helps administrators troubleshoot HTTPS, email security, VPNs, APIs, and internal services.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that DNS “connects” users to websites. DNS does not carry the web session. It resolves names to records such as IP addresses. After resolution, the client still needs routing, transport, TLS, and application communication to succeed.</p>
+<p>Another misunderstanding is that DHCP proves a device is trusted. DHCP assigns configuration. It does not authenticate the user, verify the device’s security posture, or prove that the device should access sensitive resources. Network access control, identity systems, segmentation, and endpoint management address different parts of that problem.</p>
+<p>ARP is often misunderstood as a general internet lookup system. ARP is local to IPv4 networks. It helps a host deliver a frame on the local link. It does not discover the MAC address of a remote website across the internet.</p>
+<p>Some beginners assume that HTTPS means a website is safe. HTTPS protects the connection and helps authenticate the server name through certificates, but it does not prove that the site’s business practices, content, software, or operators are trustworthy.</p>
+<p>Email is sometimes treated as a direct person-to-person protocol. In reality, email usually passes through several servers, queues, filters, DNS lookups, policy checks, and mailbox systems. The visible message is the result of a distributed delivery process.</p>
+<p>SSH is often viewed as secure by default. SSH provides strong cryptographic mechanisms, but poor operational practices can weaken it. Shared accounts, unprotected private keys, ignored host key warnings, exposed services, and unmanaged authorized keys can all create serious risk.</p>
+<p>Time synchronization may appear cosmetic because users see it as a clock display. In technical systems, time is part of trust, ordering, and evidence. Incorrect time can break authentication, invalidate certificates, disrupt scheduled jobs, and make logs unreliable.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Core protocols are attractive targets because they are widely trusted. A failure in one network service can affect many applications. A malicious change in DNS can redirect traffic. A rogue DHCP server can misconfigure many clients. ARP spoofing can affect local traffic. Weak email authentication can enable impersonation. Compromised SSH keys can grant administrative access. Incorrect time can weaken authentication and investigation.</p>
+<p>Good operations begin with ownership. Every critical protocol service should have an owner, documented configuration, monitoring, backup or recovery plan, and change process. DNS zones, DHCP scopes, mail routing rules, SSH access controls, and time source settings should not be treated as informal settings that anyone can adjust without review.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Service Area</th><th>Common Operational Risk</th><th>Useful Control</th></tr></thead><tbody><tr><td>DNS</td><td>Incorrect records, domain takeover, cache issues, weak administrator access</td><td>Change review, strong registrar security, DNS monitoring, controlled TTLs</td></tr><tr><td>DHCP</td><td>Address exhaustion, rogue servers, wrong gateways or DNS options</td><td>DHCP snooping, scope monitoring, reservations, relay documentation</td></tr><tr><td>ARP and Neighbor Discovery</td><td>Local spoofing, duplicate addresses, rogue router advertisements</td><td>Segmentation, dynamic ARP inspection, RA Guard, monitoring for conflicts</td></tr><tr><td>HTTP and HTTPS</td><td>Certificate expiry, weak TLS configuration, broken redirects, exposed admin paths</td><td>Certificate monitoring, secure configuration baselines, web access logging</td></tr><tr><td>Email</td><td>Spoofing, phishing, mail routing errors, poor domain authentication</td><td>SPF, DKIM, DMARC, filtering, user reporting, secure mailbox administration</td></tr><tr><td>SSH</td><td>Stolen keys, shared accounts, internet exposure, weak logging</td><td>Key management, least privilege, bastion hosts, MFA where supported, audit logs</td></tr><tr><td>NTP</td><td>Clock drift, wrong time hierarchy, unauthenticated time sources</td><td>Approved time sources, drift alerts, restricted access, consistent configuration</td></tr></tbody></table>
+<p>Monitoring should test service behavior, not only whether a process is running. A DNS server may be online but returning stale or incorrect records. A DHCP server may be running but out of available leases. An HTTPS service may respond but use an expired certificate. An SSH daemon may be listening but rejecting valid accounts due to policy or file permission problems. An NTP server may respond but provide poor time.</p>
+<p>Segmentation also matters. Management protocols such as SSH should not be exposed broadly. DHCP should operate only where clients are expected to obtain addresses. Internal DNS zones should not leak unnecessary information externally. Administrative interfaces for mail, DNS, and certificate management should use strong authentication and logging. Public-facing services should be treated differently from internal infrastructure services.</p>
+<p>Incident response depends heavily on these protocols. Investigators may review DNS queries to identify command-and-control domains, DHCP logs to map an IP address to a device at a time, email headers to trace phishing messages, SSH logs to identify administrative access, web logs to inspect requests, and NTP configuration to verify log timing. If these services are not logged or synchronized, investigations become harder.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Address Resolution Protocol (ARP)</td><td>An IPv4 local-link protocol used to map an IPv4 address to a MAC address for local frame delivery.</td></tr><tr><td>Authoritative DNS server</td><td>A DNS server responsible for answering queries about a specific DNS zone.</td></tr><tr><td>CNAME record</td><td>A DNS record that creates an alias from one name to another canonical name.</td></tr><tr><td>DHCP lease</td><td>A temporary assignment of network configuration from a DHCP server to a client.</td></tr><tr><td>DHCP relay</td><td>A router or network device function that forwards DHCP messages between client subnets and a DHCP server.</td></tr><tr><td>DNS resolver</td><td>A component that performs DNS lookups on behalf of clients, often using cache and recursive queries.</td></tr><tr><td>DNSSEC</td><td>DNS Security Extensions, a set of mechanisms that can validate the integrity and authenticity of DNS data when properly deployed and validated.</td></tr><tr><td>Domain Name System (DNS)</td><td>The distributed naming system used to resolve domain names and related records.</td></tr><tr><td>Dynamic Host Configuration Protocol (DHCP)</td><td>A protocol that automatically assigns IP configuration and related network settings to clients.</td></tr><tr><td>Hypertext Transfer Protocol (HTTP)</td><td>An application protocol based on request and response messages, widely used by websites and APIs.</td></tr><tr><td>HTTPS</td><td>HTTP protected by Transport Layer Security, commonly used to encrypt and authenticate web communication.</td></tr><tr><td>IMAP</td><td>Internet Message Access Protocol, a protocol used by clients to access and synchronize mailbox contents on a server.</td></tr><tr><td>MX record</td><td>A DNS record that identifies mail servers responsible for accepting email for a domain.</td></tr><tr><td>Neighbor Discovery Protocol</td><td>The IPv6 mechanism based on ICMPv6 that supports neighbor address resolution, router discovery, duplicate address detection, and related functions.</td></tr><tr><td>Network Time Protocol (NTP)</td><td>A protocol used to synchronize clocks across computers and network devices.</td></tr><tr><td>POP3</td><td>Post Office Protocol version 3, a mailbox retrieval protocol often used to download messages from a mail server.</td></tr><tr><td>Secure Shell (SSH)</td><td>A protocol for encrypted remote access, secure command execution, file transfer, and tunneling.</td></tr><tr><td>SMTP</td><td>Simple Mail Transfer Protocol, the main protocol used to submit and transfer email messages.</td></tr><tr><td>SPF, DKIM, and DMARC</td><td>Email domain controls used to help receiving systems evaluate whether messages are authorized and aligned with domain policy.</td></tr><tr><td>TTL</td><td>Time To Live; in DNS, a value that indicates how long a resolver may cache a response.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 1: Name resolution path. Show a client, local resolver, root DNS servers, top-level domain servers, authoritative name servers, cache, and the final returned address. The purpose is to show delegation and caching.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 2: DHCP address assignment. Show the Discover, Offer, Request, and Acknowledge exchange between a new client, local subnet, DHCP relay, and DHCP server. Label the assigned address, gateway, DNS server, and lease time.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 3: Local delivery with ARP and default gateway. Show a host sending to a local server directly by resolving the server MAC address, and sending to a remote server by resolving the gateway MAC address instead.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 4: HTTPS request path. Show DNS lookup, TCP or QUIC transport setup, TLS handshake, HTTP request, application response, and browser rendering. The purpose is to distinguish naming, transport security, and web application behavior.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 5: Email delivery flow. Show sender mail client, submission server, DNS MX lookup, sending mail server, recipient mail server, mailbox, and recipient access through IMAP or webmail. Include SPF, DKIM, and DMARC checks as policy points.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Diagram 6: Enterprise time hierarchy. Show reference time sources, internal NTP servers, domain controllers, servers, network devices, logs, monitoring tools, and security systems using synchronized time.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Core network services make IP networks usable. DNS turns names into records that clients and services can use. DHCP gives clients network configuration without manual address assignment. ARP and IPv6 Neighbor Discovery connect network-layer addressing to local link-layer delivery. HTTP provides the request-response foundation for web pages and APIs, while HTTPS protects HTTP communication with TLS.</p>
+<p>Email relies on several protocols rather than one. SMTP submits and transfers mail, IMAP and POP3 retrieve mailbox contents, DNS MX records guide delivery, and supporting controls such as SPF, DKIM, and DMARC help reduce spoofing and abuse. SSH provides encrypted remote access and secure administration, but it depends on careful key management, host verification, least privilege, and logging.</p>
+<p>NTP synchronizes time across systems. Accurate time supports authentication, certificates, logs, monitoring, scheduled jobs, databases, distributed systems, and incident response. Time synchronization should be treated as infrastructure, not a cosmetic setting.</p>
+<p>These protocols operate at different layers and solve different problems. A web failure might be caused by DNS, routing, TCP, TLS, HTTP, authentication, or the application itself. An email problem might involve DNS, SMTP, spam filtering, mailbox access, or domain policy. A connectivity problem might involve DHCP, ARP, Neighbor Discovery, routing, or firewall policy. Understanding the purpose and limits of each protocol helps readers troubleshoot systematically and design safer networks.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>
+<p>Why does DNS exist if computers ultimately communicate using IP addresses?</p>
+</li>
+<li>
+<p>What is the difference between a DNS resolver and an authoritative DNS server?</p>
+</li>
+<li>
+<p>Why can DNS caching make a recent record change appear inconsistent across users or locations?</p>
+</li>
+<li>
+<p>What network settings does DHCP commonly provide to a client?</p>
+</li>
+<li>
+<p>Why are DHCP relay agents needed in many enterprise networks?</p>
+</li>
+<li>
+<p>How does ARP help an IPv4 host deliver traffic on a local network?</p>
+</li>
+<li>
+<p>Why does a host use ARP for the default gateway when sending traffic to a remote network?</p>
+</li>
+<li>
+<p>What are two important differences between ARP and IPv6 Neighbor Discovery?</p>
+</li>
+<li>
+<p>What does HTTPS add to HTTP, and what does it not prove about a website?</p>
+</li>
+<li>
+<p>How do HTTP status codes help with troubleshooting?</p>
+</li>
+<li>
+<p>What roles do SMTP, IMAP, and POP3 play in email systems?</p>
+</li>
+<li>
+<p>Why are SPF, DKIM, and DMARC useful but not sufficient to eliminate phishing?</p>
+</li>
+<li>
+<p>What is the difference between an SSH host key and a user authentication key?</p>
+</li>
+<li>
+<p>Why can unmanaged SSH keys become a security risk over time?</p>
+</li>
+<li>
+<p>Why is accurate time important for authentication, logs, and incident response?</p>
+</li>
+<li>
+<p>Choose one protocol from this chapter and describe one failure mode and one security concern associated with it.</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="lab-observe-core-network-services-safely">Lab: Observe Core Network Services Safely</h3><a class="sl-anchor-link" href="#lab-observe-core-network-services-safely"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Lab: Observe Core Network Services Safely”</span></a></div>
+<p>Use a computer on a network you are authorized to inspect, such as a home lab, classroom lab, or test virtual network. Do not scan public networks, attempt unauthorized access, capture other users’ traffic, or change production settings.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Identify how a client uses DNS, DHCP or static configuration, ARP or Neighbor Discovery, HTTP or HTTPS, and time synchronization during ordinary network use.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>
+<p>Record your device’s IP address, subnet prefix or mask, default gateway, and DNS servers.</p>
+</li>
+<li>
+<p>Determine whether your address was assigned by DHCP, manually configured, or assigned through another mechanism such as SLAAC.</p>
+</li>
+<li>
+<p>Use a DNS lookup tool to resolve a familiar domain name and record the returned address records.</p>
+</li>
+<li>
+<p>Identify the DNS resolver your system is using.</p>
+</li>
+<li>
+<p>View your ARP cache or neighbor table and identify the entry for your default gateway if one is present.</p>
+</li>
+<li>
+<p>Open a website using HTTPS and record the domain name, whether the connection is encrypted, and one visible certificate detail such as issuer or validity period.</p>
+</li>
+<li>
+<p>Identify one common port used by HTTPS, DNS, SSH, NTP, SMTP, IMAP, or POP3.</p>
+</li>
+<li>
+<p>Check your system’s time synchronization status using an operating system tool or settings panel.</p>
+</li>
+<li>
+<p>Create a simple diagram showing how your device uses at least four of the protocols from this chapter.</p>
+</li>
+<li>
+<p>Write a short troubleshooting note explaining what might be wrong if DNS works, but an HTTPS connection to a site still fails.</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="suggested-commands">Suggested Commands</h3><a class="sl-anchor-link" href="#suggested-commands"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Commands”</span></a></div>
+<p>On Windows PowerShell, useful read-only commands may include:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="powershell"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">ipconfig </span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">all</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Resolve-DnsName</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#7FDBCA;--1:#096E72">example.com</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#096E72">Get-NetNeighbor</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">w32tm </span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">query </span><span style="--0:#C792EA;--1:#8844AE">/</span><span style="--0:#D6DEEB;--1:#403F53">status</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ipconfig /allResolve-DnsName example.comGet-NetNeighborw32tm /query /status"><div></div></button></div></figure></div>
+<p>On Linux, useful read-only commands may include:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">ip</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">addr</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">ip</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">route</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">resolvectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">query</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">example.com</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">ip</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">neigh</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">timedatectl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">status</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ip addrip routeresolvectl query example.comip neightimedatectl status"><div></div></button></div></figure></div>
+<p>On macOS, useful read-only commands may include:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">ifconfig</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">netstat</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-rn</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">nslookup</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">example.com</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">arp</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-a</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">systemsetup</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-getusingnetworktime</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ifconfignetstat -rnnslookup example.comarp -asystemsetup -getusingnetworktime"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain how a single client depends on multiple network services before an application can work normally. The final deliverable should be a short Markdown note containing observed settings, a small diagram, and a brief explanation of how DNS, addressing, local delivery, secure web access, and time synchronization fit together.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">The OSI Model, TCP/IP, Routing, and Switching</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Network Infrastructure and Design</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

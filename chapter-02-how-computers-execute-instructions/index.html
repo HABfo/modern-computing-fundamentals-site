@@ -1,0 +1,941 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>How Computers Execute Instructions | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="How Computers Execute Instructions"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part I — Foundations of Computing / Chapter 2</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#from-source-code-to-machine-instructions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">From Source Code to Machine Instructions</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#compilers-assemblers-linkers-and-loaders" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Compilers, Assemblers, Linkers, and Loaders</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#interpreters-and-runtimes" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Interpreters and Runtimes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#machine-instructions-and-data" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Machine Instructions and Data</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-fetchdecodeexecute-cycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Fetch–Decode–Execute Cycle</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#a-simple-instruction-example" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">A Simple Instruction Example</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#control-flow" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Control Flow</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#modern-processor-reality" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Modern Processor Reality</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cpu-registers-caches-and-memory-access" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">CPU Registers, Caches, and Memory Access</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#registers" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Registers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#main-memory" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Main Memory</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#cpu-caches" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">CPU Caches</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#cache-hits-and-misses" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Cache Hits and Misses</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#multicore-cache-coherence" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Multicore Cache Coherence</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#clock-speed-parallelism-and-performance-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Clock Speed, Parallelism, and Performance Limits</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#instructions-per-cycle" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Instructions Per Cycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#pipelining-and-superscalar-execution" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Pipelining and Superscalar Execution</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#multiple-cores" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Multiple Cores</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#vector-and-simd-processing" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Vector and SIMD Processing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#performance-limits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Performance Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#benchmarks-and-real-workloads" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Benchmarks and Real Workloads</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ram-storage-and-inputoutput-in-execution" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">RAM, Storage, and Input/Output in Execution</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#ram-and-running-programs" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">RAM and Running Programs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#storage" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#input-and-output" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Input and Output</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#buffers-and-caching" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Buffers and Caching</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#blocking-and-waiting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Blocking and Waiting</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#interrupts-timers-and-hardware-events" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Interrupts, Timers, and Hardware Events</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hardware-interrupts" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hardware Interrupts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#interrupt-handling" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Interrupt Handling</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#timer-interrupts-and-multitasking" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Timer Interrupts and Multitasking</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#exceptions-traps-and-faults" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Exceptions, Traps, and Faults</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#specialized-processing-and-hardware-acceleration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Specialized Processing and Hardware Acceleration</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-example-opening-a-text-file" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Example: Opening a Text File</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#privilege-and-isolation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Privilege and Isolation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#memory-safety-and-execution-errors" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Memory Safety and Execution Errors</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#microcode-firmware-and-processor-updates" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Microcode, Firmware, and Processor Updates</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#speculative-execution-and-side-channels" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Speculative Execution and Side Channels</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#capacity-and-troubleshooting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Capacity and Troubleshooting</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-trace-program-execution-from-source-code-to-running-process" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Trace Program Execution from Source Code to Running Process</span> </a>  </li> </ul> </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#from-source-code-to-machine-instructions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">From Source Code to Machine Instructions</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#compilers-assemblers-linkers-and-loaders" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Compilers, Assemblers, Linkers, and Loaders</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#interpreters-and-runtimes" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Interpreters and Runtimes</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#machine-instructions-and-data" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Machine Instructions and Data</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#the-fetchdecodeexecute-cycle" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">The Fetch–Decode–Execute Cycle</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#a-simple-instruction-example" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">A Simple Instruction Example</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#control-flow" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Control Flow</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#modern-processor-reality" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Modern Processor Reality</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cpu-registers-caches-and-memory-access" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">CPU Registers, Caches, and Memory Access</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#registers" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Registers</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#main-memory" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Main Memory</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#cpu-caches" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">CPU Caches</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#cache-hits-and-misses" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Cache Hits and Misses</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#multicore-cache-coherence" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Multicore Cache Coherence</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#clock-speed-parallelism-and-performance-limits" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Clock Speed, Parallelism, and Performance Limits</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#instructions-per-cycle" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Instructions Per Cycle</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#pipelining-and-superscalar-execution" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Pipelining and Superscalar Execution</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#multiple-cores" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Multiple Cores</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#vector-and-simd-processing" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Vector and SIMD Processing</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#performance-limits" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Performance Limits</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#benchmarks-and-real-workloads" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Benchmarks and Real Workloads</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ram-storage-and-inputoutput-in-execution" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">RAM, Storage, and Input/Output in Execution</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#ram-and-running-programs" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">RAM and Running Programs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#storage" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Storage</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#input-and-output" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Input and Output</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#buffers-and-caching" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Buffers and Caching</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#blocking-and-waiting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Blocking and Waiting</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#interrupts-timers-and-hardware-events" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Interrupts, Timers, and Hardware Events</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#hardware-interrupts" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Hardware Interrupts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#interrupt-handling" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Interrupt Handling</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#timer-interrupts-and-multitasking" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Timer Interrupts and Multitasking</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#exceptions-traps-and-faults" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Exceptions, Traps, and Faults</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#specialized-processing-and-hardware-acceleration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Specialized Processing and Hardware Acceleration</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#practical-example-opening-a-text-file" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Practical Example: Opening a Text File</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#privilege-and-isolation" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Privilege and Isolation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#memory-safety-and-execution-errors" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Memory Safety and Execution Errors</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#microcode-firmware-and-processor-updates" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Microcode, Firmware, and Processor Updates</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#speculative-execution-and-side-channels" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Speculative Execution and Side Channels</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#capacity-and-troubleshooting" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Capacity and Troubleshooting</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#lab-trace-program-execution-from-source-code-to-running-process" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Lab: Trace Program Execution from Source Code to Running Process</span> </a>  </li> </ul> </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-2--how-computers-execute-instructions">Chapter 2 — How Computers Execute Instructions</h1><a class="sl-anchor-link" href="#chapter-2--how-computers-execute-instructions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 2 — How Computers Execute Instructions”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>A computer program begins as something people can read: source code, a script, a configuration file, or a visual workflow created through a tool. A processor, however, does not execute English-like commands, comments, file names, or programming-language keywords. At the hardware level, a computer executes machine instructions: small binary commands defined by the processor’s instruction set.</p>
+<p>This chapter explains how human-written instructions become actions performed by a computer. It introduces the path from source code to machine instructions, the basic cycle used by processors, the role of registers and memory, and the practical limits of performance. It also introduces interrupts and hardware events, which allow computers to respond to input, timers, storage devices, network cards, and other external conditions.</p>
+<p>The goal is not to turn the reader into a processor designer. Instead, the goal is to build an accurate mental model of execution. Later chapters on operating systems, programming, networking, virtualization, containers, cybersecurity, and troubleshooting all depend on this foundation.</p>
+<p>A useful starting point is this: a running program is not just “code.” It is code loaded into memory, executed as instructions by a processor, coordinated by an operating system, supplied with data, and affected by hardware events.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="from-source-code-to-machine-instructions">From Source Code to Machine Instructions</h2><a class="sl-anchor-link" href="#from-source-code-to-machine-instructions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “From Source Code to Machine Instructions”</span></a></div>
+<p>Source code is written for humans first. It uses names, structure, comments, functions, classes, modules, and language rules to express behavior in a readable way. A processor cannot directly execute most source code. Before a program can run, the intended behavior must eventually be represented as machine instructions for a particular processor architecture.</p>
+<p>A <strong>machine instruction</strong> is a low-level command that a processor can execute. Examples include loading a value from memory, adding two values, comparing values, jumping to another instruction, or storing a result. Machine instructions are encoded as binary values, although programmers sometimes view them through a more readable form called <strong>assembly language</strong>.</p>
+<p>A processor family defines an <strong>instruction set architecture</strong>, often shortened to <strong>ISA</strong>. The ISA describes the instructions that software can use, the registers visible to software, supported data types, memory addressing behavior, and other rules needed for machine-level execution. Common examples include x86-64, used by many desktop and server processors, and ARM, used widely in mobile devices, embedded systems, and increasingly in laptops and servers.</p>
+<p>The ISA is not the same as the physical processor design. Two processors may run the same machine instructions while using different internal designs. This is similar to two different printers accepting the same document format but using different internal mechanisms to print the page.</p>
+<p>Source code can reach machine execution in several ways.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Execution Approach</th><th>How It Works</th><th>Common Examples</th></tr></thead><tbody><tr><td>Compiled ahead of time</td><td>Source code is translated into machine code before the program runs</td><td>C, C++, Rust, Go</td></tr><tr><td>Interpreted</td><td>Another program reads and executes the source or an intermediate form</td><td>Python, Ruby, shell scripts</td></tr><tr><td>Bytecode or intermediate language</td><td>Source code is compiled into a portable intermediate format, then executed by a runtime</td><td>Java bytecode, .NET intermediate language</td></tr><tr><td>Just-in-time compilation</td><td>Code is compiled into machine instructions while the program is running</td><td>Java Virtual Machine, .NET runtime, JavaScript engines</td></tr><tr><td>Hybrid execution</td><td>A runtime combines interpretation, compilation, caching, and optimization</td><td>Modern JavaScript, Python implementations with native extensions</td></tr></tbody></table>
+<p>These categories are useful, but real systems often combine them. A Python program is commonly described as interpreted, yet the Python interpreter itself is a compiled machine-code program. Many Python libraries call optimized native code written in C, C++, Rust, or Fortran. A Java program is commonly compiled to bytecode, but a modern Java runtime may compile frequently used bytecode into machine instructions while the application runs.</p>
+<p>The key point is that, at the moment physical execution occurs, some processor is executing machine instructions.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="compilers-assemblers-linkers-and-loaders">Compilers, Assemblers, Linkers, and Loaders</h3><a class="sl-anchor-link" href="#compilers-assemblers-linkers-and-loaders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Compilers, Assemblers, Linkers, and Loaders”</span></a></div>
+<p>For compiled languages, translation usually happens in stages. A <strong>compiler</strong> analyzes source code and converts it into lower-level code. This output may be assembly language, object code, or another intermediate representation. An <strong>assembler</strong> converts assembly language into machine-code object files. A <strong>linker</strong> combines object files with required libraries to produce an executable program or library.</p>
+<p>When a user starts a program, the operating system uses a <strong>loader</strong> to prepare it for execution. The loader maps the program into memory, prepares necessary runtime structures, links shared libraries if needed, and sets an initial instruction address. The processor then begins executing instructions at the program’s entry point.</p>
+<p>A simplified compiled-program path looks like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Source code</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Compiler</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Object code</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Linker</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Executable file</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Operating system loader</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Machine instructions in memory</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU execution</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Source code   ↓Compiler   ↓Object code   ↓Linker   ↓Executable file   ↓Operating system loader   ↓Machine instructions in memory   ↓CPU execution"><div></div></button></div></figure></div>
+<p>This process varies by language and platform, but the general idea is stable: human-readable code must eventually become executable instructions and data in memory.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="interpreters-and-runtimes">Interpreters and Runtimes</h3><a class="sl-anchor-link" href="#interpreters-and-runtimes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Interpreters and Runtimes”</span></a></div>
+<p>An interpreter is itself a program. It reads instructions written in another language and performs the requested behavior. For example, when a Python script runs, the operating system starts the Python interpreter. The CPU executes the interpreter’s machine instructions. The interpreter then reads the Python program and performs the operations described by that program.</p>
+<p>This distinction matters because it prevents a common misunderstanding. A processor does not understand Python keywords such as <code dir="auto">for</code>, <code dir="auto">if</code>, or <code dir="auto">print</code>. The processor executes the interpreter, and the interpreter implements the meaning of those language features.</p>
+<p>Runtimes also provide services that many programs depend on. A runtime may manage memory, handle exceptions, load modules, perform security checks, compile code dynamically, or provide standard libraries. This is why two programs written in the same language can behave differently if they use different runtime versions.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="machine-instructions-and-data">Machine Instructions and Data</h3><a class="sl-anchor-link" href="#machine-instructions-and-data"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Machine Instructions and Data”</span></a></div>
+<p>At the lowest level, both instructions and data are represented as bits. The processor interprets some bit patterns as instructions because it is currently fetching them from an instruction stream. Other bit patterns are interpreted as numbers, memory addresses, characters, pixels, or other data depending on how software uses them.</p>
+<p>This means that meaning is not inherent in the bits alone. The same binary pattern could represent an integer, part of a floating-point value, a character encoding, or an instruction, depending on context. Later chapters will examine data representation in more detail.</p>
+<p>For now, the essential idea is that running software requires both instructions and data. Instructions describe operations. Data provides the values those operations work on.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-fetchdecodeexecute-cycle">The Fetch–Decode–Execute Cycle</h2><a class="sl-anchor-link" href="#the-fetchdecodeexecute-cycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “The Fetch–Decode–Execute Cycle”</span></a></div>
+<p>The <strong>fetch–decode–execute cycle</strong> is a simplified model of how processors run instructions. It is not a complete description of a modern processor, but it is an accurate conceptual foundation.</p>
+<p>At a basic level, the processor repeatedly performs three actions:</p>
+<ol>
+<li>
+<p><strong>Fetch</strong> the next instruction from memory.</p>
+</li>
+<li>
+<p><strong>Decode</strong> the instruction to determine what operation is required.</p>
+</li>
+<li>
+<p><strong>Execute</strong> the operation.</p>
+</li>
+</ol>
+<p>After execution, the processor moves to the next instruction unless the current instruction changes the flow of control. A branch, jump, function call, interrupt, or exception may cause execution to continue somewhere else.</p>
+<p>The processor keeps track of the next instruction using a special register. On x86-64 systems, this is commonly referred to as the instruction pointer. In many general explanations, it is called the <strong>program counter</strong>. The name varies by architecture, but the concept is the same: it records where execution should continue.</p>
+<p>A simplified cycle looks like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Program counter points to next instruction</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU fetches instruction from memory</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU decodes instruction</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU executes operation</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU updates program counter</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Cycle repeats</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Program counter points to next instruction   ↓CPU fetches instruction from memory   ↓CPU decodes instruction   ↓CPU executes operation   ↓CPU updates program counter   ↓Cycle repeats"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="a-simple-instruction-example">A Simple Instruction Example</h3><a class="sl-anchor-link" href="#a-simple-instruction-example"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “A Simple Instruction Example”</span></a></div>
+<p>Consider a high-level statement:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">total = price + tax</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="total = price + tax"><div></div></button></div></figure></div>
+<p>A processor does not execute this statement directly. A compiler, interpreter, or runtime must reduce the behavior to lower-level operations. A simplified machine-level version might involve steps like these:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Load price from memory into a register</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Load tax from memory into another register</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Add the two register values</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Store the result in memory as total</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Load price from memory into a registerLoad tax from memory into another registerAdd the two register valuesStore the result in memory as total"><div></div></button></div></figure></div>
+<p>This is not real assembly for a specific processor. It is a conceptual translation. The important lesson is that even a simple high-level statement may become several machine-level operations.</p>
+<p>The processor performs different categories of instructions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Instruction Category</th><th>Purpose</th><th>Example Behavior</th></tr></thead><tbody><tr><td>Load</td><td>Move data from memory into a register</td><td>Read a variable’s value</td></tr><tr><td>Store</td><td>Move data from a register into memory</td><td>Save a calculation result</td></tr><tr><td>Arithmetic</td><td>Perform numeric operations</td><td>Add, subtract, multiply</td></tr><tr><td>Logical</td><td>Perform bit-level operations</td><td>AND, OR, XOR, NOT</td></tr><tr><td>Compare</td><td>Check relationships between values</td><td>Test whether one value is equal to another</td></tr><tr><td>Branch or jump</td><td>Change the next instruction to execute</td><td>Implement loops, conditions, and function calls</td></tr><tr><td>Control</td><td>Change processor state or interact with system features</td><td>Enter kernel mode, return from interrupt</td></tr><tr><td>Vector or SIMD</td><td>Perform one operation on multiple values at once</td><td>Process several pixels or numbers together</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h3"><h3 id="control-flow">Control Flow</h3><a class="sl-anchor-link" href="#control-flow"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Control Flow”</span></a></div>
+<p>Programs rarely execute as a simple straight line from top to bottom. Conditions, loops, function calls, exceptions, and event handling all change control flow.</p>
+<p>A statement such as:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">if account_balance >= payment_amount:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">approve_payment()</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">else:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">    </span></span><span style="--0:#d6deeb;--1:#403f53">decline_payment()</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="if account_balance >= payment_amount:    approve_payment()else:    decline_payment()"><div></div></button></div></figure></div>
+<p>requires comparison and branching. At the machine level, the processor compares values, records the result in status information, and then chooses which instruction address to execute next.</p>
+<p>Loops also depend on branches. A loop repeats by jumping back to an earlier instruction until a condition changes. Function calls involve jumping to another section of code, saving enough information to return later, and often passing values through registers or memory.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="modern-processor-reality">Modern Processor Reality</h3><a class="sl-anchor-link" href="#modern-processor-reality"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Modern Processor Reality”</span></a></div>
+<p>The fetch–decode–execute cycle is a teaching model. Modern processors are more sophisticated.</p>
+<p>Many processors use <strong>pipelining</strong>, where different stages of multiple instructions are processed at the same time. While one instruction is being decoded, another may be fetched, and another may be executed. This improves throughput, much as an assembly line improves production by allowing several items to be in different stages at once.</p>
+<p>Many processors are also <strong>superscalar</strong>, meaning they can begin executing more than one instruction per clock cycle under suitable conditions. Some perform <strong>out-of-order execution</strong>, where instructions are internally rearranged when doing so preserves correct results but uses hardware more efficiently. Processors may also use <strong>branch prediction</strong> to guess which path a program will take before the branch is fully resolved.</p>
+<p>These optimizations make processors faster, but they do not change the programming model visible to ordinary software. The processor must still behave as if instructions were executed according to the architecture’s rules. When optimizations create externally visible problems, such as certain security side channels, hardware vendors and operating system developers must address them through design changes, microcode updates, compiler changes, or operating system mitigations.</p>
+<p>The simplified model remains useful as long as it is not mistaken for the complete physical implementation.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cpu-registers-caches-and-memory-access">CPU Registers, Caches, and Memory Access</h2><a class="sl-anchor-link" href="#cpu-registers-caches-and-memory-access"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CPU Registers, Caches, and Memory Access”</span></a></div>
+<p>A processor cannot perform all operations directly on large amounts of data stored far away in main memory. It relies on a hierarchy of storage locations with different sizes and speeds. The fastest storage is very small and close to the execution units. Larger storage is usually slower.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="registers">Registers</h3><a class="sl-anchor-link" href="#registers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Registers”</span></a></div>
+<p><strong>Registers</strong> are small storage locations inside the CPU. They hold values that the processor is actively working with: numbers, memory addresses, instruction locations, status flags, and other control information.</p>
+<p>Registers are much faster to access than main memory. Many machine instructions operate on registers. For example, adding two numbers often requires the values to be in registers first. If the values are stored in memory, they must be loaded into registers before the operation and stored back afterward if the result must be kept.</p>
+<p>Different processor architectures define different sets of registers. Some registers are general-purpose, while others have special roles. Examples of special-purpose registers include the program counter, stack pointer, and status registers.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Register Type</th><th>Purpose</th></tr></thead><tbody><tr><td>General-purpose registers</td><td>Hold values used by ordinary instructions</td></tr><tr><td>Program counter or instruction pointer</td><td>Tracks the next instruction to execute</td></tr><tr><td>Stack pointer</td><td>Tracks the current location of the call stack</td></tr><tr><td>Status or flags register</td><td>Records results such as zero, carry, overflow, or comparison outcomes</td></tr><tr><td>Control registers</td><td>Manage processor modes, memory behavior, and privileged features</td></tr></tbody></table>
+<p>The number and design of registers affect how compilers generate code and how efficiently processors can execute certain workloads.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="main-memory">Main Memory</h3><a class="sl-anchor-link" href="#main-memory"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Main Memory”</span></a></div>
+<p><strong>Random Access Memory</strong>, usually called <strong>RAM</strong>, stores the instructions and data used by running programs. RAM is much larger than registers, but it is also slower. A processor can execute billions of cycles per second, while retrieving data from main memory can take many processor cycles.</p>
+<p>This difference creates a performance problem. If the CPU had to wait for main memory on every instruction, much of its speed would be wasted. Caches exist to reduce that waiting.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cpu-caches">CPU Caches</h3><a class="sl-anchor-link" href="#cpu-caches"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “CPU Caches”</span></a></div>
+<p>A <strong>CPU cache</strong> is a small, fast memory located close to or inside the processor. It stores copies of recently used or nearby data from main memory. The basic expectation is that programs often reuse the same data or access nearby data soon.</p>
+<p>Two locality principles explain why caches work:</p>
+<ul>
+<li>
+<p><strong>Temporal locality</strong>: if data is used now, it may be used again soon.</p>
+</li>
+<li>
+<p><strong>Spatial locality</strong>: if data at one memory address is used, nearby addresses may be used soon.</p>
+</li>
+</ul>
+<p>For example, when a program loops through an array, it often accesses consecutive memory locations. A cache can load a block of nearby memory, called a cache line, so that future accesses are faster.</p>
+<p>Modern CPUs usually have multiple cache levels.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Storage Location</th><th>Typical Size</th><th>Typical Speed</th><th>Purpose</th></tr></thead><tbody><tr><td>Registers</td><td>Very small</td><td>Fastest</td><td>Current working values</td></tr><tr><td>L1 cache</td><td>Small</td><td>Very fast</td><td>Most frequently needed instructions and data</td></tr><tr><td>L2 cache</td><td>Larger than L1</td><td>Fast</td><td>Secondary cache for active data</td></tr><tr><td>L3 cache</td><td>Larger, often shared</td><td>Slower than L1/L2 but faster than RAM</td><td>Shared cache across cores on many CPUs</td></tr><tr><td>RAM</td><td>Much larger</td><td>Slower</td><td>Running programs and active data</td></tr><tr><td>Storage</td><td>Very large</td><td>Much slower than RAM</td><td>Persistent files, applications, and operating system data</td></tr></tbody></table>
+<p>Exact sizes and speeds vary widely across processors and systems. The relationship is more important than the specific numbers: smaller and closer storage is usually faster; larger and farther storage is usually slower.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="cache-hits-and-misses">Cache Hits and Misses</h3><a class="sl-anchor-link" href="#cache-hits-and-misses"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cache Hits and Misses”</span></a></div>
+<p>When the CPU needs data and finds it in cache, the result is a <strong>cache hit</strong>. When the data is not in cache and must be retrieved from a lower level or from RAM, the result is a <strong>cache miss</strong>. Cache misses can slow execution significantly.</p>
+<p>This is why two programs that perform the same number of calculations may run at different speeds. A program that accesses memory predictably may benefit from cache locality. A program that jumps around memory unpredictably may spend more time waiting for data.</p>
+<p>Consider two ways of processing records. If records are stored contiguously in an array, the CPU may read them efficiently. If records are scattered across memory and connected by pointers, the CPU may experience more cache misses. The algorithm may look reasonable in source code, but memory layout can strongly affect real performance.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="multicore-cache-coherence">Multicore Cache Coherence</h3><a class="sl-anchor-link" href="#multicore-cache-coherence"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Multicore Cache Coherence”</span></a></div>
+<p>Modern processors often have multiple cores. Each core may have its own private caches, while some cache levels may be shared. This creates a challenge: if two cores access the same memory location, the system must keep their views consistent. <strong>Cache coherence</strong> mechanisms help ensure that cores do not operate indefinitely on stale copies of data.</p>
+<p>Cache coherence is mostly handled by hardware, but software design still matters. Programs that frequently share and modify the same data across cores can suffer performance problems due to synchronization and cache traffic. This becomes important in parallel programming, database systems, high-performance computing, and operating system design.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="clock-speed-parallelism-and-performance-limits">Clock Speed, Parallelism, and Performance Limits</h2><a class="sl-anchor-link" href="#clock-speed-parallelism-and-performance-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Clock Speed, Parallelism, and Performance Limits”</span></a></div>
+<p>Processor performance is often described using clock speed, but clock speed alone does not determine how fast a computer performs real work.</p>
+<p>A processor’s <strong>clock</strong> provides a timing signal used to coordinate internal operations. Clock speed is measured in hertz, commonly gigahertz for modern CPUs. A 3 GHz processor has a clock ticking three billion times per second.</p>
+<p>It is tempting to assume that a 4 GHz processor is always faster than a 3 GHz processor. This is not reliable. Real performance depends on how much useful work is completed per cycle, how efficiently instructions are scheduled, how often the CPU waits for memory or I/O, how many cores are available, and whether the software can use those cores effectively.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="instructions-per-cycle">Instructions Per Cycle</h3><a class="sl-anchor-link" href="#instructions-per-cycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Instructions Per Cycle”</span></a></div>
+<p>One processor may complete more useful work per clock cycle than another. This is often discussed using <strong>instructions per cycle</strong>, or IPC. A processor with lower clock speed but higher IPC may outperform a processor with higher clock speed but lower IPC on certain workloads.</p>
+<p>Processor design, cache size, branch prediction, instruction decoding, execution units, memory subsystem behavior, and compiler output all influence IPC.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="pipelining-and-superscalar-execution">Pipelining and Superscalar Execution</h3><a class="sl-anchor-link" href="#pipelining-and-superscalar-execution"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Pipelining and Superscalar Execution”</span></a></div>
+<p>Pipelining improves throughput by overlapping stages of instruction processing. However, pipelines can be disrupted. Branches, cache misses, and dependencies between instructions may prevent the processor from keeping all pipeline stages busy.</p>
+<p>Superscalar processors can issue multiple instructions in one cycle, but only when instructions are independent and resources are available. If each instruction depends on the result of the previous one, parallel execution inside a single core is limited.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="multiple-cores">Multiple Cores</h3><a class="sl-anchor-link" href="#multiple-cores"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Multiple Cores”</span></a></div>
+<p>A <strong>core</strong> is an execution unit within a CPU capable of running instruction streams. A multicore processor contains multiple cores on one chip or package. Multiple cores allow different tasks, processes, or threads to execute at the same time.</p>
+<p>This improves performance when software can divide work into independent pieces. Web servers, databases, virtual machine hosts, build systems, media processing tools, and scientific workloads may benefit from multiple cores. However, a single-threaded program may not become faster just because more cores are present.</p>
+<p>Some processors also support <strong>simultaneous multithreading</strong>, commonly known by Intel’s brand name Hyper-Threading. This allows one physical core to maintain the state of more than one hardware thread. It can improve utilization when one thread is waiting, but it does not double the physical execution resources of the core.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="vector-and-simd-processing">Vector and SIMD Processing</h3><a class="sl-anchor-link" href="#vector-and-simd-processing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Vector and SIMD Processing”</span></a></div>
+<p>Some processors support <strong>Single Instruction, Multiple Data</strong>, or <strong>SIMD</strong>, instructions. SIMD allows one instruction to perform the same operation on multiple pieces of data at once. This is useful for graphics, audio, video, encryption, compression, scientific calculations, and some machine learning workloads.</p>
+<p>A simplified example is adding two groups of numbers. Without SIMD, the processor may add one pair at a time. With SIMD, it may add several pairs in one instruction, depending on the hardware and data layout.</p>
+<p>Graphics Processing Units, or GPUs, use a different architecture optimized for massive parallelism across many similar operations. GPUs are not general replacements for CPUs, but they are highly effective for workloads such as graphics rendering, matrix operations, and some machine learning tasks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="performance-limits">Performance Limits</h3><a class="sl-anchor-link" href="#performance-limits"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Performance Limits”</span></a></div>
+<p>Performance is constrained by several factors.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Limiting Factor</th><th>Explanation</th><th>Example</th></tr></thead><tbody><tr><td>Sequential work</td><td>Some tasks must happen in order</td><td>A later calculation depends on an earlier result</td></tr><tr><td>Memory latency</td><td>CPU waits for data from RAM</td><td>Random memory access in a large dataset</td></tr><tr><td>Memory bandwidth</td><td>Too much data must move between RAM and CPU</td><td>Processing very large arrays or video streams</td></tr><tr><td>I/O latency</td><td>Program waits for disk, network, or device response</td><td>Reading many small files from storage</td></tr><tr><td>Synchronization</td><td>Threads wait for locks or shared resources</td><td>Many workers update the same counter</td></tr><tr><td>Branching</td><td>CPU guesses wrong about control flow</td><td>Code with unpredictable conditions</td></tr><tr><td>Thermal limits</td><td>Processor reduces speed to control heat</td><td>Laptop slows under sustained load</td></tr><tr><td>Power limits</td><td>Available power constrains performance</td><td>Mobile device balances speed and battery life</td></tr></tbody></table>
+<p>This is why performance analysis begins with measurement. A slow program may be CPU-bound, memory-bound, storage-bound, network-bound, or waiting on locks. Upgrading the CPU will not fix a problem caused by a slow database query, saturated network link, or overloaded storage system.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="benchmarks-and-real-workloads">Benchmarks and Real Workloads</h3><a class="sl-anchor-link" href="#benchmarks-and-real-workloads"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Benchmarks and Real Workloads”</span></a></div>
+<p>Benchmarks can be useful, but they must be interpreted carefully. A benchmark measures performance under specific conditions. A processor that performs well in one benchmark may not be best for another workload.</p>
+<p>For example, a processor optimized for single-threaded performance may suit interactive desktop applications. A processor with many cores may be better for virtualization, build servers, rendering, or backend services. A system with fast storage may outperform a faster CPU for workloads that constantly read and write data.</p>
+<p>Operationally, the best question is not “Which processor is fastest?” but “Which system performs this workload reliably, securely, and cost-effectively?”</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ram-storage-and-inputoutput-in-execution">RAM, Storage, and Input/Output in Execution</h2><a class="sl-anchor-link" href="#ram-storage-and-inputoutput-in-execution"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “RAM, Storage, and Input/Output in Execution”</span></a></div>
+<p>Execution involves more than the CPU. Programs need memory, persistent storage, input, output, and operating system services. Understanding the difference between RAM, storage, and input/output helps explain many real-world performance and reliability issues.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="ram-and-running-programs">RAM and Running Programs</h3><a class="sl-anchor-link" href="#ram-and-running-programs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “RAM and Running Programs”</span></a></div>
+<p>RAM holds the active instructions and data of running programs. When a program starts, it is not usually executed directly from storage. The operating system loads the necessary parts into memory or maps them so they can be brought into memory as needed.</p>
+<p>A running process typically has memory areas for:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Memory Area</th><th>Purpose</th></tr></thead><tbody><tr><td>Program code</td><td>Machine instructions to execute</td></tr><tr><td>Static data</td><td>Values known when the program starts</td></tr><tr><td>Heap</td><td>Dynamically allocated memory used during execution</td></tr><tr><td>Stack</td><td>Function calls, local variables, and return information</td></tr><tr><td>Shared libraries</td><td>Reusable code loaded by multiple programs</td></tr><tr><td>Memory-mapped regions</td><td>Files or devices mapped into a process address space</td></tr></tbody></table>
+<p>The exact layout depends on the operating system, processor architecture, executable format, and runtime.</p>
+<p>Operating systems use <strong>virtual memory</strong> to give each process the appearance of its own address space. Virtual memory will be covered in more detail in the operating systems chapter. For this chapter, the important idea is that a program’s memory addresses are managed by the operating system and hardware together. This helps isolate processes and allows the system to manage physical RAM more flexibly.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="storage">Storage</h3><a class="sl-anchor-link" href="#storage"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Storage”</span></a></div>
+<p>Storage devices retain data when power is off. Examples include solid-state drives, hard disk drives, memory cards, and enterprise storage arrays. Storage is much slower than RAM, although solid-state storage is far faster than older mechanical disks for many workloads.</p>
+<p>Programs, documents, databases, logs, operating system files, and configuration files live on storage when they are not actively being used. When needed, they are read into memory or accessed through operating system mechanisms.</p>
+<p>A common phrase such as “running a program from disk” is imprecise. The executable file is stored on disk, but instructions must be available to the processor through memory for execution. Operating systems may load only the needed portions at first and bring in other pages later.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="input-and-output">Input and Output</h3><a class="sl-anchor-link" href="#input-and-output"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Input and Output”</span></a></div>
+<p><strong>Input/output</strong>, usually shortened to <strong>I/O</strong>, refers to communication between the computer and external devices or systems. I/O includes keyboard input, mouse movement, display output, disk reads and writes, network traffic, printer communication, audio devices, sensors, cameras, and many other interactions.</p>
+<p>The CPU does not usually manage every detail of device communication directly. Instead, operating systems use <strong>device drivers</strong> to control hardware. Drivers translate general operating system requests into device-specific operations.</p>
+<p>For example, when a program reads a file:</p>
+<ol>
+<li>
+<p>The program asks the operating system for file data.</p>
+</li>
+<li>
+<p>The operating system checks permissions and file system metadata.</p>
+</li>
+<li>
+<p>The storage driver communicates with the storage device.</p>
+</li>
+<li>
+<p>The device retrieves the requested data.</p>
+</li>
+<li>
+<p>The data is transferred into memory.</p>
+</li>
+<li>
+<p>The program receives access to the data.</p>
+</li>
+</ol>
+<p>Many devices use <strong>Direct Memory Access</strong>, or <strong>DMA</strong>, to transfer data to or from RAM without requiring the CPU to copy every byte manually. The CPU still coordinates and responds to the operation, but DMA reduces CPU overhead for large transfers.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="buffers-and-caching">Buffers and Caching</h3><a class="sl-anchor-link" href="#buffers-and-caching"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Buffers and Caching”</span></a></div>
+<p>I/O is often buffered. A <strong>buffer</strong> is a temporary memory area used to hold data while it moves between components. Buffers help manage differences in speed between a program, the operating system, and hardware devices.</p>
+<p>Operating systems also maintain file system caches. If a program reads data from storage, the operating system may keep a copy in RAM. A later read may be served from memory rather than the storage device. This can make repeated file access much faster.</p>
+<p>However, caching can also make performance harder to interpret. A file read may be fast because the data was already cached, not because the storage device is always that fast. Operational testing should account for these effects.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="blocking-and-waiting">Blocking and Waiting</h3><a class="sl-anchor-link" href="#blocking-and-waiting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Blocking and Waiting”</span></a></div>
+<p>Programs often wait for I/O. A web browser may wait for a network response. A database may wait for storage. A backup tool may wait for a remote system. A command-line tool may wait for user input.</p>
+<p>A program that is waiting is not necessarily using much CPU. This is why a computer can feel slow even when CPU usage is low. The bottleneck may be storage latency, network delay, memory pressure, or a remote service.</p>
+<p>Modern systems use several techniques to handle waiting: threads, asynchronous I/O, event loops, queues, callbacks, and non-blocking operations. These techniques allow systems to perform useful work while some operations are waiting, but they also add design complexity.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="interrupts-timers-and-hardware-events">Interrupts, Timers, and Hardware Events</h2><a class="sl-anchor-link" href="#interrupts-timers-and-hardware-events"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Interrupts, Timers, and Hardware Events”</span></a></div>
+<p>Computers must respond to events that do not occur in a neat sequence inside one program. A network packet arrives. A key is pressed. A disk operation completes. A timer fires. A hardware error occurs. A program attempts an invalid operation. These situations require a mechanism for changing what the processor is doing.</p>
+<p>An <strong>interrupt</strong> is a signal that causes the processor to pause its current flow of execution and run special handling code. Interrupts are essential for responsive, multitasking systems.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="hardware-interrupts">Hardware Interrupts</h3><a class="sl-anchor-link" href="#hardware-interrupts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Hardware Interrupts”</span></a></div>
+<p>Hardware devices use interrupts to notify the CPU that attention is needed. For example:</p>
+<ul>
+<li>
+<p>A keyboard may signal that a key was pressed.</p>
+</li>
+<li>
+<p>A network card may signal that packets have arrived.</p>
+</li>
+<li>
+<p>A storage controller may signal that a read or write operation completed.</p>
+</li>
+<li>
+<p>A timer may signal that a time interval has passed.</p>
+</li>
+<li>
+<p>Hardware may signal an error condition.</p>
+</li>
+</ul>
+<p>Without interrupts, the CPU might need to constantly poll every device to check whether something happened. Polling means repeatedly asking, “Are you ready now?” Interrupts allow devices to notify the CPU when needed, which is often more efficient.</p>
+<p>Polling is not always bad. Some high-performance systems use polling deliberately to reduce interrupt overhead. The best design depends on latency requirements, throughput, power usage, and workload characteristics.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="interrupt-handling">Interrupt Handling</h3><a class="sl-anchor-link" href="#interrupt-handling"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Interrupt Handling”</span></a></div>
+<p>When an interrupt occurs, the processor saves enough current state to resume later, switches to appropriate handling code, and executes an <strong>interrupt handler</strong>. The handler is usually part of the operating system or a device driver. After the event is handled, the processor can return to the interrupted work.</p>
+<p>A simplified interrupt flow looks like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Program is running</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Device signals interrupt</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU pauses current execution</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU saves necessary state</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Interrupt handler runs</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Handler acknowledges or processes event</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">CPU resumes previous execution</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Program is running   ↓Device signals interrupt   ↓CPU pauses current execution   ↓CPU saves necessary state   ↓Interrupt handler runs   ↓Handler acknowledges or processes event   ↓CPU resumes previous execution"><div></div></button></div></figure></div>
+<p>The details vary by architecture and operating system. Modern systems also use interrupt controllers to prioritize, route, mask, and manage interrupts across processor cores.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="timer-interrupts-and-multitasking">Timer Interrupts and Multitasking</h3><a class="sl-anchor-link" href="#timer-interrupts-and-multitasking"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Timer Interrupts and Multitasking”</span></a></div>
+<p>Timer interrupts are especially important for multitasking. A timer can interrupt the CPU at regular intervals, allowing the operating system scheduler to regain control. The scheduler can then decide whether the current thread should continue or another thread should run.</p>
+<p>This prevents one ordinary program from controlling the CPU forever. It also allows the operating system to provide the appearance that many programs are running at once, even when there are fewer CPU cores than active tasks.</p>
+<p>Multitasking is not magic. It depends on rapid switching, scheduling policies, hardware support, and operating system design. The switching process has overhead, so systems must balance responsiveness with efficiency.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="exceptions-traps-and-faults">Exceptions, Traps, and Faults</h3><a class="sl-anchor-link" href="#exceptions-traps-and-faults"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Exceptions, Traps, and Faults”</span></a></div>
+<p>Not every control transfer is a hardware interrupt from an external device. Processors also handle internal events caused by executing instructions. These are often called <strong>exceptions</strong>, <strong>traps</strong>, or <strong>faults</strong>, depending on the architecture and situation.</p>
+<p>Examples include:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Event Type</th><th>Example</th><th>Typical Result</th></tr></thead><tbody><tr><td>Divide-by-zero exception</td><td>Program attempts invalid arithmetic</td><td>Operating system handles error, often terminates program</td></tr><tr><td>Page fault</td><td>Program accesses memory not currently mapped to physical RAM</td><td>Operating system loads page or reports invalid access</td></tr><tr><td>System call trap</td><td>Program requests operating system service</td><td>CPU enters kernel mode to run OS code</td></tr><tr><td>Invalid instruction</td><td>Program attempts unsupported or illegal instruction</td><td>Operating system handles exception</td></tr><tr><td>Breakpoint trap</td><td>Debugger intentionally pauses execution</td><td>Debugging tool gains control</td></tr></tbody></table>
+<p>A <strong>system call</strong> is a controlled way for a user program to request a service from the operating system. Reading a file, creating a process, allocating certain resources, and sending network data often require system calls. The processor switches from ordinary user-mode execution into a privileged mode where operating system code can safely perform the requested operation.</p>
+<p>This privilege boundary is one of the foundations of system security.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="specialized-processing-and-hardware-acceleration">Specialized Processing and Hardware Acceleration</h2><a class="sl-anchor-link" href="#specialized-processing-and-hardware-acceleration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Specialized Processing and Hardware Acceleration”</span></a></div>
+<p>General-purpose CPUs are flexible, but not every workload is best handled by the same kind of processor. Many modern systems include specialized processors or accelerators designed for particular patterns of computation. A graphics processing unit (GPU) can perform many similar operations in parallel. A neural processing unit (NPU) is optimized for certain machine learning workloads. A field-programmable gate array (FPGA) can be configured for specialized logic. An application-specific integrated circuit (ASIC) is designed for a narrow task and can be extremely efficient at that task.</p>
+<p>Hardware acceleration works best when the workload has the right shape. Rendering images, training machine learning models, processing video, encrypting network traffic, and searching large datasets may benefit from specialized hardware because they involve repeated operations over large amounts of data. A workload with many unpredictable branches, small tasks, or frequent waiting on external systems may not accelerate well.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Processor or accelerator</th><th>Common strength</th><th>Practical limitation</th></tr></thead><tbody><tr><td>CPU</td><td>General-purpose control flow and operating system work</td><td>Limited parallel throughput compared with specialized accelerators</td></tr><tr><td>GPU</td><td>Highly parallel numeric and graphics workloads</td><td>Data movement and programming model can be complex</td></tr><tr><td>NPU or AI accelerator</td><td>Specific machine learning inference workloads</td><td>Often supports only certain model types, formats, or operations</td></tr><tr><td>FPGA</td><td>Customizable low-level processing pipelines</td><td>Requires specialized design skills and validation</td></tr><tr><td>ASIC</td><td>Very high efficiency for a fixed task</td><td>Cannot be easily repurposed once designed</td></tr></tbody></table>
+<p>A key tradeoff is <strong>data movement</strong>. Moving data between memory, storage, the CPU, and an accelerator can cost time and energy. A fast accelerator may produce little benefit if the system spends most of its time copying data to and from it. This is why performance engineering considers the whole system, not only the peak speed of one component.</p>
+<p>Specialized hardware also affects operations. Drivers, firmware, cooling, monitoring, power use, cloud instance selection, and software compatibility all matter. In enterprise and cloud environments, choosing acceleration is not only a programming decision; it is also a capacity, cost, reliability, and support decision.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="practical-example-opening-a-text-file">Practical Example: Opening a Text File</h3><a class="sl-anchor-link" href="#practical-example-opening-a-text-file"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Practical Example: Opening a Text File”</span></a></div>
+<p>A simple action such as opening a text file involves many layers of execution.</p>
+<p>Suppose a user opens a text editor and loads a document.</p>
+<p>First, the operating system starts the editor program. The executable file and needed libraries are mapped into memory. The CPU begins executing the program’s instructions. The editor creates windows or interface elements through operating system services.</p>
+<p>When the user selects a file, the editor requests access through the operating system. The operating system checks whether the user has permission to read the file. It consults the file system to locate the file’s data on storage. The storage device retrieves the needed blocks. The data travels into RAM, often using DMA. The CPU may be interrupted when the operation completes.</p>
+<p>The editor then receives the file contents and interprets the bytes as text using an encoding such as UTF-8. It prepares display data, and the graphics system updates the screen. If the user types, keyboard events arrive through hardware and operating system input handling. If the user saves changes, the process occurs in reverse: modified data moves from the application through operating system layers to storage.</p>
+<p>This ordinary action involves:</p>
+<ul>
+<li>
+<p>Source code that was translated into executable instructions</p>
+</li>
+<li>
+<p>CPU instruction execution</p>
+</li>
+<li>
+<p>Registers, caches, and RAM</p>
+</li>
+<li>
+<p>Operating system loading and memory management</p>
+</li>
+<li>
+<p>File system access</p>
+</li>
+<li>
+<p>Storage I/O</p>
+</li>
+<li>
+<p>Device drivers</p>
+</li>
+<li>
+<p>Interrupts</p>
+</li>
+<li>
+<p>Permissions</p>
+</li>
+<li>
+<p>Display and input handling</p>
+</li>
+</ul>
+<p>The user sees “open file.” The system performs coordinated work across hardware and software layers.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>One common misunderstanding is that the CPU executes source code directly. It does not execute Python, JavaScript, C, or PowerShell as human-readable text. The CPU executes machine instructions. Source code must be compiled, interpreted, or processed by a runtime that itself runs as machine code.</p>
+<p>Another misunderstanding is that clock speed alone determines performance. A higher clock speed can help, but real performance also depends on processor architecture, instructions per cycle, cache behavior, memory speed, number of cores, workload design, storage, network delays, and thermal limits.</p>
+<p>A third misunderstanding is that adding more cores automatically makes every program faster. More cores help only when work can be divided across them. Some tasks are inherently sequential. Others are limited by synchronization, memory bandwidth, I/O, or software design.</p>
+<p>It is also common to confuse RAM with storage. RAM is fast, temporary memory used by running programs. Storage is persistent and usually much slower. A file stored on disk must be read into memory or mapped through operating system mechanisms before its contents can be used efficiently by a running program.</p>
+<p>Another misconception is that caches are merely optional performance extras. CPU caches are central to modern performance. Many programs run quickly because they reuse nearby data efficiently. Poor memory access patterns can cause major slowdowns even when the algorithm appears simple.</p>
+<p>Some beginners also assume interrupts are errors. Many interrupts are normal hardware events. A network packet arriving, a timer firing, or a disk operation completing are routine events. Errors are only one category of events that may require special handling.</p>
+<p>Finally, it is easy to imagine the processor as doing one complete instruction at a time in a simple loop. The fetch–decode–execute cycle is useful, but modern processors overlap, reorder, predict, and parallelize internal work while preserving the required architectural behavior.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>Instruction execution is not only a performance topic. It also affects security, reliability, compatibility, and operations.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="privilege-and-isolation">Privilege and Isolation</h3><a class="sl-anchor-link" href="#privilege-and-isolation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Privilege and Isolation”</span></a></div>
+<p>Processors support different privilege levels or execution modes. Ordinary applications run with limited privileges. Operating system kernels run with greater privileges. Some platforms also include firmware, hypervisor, or secure execution modes.</p>
+<p>This separation helps prevent ordinary programs from directly controlling hardware, reading arbitrary memory, or bypassing operating system security. If every program could execute privileged instructions freely, file permissions, process isolation, user accounts, and many security controls would be ineffective.</p>
+<p>System calls provide a controlled path across this boundary. A program can request a service, but the operating system decides whether the request is allowed.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="memory-safety-and-execution-errors">Memory Safety and Execution Errors</h3><a class="sl-anchor-link" href="#memory-safety-and-execution-errors"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Memory Safety and Execution Errors”</span></a></div>
+<p>Programs can fail during execution because of invalid memory access, arithmetic errors, unsupported instructions, stack overflows, or corrupted data. Some programming languages and runtimes prevent many of these errors automatically. Others give programmers more direct control over memory, which can improve performance but increase risk.</p>
+<p>Memory safety problems have historically caused serious security vulnerabilities. If a program writes beyond the intended bounds of a memory area, an attacker may be able to crash the program, alter data, or in severe cases influence execution. Later chapters on programming, operating systems, and application security will examine these issues more fully.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="microcode-firmware-and-processor-updates">Microcode, Firmware, and Processor Updates</h3><a class="sl-anchor-link" href="#microcode-firmware-and-processor-updates"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Microcode, Firmware, and Processor Updates”</span></a></div>
+<p>Modern CPUs contain internal control logic, and many support updates through <strong>microcode</strong>. Microcode updates can fix certain processor-level defects or adjust behavior. Operating system updates, firmware updates, and vendor patches may include processor-related mitigations.</p>
+<p>Operational teams should treat firmware and microcode as part of system maintenance. Ignoring them can leave systems exposed to reliability issues or security vulnerabilities. Applying them without testing can also create compatibility or performance problems. Mature operations balance patch urgency with validation.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="speculative-execution-and-side-channels">Speculative Execution and Side Channels</h3><a class="sl-anchor-link" href="#speculative-execution-and-side-channels"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Speculative Execution and Side Channels”</span></a></div>
+<p>Modern processors use prediction and speculation to improve performance. In some cases, internal behavior can leave measurable traces in caches or timing even when architectural rules appear to prevent direct access. This class of issue is known as a <strong>side-channel</strong> risk.</p>
+<p>A side channel does not necessarily break a rule directly. Instead, it may reveal information through indirect observations such as timing, cache behavior, power use, or electromagnetic signals. These risks are complex, but the lesson for foundational computing is straightforward: hardware performance features can have security implications.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="capacity-and-troubleshooting">Capacity and Troubleshooting</h3><a class="sl-anchor-link" href="#capacity-and-troubleshooting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Capacity and Troubleshooting”</span></a></div>
+<p>Operationally, execution behavior affects how systems are monitored and troubleshot. High CPU usage may mean a program is performing heavy computation. Low CPU usage does not necessarily mean the system is healthy; it may be waiting on storage, memory, network, locks, or a remote service.</p>
+<p>Common operational indicators include:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Indicator</th><th>Possible Meaning</th></tr></thead><tbody><tr><td>High CPU utilization</td><td>CPU-bound workload, runaway process, inefficient code, encryption/compression work</td></tr><tr><td>High I/O wait</td><td>Processes are waiting on storage or device operations</td></tr><tr><td>High memory pressure</td><td>System may be paging, caching poorly, or running too many workloads</td></tr><tr><td>Frequent context switches</td><td>Many threads or processes competing for CPU time</td></tr><tr><td>Cache miss problems</td><td>Poor memory locality or workload too large for cache</td></tr><tr><td>Thermal throttling</td><td>Hardware reducing speed due to heat or power limits</td></tr></tbody></table>
+<p>Good troubleshooting requires identifying the actual bottleneck rather than assuming the processor is always the cause.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Assembly language</td><td>A human-readable representation of machine instructions.</td></tr><tr><td>Branch prediction</td><td>A processor technique for guessing which path execution will take.</td></tr><tr><td>Cache</td><td>Small, fast memory used to store recently or nearby accessed data.</td></tr><tr><td>Cache hit</td><td>A memory access satisfied from cache.</td></tr><tr><td>Cache miss</td><td>A memory access that must be satisfied from a lower cache level or RAM.</td></tr><tr><td>Clock speed</td><td>The frequency of a processor’s timing signal, usually measured in hertz.</td></tr><tr><td>Compiler</td><td>A tool that translates source code into lower-level code or machine code.</td></tr><tr><td>Core</td><td>A processor execution unit capable of running instruction streams.</td></tr><tr><td>Direct Memory Access</td><td>A mechanism that allows devices to transfer data to or from RAM with reduced CPU involvement.</td></tr><tr><td>Fetch–decode–execute cycle</td><td>A simplified model of how processors retrieve, interpret, and perform instructions.</td></tr><tr><td>Instruction set architecture</td><td>The machine-level interface defining instructions, registers, and execution behavior.</td></tr><tr><td>Interrupt</td><td>A signal or event that causes the processor to pause current execution and run handling code.</td></tr><tr><td>Interpreter</td><td>A program that reads and executes code written in another language or representation.</td></tr><tr><td>Just-in-time compilation</td><td>Compiling code into machine instructions while a program is running.</td></tr><tr><td>Loader</td><td>Operating system component that prepares a program for execution.</td></tr><tr><td>Machine instruction</td><td>A binary command that a processor can execute.</td></tr><tr><td>Microcode</td><td>Low-level internal processor control code that may be updated on some CPUs.</td></tr><tr><td>Multicore processor</td><td>A processor containing multiple execution cores.</td></tr><tr><td>Pipelining</td><td>Overlapping instruction processing stages to improve throughput.</td></tr><tr><td>Program counter</td><td>Register that tracks the next instruction to execute.</td></tr><tr><td>RAM</td><td>Fast, volatile memory used by running programs.</td></tr><tr><td>Register</td><td>Very small, fast storage location inside a CPU.</td></tr><tr><td>Runtime</td><td>Support environment that helps execute programs and provide language services.</td></tr><tr><td>SIMD</td><td>Single Instruction, Multiple Data; processing multiple data values with one instruction.</td></tr><tr><td>System call</td><td>A controlled request from a program to the operating system.</td></tr><tr><td>Virtual memory</td><td>A system that gives processes managed address spaces backed by physical memory and operating system control.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<p>A strong visual sequence for this chapter would include three diagrams.</p>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>The first diagram should show the translation path from source code to execution. It should include source code, compiler or interpreter, executable or runtime, operating system loader, memory, and CPU execution.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>The second diagram should illustrate the fetch–decode–execute cycle. It should show the program counter, instruction fetch from memory, decode stage, execution unit, registers, and update of the program counter. A side note should clarify that modern processors pipeline and optimize this model internally.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>The third diagram should show the memory hierarchy as a pyramid or layered stack: registers at the top, followed by L1 cache, L2 cache, L3 cache, RAM, and storage. Each layer should indicate the general tradeoff between speed, size, and distance from the CPU.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Computer programs begin as human-readable instructions, but processors execute machine instructions. Source code reaches execution through compilers, interpreters, runtimes, assemblers, linkers, loaders, and operating system services. Regardless of the path, physical execution ultimately involves a processor running machine instructions.</p>
+<p>The fetch–decode–execute cycle provides a basic model for instruction execution. The processor fetches an instruction, decodes it, executes it, and moves to the next instruction unless control flow changes. Modern processors use techniques such as pipelining, superscalar execution, branch prediction, and out-of-order execution, but the simplified model remains useful for understanding.</p>
+<p>Registers, caches, RAM, storage, and I/O form a hierarchy. Registers are fastest and smallest. CPU caches reduce the cost of accessing RAM. RAM holds active programs and data. Storage preserves data when power is off but is much slower than memory. I/O connects the system to devices and networks.</p>
+<p>Performance depends on more than clock speed. Instructions per cycle, cache behavior, memory latency, number of cores, parallelism, I/O, synchronization, thermal limits, and workload design all affect real systems. More cores or higher GHz do not automatically solve every performance problem.</p>
+<p>Interrupts and hardware events allow systems to respond to devices, timers, errors, and operating system requests. They are essential for multitasking, device communication, and controlled transitions between user programs and operating system code.</p>
+<p>Understanding execution provides a foundation for later topics. Operating systems manage processes, memory, devices, and permissions. Programming languages shape how source code becomes execution. Security depends on privilege boundaries and memory protection. Operations teams use execution behavior to diagnose performance, reliability, and capacity problems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>
+<p>Why can a processor not directly execute most source code?</p>
+</li>
+<li>
+<p>What is an instruction set architecture, and why does it matter?</p>
+</li>
+<li>
+<p>How does a compiler differ from an interpreter?</p>
+</li>
+<li>
+<p>What role does a loader play when a program starts?</p>
+</li>
+<li>
+<p>Describe the fetch–decode–execute cycle in your own words.</p>
+</li>
+<li>
+<p>Why is the fetch–decode–execute cycle a simplified model rather than a complete description of modern CPUs?</p>
+</li>
+<li>
+<p>What are CPU registers, and why are they important?</p>
+</li>
+<li>
+<p>How do CPU caches improve performance?</p>
+</li>
+<li>
+<p>What is the difference between a cache hit and a cache miss?</p>
+</li>
+<li>
+<p>Why does higher clock speed not always mean better real-world performance?</p>
+</li>
+<li>
+<p>Why do additional CPU cores not automatically make every program faster?</p>
+</li>
+<li>
+<p>What is the difference between RAM and storage?</p>
+</li>
+<li>
+<p>What is input/output, and why can it become a performance bottleneck?</p>
+</li>
+<li>
+<p>What is an interrupt, and why are interrupts useful?</p>
+</li>
+<li>
+<p>How do system calls relate to operating system security?</p>
+</li>
+<li>
+<p>Give an example of a workload that is likely CPU-bound and one that is likely I/O-bound.</p>
+</li>
+<li>
+<p>Why might a system feel slow even when CPU usage is low?</p>
+</li>
+<li>
+<p>What security risks can arise from low-level execution behavior?</p>
+</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="lab-trace-program-execution-from-source-code-to-running-process">Lab: Trace Program Execution from Source Code to Running Process</h3><a class="sl-anchor-link" href="#lab-trace-program-execution-from-source-code-to-running-process"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Lab: Trace Program Execution from Source Code to Running Process”</span></a></div>
+<p>Choose a simple program or script, such as a command-line calculator, a “hello world” program, or a script that reads a small text file. The goal is not to analyze real machine code in detail, but to trace the layers involved in execution.</p>
+<p>Complete the following steps:</p>
+<ol>
+<li>
+<p>Identify the language used by the program.</p>
+</li>
+<li>
+<p>Determine whether the language is usually compiled, interpreted, bytecode-based, or hybrid.</p>
+</li>
+<li>
+<p>Identify what program or runtime starts when the code runs.</p>
+</li>
+<li>
+<p>Observe the running process using a basic system tool:</p>
+<ul>
+<li>
+<p>On Windows, use Task Manager or Resource Monitor.</p>
+</li>
+<li>
+<p>On macOS, use Activity Monitor.</p>
+</li>
+<li>
+<p>On Linux, use <code dir="auto">top</code>, <code dir="auto">htop</code>, or a system monitor.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Note whether the program mostly uses CPU, waits for input, reads a file, or exits quickly.</p>
+</li>
+<li>
+<p>Identify at least three resources involved in execution, such as CPU, RAM, storage, terminal, runtime, operating system, or file system.</p>
+</li>
+<li>
+<p>Write a short explanation of what likely happened between starting the program and seeing its result.</p>
+</li>
+</ol>
+<p>For an optional extension, compare two programs: one that performs many calculations and one that reads or writes a file. Observe whether their CPU and I/O behavior differs.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Understanding Computer Science and Modern Computing</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Binary, Logic, and Data Representation</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

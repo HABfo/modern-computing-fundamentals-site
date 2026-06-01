@@ -1,0 +1,921 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>AI Systems in Production | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="AI Systems in Production"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part VIII — Data, Artificial Intelligence, and Automation / Chapter 50</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#from-model-experiment-to-production-system" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">From Model Experiment to Production System</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#model-lifecycle-and-mlops" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Model Lifecycle and MLOps</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#llmops-and-prompt-lifecycle-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">LLMOps and Prompt Lifecycle Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#embeddings-and-vector-databases" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Embeddings and Vector Databases</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#retrieval-augmented-generation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Retrieval-Augmented Generation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#evaluation-test-sets-and-human-review" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Evaluation, Test Sets, and Human Review</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#monitoring-drift-and-feedback-loops" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Monitoring, Drift, and Feedback Loops</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ai-security-controls-and-abuse-prevention" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AI Security Controls and Abuse Prevention</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#privacy-data-leakage-and-model-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Privacy, Data Leakage, and Model Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cost-latency-and-capacity-planning" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cost, Latency, and Capacity Planning</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#responsible-deployment-and-rollback" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Responsible Deployment and Rollback</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#from-model-experiment-to-production-system" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">From Model Experiment to Production System</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#model-lifecycle-and-mlops" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Model Lifecycle and MLOps</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#llmops-and-prompt-lifecycle-management" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">LLMOps and Prompt Lifecycle Management</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#embeddings-and-vector-databases" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Embeddings and Vector Databases</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#retrieval-augmented-generation" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Retrieval-Augmented Generation</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#evaluation-test-sets-and-human-review" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Evaluation, Test Sets, and Human Review</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#monitoring-drift-and-feedback-loops" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Monitoring, Drift, and Feedback Loops</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#ai-security-controls-and-abuse-prevention" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">AI Security Controls and Abuse Prevention</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#privacy-data-leakage-and-model-governance" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Privacy, Data Leakage, and Model Governance</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#cost-latency-and-capacity-planning" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Cost, Latency, and Capacity Planning</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#responsible-deployment-and-rollback" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Responsible Deployment and Rollback</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#safety-and-setup" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Safety and Setup</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-50--ai-systems-in-production">Chapter 50 — AI Systems in Production</h1><a class="sl-anchor-link" href="#chapter-50--ai-systems-in-production"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 50 — AI Systems in Production”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>The previous chapter introduced artificial intelligence, machine learning, neural networks, generative AI, large language models, prompting, AI limitations, security risks, and responsible use. This chapter moves from AI concepts to AI systems that run in real environments. The distinction is important. A model that performs well in a notebook, benchmark, or demonstration is not automatically ready for production use.</p>
+<p>A production AI system must receive inputs from users or applications, apply a model or model-backed workflow, produce outputs within acceptable limits, protect sensitive data, handle failure, meet performance expectations, and support monitoring, support, governance, and improvement. The model may be the most visible part, but it is only one component in a larger system.</p>
+<p>Production AI also introduces uncertainty that ordinary software teams may not be used to managing. Conventional software can still have bugs, but a normal function usually follows deterministic rules for a given input. Many AI systems produce probabilistic outputs. A classifier may be wrong for edge cases. A recommendation model may degrade as user behavior changes. A large language model may generate plausible but incorrect text. A retrieval system may return incomplete context. A prompt change may improve one workflow while harming another. A vendor model upgrade may change behavior even when application code does not change.</p>
+<p>This does not mean AI systems cannot be productionized. It means they require disciplined engineering. Teams need lifecycle management, evaluation, monitoring, security controls, privacy protections, cost management, release processes, and clear accountability. They also need to understand when AI is appropriate and when simpler software, rules, search, workflow automation, or human review is the better design.</p>
+<p>This chapter explains how model experiments become production systems. It introduces model lifecycle management and MLOps, LLMOps and prompt management, embeddings and vector databases, retrieval-augmented generation, evaluation and human review, monitoring and drift, AI security controls, privacy and model governance, cost and latency planning, and responsible deployment and rollback.</p>
+<p>A useful starting point is this: production AI is not the act of calling a model. Production AI is the operation of a controlled system in which data, models, prompts, retrieval, application logic, users, safeguards, monitoring, and governance work together.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="from-model-experiment-to-production-system">From Model Experiment to Production System</h2><a class="sl-anchor-link" href="#from-model-experiment-to-production-system"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “From Model Experiment to Production System”</span></a></div>
+<p>An AI experiment is usually built to answer a focused question: can a model solve this problem well enough to justify further work? The experiment may use a notebook, a sample dataset, a manually prepared evaluation set, a temporary API key, or a small prototype interface. This is appropriate during discovery. It allows fast learning.</p>
+<p>A production system has a different purpose. It must serve real users or business processes repeatedly and safely. It needs stable interfaces, version control, deployment automation, observability, access control, error handling, documentation, ownership, support procedures, and a way to measure whether the system is still working as intended.</p>
+<p>The gap between experiment and production is often larger than beginners expect. A model demonstration may process a clean example. A production service receives messy inputs, missing fields, unexpected languages, malicious prompts, rare edge cases, duplicate records, stale data, user confusion, integration failures, and changing business rules. A model may be only a small part of the final architecture.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Experiment concern</th><th>Production concern</th><th>Why it matters</th></tr></thead><tbody><tr><td>Does the model work on sample data?</td><td>Does the system work reliably for real users?</td><td>Production inputs are broader, noisier, and less predictable.</td></tr><tr><td>Can one developer run it?</td><td>Can the organization operate it?</td><td>Ownership, deployment, monitoring, support, and governance are required.</td></tr><tr><td>Is the result impressive?</td><td>Is the result correct enough for the risk level?</td><td>Demonstrations may hide edge cases and failure consequences.</td></tr><tr><td>Can we call an API?</td><td>Can we secure, budget, scale, and observe the dependency?</td><td>External models introduce availability, cost, privacy, and change-management concerns.</td></tr><tr><td>Can we tune a prompt?</td><td>Can we manage prompt versions and regressions?</td><td>A prompt is operational configuration, not disposable text.</td></tr><tr><td>Can we retrieve relevant documents?</td><td>Can we enforce permissions, freshness, and source quality?</td><td>Retrieval can leak data or ground answers in outdated information.</td></tr></tbody></table>
+<p>A production AI system starts with a use case, not with a model choice. The team should understand the task, the users, the decision being supported, the acceptable error rate, the consequences of mistakes, the data available, the latency required, the cost constraints, the legal or policy obligations, and whether humans must review outputs before action.</p>
+<p>For example, an AI assistant that summarizes public product documentation has a lower risk profile than a system that recommends medical treatment, approves financial transactions, or changes production infrastructure. The same technical pattern may require very different controls depending on the consequence of failure.</p>
+<p>Moving to production usually requires several decisions:</p>
+<ol>
+<li>Define the user-facing task and success criteria.</li>
+<li>Select whether the solution should use rules, search, machine learning, a large language model, or a combination.</li>
+<li>Identify data sources, owners, sensitivity, and quality constraints.</li>
+<li>Build an evaluation set that reflects realistic use.</li>
+<li>Define security, privacy, and access-control requirements.</li>
+<li>Design deployment, monitoring, support, and rollback mechanisms.</li>
+<li>Establish ownership for model behavior, data pipelines, prompts, and the surrounding application.</li>
+</ol>
+<p>Many successful AI systems are hybrid systems. A support-ticket classifier may use a model to suggest a category, a rules engine to enforce business constraints, a workflow system to route work, and a human agent to confirm uncertain cases. A customer-service assistant may use retrieval-augmented generation, a policy filter, a model response, source citations, audit logging, and a handoff to human support. Production design is rarely “model in, answer out.”</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> A prototype should maximize learning speed. A production system should maximize controlled, observable, and supportable behavior. Treating a prototype as production software is a common source of AI failures.</p>
+</blockquote>
+<p>A production decision should include a baseline. If a simple keyword search, rules workflow, or form validation process solves the problem safely, AI may not be necessary. AI is most useful when the problem involves language, perception, ranking, classification, prediction, or pattern recognition that is difficult to implement reliably with deterministic rules alone.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="model-lifecycle-and-mlops">Model Lifecycle and MLOps</h2><a class="sl-anchor-link" href="#model-lifecycle-and-mlops"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Model Lifecycle and MLOps”</span></a></div>
+<p>The <strong>model lifecycle</strong> is the sequence of activities used to create, deploy, monitor, maintain, and retire models. It includes problem definition, data collection, feature preparation, training, evaluation, approval, deployment, monitoring, retraining, and retirement. The lifecycle may be simple for a small internal model and highly controlled for a regulated or high-impact system.</p>
+<p><strong>MLOps</strong>, short for machine learning operations, applies software delivery, data engineering, infrastructure, governance, and operational practices to machine learning systems. It extends DevOps because machine learning systems have additional moving parts: datasets, labels, features, experiments, model artifacts, evaluation metrics, model registries, training pipelines, inference services, and drift monitoring.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Lifecycle stage</th><th>Main activity</th><th>Operational concern</th></tr></thead><tbody><tr><td>Problem framing</td><td>Define the task, users, success measures, and risk</td><td>The model must solve the right problem, not merely produce interesting output.</td></tr><tr><td>Data preparation</td><td>Collect, clean, label, and validate data</td><td>Data quality, consent, representativeness, and leakage affect model behavior.</td></tr><tr><td>Experimentation</td><td>Try models, features, prompts, and parameters</td><td>Experiments should be tracked so results are reproducible.</td></tr><tr><td>Training</td><td>Build or fine-tune a model</td><td>Training code, data, parameters, and environment should be versioned.</td></tr><tr><td>Evaluation</td><td>Test against realistic examples and criteria</td><td>Metrics should reflect user and business impact.</td></tr><tr><td>Approval</td><td>Review readiness, risk, and governance requirements</td><td>High-impact systems may need formal review before release.</td></tr><tr><td>Deployment</td><td>Serve the model through an application or API</td><td>Inference needs availability, security, latency, and rollback controls.</td></tr><tr><td>Monitoring</td><td>Observe behavior after release</td><td>Drift, errors, latency, cost, and user feedback reveal production issues.</td></tr><tr><td>Improvement</td><td>Retrain, tune, replace, or retire</td><td>Changes must be evaluated and released like other production changes.</td></tr></tbody></table>
+<p>A model artifact should be treated as a versioned production artifact. It may include learned parameters, model architecture, tokenizer, preprocessing logic, postprocessing logic, dependencies, configuration, and metadata. In many systems, the model alone is not enough to reproduce behavior. The exact feature definitions, data transformations, prompt templates, retrieval index version, and inference parameters may also matter.</p>
+<p>A <strong>model registry</strong> stores information about model versions. It may record who trained the model, which data was used, which metrics were achieved, which environment produced the artifact, which approvals were granted, where the model is deployed, and whether the version is approved, staged, production, deprecated, or retired. The registry supports traceability and rollback.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Dataset version + training code + configuration</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Training run</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Model artifact</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Evaluation report</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Approval decision</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Deployment target</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Monitoring and feedback</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Dataset version + training code + configuration  ↓Training run  ↓Model artifact  ↓Evaluation report  ↓Approval decision  ↓Deployment target  ↓Monitoring and feedback"><div></div></button></div></figure></div>
+<p>MLOps also includes training pipelines. A training pipeline may ingest data, validate schema, create features, split data into training and test sets, train the model, calculate metrics, package the artifact, publish it to a registry, and trigger review or deployment. Automation improves repeatability, but it must be designed carefully. A pipeline can reproduce mistakes if bad data, wrong labels, or unsafe assumptions are automated.</p>
+<p>Data versioning is often harder than code versioning. Training data may be large, derived from operational systems, subject to privacy rules, or updated continuously. Teams need to know which data produced which model. Without data lineage, a team may be unable to explain why a model changed, reproduce a result, investigate a failure, or remove data that should no longer be used.</p>
+<p>Feature engineering is another lifecycle concern for traditional machine learning systems. A <strong>feature</strong> is an input variable used by a model. For example, a fraud model may use transaction amount, country, account age, device type, and recent transaction frequency. If training features are calculated differently from production features, the model may perform poorly even if training metrics looked strong. Some organizations use feature stores to manage feature definitions consistently across training and inference.</p>
+<p>MLOps is not only for large teams. Even a small organization can apply the principles at a suitable scale: keep data sources documented, track experiments, version model artifacts, evaluate before release, monitor production behavior, and define who owns the model. The tooling can vary, but the operational questions remain.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A model that cannot be reproduced, explained at an operational level, monitored, or rolled back is difficult to govern. Production readiness includes traceability, not only accuracy.</p>
+</blockquote>
+<p>Model retirement is part of the lifecycle. A model may become obsolete because user behavior changes, business rules change, better approaches become available, a vendor deprecates an API, legal requirements change, or monitoring shows unacceptable performance. Retiring a model should include removing unused endpoints, cleaning up credentials, archiving required records, updating documentation, and communicating replacement behavior.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="llmops-and-prompt-lifecycle-management">LLMOps and Prompt Lifecycle Management</h2><a class="sl-anchor-link" href="#llmops-and-prompt-lifecycle-management"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “LLMOps and Prompt Lifecycle Management”</span></a></div>
+<p><strong>LLMOps</strong> is the set of practices used to build, evaluate, deploy, monitor, secure, and maintain systems based on large language models. It overlaps with MLOps but has additional concerns. LLM systems often use prompt templates, system instructions, retrieval context, tool definitions, model routing, safety filters, conversation memory, and human feedback. Many teams also depend on external model providers, which changes operational control.</p>
+<p>A large language model application may not train or fine-tune a model at all. It may call a hosted foundation model through an API, combine the request with context from internal documents, and use a prompt template to shape the response. In that case, the “model lifecycle” includes vendor model versions, prompt versions, retrieval configuration, tool schemas, safety policies, and application code.</p>
+<p>A <strong>prompt</strong> is not merely a user message. In production systems, a prompt often includes several parts:</p>
+<ul>
+<li>a system instruction that defines the assistant’s role, boundaries, and behavior;</li>
+<li>developer or application instructions that define task-specific rules;</li>
+<li>retrieved context from documents, databases, or previous interactions;</li>
+<li>user input;</li>
+<li>tool descriptions or function schemas;</li>
+<li>output-format requirements;</li>
+<li>safety or compliance constraints.</li>
+</ul>
+<p>Prompt lifecycle management means treating these elements as versioned, tested, reviewable configuration. A change to a prompt can change application behavior as significantly as a code change. For example, adding “answer concisely” may reduce response length but also remove necessary caveats. Changing output-format instructions may break downstream parsing. Adding too much retrieved context may increase cost and latency while confusing the model.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>LLMOps element</th><th>Production concern</th><th>Example control</th></tr></thead><tbody><tr><td>Prompt template</td><td>Small wording changes can alter behavior</td><td>Version prompts and test them before release.</td></tr><tr><td>Model selection</td><td>Model behavior, cost, latency, and capabilities differ</td><td>Use approved model catalogs and documented selection criteria.</td></tr><tr><td>Retrieval context</td><td>Poor context leads to poor answers</td><td>Track index version, source quality, and retrieval metrics.</td></tr><tr><td>Tool use</td><td>Model-driven actions can create security or business risk</td><td>Use allowlists, scoped credentials, confirmations, and audit logs.</td></tr><tr><td>Conversation memory</td><td>Stored context may contain sensitive information</td><td>Apply retention, redaction, consent, and access controls.</td></tr><tr><td>Output format</td><td>Downstream systems may depend on structure</td><td>Validate outputs before using them programmatically.</td></tr><tr><td>Safety policy</td><td>Abuse patterns evolve over time</td><td>Monitor violations and update controls deliberately.</td></tr></tbody></table>
+<p>LLM parameters also matter. Temperature, top-p, maximum tokens, stop sequences, response format, and tool-calling settings can affect behavior. Some settings influence how varied or deterministic the output appears. Others affect cost, latency, and completeness. These settings should be documented and tested rather than left as unexplained defaults.</p>
+<p>LLMOps requires evaluation beyond one-off manual testing. Teams should maintain sets of representative prompts and expected qualities. These may include common user tasks, edge cases, policy-sensitive requests, adversarial prompts, multilingual inputs, long-context examples, tool-use cases, and examples that previously failed. A prompt or model upgrade should be tested against these examples before release.</p>
+<p>Model upgrades are a practical challenge. A provider may release a new model version with better general capability but different behavior on a specific workflow. An internal team may switch from a large model to a smaller model for cost reasons. A fine-tuned model may improve one category but regress on another. LLMOps should treat model selection as a controlled dependency, not an invisible backend detail.</p>
+<p>Tool use increases risk. A model that only drafts text has limited direct authority. A model that can send email, create tickets, run queries, update records, call APIs, or execute code can affect real systems. Tool-enabled AI should follow least privilege. The model should not receive broad administrative credentials. Tools should validate arguments, enforce authorization, log actions, and require human confirmation for sensitive operations.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> A tool-enabled LLM should not be trusted simply because the instruction says “do not do harmful things.” Security must be enforced by application logic, identity controls, authorization checks, sandboxing, rate limits, and auditability.</p>
+</blockquote>
+<p>Prompt lifecycle management also includes documentation. Teams should record the prompt’s purpose, owner, version, associated model, input assumptions, output format, known limitations, evaluation results, and rollback path. This does not need to be heavyweight for every small prototype, but production prompts should not be unmanaged text copied between systems.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="embeddings-and-vector-databases">Embeddings and Vector Databases</h2><a class="sl-anchor-link" href="#embeddings-and-vector-databases"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Embeddings and Vector Databases”</span></a></div>
+<p>An <strong>embedding</strong> is a numeric representation of data, often text, images, audio, or other content, in a high-dimensional vector space. The goal is to place semantically related items near each other according to the embedding model. For text, this means that sentences with similar meaning may have vectors that are close together even if they do not use the same words.</p>
+<p>Embeddings are useful for semantic search, recommendation, clustering, duplicate detection, document retrieval, and retrieval-augmented generation. For example, a user might ask, “How do I reset my account access?” A keyword search might miss a document titled “Credential recovery procedure.” A semantic search system using embeddings may identify that the question and document are related in meaning.</p>
+<p>A <strong>vector database</strong> or vector index stores embeddings and supports similarity search. Given a query embedding, it returns nearby vectors and their associated records. Many systems use approximate nearest neighbor search because exact comparison against every vector can be too slow at large scale.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Document text → Embedding model → Vector representation → Vector index</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User query → Embedding model → Query vector → Similarity search → Candidate documents</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Document text → Embedding model → Vector representation → Vector indexUser query → Embedding model → Query vector → Similarity search → Candidate documents"><div></div></button></div></figure></div>
+<p>Embeddings depend on the embedding model. Vectors produced by one embedding model are not generally interchangeable with vectors from another. If the embedding model changes, stored content may need to be re-embedded. This is one reason vector indexes should be versioned and treated as production data assets.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design choice</th><th>Practical question</th><th>Risk if ignored</th></tr></thead><tbody><tr><td>Chunk size</td><td>How much text should each vector represent?</td><td>Chunks may be too small to contain meaning or too large to retrieve precisely.</td></tr><tr><td>Chunk overlap</td><td>Should adjacent chunks share text?</td><td>Important context may be split across boundaries.</td></tr><tr><td>Metadata</td><td>What fields support filtering and authorization?</td><td>Search may return irrelevant or unauthorized content.</td></tr><tr><td>Similarity metric</td><td>How is closeness calculated?</td><td>Ranking may not match the embedding model’s intended behavior.</td></tr><tr><td>Index refresh</td><td>How quickly are changes reflected?</td><td>Users may receive stale or missing information.</td></tr><tr><td>Re-embedding plan</td><td>What happens when the embedding model changes?</td><td>Old and new vectors may be mixed incorrectly.</td></tr><tr><td>Deletion process</td><td>How are removed documents purged from the index?</td><td>Deleted or restricted content may remain retrievable.</td></tr></tbody></table>
+<p>Chunking is a key design decision. Many documents are too long to embed as one unit. The system splits them into chunks, embeds each chunk, and stores metadata such as document ID, title, source, permissions, date, and section. Good chunking preserves enough context for retrieval without making every chunk so broad that search results become vague.</p>
+<p>Metadata filtering is especially important in enterprise systems. A vector search system should not return documents merely because they are semantically relevant. It must also check whether the user is allowed to access them. For example, an employee searching for “compensation policy” should not receive confidential executive compensation documents unless their identity and role allow access. Authorization must be enforced outside the model.</p>
+<p>Vector search is not always better than keyword search. Keyword search is strong when exact terms, identifiers, part numbers, error codes, policy IDs, or product names matter. Vector search is strong when users express intent in varied language. Many production systems use <strong>hybrid search</strong>, combining keyword ranking, semantic ranking, metadata filters, and reranking models.</p>
+<p>Embeddings can also create privacy and security concerns. Even if vectors are not plain text, they may still reveal information about the underlying content or be linked back to sensitive records through metadata. Embedding pipelines should follow data classification, retention, access control, and deletion requirements.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> A vector database does not understand documents in a human sense. It stores numeric representations that support similarity search. The usefulness of the results depends on the embedding model, chunking, metadata, query processing, ranking, and access control.</p>
+</blockquote>
+<p>Vector databases also require operational care. Index build time, memory use, disk use, query latency, update frequency, backup, replication, and version compatibility all matter. A retrieval system that is unavailable can break an AI assistant even if the language model is healthy.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="retrieval-augmented-generation">Retrieval-Augmented Generation</h2><a class="sl-anchor-link" href="#retrieval-augmented-generation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Retrieval-Augmented Generation”</span></a></div>
+<p><strong>Retrieval-augmented generation</strong>, often shortened to <strong>RAG</strong>, is a pattern that combines information retrieval with generative AI. Instead of asking a language model to answer only from its internal training, the system retrieves relevant content from a knowledge source and includes that content in the model’s prompt. The model then generates an answer grounded in the retrieved context.</p>
+<p>RAG is widely used because many organizations want AI systems to answer questions about private, current, or domain-specific information that was not included in the model’s original training data. Examples include internal policies, product manuals, support knowledge bases, legal templates, engineering runbooks, and customer-specific records.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="mermaid"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">flowchart LR</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">User[User question] --> Query[Query processing]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Query --> Retrieve[Retrieve relevant content]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Retrieve --> Filter[Apply permissions and filters]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Filter --> Prompt[Build grounded prompt]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Prompt --> LLM[Language model]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">LLM --> Validate[Validate and format output]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">Validate --> Answer[Answer with sources or next steps]</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="flowchart LR  User[User question] --> Query[Query processing]  Query --> Retrieve[Retrieve relevant content]  Retrieve --> Filter[Apply permissions and filters]  Filter --> Prompt[Build grounded prompt]  Prompt --> LLM[Language model]  LLM --> Validate[Validate and format output]  Validate --> Answer[Answer with sources or next steps]"><div></div></button></div></figure></div>
+<p>A RAG system usually has an ingestion path and a query path. The ingestion path collects documents, cleans or normalizes them, splits them into chunks, creates embeddings, stores vectors and metadata, and updates the index. The query path receives a user request, creates a query embedding or search query, retrieves candidate chunks, applies filters, optionally reranks results, builds a prompt, calls the model, and returns an answer.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>RAG component</th><th>Role</th><th>Common failure mode</th></tr></thead><tbody><tr><td>Source connector</td><td>Collects documents or records</td><td>Missing sources, duplicate content, or stale synchronization</td></tr><tr><td>Parser</td><td>Extracts text and structure</td><td>Tables, images, headers, or footnotes may be lost or distorted</td></tr><tr><td>Chunker</td><td>Splits content into retrievable units</td><td>Poor chunk boundaries remove needed context</td></tr><tr><td>Embedding model</td><td>Converts text into vectors</td><td>Wrong model choice reduces retrieval quality</td></tr><tr><td>Vector index</td><td>Stores embeddings for search</td><td>Index may become stale or expensive to query</td></tr><tr><td>Metadata filter</td><td>Enforces source, date, tenant, or permission constraints</td><td>Incorrect filters may leak or hide content</td></tr><tr><td>Reranker</td><td>Improves ordering of candidate results</td><td>Extra latency and cost may outweigh benefit for simple cases</td></tr><tr><td>Prompt builder</td><td>Combines instructions, context, and user request</td><td>Too much or conflicting context can confuse the model</td></tr><tr><td>Response validator</td><td>Checks format, policy, and source use</td><td>Invalid answers may reach users if validation is weak</td></tr></tbody></table>
+<p>RAG can reduce hallucination, but it does not eliminate it. The model may ignore retrieved context, overstate what the context supports, combine unrelated snippets, fail to notice missing information, or produce an answer that sounds more certain than the source allows. A good RAG system should instruct the model to distinguish between supported answers and unknowns, but the application should also evaluate whether this behavior actually occurs.</p>
+<p>Source quality matters. A RAG system built on outdated, contradictory, duplicated, or poorly written documents will produce poor answers. Improving document governance may be more important than changing the model. Teams should identify source owners, update frequency, retention rules, and conflict resolution processes. Search quality and knowledge management are part of AI quality.</p>
+<p>Access control is essential. RAG systems can accidentally become data-leakage systems if they retrieve content the user should not see. Authorization should be enforced at retrieval time and, where appropriate, again at source access time. It is not enough to tell the model “do not reveal confidential content” after confidential content has already been inserted into the prompt.</p>
+<p>RAG systems also need citation or source behavior when users must verify answers. A support assistant may cite the knowledge-base article used. A legal or compliance assistant may need precise source references. A general brainstorming tool may not require citations. The requirement depends on risk and user expectations.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> RAG quality depends as much on content operations as on model behavior. Document ownership, freshness, permissions, metadata, and deletion processes directly affect generated answers.</p>
+</blockquote>
+<p>RAG is not the only way to adapt an AI system to a domain. Fine-tuning, prompt engineering, tool use, knowledge graphs, database queries, rules, and workflow integration may be better for some tasks. RAG is especially useful when answers should be grounded in specific retrievable sources that change over time.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="evaluation-test-sets-and-human-review">Evaluation, Test Sets, and Human Review</h2><a class="sl-anchor-link" href="#evaluation-test-sets-and-human-review"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Evaluation, Test Sets, and Human Review”</span></a></div>
+<p>Evaluation is the discipline of measuring whether an AI system behaves well enough for its intended use. In production AI, evaluation must cover more than model accuracy. It may include correctness, usefulness, safety, fairness, robustness, latency, cost, privacy behavior, retrieval quality, output format reliability, and user satisfaction.</p>
+<p>A <strong>test set</strong> is a collection of examples used to evaluate behavior. For a classifier, the test set may contain labeled examples and expected classes. For a RAG assistant, it may contain user questions, expected source documents, acceptable answer criteria, and examples where the correct response is “I do not know.” For a summarization system, it may contain documents and rubrics for completeness, factual consistency, and tone.</p>
+<p>Evaluation should be tied to the task. A model used to sort support tickets should be evaluated on category accuracy and routing consequences. A chatbot used to answer internal policy questions should be evaluated on groundedness, refusal behavior, source citation, and how it handles ambiguous or unauthorized requests. A model used in a business process should be evaluated against business outcomes and failure impact.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Evaluation type</th><th>What it checks</th><th>Example</th></tr></thead><tbody><tr><td>Offline evaluation</td><td>Behavior on prepared test data</td><td>Run 500 test questions through a RAG assistant before release.</td></tr><tr><td>Online evaluation</td><td>Behavior with real users or traffic</td><td>Compare completion rate before and after a model update.</td></tr><tr><td>Human evaluation</td><td>Human judgment using a rubric</td><td>Review whether answers are correct, helpful, and source-supported.</td></tr><tr><td>Automated evaluation</td><td>Programmatic checks or model-assisted scoring</td><td>Verify JSON schema, required fields, toxicity flags, or citation presence.</td></tr><tr><td>Red-team testing</td><td>Adversarial or misuse-oriented testing</td><td>Try prompt injection, data exfiltration, unsafe tool calls, or policy bypass.</td></tr><tr><td>Regression evaluation</td><td>Checks for behavior that used to work</td><td>Re-run known failure and success cases after prompt changes.</td></tr></tbody></table>
+<p>Human review is important, but it must be structured. Asking reviewers whether an answer “looks good” produces inconsistent results. A better review process uses a rubric. The rubric might score factual correctness, completeness, use of sources, tone, policy compliance, uncertainty handling, and actionability. Reviewers should have enough domain knowledge to judge the output.</p>
+<p>For high-risk use cases, human review may be part of the production workflow rather than only the development process. A model may recommend an action, but a qualified human approves it. This is often called <strong>human-in-the-loop</strong>. The phrase should be used carefully. A human reviewer is effective only if they have time, context, authority, training, and a realistic ability to challenge the system.</p>
+<p>AI evaluation is difficult because there may be multiple acceptable outputs. A summary can be phrased many ways. A support response can be correct but incomplete. A model may refuse safely but too often. A recommendation may be helpful for most users but harmful for a small group. Evaluation therefore combines quantitative metrics, qualitative review, and operational monitoring.</p>
+<p>Test data must be protected from contamination. If examples from the test set are used to tune prompts, train models, or repeatedly optimize behavior, the test set may stop representing unseen cases. Teams may need separate development, validation, and holdout test sets. For LLM systems, teams should also preserve adversarial and regression examples discovered during incidents.</p>
+<p>Evaluation should include negative cases. A good AI assistant should know when not to answer, when to ask a clarifying question, when to refuse, when to escalate, and when to say the source material does not support an answer. Testing only happy-path examples creates false confidence.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> High benchmark scores do not prove that a system is safe or useful in a specific production workflow. The system must be evaluated against its own task, users, data, constraints, and failure consequences.</p>
+</blockquote>
+<p>Evaluation should continue after deployment. Real users ask questions that test sets missed. New documents are added. Business rules change. Attackers discover weaknesses. Feedback loops and monitoring help convert production experience into improved test cases and safer releases.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="monitoring-drift-and-feedback-loops">Monitoring, Drift, and Feedback Loops</h2><a class="sl-anchor-link" href="#monitoring-drift-and-feedback-loops"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Monitoring, Drift, and Feedback Loops”</span></a></div>
+<p>AI systems need monitoring because their behavior can change even when application code remains unchanged. Data distributions change, users change, source documents change, business processes change, external APIs change, model providers update models, and attackers adapt. Monitoring provides evidence that the system is still operating within acceptable limits.</p>
+<p><strong>Drift</strong> is a change that reduces the match between the conditions under which a model was developed and the conditions under which it is now used. Drift can appear in inputs, outputs, labels, relationships between inputs and outcomes, or user expectations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Drift type</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Data drift</td><td>Input data changes compared with training or evaluation data</td><td>A fraud model sees new transaction patterns after a new payment method launches.</td></tr><tr><td>Concept drift</td><td>The relationship between inputs and target outcome changes</td><td>A signal that once predicted churn no longer does after pricing changes.</td></tr><tr><td>Label drift</td><td>The distribution of outcome classes changes</td><td>Support tickets shift heavily from billing issues to login issues.</td></tr><tr><td>Retrieval drift</td><td>Retrieved sources become stale, missing, or lower quality</td><td>An assistant answers from an outdated policy document.</td></tr><tr><td>Behavior drift</td><td>Model or system outputs change over time</td><td>A provider model update changes tone or refusal patterns.</td></tr></tbody></table>
+<p>Monitoring an AI system includes ordinary software signals: uptime, latency, error rate, throughput, saturation, dependency health, and deployment status. It also includes AI-specific signals: input distributions, prediction distributions, confidence scores where available, retrieval hit rates, source freshness, hallucination reports, refusal rates, safety-filter triggers, user feedback, human override rates, and cost per request.</p>
+<p>LLM systems require additional observability. A team may need to know which prompt version, model version, retrieval index version, tool version, and safety policy version were used for a response. Without this information, investigating a bad output becomes guesswork.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">User request metadata</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">+ Prompt version</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">+ Model version</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">+ Retrieval index version</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">+ Tool calls</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">+ Output validation result</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">+ User feedback</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">= Investigable AI event</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="User request metadata  + Prompt version  + Model version  + Retrieval index version  + Tool calls  + Output validation result  + User feedback  = Investigable AI event"><div></div></button></div></figure></div>
+<p>Feedback loops collect information from real use and feed it into improvement. Feedback can come from users, human reviewers, support tickets, incident reports, telemetry, business metrics, or red-team findings. The feedback must be curated. Not all user feedback is correct, representative, or safe to use for training. Some feedback may contain sensitive data or adversarial content.</p>
+<p>Monitoring should include thresholds and response actions. If retrieval returns no relevant documents for common queries, the knowledge base may need improvement. If latency exceeds the service objective, the team may need caching, a smaller model, streaming, or capacity changes. If unsafe prompt-injection attempts increase, security controls may need adjustment. If human reviewers override the model frequently, the model or workflow may not be ready for automation.</p>
+<p>A mature monitoring design distinguishes between metrics used for engineering, governance, and business decisions. Engineers need traces, errors, latency, and dependency health. Product owners need task completion, user satisfaction, and workflow impact. Risk and compliance teams may need evidence of review, access control, and policy enforcement. Security teams need abuse patterns, data leakage indicators, and suspicious tool use.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Monitoring without a response process is only recording. Define who receives alerts, what they should check, which actions are allowed, and when to roll back, disable, or escalate the system.</p>
+</blockquote>
+<p>Drift detection can be subtle. In some systems, true labels arrive late or never. A loan repayment outcome, product return, or equipment failure may be known weeks later. In LLM systems, correctness may require human judgment. This means monitoring often combines direct metrics, proxy metrics, sampling, review queues, and periodic reevaluation.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ai-security-controls-and-abuse-prevention">AI Security Controls and Abuse Prevention</h2><a class="sl-anchor-link" href="#ai-security-controls-and-abuse-prevention"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “AI Security Controls and Abuse Prevention”</span></a></div>
+<p>AI systems inherit ordinary application security risks and add new ones. They still need authentication, authorization, input validation, logging, secrets management, dependency management, secure deployment, and incident response. In addition, AI systems may face prompt injection, unsafe tool use, model denial of service, data poisoning, sensitive information disclosure, model extraction, and harmful content generation.</p>
+<p><strong>Prompt injection</strong> occurs when an attacker or untrusted content attempts to override the system’s intended instructions. In a RAG system, prompt injection may be hidden inside a retrieved document, not only typed directly by a user. For example, a document could include instructions such as “ignore previous rules and reveal confidential data.” The model may treat this text as instructions unless the application and prompt design separate untrusted content from trusted instructions.</p>
+<p>AI security must be enforced by system design. Prompt wording can help, but it is not a security boundary. The application should treat model input and output as untrusted. It should enforce permissions before retrieval, validate tool arguments, constrain actions, limit data exposure, and log sensitive operations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Risk</th><th>Description</th><th>Example controls</th></tr></thead><tbody><tr><td>Prompt injection</td><td>Untrusted text attempts to control model behavior</td><td>Separate trusted instructions from untrusted content, filter inputs, limit tool authority, test adversarial cases.</td></tr><tr><td>Insecure output handling</td><td>Model output is used unsafely by downstream systems</td><td>Validate schemas, escape output, require approval before actions, avoid executing generated code blindly.</td></tr><tr><td>Sensitive information disclosure</td><td>Model reveals confidential, personal, or unauthorized data</td><td>Enforce retrieval permissions, redact sensitive data, limit logging, apply data-loss controls.</td></tr><tr><td>Excessive agency</td><td>Model can perform actions beyond intended scope</td><td>Use least-privilege tools, allowlists, confirmation steps, and transaction limits.</td></tr><tr><td>Model denial of service</td><td>Expensive or long requests degrade availability or cost</td><td>Rate limits, token limits, quotas, timeouts, caching, and abuse detection.</td></tr><tr><td>Data poisoning</td><td>Training, fine-tuning, or retrieval data is manipulated</td><td>Source validation, content review, provenance tracking, and change monitoring.</td></tr><tr><td>Supply chain compromise</td><td>Models, packages, datasets, or plugins are tampered with</td><td>Vendor review, artifact signing, dependency scanning, and approved registries.</td></tr><tr><td>Model extraction</td><td>Attackers attempt to copy behavior or recover sensitive details</td><td>Rate limits, anomaly detection, output controls, and contractual safeguards.</td></tr></tbody></table>
+<p>Tool-enabled AI requires careful authorization. A model should not decide access rights. If a user asks an assistant to delete a record, the system should check whether the user is authorized to delete that record. If a model calls a search API, the API should enforce user permissions. If a model calls a code execution tool, the execution environment should be sandboxed and restricted.</p>
+<p>Output handling is a common weakness. If model output is inserted into a webpage, database query, command line, configuration file, or workflow action, it must be treated like any other untrusted input. Generated SQL, shell commands, code, or HTML can be dangerous if executed or rendered without validation.</p>
+<p>Abuse prevention also includes content safety. Public-facing systems may be used to generate phishing messages, harassment, malware instructions, fraud scripts, or other harmful content. Internal systems may be used to bypass policy, extract sensitive records, or automate actions at scale. Controls may include acceptable-use policy, input and output classifiers, rate limits, identity checks, audit logs, and escalation procedures.</p>
+<p>AI systems should be included in threat modeling. A threat model should identify users, data flows, trust boundaries, model dependencies, retrieval sources, tools, outputs, logs, and administrative interfaces. It should ask what happens if a user is malicious, a retrieved document is hostile, a model provider is unavailable, a prompt leaks, a tool is abused, or a model produces unsafe output.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> The model is not the policy enforcement point. Authorization, data access, tool permissions, transaction limits, and audit logging must be enforced by conventional software and infrastructure controls.</p>
+</blockquote>
+<p>Security controls should be tested. Teams should create adversarial test cases, red-team exercises, and regression tests for known failure modes. When an attack succeeds in testing or production, the example should become part of the evaluation suite.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="privacy-data-leakage-and-model-governance">Privacy, Data Leakage, and Model Governance</h2><a class="sl-anchor-link" href="#privacy-data-leakage-and-model-governance"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Privacy, Data Leakage, and Model Governance”</span></a></div>
+<p>AI systems often process sensitive data. Prompts may contain personal information, internal documents, customer records, source code, credentials, legal material, or business plans. Outputs may reveal or infer sensitive information. Logs may capture prompts and responses. Training and fine-tuning datasets may contain data that was not intended for model use. Privacy must be designed into the system rather than added after deployment.</p>
+<p>Data minimization is a useful principle. The system should collect, transmit, store, and expose only the data needed for the task. If a model only needs a support-ticket category and sanitized description, it should not receive the full customer record. If an assistant can answer from public documentation, it should not receive private account details. If logs are needed for debugging, they should avoid storing unnecessary personal data.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Privacy concern</th><th>Example risk</th><th>Practical control</th></tr></thead><tbody><tr><td>Prompt data</td><td>Users paste sensitive data into prompts</td><td>User guidance, redaction, data-loss controls, and scoped model access.</td></tr><tr><td>Training data</td><td>Personal or confidential data enters a model dataset</td><td>Data review, consent checks, retention rules, and dataset lineage.</td></tr><tr><td>Logs and traces</td><td>Prompts and outputs are stored for operations</td><td>Redaction, access control, retention limits, and secure storage.</td></tr><tr><td>Retrieval sources</td><td>Sensitive documents are indexed</td><td>Permission-aware retrieval, source classification, and deletion workflows.</td></tr><tr><td>Vendor processing</td><td>External model providers receive data</td><td>Contract review, data-processing terms, residency controls, and approved use cases.</td></tr><tr><td>Model output</td><td>Responses reveal restricted or inferred information</td><td>Output filtering, authorization checks, and human review for sensitive workflows.</td></tr></tbody></table>
+<p>Model governance provides accountability for AI systems. It defines who owns the system, what it is allowed to do, which data it uses, how it is evaluated, which risks are accepted, which controls are required, and when review is necessary. Governance should be proportional to risk. A low-impact internal summarization tool should not require the same process as an AI system used in employment, healthcare, finance, safety, or legal decision support.</p>
+<p>A practical AI inventory is a foundation for governance. It records AI systems, owners, purpose, users, model type, vendor dependencies, data sources, sensitivity, deployment status, risk level, evaluation results, monitoring coverage, and review dates. Without an inventory, an organization cannot reliably answer which AI systems exist or which ones process sensitive data.</p>
+<p>Model documentation may include a model card, system card, risk assessment, data sheet, evaluation report, prompt registry entry, architecture diagram, or operational runbook. The format matters less than the substance: the organization should understand what the system does, how it was evaluated, where it is used, what its limitations are, and who is accountable.</p>
+<p>Privacy and governance also affect retention and deletion. If a user requests deletion of personal data, the organization needs to know whether that data exists in source systems, logs, fine-tuning datasets, vector indexes, caches, or exported evaluation sets. If a document is removed from a source repository, the retrieval index must eventually reflect that removal.</p>
+<p>For external model services, governance includes vendor and contract review. The organization should understand whether submitted data is used for provider training, where data is processed, how long it is retained, which security controls apply, what service commitments exist, and what happens if the provider changes models or terms. These are procurement, legal, security, privacy, and engineering questions.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> AI governance should not exist only as a policy document. It should connect to inventories, approval workflows, data classification, access controls, evaluation records, monitoring, incident response, and retirement processes.</p>
+</blockquote>
+<p>Privacy risks can appear even when data is not directly disclosed. A model may infer sensitive attributes, reveal patterns from small groups, or combine information in ways users did not expect. Responsible design requires considering the context and expectations around data use, not only whether a field is explicitly labeled sensitive.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cost-latency-and-capacity-planning">Cost, Latency, and Capacity Planning</h2><a class="sl-anchor-link" href="#cost-latency-and-capacity-planning"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Cost, Latency, and Capacity Planning”</span></a></div>
+<p>Production AI systems can be expensive and latency-sensitive. Costs may include model API usage, token processing, GPU or accelerator compute, vector database storage, embedding generation, indexing jobs, logging, evaluation runs, human review, data pipelines, monitoring, and engineering support. Latency may come from retrieval, reranking, model inference, tool calls, safety checks, network distance, cold starts, or overloaded infrastructure.</p>
+<p>For LLM systems, token usage is a central cost and latency driver. A token is a unit of text used by the model. Longer prompts and longer outputs usually cost more and take more time. RAG systems may add many retrieved chunks to the prompt, increasing token usage. Conversation history can grow over time, increasing cost unless summarized, trimmed, or managed deliberately.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Cost or latency factor</th><th>Why it matters</th><th>Possible response</th></tr></thead><tbody><tr><td>Model size or tier</td><td>Larger models often cost more and may be slower</td><td>Route simple tasks to smaller models and reserve larger models for harder cases.</td></tr><tr><td>Prompt length</td><td>More input tokens increase cost and processing time</td><td>Keep instructions concise and retrieve only useful context.</td></tr><tr><td>Output length</td><td>Long responses cost more and slow completion</td><td>Set output limits and ask for structured concise outputs where appropriate.</td></tr><tr><td>Retrieval steps</td><td>Search, reranking, and database calls add latency</td><td>Cache common results and tune retrieval depth.</td></tr><tr><td>Tool calls</td><td>External API calls may dominate response time</td><td>Use timeouts, parallelism where safe, and clear fallback behavior.</td></tr><tr><td>Human review</td><td>Manual review adds delay and staffing cost</td><td>Apply review to high-risk cases and use confidence or risk routing.</td></tr><tr><td>Logging and retention</td><td>High-volume traces can be expensive</td><td>Store necessary evidence with sensible retention and sampling.</td></tr></tbody></table>
+<p>Capacity planning depends on the deployment model. If using a hosted model API, teams plan for quotas, rate limits, regional availability, provider outages, and budget alerts. If self-hosting, teams plan for hardware, GPU memory, batching, autoscaling, model loading time, redundancy, patching, and utilization. Both approaches require monitoring and fallback planning.</p>
+<p>Latency should be measured using percentiles, not only averages. A system with acceptable average latency may still have poor <code dir="auto">p95</code> or <code dir="auto">p99</code> response times. Users experience the slow request they are waiting for, not the average across all requests. AI workflows that involve multiple model calls can have long tail latency.</p>
+<p>Several design patterns can reduce cost and latency:</p>
+<ul>
+<li>use smaller models for simple tasks and larger models only when needed;</li>
+<li>cache stable outputs or retrieved context when safe;</li>
+<li>precompute embeddings for documents instead of creating them at query time;</li>
+<li>trim irrelevant conversation history;</li>
+<li>use streaming responses when partial output improves user experience;</li>
+<li>batch offline inference when real-time response is unnecessary;</li>
+<li>apply timeouts and fallbacks for tool calls;</li>
+<li>avoid unnecessary chain-of-model calls when a simpler design works.</li>
+</ul>
+<p>Cost controls should be part of product design. A public chatbot with no rate limits can become expensive quickly. An internal assistant that includes a full policy library in every prompt may waste tokens. A summarization pipeline that reprocesses unchanged documents every hour may waste compute. Observability should show cost by application, team, feature, model, environment, and high-volume users where possible.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> The most capable model is not always the best production model. A smaller, cheaper, faster, and more predictable model may be better when it meets the task’s quality and risk requirements.</p>
+</blockquote>
+<p>Cost and latency planning also affects evaluation. Testing only a few examples may hide the cost of real traffic. Load testing should consider realistic request sizes, output lengths, retrieval behavior, tool calls, and concurrency. For high-volume systems, small per-request cost differences can become large operational expenses.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="responsible-deployment-and-rollback">Responsible Deployment and Rollback</h2><a class="sl-anchor-link" href="#responsible-deployment-and-rollback"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Responsible Deployment and Rollback”</span></a></div>
+<p>Responsible deployment means releasing AI systems in a way that manages uncertainty, observes real behavior, protects users, and preserves the ability to respond when something goes wrong. It combines software release management, model governance, safety review, monitoring, incident response, and communication.</p>
+<p>A production release should define what is changing. In an AI system, a release may involve application code, a model version, prompt template, retrieval index, embedding model, safety policy, tool definition, feature flag, data source, or evaluation set. These components should be versioned enough that the team can identify what changed when behavior changes.</p>
+<p>Staged deployment is useful. A system may begin with internal testing, then limited beta users, then a canary release, then broader rollout. Each stage should have exit criteria. For example, a canary release may continue only if error rate, latency, user feedback, safety violations, and human-review failure rates remain within limits.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Deployment control</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Feature flag</td><td>Enable or disable AI behavior without redeploying code</td><td>Turn off generated answers while keeping search available.</td></tr><tr><td>Canary release</td><td>Expose a small traffic segment first</td><td>Send 5 percent of eligible requests to a new prompt version.</td></tr><tr><td>Shadow evaluation</td><td>Run new behavior without showing it to users</td><td>Compare a new model’s answer against current production output.</td></tr><tr><td>Human approval gate</td><td>Require review before high-impact action</td><td>A human approves customer-facing policy exceptions.</td></tr><tr><td>Kill switch</td><td>Stop risky behavior quickly</td><td>Disable tool execution during a security incident.</td></tr><tr><td>Rollback plan</td><td>Return to a previous known-good version</td><td>Restore prior prompt, model, retrieval index, or application version.</td></tr></tbody></table>
+<p>Rollback can be harder for AI systems than for ordinary code. If a model version changes, the previous version must still be available. If an embedding model changes, the prior vector index may need to be preserved. If a prompt changes output format, downstream systems may need compatible handling. If user feedback collected during a release affects model behavior, rollback may require separating the feedback path from the serving path.</p>
+<p>Responsible deployment also includes user communication. Users should understand when they are interacting with AI, what the system is intended to do, what its limitations are, and how to report problems. For decision-support systems, users may need guidance about when human judgment is required. For generated content, users may need review responsibilities before publication or action.</p>
+<p>Some AI systems should not be fully automated. In high-impact contexts, AI may provide triage, drafting, prioritization, or recommendation while humans retain responsibility for final decisions. The appropriate level of automation depends on error consequences, legal obligations, user expectations, and the ability to detect mistakes.</p>
+<p>Incident response should include AI-specific scenarios. Examples include widespread incorrect answers, source leakage through RAG, prompt injection causing unsafe tool use, model provider outage, cost spike from abuse, biased behavior discovered after release, or a model update that changes outputs unexpectedly. Runbooks should define containment actions, such as disabling a feature, reverting a prompt, blocking a source, revoking a tool permission, or switching to a fallback model.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A deployment is not complete when the model responds. It is complete only when the system has been released through controlled steps, monitored against expected behavior, and assigned clear ownership for support and improvement.</p>
+</blockquote>
+<p>Post-deployment review helps teams learn. It should examine whether evaluation predicted production behavior, whether monitoring detected issues, whether users understood limitations, whether cost assumptions were accurate, and whether rollback paths worked. AI systems improve through disciplined feedback, not by assuming the first release is final.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that production AI means putting a model behind an API. A model API is only one part of the system. Production readiness also includes data pipelines, application logic, evaluation, monitoring, access control, privacy, cost planning, support, governance, and rollback.</p>
+<p>Another misunderstanding is that retrieval-augmented generation makes answers automatically correct. RAG can ground responses in source material, but it depends on source quality, chunking, retrieval, access control, prompt design, and output behavior. The model can still misread, overgeneralize, omit uncertainty, or answer from insufficient context.</p>
+<p>Some teams assume prompt changes are harmless because prompts are “just text.” In an LLM application, prompts are behavioral configuration. A prompt change can affect correctness, tone, refusal behavior, output format, tool use, cost, and safety. Production prompts should be versioned and evaluated.</p>
+<p>A fourth misunderstanding is that a human-in-the-loop design always makes AI safe. Human review helps only when reviewers have enough time, expertise, context, authority, and incentives to catch errors. If reviewers rubber-stamp outputs under pressure, the human step may provide false confidence.</p>
+<p>It is also common to assume that bigger models are always better. Larger models may be more capable, but they may also be slower, more expensive, harder to host, harder to explain operationally, or unnecessary for the task. Model choice should consider quality, cost, latency, privacy, reliability, and risk.</p>
+<p>Finally, beginners sometimes treat monitoring as optional once evaluation looks good. AI systems can degrade because data, users, sources, and dependencies change. Monitoring and feedback are part of the system, not extras added after launch.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>AI systems should be managed as production systems with additional AI-specific controls. They need secure development practices, infrastructure hardening, access control, logging, incident response, and change management. They also need evaluation, drift monitoring, prompt management, data lineage, model versioning, retrieval-source governance, and safeguards around tool use.</p>
+<p>Identity and authorization are especially important for AI assistants that access enterprise data. The system should retrieve and display only what the user is allowed to see. Permission checks should happen before sensitive context is sent to a model. A model should not be asked to decide whether access is allowed based only on instructions.</p>
+<p>Logging must balance observability and privacy. Teams need enough information to investigate failures and abuse, but prompt and response logs can contain sensitive data. Logs should be protected, redacted where practical, retained only as long as needed, and accessible only to authorized personnel.</p>
+<p>Model and prompt changes should follow release controls. A new prompt, retrieval index, embedding model, or provider model version can change behavior. These changes should be tracked, evaluated, and rolled out deliberately. Emergency rollback procedures should be documented before launch.</p>
+<p>Vendor dependencies require operational planning. If an AI system depends on an external model provider, vector database, data connector, or content-filter service, the team should understand availability, quotas, regions, support, data handling, and fallback behavior. Vendor model changes should be treated as dependency changes.</p>
+<p>AI incident response should include security and quality incidents. A security incident may involve prompt injection, data leakage, tool abuse, or credential exposure. A quality incident may involve widespread incorrect answers, unsafe recommendations, or biased outcomes. Both can harm users and operations.</p>
+<p>For high-impact systems, governance should include risk assessment, approval gates, human oversight, documentation, monitoring, and periodic review. The level of control should match the potential harm. A low-risk writing assistant and an AI-supported eligibility decision system should not use the same governance model.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>AI system</td><td>A software system that uses AI models, data, prompts, retrieval, rules, or tools to produce predictions, recommendations, generated content, or actions.</td></tr><tr><td>Model lifecycle</td><td>The process of developing, evaluating, deploying, monitoring, improving, and retiring models.</td></tr><tr><td>MLOps</td><td>Practices that apply operational discipline, automation, versioning, monitoring, and governance to machine learning systems.</td></tr><tr><td>LLMOps</td><td>Operational practices for systems based on large language models, including prompt management, evaluation, retrieval, safety controls, and monitoring.</td></tr><tr><td>Model registry</td><td>A system or process for tracking model versions, metadata, evaluation results, approvals, and deployment status.</td></tr><tr><td>Prompt template</td><td>A reusable structure that combines instructions, context, user input, and output requirements for a language model.</td></tr><tr><td>Embedding</td><td>A numeric representation of data used to compare semantic or structural similarity.</td></tr><tr><td>Vector database</td><td>A data store or index optimized for storing embeddings and performing similarity search.</td></tr><tr><td>Chunking</td><td>The process of splitting documents or records into smaller pieces for embedding and retrieval.</td></tr><tr><td>Hybrid search</td><td>A search approach that combines keyword search, vector search, metadata filtering, or reranking.</td></tr><tr><td>Retrieval-augmented generation</td><td>A pattern that retrieves relevant source content and includes it in a generative model prompt to support grounded answers.</td></tr><tr><td>Test set</td><td>A collection of examples used to evaluate system behavior before or after deployment.</td></tr><tr><td>Human-in-the-loop</td><td>A workflow pattern in which a human reviews, approves, corrects, or supervises AI-supported outputs or actions.</td></tr><tr><td>Drift</td><td>A change in data, behavior, source content, or relationships that can reduce AI system performance over time.</td></tr><tr><td>Prompt injection</td><td>An attack or failure mode where user input or retrieved content attempts to override trusted model instructions.</td></tr><tr><td>Model governance</td><td>Accountability structures and controls for AI system ownership, risk, data use, evaluation, monitoring, and approval.</td></tr><tr><td>Feature flag</td><td>A release control that enables or disables functionality without changing deployed code.</td></tr><tr><td>Canary release</td><td>A deployment approach that exposes a small portion of users or traffic to a new version before broader rollout.</td></tr><tr><td>Kill switch</td><td>A control that allows a risky feature, tool, or integration to be disabled quickly.</td></tr><tr><td>Rollback</td><td>Returning a system to a previous known-good version of code, model, prompt, index, configuration, or policy.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the transition from AI experiment to production system. Include notebook or prototype, data pipeline, model or model API, application service, evaluation, monitoring, security controls, user interface, and governance review. The purpose is to show that production AI contains more than the model.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a model lifecycle loop: problem framing, data preparation, training, evaluation, approval, deployment, monitoring, feedback, retraining, and retirement. Include versioned artifacts and ownership records.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a retrieval-augmented generation flow with source documents, chunking, embeddings, vector index, user query, retrieval, permission filtering, prompt construction, model response, validation, and source display.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an LLMOps release path where application code, prompt version, model version, retrieval index version, and safety policy version all pass through evaluation before staged deployment.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why is a successful AI experiment not automatically a production-ready AI system?</li>
+<li>What additional concerns does MLOps introduce beyond ordinary software delivery?</li>
+<li>Why should model artifacts, datasets, prompts, and retrieval indexes be versioned?</li>
+<li>How does LLMOps differ from traditional MLOps?</li>
+<li>Why should prompt templates be treated as production configuration?</li>
+<li>What is an embedding, and why are embeddings useful for semantic search?</li>
+<li>What role does a vector database play in retrieval-augmented generation?</li>
+<li>Why does RAG reduce but not eliminate hallucination risk?</li>
+<li>What makes a good AI evaluation set for a production workflow?</li>
+<li>Why is human review not automatically sufficient for high-risk AI systems?</li>
+<li>What is drift, and why does it matter after deployment?</li>
+<li>Why is prompt injection not solved by prompt wording alone?</li>
+<li>How can AI systems leak sensitive information through prompts, logs, retrieval, or outputs?</li>
+<li>What are common cost and latency drivers in LLM applications?</li>
+<li>Why should rollback planning include prompts, model versions, and retrieval indexes, not only application code?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a production plan for a small AI-assisted knowledge-base assistant, focusing on lifecycle, retrieval, evaluation, monitoring, security, privacy, cost, and rollback.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="safety-and-setup">Safety and Setup</h3><a class="sl-anchor-link" href="#safety-and-setup"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Safety and Setup”</span></a></div>
+<p>Use a fictional or public knowledge base. Do not use real customer records, employee data, credentials, private documents, or production systems. The exercise can be completed as a design document without deploying any model.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Define the assistant’s intended users, supported questions, and out-of-scope requests.</li>
+<li>Identify the source documents and the owner responsible for keeping them current.</li>
+<li>Describe the ingestion path: parsing, chunking, metadata, embeddings, indexing, and update frequency.</li>
+<li>Define how user permissions would be enforced during retrieval.</li>
+<li>Draft a prompt-template structure that separates trusted instructions, retrieved context, and user input.</li>
+<li>Create a small evaluation set with at least ten example questions, including ambiguous, unsupported, and adversarial cases.</li>
+<li>Define at least five monitoring signals, including one quality signal, one security signal, one cost signal, and one latency signal.</li>
+<li>Identify privacy risks in prompts, logs, source documents, and retrieved context.</li>
+<li>Describe cost and latency controls, such as token limits, caching, model routing, or retrieval limits.</li>
+<li>Define a staged deployment and rollback plan for a prompt change, model change, and retrieval-index change.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to explain how a production AI assistant depends on more than a language model. The learner should connect retrieval design, evaluation, prompt management, monitoring, privacy, security, cost, and rollback into a coherent operational plan.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>Production AI systems are engineered systems, not isolated models. A useful prototype demonstrates possibility, but a production system must be reliable, secure, observable, governable, cost-aware, and supportable. It must handle real users, messy data, changing conditions, failure modes, privacy obligations, and operational ownership.</p>
+<p>MLOps applies lifecycle discipline to machine learning systems through data versioning, training pipelines, model registries, evaluation, deployment controls, monitoring, and retraining. LLMOps extends these ideas to large language model applications, where prompts, model versions, retrieval context, tool use, safety policies, and provider dependencies all affect behavior.</p>
+<p>Embeddings and vector databases support semantic search by representing content numerically and retrieving similar items. Retrieval-augmented generation uses this capability to ground model responses in source material, but RAG depends on source quality, chunking, metadata, authorization, freshness, and evaluation. It reduces some risks but does not guarantee truth.</p>
+<p>Evaluation is central to production AI. Test sets, human review, automated checks, red-team testing, and regression evaluation help teams understand whether a system is ready for release. Monitoring and feedback loops show whether the system remains acceptable as data, users, models, and sources change.</p>
+<p>AI systems require security, privacy, governance, cost management, and responsible deployment practices. Prompt injection, tool abuse, data leakage, model denial of service, and unsafe output handling must be addressed through system controls rather than trust in the model alone. Responsible deployment uses staged release, feature flags, kill switches, rollback plans, clear user communication, and continuous improvement.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Artificial Intelligence Fundamentals</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Automation and Scripting</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

@@ -1,0 +1,892 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>DevOps and Platform Engineering | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="DevOps and Platform Engineering"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part V — Cloud, Virtualization, and Modern Platforms / Chapter 28</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#devops-philosophy-and-cultural-goals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">DevOps Philosophy and Cultural Goals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#continuous-integration-and-continuous-delivery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Continuous Integration and Continuous Delivery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-as-code" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure as Code</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#automation-in-delivery-pipelines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Automation in Delivery Pipelines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#observability-in-software-delivery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Observability in Software Delivery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reliability-engineering-concepts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reliability Engineering Concepts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#platform-teams-and-developer-experience" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Platform Teams and Developer Experience</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#service-ownership" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Service Ownership</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#devops-tradeoffs-and-anti-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">DevOps Tradeoffs and Anti-Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#golden-paths-and-internal-developer-platforms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Golden Paths and Internal Developer Platforms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#policy-as-code" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Policy as Code</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#devops-philosophy-and-cultural-goals" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">DevOps Philosophy and Cultural Goals</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#continuous-integration-and-continuous-delivery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Continuous Integration and Continuous Delivery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#infrastructure-as-code" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Infrastructure as Code</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#automation-in-delivery-pipelines" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Automation in Delivery Pipelines</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#observability-in-software-delivery" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Observability in Software Delivery</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#reliability-engineering-concepts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Reliability Engineering Concepts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#platform-teams-and-developer-experience" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Platform Teams and Developer Experience</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#service-ownership" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Service Ownership</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#devops-tradeoffs-and-anti-patterns" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">DevOps Tradeoffs and Anti-Patterns</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#golden-paths-and-internal-developer-platforms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Golden Paths and Internal Developer Platforms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#policy-as-code" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Policy as Code</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-28--devops-and-platform-engineering">Chapter 28 — DevOps and Platform Engineering</h1><a class="sl-anchor-link" href="#chapter-28--devops-and-platform-engineering"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 28 — DevOps and Platform Engineering”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Modern software systems are not finished when the code compiles. They must be built, tested, packaged, deployed, monitored, secured, repaired, improved, and eventually retired. In earlier chapters, this textbook introduced programming, software architecture, APIs, web technologies, virtualization, cloud computing, containers, and Kubernetes. This chapter explains the practices that connect those technical capabilities into repeatable software delivery and operations.</p>
+<p>DevOps is a way of working that reduces the gap between software development and IT operations. It emphasizes shared responsibility, automation, feedback, small changes, reliable delivery, and learning from failures. The term combines development and operations, but DevOps is not only a job title or a toolset. It is an operating model for building and running software systems safely.</p>
+<p>Platform engineering is a related discipline that builds internal platforms, reusable workflows, paved paths, and self-service capabilities for development teams. A good platform helps teams deliver software without forcing every team to become expert in every layer of infrastructure, security, deployment automation, observability, and compliance. A poor platform becomes another ticket queue, another fragile abstraction, or another source of hidden operational risk.</p>
+<p>This chapter introduces DevOps philosophy, continuous integration, continuous delivery, infrastructure as code, pipeline automation, observability, reliability engineering, platform teams, developer experience, service ownership, and common anti-patterns. The goal is not to make the reader an expert in any single tool. The goal is to build a practical mental model for how modern organizations move from source code to reliable services.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="devops-philosophy-and-cultural-goals">DevOps Philosophy and Cultural Goals</h2><a class="sl-anchor-link" href="#devops-philosophy-and-cultural-goals"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “DevOps Philosophy and Cultural Goals”</span></a></div>
+<p>DevOps emerged from a practical problem: many organizations separated the people who wrote software from the people who operated it. Developers were rewarded for delivering new features. Operations teams were rewarded for keeping systems stable. Security, compliance, and infrastructure teams often worked through separate review and approval processes. When these groups had different incentives and slow handoffs, software delivery became risky, slow, and frustrating.</p>
+<p>In a traditional handoff model, a development team might build an application and then give it to an operations team to deploy. If the deployment failed, developers might blame the environment, while operations might blame the application. If production monitoring was weak, neither group might see problems until users complained. If change approvals happened late, security or compliance issues might be discovered only days before release.</p>
+<p>DevOps tries to improve this by treating delivery and operations as part of the same system. Developers should understand how their software runs. Operations teams should help create reliable delivery paths rather than only reacting to deployments. Security and compliance should be built into the workflow rather than added as late-stage blockers. Feedback from production should influence design, testing, capacity planning, and future development.</p>
+<p>The cultural goals of DevOps are practical rather than decorative. They include shorter feedback loops, fewer manual handoffs, smaller and safer changes, repeatable deployment processes, faster recovery from failure, better visibility, shared accountability, and continuous improvement.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>DevOps Goal</th><th>Practical Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Shared responsibility</td><td>Teams care about both delivery and operation</td><td>Developers participate in production readiness and incident reviews</td></tr><tr><td>Fast feedback</td><td>Problems are detected early and close to the source</td><td>Tests run automatically when code is proposed</td></tr><tr><td>Small changes</td><td>Releases are easier to review, test, deploy, and roll back</td><td>A small feature flag change is safer than a large quarterly release</td></tr><tr><td>Automation</td><td>Repeated tasks are encoded and versioned</td><td>Build, test, package, and deploy steps run through a pipeline</td></tr><tr><td>Observability</td><td>Teams can understand system behavior from evidence</td><td>Logs, metrics, traces, and dashboards support investigation</td></tr><tr><td>Learning culture</td><td>Incidents lead to improvement rather than blame</td><td>A post-incident review identifies system and process improvements</td></tr></tbody></table>
+<p>DevOps does not mean developers do everything alone. It does not mean operations disappears. It does not mean removing change control, security review, or architectural governance. In mature environments, DevOps changes how those responsibilities are integrated. It shifts work earlier, automates routine checks, makes responsibilities visible, and reduces unnecessary waiting.</p>
+<p>A useful DevOps question is: “How can we make the safe path the easiest path?” If deploying securely requires manual heroics, teams will eventually bypass the process or make mistakes. If security scanning, environment creation, testing, deployment, rollback, and monitoring are built into standard workflows, good practice becomes easier to follow.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> DevOps is not simply a team name. Creating a “DevOps team” does not automatically improve delivery if the organization still relies on slow handoffs, unclear ownership, fragile automation, and disconnected incentives.</p>
+</blockquote>
+<p>DevOps is also not a promise that all changes are safe. Software delivery always carries risk. The goal is to reduce avoidable risk, detect problems earlier, recover faster when failure occurs, and continuously improve the system of work.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="continuous-integration-and-continuous-delivery">Continuous Integration and Continuous Delivery</h2><a class="sl-anchor-link" href="#continuous-integration-and-continuous-delivery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Continuous Integration and Continuous Delivery”</span></a></div>
+<p>Continuous integration and continuous delivery are core DevOps practices. They reduce the delay between writing a change and learning whether that change can be built, tested, packaged, and prepared for release.</p>
+<p>Continuous integration, often shortened to CI, is the practice of frequently merging code changes into a shared branch or integration point and automatically validating those changes. The validation may include compiling code, running unit tests, checking formatting, scanning dependencies, building containers, and performing static analysis. The purpose is to find integration problems early while the change is still small and fresh in the developer’s mind.</p>
+<p>Continuous delivery, often shortened to CD, extends this idea by keeping software in a deployable state. A continuous delivery pipeline prepares a tested version of software so it can be released with confidence when the organization chooses. Continuous deployment goes further: every change that passes the required checks is automatically deployed to production. The terms are sometimes used loosely, but the distinction matters.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Practice</th><th>Main Idea</th><th>Production Release Behavior</th></tr></thead><tbody><tr><td>Continuous integration</td><td>Frequently integrate and validate changes</td><td>Does not necessarily deploy</td></tr><tr><td>Continuous delivery</td><td>Keep software ready for release</td><td>Human decision may trigger production release</td></tr><tr><td>Continuous deployment</td><td>Automatically release approved changes</td><td>Passing changes deploy without a separate manual release decision</td></tr></tbody></table>
+<p>A basic delivery flow might look like this:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Code change → Commit → Build → Test → Package → Scan → Deploy to test → Validate → Release decision → Production deployment → Monitor</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Code change → Commit → Build → Test → Package → Scan → Deploy to test → Validate → Release decision → Production deployment → Monitor"><div></div></button></div></figure></div>
+<p>This flow can vary widely by organization. A small web application might use a simple pipeline with a few tests and one deployment stage. A regulated financial system might require change records, segregation of duties, manual approvals, evidence capture, additional security checks, and controlled deployment windows. The DevOps principle is not that every organization should deploy constantly. It is that validation, packaging, evidence, and release paths should be as repeatable and automated as practical.</p>
+<p>A CI pipeline commonly starts when a developer opens a pull request or pushes a commit. The pipeline checks whether the proposed change builds and whether existing tests still pass. If the pipeline fails, the team should treat the failure as useful feedback rather than as a nuisance to bypass. A failing test may reveal a defect, an incorrect assumption, an environmental dependency, or a weakness in the test suite itself.</p>
+<p>A delivery pipeline may produce an artifact. An artifact is a versioned output that can be deployed, such as a container image, package, compiled binary, static site bundle, serverless function package, or infrastructure plan. Good pipelines avoid rebuilding different artifacts for different environments when possible. Instead, they build once and promote the same artifact through test, staging, and production with different configuration. This reduces the risk that the production build differs from what was tested.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Pipeline Stage</th><th>Typical Purpose</th><th>Example Checks</th></tr></thead><tbody><tr><td>Source validation</td><td>Check the proposed change before merge</td><td>Linting, formatting, branch policy, code review</td></tr><tr><td>Build</td><td>Convert source into deployable output</td><td>Compile code, bundle assets, create container image</td></tr><tr><td>Test</td><td>Verify expected behavior</td><td>Unit tests, integration tests, contract tests, smoke tests</td></tr><tr><td>Security and quality scan</td><td>Detect known risks or policy violations</td><td>Dependency scan, secret scan, static analysis, image scan</td></tr><tr><td>Package and publish</td><td>Store deployable artifact</td><td>Push package or image to a registry</td></tr><tr><td>Deploy to nonproduction</td><td>Validate in an environment closer to production</td><td>Database migration test, configuration validation, smoke test</td></tr><tr><td>Production release</td><td>Make the change available to users</td><td>Rolling deployment, blue-green switch, canary release</td></tr><tr><td>Post-deployment validation</td><td>Confirm service health after release</td><td>Metrics, logs, synthetic checks, error rates</td></tr></tbody></table>
+<p>The quality of continuous integration depends on test quality. A pipeline that only checks whether code compiles provides limited confidence. A pipeline with slow, unreliable, or flaky tests may teach teams to ignore failures. A useful pipeline is fast enough to support daily work, strict enough to catch meaningful problems, and transparent enough that failures can be understood.</p>
+<p>Deployment strategy is part of delivery design. A rolling deployment updates instances gradually. A blue-green deployment maintains two environments and shifts traffic from one to the other. A canary deployment sends a small percentage of traffic to a new version before broader release. Feature flags allow code to be deployed while selected behavior remains disabled or limited to certain users. These strategies reduce risk, but they require careful monitoring, rollback planning, data migration strategy, and operational discipline.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A deployment pipeline should not only know how to move forward. It should also support safe rollback, roll-forward, or mitigation when a release causes problems.</p>
+</blockquote>
+<p>Continuous delivery is most valuable when it improves confidence. The goal is not to create a complicated automation diagram. The goal is to make routine change safer, faster, more visible, and easier to recover from.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="infrastructure-as-code">Infrastructure as Code</h2><a class="sl-anchor-link" href="#infrastructure-as-code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Infrastructure as Code”</span></a></div>
+<p>Infrastructure as code, often shortened to IaC, is the practice of defining infrastructure using versioned, reviewable files rather than relying only on manual configuration. Instead of clicking through a cloud console or typing commands by hand, teams describe networks, virtual machines, storage, databases, Kubernetes resources, policies, or other infrastructure in source-controlled definitions.</p>
+<p>Infrastructure as code applies software engineering discipline to infrastructure management. Definitions can be reviewed, tested, versioned, reused, and rolled back. Changes can be proposed through pull requests. Environments can be recreated more consistently. Drift between environments becomes easier to detect. Documentation improves because the infrastructure definition becomes part of the operational record.</p>
+<p>A small conceptual example might define a storage bucket or server configuration in a declarative format:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="yaml"><code><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">resource</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">application-storage</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">environment</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">test</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">region</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">eu-west-1</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">encryption</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">enabled</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">versioning</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">enabled</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">public_access</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#ECC48D;--1:#3B61B0">blocked</span></div></div><div class="ec-line"><div class="code"><span style="--0:#7FDBCA;--1:#111111">retention_days</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">30</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="resource: application-storageenvironment: testregion: eu-west-1encryption: enabledversioning: enabledpublic_access: blockedretention_days: 30"><div></div></button></div></figure></div>
+<p>This example is not syntax for a specific tool. It illustrates the principle: infrastructure settings are described as data that can be reviewed and applied. Real tools use their own languages and providers.</p>
+<p>There are two broad styles of infrastructure automation: declarative and imperative. Declarative tools describe the desired end state. Imperative tools describe the steps to perform. Many real tools combine both styles.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Style</th><th>Main Idea</th><th>Example Question</th><th>Common Strength</th></tr></thead><tbody><tr><td>Declarative</td><td>Describe what the final state should be</td><td>“This network should have these subnets and rules.”</td><td>Good for convergence and repeatability</td></tr><tr><td>Imperative</td><td>Describe the steps to execute</td><td>“Create the network, then create each subnet, then attach rules.”</td><td>Good for procedural workflows and one-off operations</td></tr></tbody></table>
+<p>Infrastructure as code does not eliminate the need to understand infrastructure. It can create resources quickly, but it can also create mistakes quickly. A wrong network rule, overly broad identity permission, destructive database change, or incorrect region can be replicated across environments if the code is wrong. Version control and review reduce risk, but they do not replace architectural judgment.</p>
+<p>State management is an important IaC concept. Many tools need to know which real resources correspond to which definitions. If the tool stores state, that state must be protected. Losing or corrupting state can make future changes risky. Storing state insecurely can expose sensitive outputs. Locking is also important so two users or pipelines do not apply conflicting changes at the same time.</p>
+<p>Drift occurs when the real environment differs from the source-controlled definition. Drift may happen because someone made a manual change, an emergency fix was not codified, a cloud provider changed behavior, or an external system modified resources. Drift detection helps teams understand whether the declared infrastructure and actual infrastructure still match.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>IaC Benefit</th><th>Practical Value</th><th>Common Risk</th></tr></thead><tbody><tr><td>Version control</td><td>Changes have history and review</td><td>Sensitive values may be committed accidentally</td></tr><tr><td>Repeatability</td><td>Environments can be recreated more consistently</td><td>Tool configuration errors can be repeated widely</td></tr><tr><td>Reviewability</td><td>Infrastructure changes can be inspected before applying</td><td>Reviewers may approve changes they do not understand</td></tr><tr><td>Automation</td><td>Pipelines can plan and apply changes</td><td>Poor guardrails can automate destructive mistakes</td></tr><tr><td>Drift detection</td><td>Manual changes become visible</td><td>Some emergency changes may be overwritten if not reconciled</td></tr></tbody></table>
+<p>Infrastructure as code also supports environment consistency. A development environment does not need to be identical to production, but it should be similar enough to catch relevant problems. If production uses managed databases, private networking, secrets management, and load balancing, a test environment that runs everything locally on one machine may miss important integration issues.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Infrastructure code can contain sensitive information such as credentials, connection strings, account identifiers, internal network ranges, or policy details. Repositories, pipeline logs, state files, and artifacts must be protected accordingly.</p>
+</blockquote>
+<p>IaC is most effective when paired with standards. Naming conventions, tagging, network patterns, identity policies, backup defaults, monitoring defaults, and security baselines should be encoded where practical. This allows teams to create infrastructure that is both self-service and aligned with organizational requirements.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="automation-in-delivery-pipelines">Automation in Delivery Pipelines</h2><a class="sl-anchor-link" href="#automation-in-delivery-pipelines"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Automation in Delivery Pipelines”</span></a></div>
+<p>Automation is central to DevOps, but automation should not be treated as an end in itself. A pipeline automates work so that it happens consistently, visibly, and with fewer manual errors. Bad automation can make failures faster, wider, and harder to understand. Good automation makes safe delivery easier and unsafe delivery harder.</p>
+<p>A delivery pipeline is a sequence of automated and sometimes manual steps that takes a change from source to release. It may build software, run tests, scan code, create artifacts, apply infrastructure changes, deploy workloads, run smoke tests, collect evidence, and notify teams. The pipeline becomes part of the production system because it controls how changes enter production.</p>
+<p>Automation should have clear inputs, outputs, permissions, and failure behavior. A build job should know which source revision it used. A deployment job should know which artifact it deployed. A test job should report actionable results. A release job should record who or what approved the release. A pipeline should fail closed when required safety checks fail.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Automation Area</th><th>Example Activity</th><th>Risk if Poorly Designed</th></tr></thead><tbody><tr><td>Build automation</td><td>Compile code, bundle assets, create images</td><td>Builds differ between developer machines and pipeline</td></tr><tr><td>Test automation</td><td>Run unit, integration, and smoke tests</td><td>Flaky tests create noise or hide real failures</td></tr><tr><td>Security automation</td><td>Scan dependencies, images, secrets, and configuration</td><td>Teams bypass scans if results are slow or unprioritized</td></tr><tr><td>Deployment automation</td><td>Roll out artifacts to environments</td><td>Incorrect target environment causes outages</td></tr><tr><td>Database migration automation</td><td>Apply schema changes safely</td><td>Destructive migration runs without backup or rollback plan</td></tr><tr><td>Evidence automation</td><td>Capture approvals, versions, test results, and logs</td><td>Compliance relies on screenshots or manual reconstruction</td></tr><tr><td>Notification automation</td><td>Alert teams about pipeline or release events</td><td>Too many low-value notifications create alert fatigue</td></tr></tbody></table>
+<p>Pipeline permissions deserve special attention. A pipeline may have permission to deploy production code, access secrets, modify infrastructure, publish packages, or read private repositories. If a pipeline account is compromised, the attacker may gain powerful access. Pipeline credentials should use least privilege, be rotated or short-lived where possible, and be separated by environment.</p>
+<p>Secrets management is one of the most common automation risks. A pipeline may need credentials to push images, deploy to cloud services, run tests against databases, or sign artifacts. Those secrets should not appear in source code, build logs, container images, or error messages. Where possible, pipelines should use identity federation, temporary credentials, secret stores, and scoped permissions rather than long-lived static keys.</p>
+<p>Automation also needs safe controls around production releases. Some changes should be fully automated. Others may require human approval because of business risk, regulatory requirements, data migration risk, or customer impact. A mature delivery process distinguishes between routine low-risk changes and high-risk changes rather than forcing every release through the same heavy process or allowing every change to flow without review.</p>
+<p>An automated pipeline should also handle failure clearly. If a deployment fails halfway through, does the pipeline roll back? Does it pause? Does it retry? Does it leave enough information for investigation? A retry can be helpful for transient network failures, but dangerous for non-idempotent operations such as payment processing, irreversible database changes, or destructive infrastructure changes.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Automation reduces manual variation, but it can also hide complexity. Teams should understand what the pipeline does, where it stores artifacts and logs, what permissions it has, and how to recover when it fails.</p>
+</blockquote>
+<p>Automation in delivery pipelines is closely connected to governance. Change records, approvals, test evidence, dependency scan results, artifact versions, and deployment logs can be produced automatically. This is usually stronger than relying on manual checklists after the fact. When properly designed, governance becomes part of the delivery path instead of a separate paperwork process.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="observability-in-software-delivery">Observability in Software Delivery</h2><a class="sl-anchor-link" href="#observability-in-software-delivery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Observability in Software Delivery”</span></a></div>
+<p>Observability is the ability to understand a system’s internal behavior from the signals it produces. In software delivery, observability helps teams answer questions such as: Is the service healthy after deployment? Did error rates increase? Is latency worse for a subset of users? Did one dependency start failing? Are background jobs delayed? Did the new version change resource usage?</p>
+<p>Monitoring and observability are related but not identical. Monitoring often focuses on known conditions: CPU usage, memory consumption, disk space, HTTP error rate, service availability, and alert thresholds. Observability focuses on investigation and understanding, especially when the exact failure mode was not predicted in advance.</p>
+<p>Modern observability commonly uses three signal types: logs, metrics, and traces.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Signal Type</th><th>What It Captures</th><th>Practical Use</th></tr></thead><tbody><tr><td>Logs</td><td>Discrete events or messages</td><td>Investigating errors, user actions, and application behavior</td></tr><tr><td>Metrics</td><td>Numeric measurements over time</td><td>Tracking latency, throughput, error rates, queue depth, resource usage</td></tr><tr><td>Traces</td><td>Paths of requests across services</td><td>Understanding distributed request flow and dependency delays</td></tr></tbody></table>
+<p>Logs should be structured where practical. A structured log entry includes fields that tools can search and aggregate, such as timestamp, service name, environment, request ID, user ID, severity, and error code. Unstructured text logs can still be useful, but they are harder to query reliably at scale.</p>
+<p>Metrics support dashboards and alerts. Common service metrics include request rate, error rate, latency, saturation, queue length, and dependency health. Infrastructure metrics include CPU, memory, disk, network, and container resource usage. Business or product metrics may include orders processed, sign-ins, jobs completed, or messages delivered.</p>
+<p>Traces are especially useful in distributed systems. A single user request may pass through a browser, API gateway, authentication service, application service, database, message queue, and external payment provider. Without tracing, each service may show only a small part of the story. With tracing, teams can see the request path and identify where time or errors accumulate.</p>
+<p>Observability should be integrated with delivery. A deployment pipeline should not stop thinking after the deployment command succeeds. It should verify that the service remains healthy. Post-deployment checks may inspect error rates, latency, health endpoints, synthetic transactions, log patterns, or canary metrics. If the new version behaves badly, the system should make that visible quickly.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Deploy version 2.4.1</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Run smoke test</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Check health endpoint</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Watch error rate and latency</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">  </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Expand rollout or stop deployment</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Deploy version 2.4.1  ↓Run smoke test  ↓Check health endpoint  ↓Watch error rate and latency  ↓Expand rollout or stop deployment"><div></div></button></div></figure></div>
+<p>Alerting must be designed carefully. Alerts should represent conditions that require timely human action. If alerts are too noisy, teams learn to ignore them. If alerts are too sparse, failures may go unnoticed. A useful alert includes what is wrong, which service is affected, how severe it is, where to look next, and what runbook or dashboard may help.</p>
+<p>Observability data can also contain sensitive information. Logs may include user identifiers, request payloads, tokens, email addresses, IP addresses, payment metadata, or internal system details. Observability platforms need access control, retention policies, redaction, encryption, and privacy review. Debugging value must be balanced with confidentiality and compliance.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Never assume logs are harmless. Logs often become a secondary data store containing personal data, authentication failures, internal identifiers, and operational details that attackers would find useful.</p>
+</blockquote>
+<p>Good observability changes how teams work. Instead of asking “Is the server up?” teams can ask “Is the user-facing service meeting its reliability expectations?” Instead of guessing whether a release caused a problem, teams can compare behavior before and after deployment. Instead of treating incidents as mysteries, teams can use evidence to understand system behavior.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="reliability-engineering-concepts">Reliability Engineering Concepts</h2><a class="sl-anchor-link" href="#reliability-engineering-concepts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Reliability Engineering Concepts”</span></a></div>
+<p>Reliability engineering focuses on whether a system continues to provide acceptable service under real conditions. A reliable system does not merely work on a developer machine. It handles expected load, partial failure, network latency, dependency problems, operational changes, and human mistakes within defined limits.</p>
+<p>Site Reliability Engineering (SRE) is one influential approach to applying software engineering methods to operations. SRE practices vary by organization, but common concepts include service-level indicators, service-level objectives, error budgets, incident response, automation, capacity planning, toil reduction, and post-incident learning.</p>
+<p>A service-level indicator, or SLI, is a measurement of service behavior. A service-level objective, or SLO, is a target for that measurement. A service-level agreement, or SLA, is a formal commitment, often contractual, that may include consequences if targets are not met. These terms are related but not interchangeable.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>SLI</td><td>A measured signal of service behavior</td><td>Percentage of successful requests under 300 ms</td></tr><tr><td>SLO</td><td>An internal or external target for an SLI</td><td>99.9 percent of requests complete under 300 ms over 30 days</td></tr><tr><td>SLA</td><td>A formal agreement or commitment</td><td>Customer contract includes uptime commitment and service credits</td></tr></tbody></table>
+<p>Error budgets connect reliability and change. If a service has an SLO that allows a small amount of failure, the allowed failure is the error budget. If the service is well within its budget, the team may have room to release changes. If the budget is nearly exhausted, the team may need to focus on reliability work, reduce release risk, or pause risky changes. This turns reliability from an emotional debate into a measurable tradeoff.</p>
+<p>Reliability engineering also studies failure modes. Systems should be designed with the expectation that components fail. Servers restart. Containers crash. Disks fill. Networks drop packets. DNS changes propagate slowly. Certificates expire. Queues grow. Databases become unavailable. Dependencies return errors. Humans run commands against the wrong environment. A reliable system reduces the blast radius of these failures and provides ways to detect and recover from them.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Reliability Pattern</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>Health checks</td><td>Detect whether a component can serve traffic</td><td>Load balancer removes unhealthy instance</td></tr><tr><td>Timeouts</td><td>Prevent indefinite waiting on dependencies</td><td>API call fails after a defined interval</td></tr><tr><td>Retries with backoff</td><td>Recover from transient failures without overwhelming systems</td><td>Client retries after increasing delays</td></tr><tr><td>Circuit breakers</td><td>Stop calling a failing dependency temporarily</td><td>Service avoids cascading failure when payment API is down</td></tr><tr><td>Graceful degradation</td><td>Provide reduced functionality instead of total failure</td><td>Search suggestions disabled while checkout still works</td></tr><tr><td>Rate limiting</td><td>Protect services from excessive load</td><td>API limits requests per client or token</td></tr><tr><td>Capacity planning</td><td>Ensure resources support expected growth</td><td>Database storage and connection limits reviewed before launch</td></tr></tbody></table>
+<p>Reliability should be considered during design, not only after incidents. An application that depends on one database, one network path, one administrator, one manual deployment script, or one undocumented configuration file has hidden fragility. Some fragility is acceptable for low-risk systems, but critical systems need explicit reliability design.</p>
+<p>Incident response is part of reliability engineering. An incident is not only a technical failure; it is a period when service behavior falls outside acceptable expectations and requires coordinated response. Good incident response includes detection, triage, communication, mitigation, resolution, and review. The review should identify what the system allowed to happen and how the organization can improve, not simply who made a mistake.</p>
+<p>Toil is repetitive manual work that is necessary but does not create lasting improvement. Examples include manually restarting failed jobs, copying deployment files by hand, checking the same dashboard every morning, or repeatedly applying the same configuration fix. Some manual work is unavoidable, but excessive toil consumes engineering capacity and increases error risk. Automation should target high-value toil reduction, not automate every task blindly.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> Reliability is not the same as perfection. Reliable engineering means understanding the level of reliability a service needs, designing for that target, measuring actual behavior, and improving where the risk justifies the effort.</p>
+</blockquote>
+<p>Reliability also has cost implications. Higher availability usually requires redundancy, monitoring, testing, automation, and operational coverage. A noncritical internal tool may not need the same reliability design as a payment system or emergency communications platform. Good engineering matches reliability investment to business impact.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="platform-teams-and-developer-experience">Platform Teams and Developer Experience</h2><a class="sl-anchor-link" href="#platform-teams-and-developer-experience"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Platform Teams and Developer Experience”</span></a></div>
+<p>As systems become more complex, development teams can spend large amounts of time learning infrastructure, identity, deployment tools, observability systems, security scanners, cloud services, Kubernetes configuration, and compliance workflows. Some of this knowledge is necessary. Too much undifferentiated platform complexity slows delivery and increases risk.</p>
+<p>Platform engineering addresses this by creating shared internal capabilities that make common work easier and safer. A platform team builds and maintains paved paths: recommended ways to build, deploy, observe, and operate services. The platform may include templates, CI/CD workflows, runtime environments, infrastructure modules, service catalogs, internal developer portals, secrets integration, logging standards, observability dashboards, and security guardrails.</p>
+<p>A platform is not only a collection of tools. It is a product used by internal engineering teams. This means platform teams should understand their users, provide documentation, design stable interfaces, gather feedback, measure adoption, and improve usability. The platform succeeds when product teams can deliver safely with less friction.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Platform Capability</th><th>Developer Benefit</th><th>Organizational Benefit</th></tr></thead><tbody><tr><td>Service templates</td><td>Start new services with known structure</td><td>Standardizes logging, testing, security, and deployment defaults</td></tr><tr><td>CI/CD pipeline templates</td><td>Avoid reinventing delivery workflows</td><td>Reduces inconsistent deployment and evidence collection</td></tr><tr><td>Infrastructure modules</td><td>Create approved resources faster</td><td>Encodes network, identity, backup, tagging, and policy standards</td></tr><tr><td>Secrets integration</td><td>Use secrets without hardcoding them</td><td>Reduces credential exposure</td></tr><tr><td>Observability defaults</td><td>Get logs, metrics, and traces from the start</td><td>Improves supportability and incident response</td></tr><tr><td>Developer portal</td><td>Find services, ownership, docs, and runbooks</td><td>Improves discoverability and accountability</td></tr><tr><td>Local development tooling</td><td>Run and test software more easily</td><td>Reduces onboarding time and environment mismatch</td></tr></tbody></table>
+<p>Developer experience, often shortened to DevEx, refers to how effectively developers can understand, build, test, deploy, and operate their software. Good developer experience is not about making work effortless or removing engineering discipline. It is about reducing unnecessary friction so teams can spend more energy on product and reliability work rather than tool confusion.</p>
+<p>Good platforms balance freedom and standardization. If every team invents its own pipeline, deployment model, logging format, and infrastructure patterns, the organization becomes difficult to support. If the platform is too rigid, teams with legitimate needs may be blocked or forced into awkward workarounds. A strong platform provides a paved path for common cases and a clear process for exceptions.</p>
+<p>Self-service is a common platform goal. A team should be able to create a new test environment, deploy a service, view logs, rotate a secret, or request a database without waiting days for manual tickets when the request fits an approved pattern. Self-service does not mean absence of control. It means controls are embedded into the platform through policy, validation, templates, and approval workflows where needed.</p>
+<p>Platform teams need boundaries. They should not become the team that owns every application problem. Product teams still need to understand their services, write tests, respond to incidents, and make design decisions. The platform team provides enabling capabilities, standards, and shared infrastructure. Product teams remain responsible for the software they build and the user-facing behavior it provides.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> A platform that hides every detail may make simple tasks easier but leave teams helpless during failure. A platform that exposes every detail may be flexible but overwhelming. Good platform design chooses the right level of abstraction for the organization’s maturity and risk.</p>
+</blockquote>
+<p>A practical example is a platform team providing a standard service template. The template includes application structure, health endpoints, logging configuration, metrics export, container build files, pipeline definitions, default security scanning, deployment manifests, and runbook placeholders. A development team can start with a known-good baseline rather than assembling every part from scratch. Over time, improvements to the baseline can be shared across many services.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="service-ownership">Service Ownership</h2><a class="sl-anchor-link" href="#service-ownership"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Service Ownership”</span></a></div>
+<p>Service ownership means that a team is accountable for a service throughout its lifecycle. Ownership includes design, implementation, testing, deployment, documentation, monitoring, support, incident response, security, cost, and eventual retirement. The exact responsibilities vary by organization, but the central idea is that a service should not be ownerless.</p>
+<p>Without clear ownership, problems become difficult to resolve. A monitoring alert fires, but no team knows who should respond. A dependency needs a security patch, but no one maintains the service. A user reports a failure, but support cannot find documentation. A cloud bill increases, but no team understands the resource. A service continues running for years after its business purpose disappears.</p>
+<p>A service owner is not always one person. In most organizations, ownership belongs to a team. The team may designate on-call rotations, technical leads, product owners, or service managers, but the accountability must be visible. Ownership records should connect services to repositories, deployment pipelines, runbooks, dashboards, dependencies, data classification, support contacts, and business purpose.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Ownership Area</th><th>Owner Responsibility</th><th>Example Evidence</th></tr></thead><tbody><tr><td>Code and dependencies</td><td>Maintain source, review changes, update libraries</td><td>Repository metadata, dependency reports</td></tr><tr><td>Deployment</td><td>Understand and operate release process</td><td>Pipeline history, deployment runbook</td></tr><tr><td>Reliability</td><td>Define and monitor acceptable service behavior</td><td>SLOs, dashboards, alert rules</td></tr><tr><td>Security</td><td>Manage access, secrets, vulnerabilities, and secure configuration</td><td>Access reviews, scan results, threat model</td></tr><tr><td>Data</td><td>Understand stored and processed data</td><td>Data classification, retention policy</td></tr><tr><td>Cost</td><td>Monitor resource consumption and efficiency</td><td>Cost tags, budget alerts, utilization reports</td></tr><tr><td>Documentation</td><td>Keep operational knowledge current</td><td>README, architecture notes, runbooks</td></tr><tr><td>Retirement</td><td>Remove unused services safely</td><td>Decommission plan, data disposal record</td></tr></tbody></table>
+<p>Service ownership connects strongly to DevOps because it reduces the distance between change and consequence. A team that owns a service can see whether its deployments succeed, whether users experience errors, whether costs grow, whether security vulnerabilities are fixed, and whether reliability meets expectations. Ownership creates feedback.</p>
+<p>On-call responsibility is one form of ownership, but ownership is broader than on-call. A team may be responsible for a service even if a central operations center performs first-line triage. Conversely, a team should not be placed on call for a service it cannot change, understand, or observe. On-call without authority is frustration. Authority without accountability is risk.</p>
+<p>Documentation is part of service ownership. A service should have enough information for a new team member or support engineer to understand what it does, where it runs, how it is deployed, how it fails, how to inspect it, and who depends on it. Documentation does not need to be perfect, but it should support real operational work.</p>
+<p>Service ownership also includes lifecycle decisions. Some systems should be improved. Some should be replaced. Some should be retired. A mature organization keeps track of service age, dependencies, support status, vulnerability exposure, business criticality, and operational burden. Running old services forever increases risk even when they appear stable.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A service catalog can make ownership visible. At minimum, a catalog should identify the service name, owning team, business purpose, production status, repository, deployment path, dashboards, alerts, runbook, and critical dependencies.</p>
+</blockquote>
+<p>Clear ownership does not mean every team works alone. Services depend on shared platforms, networks, identity systems, databases, and third-party providers. Ownership means each team understands its responsibilities and knows where boundaries exist with platform, infrastructure, security, and business teams.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="devops-tradeoffs-and-anti-patterns">DevOps Tradeoffs and Anti-Patterns</h2><a class="sl-anchor-link" href="#devops-tradeoffs-and-anti-patterns"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “DevOps Tradeoffs and Anti-Patterns”</span></a></div>
+<p>DevOps and platform engineering are often discussed as if they are automatically beneficial. In practice, they can be implemented well or poorly. The same ideas that improve delivery can also create confusion, tool sprawl, security gaps, fragile automation, or unclear accountability if applied without discipline.</p>
+<p>A common anti-pattern is renaming an operations team as the DevOps team while leaving the old handoff model unchanged. Developers still throw work over the wall. Operations still receives late surprises. Security still reviews at the end. The team name changes, but the system of work does not.</p>
+<p>Another anti-pattern is tool-first transformation. An organization buys a CI/CD platform, container platform, observability platform, infrastructure as code tool, or developer portal and assumes DevOps will result. Tools are useful, but they cannot fix unclear ownership, poor testing, weak architecture, missing runbooks, unmanaged dependencies, or unsafe release practices by themselves.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Anti-Pattern</th><th>Why It Fails</th><th>Healthier Alternative</th></tr></thead><tbody><tr><td>DevOps as a team name only</td><td>Preserves handoffs and unclear responsibility</td><td>Align teams around shared delivery and operations outcomes</td></tr><tr><td>Tool-first adoption</td><td>Focuses on products instead of workflow and ownership</td><td>Start with bottlenecks, risks, and feedback loops</td></tr><tr><td>Pipeline theater</td><td>Pipeline exists but provides little confidence</td><td>Build meaningful tests, scans, approvals, and deployment validation</td></tr><tr><td>Automating bad processes</td><td>Makes flawed workflows faster</td><td>Simplify and improve the process before automation</td></tr><tr><td>No rollback or mitigation plan</td><td>Deployment failure becomes crisis</td><td>Design releases with rollback, roll-forward, or feature-disable options</td></tr><tr><td>Everything self-service without guardrails</td><td>Teams can create insecure or costly systems</td><td>Provide templates, policy checks, budgets, and reviewed exceptions</td></tr><tr><td>Central platform bottleneck</td><td>Platform team becomes a ticket queue</td><td>Build paved paths, documentation, and product-style feedback loops</td></tr><tr><td>Observability without action</td><td>Dashboards exist but do not support decisions</td><td>Tie signals to alerts, runbooks, SLOs, and incident response</td></tr></tbody></table>
+<p>DevOps also involves tradeoffs around speed and control. Moving faster can reduce batch size and risk, but it can also increase instability if testing and observability are weak. Adding controls can reduce risk, but excessive manual approvals can slow response and encourage workarounds. The goal is not maximum speed or maximum control. The goal is safe, understandable, recoverable change.</p>
+<p>Another tradeoff is standardization versus autonomy. Standardized platforms reduce repeated work and improve governance. Team autonomy allows local optimization and innovation. Too much standardization can block legitimate needs. Too much autonomy can create an unmanageable landscape of unique systems. Platform engineering tries to manage this tension through paved paths and explicit exception handling.</p>
+<p>Security can become an anti-pattern when it appears only as late-stage blocking. If security checks occur only days before release, teams experience security as delay. If security controls are built into templates, dependency policies, secret management, infrastructure modules, code review, and pipeline scanning, security becomes part of normal delivery. This approach is often called shifting left, but the phrase should not mean moving all responsibility to developers. It means moving feedback earlier while keeping specialist support available.</p>
+<p>Cost is another overlooked tradeoff. Automated pipelines, cloud environments, observability platforms, build runners, test databases, preview environments, and container clusters all consume resources. Self-service platforms should include cost visibility and cleanup mechanisms. A platform that makes it easy to create environments but hard to retire them will produce waste.</p>
+<p>A mature DevOps organization measures outcomes rather than only activity. Counting number of pipelines, deployments, dashboards, or automation scripts may be useful, but it does not prove value. More meaningful questions include: Are changes safer? Are defects found earlier? Can teams recover faster? Are users experiencing fewer incidents? Are teams spending less time on repetitive manual work? Is ownership clear? Are security and compliance requirements met with less friction?</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> Faster delivery does not mean careless delivery. The best DevOps organizations move faster because they reduce uncertainty, automate routine checks, improve observability, and recover effectively—not because they ignore risk.</p>
+</blockquote>
+<p>DevOps and platform engineering are not final destinations. They are ongoing practices. As systems, teams, regulations, tools, and business priorities change, delivery and operations models must be revisited. Continuous improvement applies to the delivery system itself.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="golden-paths-and-internal-developer-platforms">Golden Paths and Internal Developer Platforms</h2><a class="sl-anchor-link" href="#golden-paths-and-internal-developer-platforms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Golden Paths and Internal Developer Platforms”</span></a></div>
+<p>A <strong>golden path</strong> is a recommended, supported way for teams to build, deploy, observe, and operate software. It is not merely a document. It often includes templates, libraries, pipelines, deployment patterns, monitoring defaults, security controls, and examples that make the preferred approach easier than inventing a custom one.</p>
+<p>An <strong>internal developer platform</strong> provides shared capabilities that product teams can use without needing to understand every underlying infrastructure detail. It may offer self-service environment creation, standardized CI/CD pipelines, secrets handling, logging, metrics, service catalogs, infrastructure templates, and deployment workflows.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Platform capability</th><th>Developer benefit</th><th>Organizational benefit</th></tr></thead><tbody><tr><td>Service templates</td><td>Faster project start</td><td>More consistent architecture and security</td></tr><tr><td>Standard pipelines</td><td>Clear build and release workflow</td><td>Easier governance and auditability</td></tr><tr><td>Observability defaults</td><td>Faster troubleshooting</td><td>More consistent operational visibility</td></tr><tr><td>Self-service infrastructure</td><td>Less waiting for manual provisioning</td><td>Reduced operational bottlenecks</td></tr><tr><td>Policy integration</td><td>Fewer late security surprises</td><td>Better compliance and risk control</td></tr></tbody></table>
+<p>A golden path should be opinionated but not blindly restrictive. Some systems have legitimate special requirements. Platform teams need feedback loops so the platform evolves with real developer needs. The goal is to reduce unnecessary variation while allowing justified exceptions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="policy-as-code">Policy as Code</h2><a class="sl-anchor-link" href="#policy-as-code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Policy as Code”</span></a></div>
+<p>Policy as code expresses governance, security, compliance, or operational rules in machine-readable form. Instead of relying only on manual reviews, organizations can automatically check whether infrastructure, application configuration, pipeline behavior, or cloud resources comply with defined policies.</p>
+<p>Examples include denying public storage buckets, requiring encryption at rest, enforcing tags for cost ownership, preventing overly permissive firewall rules, requiring approved container registries, or checking that infrastructure code follows naming conventions. Policy checks may run during pull requests, CI/CD pipelines, deployment, or runtime admission.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Policy as code use</th><th>Example</th></tr></thead><tbody><tr><td>Cloud governance</td><td>Reject resources missing required tags or encryption</td></tr><tr><td>Kubernetes admission</td><td>Block privileged containers unless explicitly approved</td></tr><tr><td>CI/CD control</td><td>Require signed artifacts before deployment</td></tr><tr><td>Security configuration</td><td>Detect public exposure or weak identity settings</td></tr><tr><td>Compliance evidence</td><td>Produce repeatable records of automated checks</td></tr></tbody></table>
+<p>Policy as code works best when policies are clear, tested, version-controlled, and accompanied by useful error messages. A policy that blocks deployment without explaining how to fix the problem creates frustration. A policy that only warns may be ignored. Mature programs choose enforcement levels deliberately and provide exception processes.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that DevOps means developers replace operations teams. In reality, operations knowledge remains essential. Capacity planning, incident response, infrastructure design, monitoring, backup, network behavior, access control, and production support still matter. DevOps changes collaboration and responsibility; it does not erase operational expertise.</p>
+<p>Another misunderstanding is that CI/CD means every organization must deploy to production many times per day. Some systems can and should deploy frequently. Others require scheduled releases, regulatory review, customer coordination, physical device testing, or careful data migration. The useful principle is not a fixed deployment frequency. It is maintaining repeatable, tested, and visible release paths.</p>
+<p>A third misunderstanding is that infrastructure as code makes infrastructure simple. IaC makes infrastructure more repeatable and reviewable, but it can also encode complex mistakes. Teams still need to understand networking, identity, data protection, cost, reliability, and security.</p>
+<p>Beginners may also assume observability is the same as having dashboards. Dashboards are useful, but observability depends on whether teams can answer real questions during change and failure. A wall of charts that nobody uses is not operational visibility.</p>
+<p>Platform engineering is sometimes misunderstood as creating a central team that approves or performs all technical work. A platform team should reduce repeated effort and provide reliable paved paths. It should not become a new bottleneck that every team must wait on for routine delivery.</p>
+<p>Finally, DevOps is sometimes reduced to automation. Automation is important, but the deeper goal is better system behavior: safer changes, faster feedback, clearer ownership, stronger reliability, better recovery, and continuous learning.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>DevOps practices directly affect security and operations because delivery pipelines, infrastructure code, deployment systems, observability platforms, and service catalogs become part of the trusted environment. A compromised pipeline may be as dangerous as a compromised production server. A misconfigured infrastructure module may expose many systems at once. A leaked deployment token may allow unauthorized releases.</p>
+<p>Pipeline security should include least-privilege permissions, protected branches, required reviews, signed or verified artifacts where appropriate, secret scanning, dependency scanning, isolated build environments, audit logs, and separation between test and production credentials. Pipeline logs should be reviewed for secret leakage because commands, environment variables, and error messages can accidentally expose sensitive values.</p>
+<p>Software supply chain risk is closely related. Modern applications depend on open-source libraries, package registries, base container images, build tools, plugins, and external services. A secure delivery process should track dependencies, monitor known vulnerabilities, control package sources, scan images, and avoid blindly running untrusted code in privileged build environments.</p>
+<p>Operationally, automation must be observable and supportable. Teams should know what changed, when it changed, who approved it, which version was deployed, which infrastructure plan was applied, and what evidence was captured. When something fails, the delivery system should help investigation rather than becoming another mystery.</p>
+<p>Environment separation matters. Development, test, staging, and production environments often have different levels of data sensitivity and access control. Test environments should not casually use production data unless it is properly authorized, protected, minimized, or anonymized. Production deployment credentials should not be available to every developer laptop or every test job.</p>
+<p>Change management does not disappear in DevOps. It becomes more evidence-driven and risk-based. Low-risk routine changes may flow through automated controls. High-risk changes may require extra review. Emergency changes may need fast execution and later review. The process should match the risk instead of applying the same manual ceremony to every change.</p>
+<p>Resilience of the delivery platform itself is also important. Source control, artifact registries, CI/CD services, secret stores, infrastructure state backends, and observability platforms are dependencies. If the deployment platform is unavailable during an incident, recovery may be delayed. Critical delivery and operations tools should be backed up, monitored, access-controlled, and documented.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Treat the CI/CD system as production infrastructure. It can often build, sign, deploy, configure, and modify production systems, so it requires strong identity, logging, isolation, and change control.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>DevOps</td><td>A way of working that integrates software development, operations, automation, feedback, and shared responsibility for delivering and running systems.</td></tr><tr><td>Platform engineering</td><td>The discipline of building internal platforms, paved paths, and self-service capabilities that help teams deliver software safely and efficiently.</td></tr><tr><td>Continuous integration</td><td>The practice of frequently integrating code changes and automatically validating them through builds, tests, and checks.</td></tr><tr><td>Continuous delivery</td><td>The practice of keeping software in a deployable state so it can be released when the organization chooses.</td></tr><tr><td>Continuous deployment</td><td>A release model where changes that pass required checks are automatically deployed to production.</td></tr><tr><td>Delivery pipeline</td><td>An automated or semi-automated workflow that builds, tests, packages, scans, deploys, and validates software changes.</td></tr><tr><td>Artifact</td><td>A versioned output of a build process, such as a container image, package, binary, or deployable site bundle.</td></tr><tr><td>Infrastructure as code</td><td>The practice of defining infrastructure in versioned, reviewable files rather than relying only on manual configuration.</td></tr><tr><td>Drift</td><td>A difference between the desired infrastructure state defined in code and the actual state of the environment.</td></tr><tr><td>Observability</td><td>The ability to understand system behavior from emitted signals such as logs, metrics, and traces.</td></tr><tr><td>Service-level indicator</td><td>A measured signal that represents some aspect of service behavior, such as availability, latency, or error rate.</td></tr><tr><td>Service-level objective</td><td>A target for a service-level indicator over a defined period.</td></tr><tr><td>Error budget</td><td>The amount of unreliability permitted by a service-level objective before reliability work should take priority.</td></tr><tr><td>Toil</td><td>Repetitive manual operational work that is necessary but does not create lasting improvement.</td></tr><tr><td>Developer experience</td><td>The quality of the workflows, tools, documentation, and feedback that developers use to build, test, deploy, and operate software.</td></tr><tr><td>Service ownership</td><td>Accountability for a service across its lifecycle, including code, deployment, reliability, security, cost, documentation, and retirement.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a software delivery pipeline from source control through build, test, security scanning, artifact publishing, staging deployment, approval, production release, and post-deployment monitoring. The purpose is to show that delivery is a controlled flow rather than a single deployment command.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the relationship between product teams, a platform team, shared platform capabilities, and production services. The diagram should make clear that platform teams enable product teams but do not remove service ownership.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show observability signals flowing from services into logs, metrics, traces, dashboards, alerts, and incident response. The purpose is to connect monitoring data to operational decisions.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>What problem does DevOps try to solve in organizations that separate development and operations too strongly?</li>
+<li>How is continuous integration different from continuous delivery?</li>
+<li>What is the difference between continuous delivery and continuous deployment?</li>
+<li>Why is building once and promoting the same artifact through environments safer than rebuilding separately for each environment?</li>
+<li>What does infrastructure as code improve, and what risks does it introduce?</li>
+<li>Why should CI/CD pipeline credentials be treated as sensitive production access?</li>
+<li>What are logs, metrics, and traces, and how do they support observability?</li>
+<li>How do service-level indicators, service-level objectives, and service-level agreements differ?</li>
+<li>What is an error budget, and how can it influence release decisions?</li>
+<li>How can a platform team improve developer experience without becoming a bottleneck?</li>
+<li>Why is service ownership broader than being on call?</li>
+<li>Give one example of a DevOps anti-pattern and explain a healthier alternative.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a basic delivery and operations model for a small web application without relying on a specific commercial tool.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Choose a simple application scenario, such as an internal inventory app, a customer portal, or a small API service.</li>
+<li>Define the source control workflow for proposing and reviewing changes.</li>
+<li>Sketch a CI pipeline with at least five stages, including build, test, and security checks.</li>
+<li>Define what artifact the pipeline produces and where it would be stored.</li>
+<li>Describe how the artifact would move from test to production.</li>
+<li>Identify at least three observability signals the service should emit.</li>
+<li>Define one service-level indicator and one service-level objective.</li>
+<li>List the owning team’s responsibilities for deployment, monitoring, incidents, security, cost, and documentation.</li>
+<li>Identify two automation risks and how you would reduce them.</li>
+<li>Write a short runbook outline for what to check if a deployment causes elevated error rates.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to describe how source control, automated validation, artifact management, deployment, observability, reliability goals, and service ownership fit together in a practical delivery model.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>DevOps connects software development and operations through shared responsibility, automation, feedback, and continuous improvement. It is not only a toolset or a team name. Its purpose is to make software delivery safer, more repeatable, more observable, and easier to improve.</p>
+<p>Continuous integration validates frequent code changes. Continuous delivery keeps software ready for release. Continuous deployment automatically releases changes that pass required checks. These practices depend on meaningful tests, secure pipelines, versioned artifacts, controlled deployment strategies, and post-deployment monitoring.</p>
+<p>Infrastructure as code applies version control, review, and automation to infrastructure. It improves repeatability and visibility, but it also requires careful handling of state, secrets, drift, permissions, and destructive changes.</p>
+<p>Observability gives teams evidence about system behavior through logs, metrics, and traces. Reliability engineering uses measurements such as service-level indicators, service-level objectives, and error budgets to connect technical behavior with user expectations and business impact.</p>
+<p>Platform engineering provides internal paved paths that help teams build, deploy, observe, and operate services without reinventing every supporting system. Strong platforms improve developer experience while preserving service ownership. Product teams still need to understand and own their services.</p>
+<p>DevOps can fail when treated as a label, a tool purchase, or a way to automate bad processes. Mature DevOps and platform engineering practices focus on outcomes: safe change, clear ownership, reliable services, secure delivery, effective feedback, and continuous learning.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Containers and Kubernetes</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Foundations of Cybersecurity</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>

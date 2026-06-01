@@ -1,0 +1,946 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-bguv2lll"> <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>APIs and System Integration | Modern Computing Fundamentals</title><link rel="canonical" href="https://habfo.github.io/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/"/><link rel="sitemap" href="/modern-computing-fundamentals-site/sitemap-index.xml"/><link rel="shortcut icon" href="/modern-computing-fundamentals-site/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v6.3.7"/><meta name="generator" content="Starlight v0.39.2"/><meta property="og:title" content="APIs and System Integration"/><meta property="og:type" content="article"/><meta property="og:url" content="https://habfo.github.io/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/"/><meta property="og:locale" content="en"/><meta property="og:description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><meta property="og:site_name" content="Modern Computing Fundamentals"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="A local-first textbook viewer for Modern Computing Fundamentals."/><script>
+	window.StarlightThemeProvider = {
+		updatePickers() {},
+	};
+	try {
+		localStorage.setItem('starlight-theme', 'light');
+	} catch {}
+	document.documentElement.dataset.theme = 'light';
+</script><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/print.DNXP8c50.css" media="print"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/common.CJUTxtNl.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/page.B_tncCx8.js"></script></head> <body class="astro-bguv2lll"> <a href="#_top" class="astro-7q3lir66">Skip to content</a> <div class="page sl-flex astro-vrdttmbt"> <header class="header astro-vrdttmbt"><div class="textbook-header"> <div class="textbook-header__brand"> <a href="/modern-computing-fundamentals-site/" class="site-title sl-flex astro-m46x6ez3">  <span class="astro-m46x6ez3" translate="no"> Modern Computing Fundamentals </span> </a> <span class="textbook-header__context">Part IV — Software Development and Applications / Chapter 23</span> </div> <div class="textbook-header__search print:hidden"> <textbook-search class="textbook-search" data-base-url="/modern-computing-fundamentals-site" data-disabled="false"> <label class="textbook-search__field"> <span class="sr-only">Search</span> <svg aria-hidden="true" viewBox="0 0 24 24"> <circle cx="11" cy="11" r="7"></circle> <path d="m16 16 4 4"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" spellcheck="false"> <button type="button" class="textbook-search__clear" aria-label="Clear search" hidden> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m18 6-12 12"></path> <path d="m6 6 12 12"></path> </svg> </button> </label> <div class="textbook-search__dropdown" hidden> <div class="textbook-search__status" hidden></div> <div class="textbook-search__results"></div> </div> </textbook-search> <script type="module">class _ extends HTMLElement{connectedCallback(){if(this.dataset.ready==="true")return;this.dataset.ready="true";const t=this.querySelector("input"),c=this.querySelector(".textbook-search__clear"),l=this.querySelector(".textbook-search__dropdown"),u=this.querySelector(".textbook-search__status"),d=this.querySelector(".textbook-search__results");if(!(t instanceof HTMLInputElement)||!(c instanceof HTMLButtonElement)||!(l instanceof HTMLElement)||!(u instanceof HTMLElement)||!(d instanceof HTMLElement)||this.dataset.disabled==="true")return;let h,f="",p;const k=`${(this.dataset.baseUrl||"/").replace(/\/$/,"")}/pagefind/pagefind.js`,x=async()=>(h||(h=import(k).then(async e=>(await e.init(),e))),h),s=e=>{u.textContent=e,u.hidden=!e},i=()=>{l.hidden=!0,s("")},b=()=>{l.hidden=!1},r=()=>{d.replaceChildren()},y=e=>{const a=document.createElement("a");a.className="textbook-search__result",a.href=e.url;const o=document.createElement("span");o.className="textbook-search__result-title",o.textContent=e.meta?.title||"Untitled page";const n=document.createElement("span");return n.className="textbook-search__result-excerpt",n.innerHTML=e.excerpt||e.meta?.summary||"",a.append(o,n),a},E=async()=>{const e=t.value.trim();if(f=e,c.hidden=e.length===0,e.length===0){r(),i();return}b(),r(),s("Searching...");try{const o=await(await x()).search(e);if(f!==e)return;const n=o.results.slice(0,8);if(n.length===0){s(`No results for "${e}"`);return}const g=await Promise.all(n.map(m=>m.data()));if(f!==e)return;r();for(const m of g)d.append(y(m));s("")}catch{r(),s("Search index is not available.")}};t.addEventListener("input",()=>{window.clearTimeout(p),p=window.setTimeout(E,120)}),t.addEventListener("focus",()=>{t.value.trim()&&b()}),t.addEventListener("keydown",e=>{e.key==="Escape"&&(i(),t.blur())}),c.addEventListener("click",()=>{t.value="",c.hidden=!0,r(),i(),t.focus()}),document.addEventListener("click",e=>{e.target instanceof Node&&!this.contains(e.target)&&i()})}}customElements.get("textbook-search")||customElements.define("textbook-search",_);</script> </div> </div> <script type="module" src="/modern-computing-fundamentals-site/_astro/TextbookHeader.astro_astro_type_script_index_0_lang.DiyyDgoP.js"></script> <style>
+	:root {
+		--mcf-right-sidebar-width: 18.75rem;
+		--sl-sidebar-width: 21.875rem;
+	}
+
+	.textbook-header {
+		grid-template-columns:
+			minmax(0, 1fr)
+			minmax(16rem, min(24rem, 28vw));
+	}
+
+	.textbook-header__search {
+		width: min(24rem, 28vw);
+		min-width: 16rem;
+	}
+
+	@media (min-width: 72rem) {
+		[data-has-sidebar][data-has-toc] .main-pane {
+			flex: 1 1 auto;
+			min-width: 0;
+			width: auto;
+			--sl-content-margin-inline: auto;
+		}
+
+		.right-sidebar-container {
+			flex: 0 0 var(--mcf-right-sidebar-width, 18.75rem);
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+			max-width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar {
+			width: var(--mcf-right-sidebar-width, 18.75rem);
+		}
+
+		.right-sidebar-panel .sl-container {
+			width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+			max-width: calc(var(--mcf-right-sidebar-width, 18.75rem) - 2 * var(--sl-sidebar-pad-x, 1rem));
+		}
+	}
+</style></header> <nav class="sidebar print:hidden astro-vrdttmbt" aria-label="Main"> <starlight-menu-button class="print:hidden astro-jif73yzw"> <button aria-expanded="false" aria-label="Menu" aria-controls="starlight__sidebar" class="sl-flex md:sl-hidden astro-jif73yzw"> <svg aria-hidden="true" class="open-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg> <svg aria-hidden="true" class="close-menu astro-jif73yzw astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg> </button> </starlight-menu-button> <script type="module">class s extends HTMLElement{constructor(){super(),this.btn=this.querySelector("button"),this.btn.addEventListener("click",()=>this.toggleExpanded());const t=this.closest("nav");t&&t.addEventListener("keyup",e=>this.closeOnEscape(e))}setExpanded(t){this.setAttribute("aria-expanded",String(t)),document.body.toggleAttribute("data-mobile-menu-expanded",t)}toggleExpanded(){this.setExpanded(this.getAttribute("aria-expanded")!=="true")}closeOnEscape(t){t.code==="Escape"&&(this.setExpanded(!1),this.btn.focus())}}customElements.define("starlight-menu-button",s);</script>  <div id="starlight__sidebar" class="sidebar-pane astro-vrdttmbt"> <div class="sidebar-content sl-flex astro-vrdttmbt"> <sl-sidebar-state-persist data-hash="0p53yt2" class="astro-kku4brbg"> <script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script>  <ul class="top-level astro-3ii7xxms"> <li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part I — Foundations of Computing</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="0"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-01-understanding-computer-science-and-modern-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Understanding Computer Science and Modern Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-02-how-computers-execute-instructions/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">How Computers Execute Instructions</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-03-binary-logic-and-data-representation/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Binary, Logic, and Data Representation</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-04-operating-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operating Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-05-the-command-line-and-system-interaction/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Command Line and System Interaction</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part II — Hardware and Physical Infrastructure</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="1"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-06-computer-hardware-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Computer Hardware Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-07-enterprise-servers-and-infrastructure/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Servers and Infrastructure</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-08-data-centers-and-physical-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Centers and Physical Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-09-storage-and-data-protection/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Storage and Data Protection</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part III — Networking and Internet Technologies</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="2"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-10-networking-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Networking Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-11-the-osi-model-tcp-ip-routing-and-switching/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The OSI Model, TCP/IP, Routing, and Switching</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-12-core-internet-protocols-and-network-services/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Core Internet Protocols and Network Services</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-13-network-infrastructure-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Infrastructure and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-14-wireless-networking/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Wireless Networking</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-15-the-internet-and-global-connectivity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">The Internet and Global Connectivity</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IV — Software Development and Applications</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="3"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-16-programming-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-17-algorithms-and-data-structures/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Algorithms and Data Structures</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-18-programming-languages-and-paradigms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Programming Languages and Paradigms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-19-software-design-and-application-architecture/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Design and Application Architecture</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-20-software-development-practices/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Development Practices</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-21-files-formats-and-data-exchange/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Files, Formats, and Data Exchange</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Databases and Data Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-23-apis-and-system-integration/" aria-current="page" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">APIs and System Integration</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Web Technologies</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part V — Cloud, Virtualization, and Modern Platforms</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="4"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-25-virtualization/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Virtualization</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-26-cloud-computing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cloud Computing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-27-containers-and-kubernetes/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Containers and Kubernetes</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-28-devops-and-platform-engineering/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">DevOps and Platform Engineering</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VI — Cybersecurity and Information Security</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="5"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-29-foundations-of-cybersecurity/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Foundations of Cybersecurity</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-30-identity-and-access-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity and Access Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-31-network-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Network Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-32-endpoint-and-device-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Device Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-33-cryptography-and-secure-communication/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Cryptography and Secure Communication</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-34-quantum-computing-and-post-quantum-resilience/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Quantum Computing and Post-Quantum Resilience</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-35-vulnerability-and-exposure-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Vulnerability and Exposure Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-36-security-operations-and-incident-response/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Security Operations and Incident Response</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-37-application-and-software-security/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Application and Software Security</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-38-governance-risk-compliance-and-privacy/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Governance, Risk, Compliance, and Privacy</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VII — Enterprise Infrastructure and Operations</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="6"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-39-identity-infrastructure-and-active-directory/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Identity Infrastructure and Active Directory</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-40-endpoint-and-client-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Endpoint and Client Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-41-microsoft-365-and-collaboration-platforms/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Microsoft 365 and Collaboration Platforms</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-42-enterprise-applications-and-business-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Enterprise Applications and Business Systems</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-43-software-asset-management-licensing-and-vendor-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Software Asset Management, Licensing, and Vendor Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-44-it-service-management-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">IT Service Management and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-45-monitoring-reliability-and-operations/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Monitoring, Reliability, and Operations</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-46-business-continuity-and-disaster-recovery/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Business Continuity and Disaster Recovery</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part VIII — Data, Artificial Intelligence, and Automation</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="7"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-47-data-analytics-and-processing/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Analytics and Processing</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-48-data-governance-metadata-and-data-stewardship/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Data Governance, Metadata, and Data Stewardship</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-49-artificial-intelligence-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Artificial Intelligence Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-50-ai-systems-in-production/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">AI Systems in Production</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-51-automation-and-scripting/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Automation and Scripting</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-52-embedded-systems-and-the-internet-of-things/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Embedded Systems and the Internet of Things</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-53-operational-technology-and-industrial-control-systems/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Operational Technology and Industrial Control Systems</span>  </a> </li> </ul> </details> </li><li class="astro-3ii7xxms"> <details open class="astro-3ii7xxms"> <summary class="astro-3ii7xxms"> <span class="group-label astro-3ii7xxms"> <span class="large astro-3ii7xxms">Part IX — Architecture, User-Centered Engineering, and Professional Practice</span>  </span> <svg aria-hidden="true" class="caret astro-3ii7xxms astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg> </summary> <sl-sidebar-restore data-index="8"></sl-sidebar-restore> <ul class="astro-3ii7xxms"> <li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-54-system-architecture-and-design/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">System Architecture and Design</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-55-distributed-systems-fundamentals/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Distributed Systems Fundamentals</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-56-mobile-and-cross-platform-applications/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Mobile and Cross-Platform Applications</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-57-human-centered-computing-ux-and-accessibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Human-Centered Computing, UX, and Accessibility</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-58-technical-documentation-and-knowledge-management/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Technical Documentation and Knowledge Management</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-59-troubleshooting-and-root-cause-analysis/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Troubleshooting and Root Cause Analysis</span>  </a> </li><li class="astro-3ii7xxms"> <a href="/modern-computing-fundamentals-site/chapter-60-ethics-privacy-and-professional-responsibility/" class="astro-3ii7xxms"> <span class="astro-3ii7xxms">Ethics, Privacy, and Professional Responsibility</span>  </a> </li> </ul> </details> </li> </ul>  <script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script> </sl-sidebar-state-persist> <div class="md:sl-hidden"> <div class="mobile-preferences sl-flex astro-wu23bvmt"> <div class="social-icons astro-wu23bvmt">  </div>  <script type="module">class s extends HTMLElement{constructor(){super();const e=this.querySelector("select");e&&(e.addEventListener("change",t=>{t.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=t.currentTarget.value)}),window.addEventListener("pageshow",t=>{if(!t.persisted)return;const n=e.querySelector("option[selected]")?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}}customElements.define("starlight-lang-select",s);</script> </div> </div> </div> </div> </nav> <div class="main-frame astro-vrdttmbt">  <script type="module">const a=document.getElementById("starlight__sidebar"),n=a?.querySelector("sl-sidebar-state-persist"),o="sl-sidebar-state",i=()=>{let t=[];const e=n?.dataset.hash||"";try{const s=sessionStorage.getItem(o),r=JSON.parse(s||"{}");Array.isArray(r.open)&&r.hash===e&&(t=r.open)}catch{}return{hash:e,open:t,scroll:a?.scrollTop||0}},c=t=>{try{sessionStorage.setItem(o,JSON.stringify(t))}catch{}},d=()=>c(i()),l=(t,e)=>{const s=i();s.open[e]=t,c(s)};n?.addEventListener("click",t=>{if(!(t.target instanceof Element))return;const e=t.target.closest("summary")?.closest("details");if(!e)return;const s=e.querySelector("sl-sidebar-restore"),r=parseInt(s?.dataset.index||"");isNaN(r)||l(!e.open,r)});addEventListener("visibilitychange",()=>{document.visibilityState==="hidden"&&d()});addEventListener("pageHide",d);</script> <div class="lg:sl-flex astro-67yu43on"> <aside class="right-sidebar-container print:hidden astro-67yu43on"> <div class="right-sidebar astro-67yu43on"> <div class="lg:sl-hidden astro-pb3aqygn"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-doynk5tl"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-doynk5tl"><details id="starlight__mobile-toc" class="astro-doynk5tl"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-doynk5tl"><span class="toggle sl-flex astro-doynk5tl">On this page<svg aria-hidden="true" class="caret astro-doynk5tl astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-doynk5tl"></span></summary><div class="dropdown astro-doynk5tl"><ul class="isMobile astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-apis-exist" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why APIs Exist</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#application-programming-interfaces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Application Programming Interfaces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#rest-resources-and-http-methods" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">REST, Resources, and HTTP Methods</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#request-and-response-payloads" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Request and Response Payloads</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authentication-and-authorization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authentication and Authorization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#tokens-sessions-and-service-accounts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Tokens, Sessions, and Service Accounts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#webhooks-and-event-based-integration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Webhooks and Event-Based Integration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#versioning-compatibility-and-api-security" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Versioning, Compatibility, and API Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#graphql-grpc-and-async-apis" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">GraphQL, gRPC, and Async APIs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-streaming-interfaces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event Streaming Interfaces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="isMobile astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></div></details></nav></mobile-starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.hwBsy0Mo.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-pb3aqygn"><div class="sl-container astro-pb3aqygn"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-gnoq344e" style="--depth: 0;"> <li class="astro-gnoq344e" style="--depth: 0;"> <a href="#_top" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Overview</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#introduction" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Introduction</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#why-apis-exist" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Why APIs Exist</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#application-programming-interfaces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Application Programming Interfaces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#rest-resources-and-http-methods" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">REST, Resources, and HTTP Methods</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#request-and-response-payloads" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Request and Response Payloads</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#authentication-and-authorization" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Authentication and Authorization</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#tokens-sessions-and-service-accounts" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Tokens, Sessions, and Service Accounts</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#webhooks-and-event-based-integration" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Webhooks and Event-Based Integration</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#versioning-compatibility-and-api-security" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Versioning, Compatibility, and API Security</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#graphql-grpc-and-async-apis" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">GraphQL, gRPC, and Async APIs</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#event-streaming-interfaces" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Event Streaming Interfaces</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#common-misunderstandings" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Common Misunderstandings</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#security-and-operational-considerations" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Security and Operational Considerations</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#key-terms" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Key Terms</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-diagrams" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Diagrams</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#review-questions" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Review Questions</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#suggested-lab-or-exercise" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Suggested Lab or Exercise</span> </a> <ul class="astro-gnoq344e" style="--depth: 1;"> <li class="astro-gnoq344e" style="--depth: 1;"> <a href="#objective" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Objective</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#scenario" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Scenario</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#tasks" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Tasks</span> </a>  </li><li class="astro-gnoq344e" style="--depth: 1;"> <a href="#expected-outcome" class="astro-gnoq344e" style="--depth: 1;"> <span class="astro-gnoq344e" style="--depth: 1;">Expected Outcome</span> </a>  </li> </ul> </li><li class="astro-gnoq344e" style="--depth: 0;"> <a href="#chapter-summary" class="astro-gnoq344e" style="--depth: 0;"> <span class="astro-gnoq344e" style="--depth: 0;">Chapter Summary</span> </a>  </li> </ul></nav></starlight-toc><script type="module" src="/modern-computing-fundamentals-site/_astro/TableOfContents.astro_astro_type_script_index_0_lang.FuRcXuRY.js"></script></div></div> </div> </aside> <div class="main-pane astro-67yu43on">  <main data-pagefind-body class="astro-bguv2lll" lang="en" dir="ltr">    <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <span id="_top" class="textbook-page-anchor" tabindex="-1"></span> </div> </div> <div class="content-panel astro-7nkwcw3z"> <div class="sl-container astro-7nkwcw3z"> <div class="sl-markdown-content"> <div class="sl-heading-wrapper level-h1"><h1 id="chapter-23--apis-and-system-integration">Chapter 23 — APIs and System Integration</h1><a class="sl-anchor-link" href="#chapter-23--apis-and-system-integration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter 23 — APIs and System Integration”</span></a></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="introduction">Introduction</h2><a class="sl-anchor-link" href="#introduction"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Introduction”</span></a></div>
+<p>Modern software rarely works alone. A payroll system may need employee records from an identity directory, tax rates from an external service, payment instructions from a banking platform, and reporting data from a warehouse. A mobile app may depend on a backend service for account data, a payment provider for checkout, a mapping provider for locations, and a notification service for messages. Even a simple internal application often depends on other systems for authentication, storage, logging, email, documents, or workflow updates.</p>
+<p>Application programming interfaces, usually shortened to APIs, are one of the main ways software systems interact. An API defines how one piece of software can request data, trigger behavior, or use capabilities provided by another piece of software. APIs make integration possible without requiring every system to share the same database, programming language, operating system, or internal design.</p>
+<p>This chapter explains APIs as contracts between systems. It focuses especially on web APIs because they are common in modern applications, cloud services, mobile apps, and enterprise integrations. The chapter also covers REST-style design, HTTP methods, request and response payloads, authentication, authorization, tokens, sessions, service accounts, webhooks, versioning, compatibility, and integration security.</p>
+<p>The goal is not to memorize every API standard. The goal is to understand how systems communicate safely and predictably across boundaries. APIs are powerful because they create useful separation. They are risky because they expose system behavior to other software, sometimes across networks and organizational boundaries.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="why-apis-exist">Why APIs Exist</h2><a class="sl-anchor-link" href="#why-apis-exist"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Why APIs Exist”</span></a></div>
+<p>APIs exist because software systems need controlled ways to interact. Without APIs, each program would need direct knowledge of another system’s database schema, internal code, storage format, authentication model, and business rules. That would make systems fragile. A small internal change in one application could break every other application that depends on it.</p>
+<p>An API provides an intentional boundary. One system exposes selected capabilities, and another system uses those capabilities through defined operations. The internal implementation can change as long as the API contract remains stable. For example, an order-management system may expose an operation to retrieve an order by ID. The caller does not need to know whether the order is stored in a relational database, document database, cache, or external enterprise resource planning system.</p>
+<p>A simple API interaction has two roles. The <strong>provider</strong> exposes the API. The <strong>consumer</strong> calls the API. In practice, a system may be both provider and consumer. A customer portal may provide APIs for mobile apps while also consuming APIs from identity, payment, shipping, and analytics systems.</p>
+<p>APIs help solve several practical problems.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Problem</th><th>How an API Helps</th><th>Example</th></tr></thead><tbody><tr><td>Separation of systems</td><td>Hides internal implementation behind a stable interface</td><td>A mobile app retrieves account data without direct database access</td></tr><tr><td>Reuse</td><td>Allows many consumers to use the same capability</td><td>Several applications use the same address validation service</td></tr><tr><td>Automation</td><td>Lets software trigger actions programmatically</td><td>A deployment pipeline calls an API to create infrastructure</td></tr><tr><td>Integration</td><td>Connects systems owned by different teams or vendors</td><td>A help desk system creates tickets from monitoring alerts</td></tr><tr><td>Security control</td><td>Exposes only approved operations rather than unrestricted access</td><td>A payment API allows charging a card but not reading all customer data</td></tr><tr><td>Scalability of development</td><td>Allows teams to work on different systems independently</td><td>A frontend team uses a documented backend API contract</td></tr></tbody></table>
+<p>APIs are common in many forms. Operating systems expose APIs so applications can open files, allocate memory, create processes, and use network connections. Programming libraries expose APIs so developers can reuse functions and classes. Databases expose APIs through query protocols and drivers. Web services expose APIs over HTTP. Cloud platforms expose APIs for creating servers, configuring networks, managing identities, and retrieving logs.</p>
+<p>This broad meaning is useful. An API is not only a URL on the internet. It is any defined interface through which software requests a service from other software. However, web APIs are especially important because HTTP, JSON, TLS, and internet addressing have made them widely usable across languages, platforms, and organizations.</p>
+<p>A practical example is an online store. The storefront may call a product catalog API to search inventory, a pricing API to calculate discounts, a payment API to authorize a transaction, a shipping API to calculate delivery options, an email API to send receipts, and an analytics API to record events. The customer experiences one checkout flow, but the software is a set of coordinated API interactions.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="application-programming-interfaces">Application Programming Interfaces</h2><a class="sl-anchor-link" href="#application-programming-interfaces"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Application Programming Interfaces”</span></a></div>
+<p>An application programming interface is a contract that describes how software should interact with a component, library, service, platform, or system. The contract may include operation names, request formats, response formats, error codes, authentication requirements, rate limits, allowed values, version rules, and expected behavior.</p>
+<p>APIs can be grouped by the kind of boundary they expose.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>API Type</th><th>Boundary Exposed</th><th>Example</th></tr></thead><tbody><tr><td>Library API</td><td>Functions, classes, or modules inside a program</td><td>A date library provides a function to parse timestamps</td></tr><tr><td>Operating system API</td><td>System services provided by the OS</td><td>A program asks the OS to open a file or create a network socket</td></tr><tr><td>Database API</td><td>Data query and update operations</td><td>An application uses a database driver to run SQL queries</td></tr><tr><td>Hardware or device API</td><td>Device control through drivers or firmware</td><td>A camera SDK lets software capture images</td></tr><tr><td>Web API</td><td>Network-accessible operations, commonly over HTTP</td><td>A service provides <code dir="auto">GET /orders/{id}</code> to retrieve order data</td></tr><tr><td>Cloud API</td><td>Provider-managed infrastructure and platform operations</td><td>An automation tool creates virtual machines through a cloud API</td></tr><tr><td>Internal service API</td><td>Organization-specific service boundary</td><td>An HR system exposes employee lookup operations to other systems</td></tr></tbody></table>
+<p>A good API hides unnecessary internal detail while exposing enough capability for consumers to perform useful work. The provider decides what the interface supports. The consumer agrees to use the interface rather than depending on internal implementation details.</p>
+<p>The word <strong>contract</strong> is important. If an API says that an order response contains an <code dir="auto">id</code>, <code dir="auto">status</code>, <code dir="auto">total</code>, and <code dir="auto">currency</code>, consumers may build software that depends on those fields. If the provider suddenly renames <code dir="auto">status</code> to <code dir="auto">state</code> without warning, consumers may fail. API design is therefore not only about code. It is also about communication, compatibility, documentation, testing, and change management.</p>
+<p>An API contract may be documented in prose, examples, machine-readable schema files, or formal interface definitions. Common API description formats include OpenAPI for HTTP APIs and interface definition languages in some remote procedure call systems. The exact tool matters less than the principle: consumers need to know how to call the API and how to interpret the result.</p>
+<p>APIs also define responsibility. If a consumer sends an invalid request, the API should reject it clearly. If a provider encounters an internal failure, it should return an error that helps the consumer respond safely without exposing sensitive internals. If the API requires authentication, it should define which credentials are accepted and what permissions are needed for each operation.</p>
+<blockquote>
+<p><strong>Common misunderstanding:</strong> An API is not automatically a good integration design. A poorly documented, unstable, overly broad, or insecure API can make systems more fragile rather than more reliable.</p>
+</blockquote>
+<p>APIs may be public, partner-facing, or internal. A public API is designed for broad external use. A partner API is exposed to selected organizations or customers. An internal API is used inside one organization or product. Internal APIs still need discipline. Many serious outages and security issues involve internal interfaces that were assumed to be trusted, undocumented, or temporary.</p>
+<p>A useful API design starts with consumers and use cases. What are consumers allowed to do? What data do they need? What should they not be allowed to see? What errors can occur? How will the API evolve? How will usage be monitored? How will misuse be detected? These questions connect API design to software architecture, security, operations, and governance.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="rest-resources-and-http-methods">REST, Resources, and HTTP Methods</h2><a class="sl-anchor-link" href="#rest-resources-and-http-methods"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “REST, Resources, and HTTP Methods”</span></a></div>
+<p>Many modern web APIs are designed using ideas associated with Representational State Transfer, or REST. REST is an architectural style for networked systems. In everyday software work, the phrase REST API is often used more loosely to mean an HTTP API that uses URLs, standard HTTP methods, and structured payloads such as JSON.</p>
+<p>A REST-style API organizes interaction around <strong>resources</strong>. A resource is something the API exposes, such as a user, order, invoice, device, ticket, file, or configuration item. Each resource is identified by a path. For example, an order might be represented by:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/modern-computing-fundamentals-site/_astro/ec.v4551.css"><script type="module" src="/modern-computing-fundamentals-site/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">/orders/ORD-1007</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="/orders/ORD-1007"><div></div></button></div></figure></div>
+<p>HTTP methods describe the kind of operation requested. The same resource path can support different methods.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>HTTP Method</th><th>Common REST-Style Meaning</th><th>Example</th></tr></thead><tbody><tr><td><code dir="auto">GET</code></td><td>Retrieve a resource or collection</td><td><code dir="auto">GET /orders/ORD-1007</code></td></tr><tr><td><code dir="auto">POST</code></td><td>Create a resource or trigger a processing operation</td><td><code dir="auto">POST /orders</code></td></tr><tr><td><code dir="auto">PUT</code></td><td>Replace a resource or create it at a known location</td><td><code dir="auto">PUT /devices/device-42</code></td></tr><tr><td><code dir="auto">PATCH</code></td><td>Partially update a resource</td><td><code dir="auto">PATCH /orders/ORD-1007</code></td></tr><tr><td><code dir="auto">DELETE</code></td><td>Delete or deactivate a resource</td><td><code dir="auto">DELETE /sessions/current</code></td></tr><tr><td><code dir="auto">HEAD</code></td><td>Retrieve headers without the response body</td><td><code dir="auto">HEAD /reports/monthly.pdf</code></td></tr><tr><td><code dir="auto">OPTIONS</code></td><td>Ask which methods or cross-origin behaviors are supported</td><td><code dir="auto">OPTIONS /orders</code></td></tr></tbody></table>
+<p>HTTP methods have expected semantics. <code dir="auto">GET</code> should be safe in the sense that it should not intentionally change server state. <code dir="auto">POST</code>, <code dir="auto">PUT</code>, <code dir="auto">PATCH</code>, and <code dir="auto">DELETE</code> may change state. These expectations matter for caching, retries, monitoring, testing, browser behavior, and operational safety.</p>
+<p>Idempotency is another important idea. An operation is <strong>idempotent</strong> if making the same request once or many times has the same intended effect. A <code dir="auto">PUT</code> that sets a device name to <code dir="auto">switch-01</code> is generally idempotent because repeating it leaves the name the same. A <code dir="auto">POST</code> that creates a new order may not be idempotent because repeating it could create duplicate orders unless the API uses an idempotency key or other duplicate-prevention mechanism.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Operation</th><th align="right">Usually Safe?</th><th align="right">Usually Idempotent?</th><th>Practical Note</th></tr></thead><tbody><tr><td><code dir="auto">GET /customers/42</code></td><td align="right">Yes</td><td align="right">Yes</td><td>Should retrieve data without changing it</td></tr><tr><td><code dir="auto">PUT /customers/42</code></td><td align="right">No</td><td align="right">Yes</td><td>Replaces or sets the resource to a defined state</td></tr><tr><td><code dir="auto">PATCH /customers/42</code></td><td align="right">No</td><td align="right">Sometimes</td><td>Depends on the patch operation design</td></tr><tr><td><code dir="auto">POST /orders</code></td><td align="right">No</td><td align="right">Usually no</td><td>May create a new order each time unless designed otherwise</td></tr><tr><td><code dir="auto">DELETE /sessions/current</code></td><td align="right">No</td><td align="right">Often yes</td><td>Repeating it may leave the session deleted</td></tr></tbody></table>
+<p>HTTP status codes communicate the result at a protocol level. They do not replace a clear response body, but they help clients distinguish success, client errors, server errors, redirects, and authentication failures.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Status Code</th><th>General Meaning</th><th>Typical API Use</th></tr></thead><tbody><tr><td><code dir="auto">200 OK</code></td><td>Request succeeded</td><td>A resource was retrieved or an update completed</td></tr><tr><td><code dir="auto">201 Created</code></td><td>New resource created</td><td>A new order, user, or ticket was created</td></tr><tr><td><code dir="auto">204 No Content</code></td><td>Request succeeded with no response body</td><td>A delete operation completed</td></tr><tr><td><code dir="auto">400 Bad Request</code></td><td>Request is malformed or invalid</td><td>Required field is missing or invalid</td></tr><tr><td><code dir="auto">401 Unauthorized</code></td><td>Authentication is missing or invalid</td><td>Token is absent, expired, or invalid</td></tr><tr><td><code dir="auto">403 Forbidden</code></td><td>Authenticated caller lacks permission</td><td>User is signed in but cannot access the resource</td></tr><tr><td><code dir="auto">404 Not Found</code></td><td>Resource not found or intentionally hidden</td><td>Order ID does not exist or is not visible to caller</td></tr><tr><td><code dir="auto">409 Conflict</code></td><td>Request conflicts with current state</td><td>Update conflicts with version or business rule</td></tr><tr><td><code dir="auto">429 Too Many Requests</code></td><td>Rate limit exceeded</td><td>Client is calling too frequently</td></tr><tr><td><code dir="auto">500 Internal Server Error</code></td><td>Server failed unexpectedly</td><td>Provider-side bug or unhandled failure</td></tr><tr><td><code dir="auto">503 Service Unavailable</code></td><td>Service cannot currently handle request</td><td>Maintenance, overload, or dependency failure</td></tr></tbody></table>
+<p>A REST-style API is not the only API style. Remote procedure call APIs often organize operations around actions such as <code dir="auto">CreateInvoice</code> or <code dir="auto">ApprovePayment</code>. GraphQL APIs allow clients to request specific fields through a query language. SOAP APIs use XML-based envelopes and formal service descriptions. Event-driven systems may use message queues, topics, or streams rather than direct HTTP requests. The correct style depends on the problem, ecosystem, tooling, and operational requirements.</p>
+<blockquote>
+<p><strong>Design tradeoff:</strong> Resource-oriented APIs often make common data operations easier to reason about, while action-oriented APIs may be clearer for workflows that do not map naturally to simple create, read, update, and delete operations.</p>
+</blockquote>
+<p>REST-style design is useful because it builds on HTTP concepts already used by the web: methods, URLs, headers, status codes, caching, TLS, proxies, and observability tools. It is also easy to misuse. A URL that looks clean does not guarantee clear behavior, stable contracts, good security, or reliable integration.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="request-and-response-payloads">Request and Response Payloads</h2><a class="sl-anchor-link" href="#request-and-response-payloads"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Request and Response Payloads”</span></a></div>
+<p>An API request usually contains more than a URL. It may include an HTTP method, path, query parameters, headers, body content, authentication data, and metadata such as content type or correlation identifiers. The response may include a status code, headers, body content, pagination information, error details, and caching instructions.</p>
+<p>A simple HTTP API request might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">GET</span><span style="--0:#D6DEEB;--1:#403F53"> /api/v1/orders/ORD-1007 </span><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Host</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">api.example.internal</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Accept</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">application/json</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Authorization</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">Bearer eyJhbGciOi...</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">X-Correlation-Id</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">8d72f0b6-70c6-4d64-b57b-5f9a4f8c2d47</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="GET /api/v1/orders/ORD-1007 HTTP/1.1Host: api.example.internalAccept: application/jsonAuthorization: Bearer eyJhbGciOi...X-Correlation-Id: 8d72f0b6-70c6-4d64-b57b-5f9a4f8c2d47"><div></div></button></div></figure></div>
+<p>The response might look like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">200</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">OK</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Type</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">application/json</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">X-Correlation-Id</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">8d72f0b6-70c6-4d64-b57b-5f9a4f8c2d47</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"id"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">ORD-1007</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"status"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">paid</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"currency"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">EUR</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"total"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">129.95</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"createdAt"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">2026-05-23T14:32:11Z</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="HTTP/1.1 200 OKContent-Type: application/jsonX-Correlation-Id: 8d72f0b6-70c6-4d64-b57b-5f9a4f8c2d47{  &#x22;id&#x22;: &#x22;ORD-1007&#x22;,  &#x22;status&#x22;: &#x22;paid&#x22;,  &#x22;currency&#x22;: &#x22;EUR&#x22;,  &#x22;total&#x22;: 129.95,  &#x22;createdAt&#x22;: &#x22;2026-05-23T14:32:11Z&#x22;}"><div></div></button></div></figure></div>
+<p>The body of a request or response is often called the <strong>payload</strong>. Payloads may use JSON, XML, form data, protocol buffers, binary files, compressed archives, or other formats. JSON is especially common in web APIs because it is readable, compact enough for many use cases, and widely supported by programming languages and web tools.</p>
+<p>Payload design affects reliability. A field should have a clear name, data type, meaning, allowed values, and required or optional status. Dates should use unambiguous formats. Numeric values should be chosen carefully, especially for money, measurements, and identifiers. Empty values, missing values, and <code dir="auto">null</code> values should have defined meaning.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Payload Design Choice</th><th>Good Practice</th><th>Common Problem</th></tr></thead><tbody><tr><td>Field names</td><td>Use consistent, descriptive names</td><td>Same concept appears as <code dir="auto">userId</code>, <code dir="auto">uid</code>, and <code dir="auto">user_id</code> in different places</td></tr><tr><td>Dates and times</td><td>Use explicit timezone-aware formats</td><td>Local time is sent without timezone context</td></tr><tr><td>Money</td><td>Use currency and exact decimal or integer minor units</td><td>Binary floating-point values create rounding errors</td></tr><tr><td>Identifiers</td><td>Treat IDs as strings when they are identifiers, not quantities</td><td>Large numeric IDs lose precision in some clients</td></tr><tr><td>Optional fields</td><td>Document whether missing, empty, and <code dir="auto">null</code> differ</td><td>Consumers cannot tell whether data is absent or intentionally blank</td></tr><tr><td>Enumerations</td><td>Define allowed values and future handling</td><td>New status values break older clients</td></tr></tbody></table>
+<p>A create-order request might use a JSON payload:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">POST</span><span style="--0:#D6DEEB;--1:#403F53"> /api/v1/orders </span><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Host</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">api.example.internal</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Type</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">application/json</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Authorization</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">Bearer eyJhbGciOi...</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Idempotency-Key</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">checkout-20260523-000341</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"customerId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">CUS-2048</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"currency"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">EUR</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"items"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"sku"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">KB-100</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"quantity"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">1</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">},</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"sku"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">MOUSE-200</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">      </span><span style="--0:#7FDBCA;--1:#096E72">"quantity"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">2</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="POST /api/v1/orders HTTP/1.1Host: api.example.internalContent-Type: application/jsonAuthorization: Bearer eyJhbGciOi...Idempotency-Key: checkout-20260523-000341{  &#x22;customerId&#x22;: &#x22;CUS-2048&#x22;,  &#x22;currency&#x22;: &#x22;EUR&#x22;,  &#x22;items&#x22;: [    {      &#x22;sku&#x22;: &#x22;KB-100&#x22;,      &#x22;quantity&#x22;: 1    },    {      &#x22;sku&#x22;: &#x22;MOUSE-200&#x22;,      &#x22;quantity&#x22;: 2    }  ]}"><div></div></button></div></figure></div>
+<p>The <code dir="auto">Idempotency-Key</code> header helps the server recognize a repeated request from the same checkout attempt. If the client times out and retries, the server can avoid creating duplicate orders if it has been designed to store and check the key.</p>
+<p>Error payloads should be designed as carefully as success payloads. A vague error such as <code dir="auto">Something went wrong</code> is difficult for humans and programs to handle. A good error response distinguishes the general category from actionable detail.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">400</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">Bad Request</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Type</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">application/json</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"error"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">invalid_request</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"message"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">The quantity for item MOUSE-200 must be greater than zero.</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"field"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">items[1].quantity</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"correlationId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">8d72f0b6-70c6-4d64-b57b-5f9a4f8c2d47</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="HTTP/1.1 400 Bad RequestContent-Type: application/json{  &#x22;error&#x22;: &#x22;invalid_request&#x22;,  &#x22;message&#x22;: &#x22;The quantity for item MOUSE-200 must be greater than zero.&#x22;,  &#x22;field&#x22;: &#x22;items[1].quantity&#x22;,  &#x22;correlationId&#x22;: &#x22;8d72f0b6-70c6-4d64-b57b-5f9a4f8c2d47&#x22;}"><div></div></button></div></figure></div>
+<p>The message should help the consumer correct the request without exposing sensitive server internals. Returning stack traces, database errors, file paths, secrets, or internal hostnames can turn an ordinary error into a security issue.</p>
+<p>Pagination is common when a response could contain many records. An API should not return every customer, log entry, or transaction in one response by default. Pagination may use page numbers, offsets, cursors, or continuation tokens. Cursor-based pagination is often more stable for changing datasets, while offset-based pagination may be easier to understand for simple cases.</p>
+<p>Filtering, sorting, and field selection also need clear rules. A request such as <code dir="auto">GET /orders?status=paid&#x26;limit=50</code> should define valid filters, maximum limits, default sorting, and how unsupported filters are handled. Without limits, a single poorly formed request can consume excessive memory, database time, or network bandwidth.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="authentication-and-authorization">Authentication and Authorization</h2><a class="sl-anchor-link" href="#authentication-and-authorization"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Authentication and Authorization”</span></a></div>
+<p>Authentication and authorization are related but different. <strong>Authentication</strong> verifies who or what is making the request. <strong>Authorization</strong> decides what that authenticated identity is allowed to do.</p>
+<p>A user may authenticate successfully and still be unauthorized for a specific operation. For example, Amina may sign in correctly to a project management system, but she may not be allowed to delete another team’s project. The authentication step answers “Who are you?” The authorization step answers “What are you allowed to do here?”</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concept</th><th>Question Answered</th><th>Example</th></tr></thead><tbody><tr><td>Authentication</td><td>Who or what is calling?</td><td>A user signs in with a password and multi-factor authentication</td></tr><tr><td>Authorization</td><td>What is the caller allowed to do?</td><td>The user may read tickets but not close them</td></tr><tr><td>Accounting or auditing</td><td>What happened and who did it?</td><td>The system records that a service account exported a report at 09:14</td></tr></tbody></table>
+<p>API authentication may use several mechanisms. The right choice depends on the type of client, sensitivity of the operation, network environment, and identity architecture.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Mechanism</th><th>Typical Use</th><th>Main Concern</th></tr></thead><tbody><tr><td>API key</td><td>Simple application-to-service identification</td><td>Often weak if treated as a password without rotation or scope</td></tr><tr><td>Basic authentication</td><td>Legacy or simple HTTP authentication</td><td>Should only be used over TLS and is often replaced by stronger methods</td></tr><tr><td>Session cookie</td><td>Browser-based applications</td><td>Requires protection against session theft and cross-site request risks</td></tr><tr><td>Bearer token</td><td>Modern API access, often OAuth-based</td><td>Anyone who has the token can use it until it expires or is revoked</td></tr><tr><td>Mutual TLS</td><td>Strong service-to-service identity using certificates</td><td>Requires certificate lifecycle management</td></tr><tr><td>Signed request</td><td>Requests include cryptographic signatures</td><td>Requires correct canonicalization, time handling, and key management</td></tr></tbody></table>
+<p>API keys are common because they are simple. A client includes a key in a header or request field, and the server uses it to identify the caller. Simplicity is also the risk. API keys are often copied into scripts, configuration files, logs, or browser code. A leaked key may allow unauthorized access unless it is scoped, monitored, rotated, and revocable.</p>
+<p>Bearer tokens are common in modern APIs. A bearer token grants access to whoever presents it. The server does not require proof of possession beyond the token itself. This makes bearer tokens convenient, but it means they must be protected from theft. Tokens should be sent only over encrypted channels such as HTTPS and should not be logged or exposed in URLs.</p>
+<p>Authorization can be role-based, attribute-based, relationship-based, policy-based, or a combination. A role-based system might grant the <code dir="auto">billing-admin</code> role permission to refund transactions. An attribute-based system might consider department, region, data classification, device state, time, and risk level. A relationship-based system might allow a project owner to edit only projects they own.</p>
+<p>APIs must authorize at the object level, not only at the endpoint level. It is not enough to check whether a caller can use <code dir="auto">GET /invoices/{id}</code>. The API must also check whether the caller is allowed to read that specific invoice. Many application security failures occur when an attacker changes an identifier in a request and accesses another user’s record.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">GET</span><span style="--0:#D6DEEB;--1:#403F53"> /api/v1/invoices/INV-7719 </span><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Authorization</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">Bearer eyJhbGciOi...</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="GET /api/v1/invoices/INV-7719 HTTP/1.1Authorization: Bearer eyJhbGciOi..."><div></div></button></div></figure></div>
+<p>If the authenticated caller owns <code dir="auto">INV-1001</code> but not <code dir="auto">INV-7719</code>, the API must reject the request even though the caller is generally allowed to view invoices.</p>
+<blockquote>
+<p><strong>Security consideration:</strong> Authorization checks should be enforced on the server side. Client-side controls can improve user experience, but they do not protect data because attackers can modify requests outside the user interface.</p>
+</blockquote>
+<p>Good API authorization is usually centralized enough to be consistent but flexible enough to express real business rules. Scattered permission checks buried across code paths are hard to audit. Oversimplified roles may grant too much access. Mature systems make authorization explicit, testable, logged, and reviewed.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tokens-sessions-and-service-accounts">Tokens, Sessions, and Service Accounts</h2><a class="sl-anchor-link" href="#tokens-sessions-and-service-accounts"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tokens, Sessions, and Service Accounts”</span></a></div>
+<p>APIs often rely on tokens, sessions, and service accounts to represent identity over time. These concepts are related but not identical.</p>
+<p>A <strong>session</strong> represents an ongoing authenticated interaction. In a browser application, a user signs in, and the server or identity provider creates a session. The browser may store a session cookie that proves the user has an active session. Session cookies are common for browser-based applications because the browser automatically sends cookies to the relevant site, subject to cookie rules.</p>
+<p>A <strong>token</strong> is a piece of data used to represent a claim, authorization grant, or access decision. API tokens are often sent in an <code dir="auto">Authorization</code> header. Tokens may be opaque strings that only the server can interpret, or structured tokens such as JSON Web Tokens (JWTs) that contain encoded claims. A token may identify a user, client application, service account, scope, audience, expiration time, or issuer.</p>
+<p>A <strong>service account</strong> is a non-human identity used by software or automation. A scheduled job, integration service, deployment pipeline, backup platform, or monitoring system may use a service account to call an API. Service accounts should be managed as real identities with ownership, least privilege, credential rotation, and auditing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Identity Mechanism</th><th>Typical Subject</th><th>Common Use</th><th>Main Risk</th></tr></thead><tbody><tr><td>User session</td><td>Human user</td><td>Browser application after sign-in</td><td>Session theft, weak cookie settings, stale sessions</td></tr><tr><td>Access token</td><td>User, application, or service</td><td>API call authorization</td><td>Token leakage, excessive scope, long lifetime</td></tr><tr><td>Refresh token</td><td>Client application or user session</td><td>Obtaining new access tokens</td><td>High-value credential that must be protected strongly</td></tr><tr><td>API key</td><td>Application or integration</td><td>Simple API access</td><td>Poor rotation, broad access, accidental exposure</td></tr><tr><td>Service account</td><td>Non-human workload</td><td>Automation and system-to-system calls</td><td>Shared ownership, overprivilege, forgotten credentials</td></tr></tbody></table>
+<p>Token lifetime is a design tradeoff. Short-lived tokens reduce the window of misuse if a token is stolen, but they require reliable refresh mechanisms. Long-lived tokens are convenient but dangerous if leaked. Refresh tokens and other long-lived credentials should be protected more carefully than ordinary short-lived access tokens.</p>
+<p>Token scope matters. A token used by a reporting integration should not also allow deleting users, changing payment settings, or modifying security policy. Scopes or permissions should match the integration’s actual need. Broad “administrator” tokens are easy to create and hard to justify.</p>
+<p>JWTs deserve careful handling because they are often misunderstood. A JWT is not automatically encrypted. Many JWTs are signed but still readable by anyone who has the token. Signing helps verify that the token was issued by a trusted party and was not altered. It does not hide the claims inside the token unless encryption is also used. Sensitive data should not be placed casually into tokens.</p>
+<p>A typical access-token flow in a web or mobile application involves several parties: a user, a client application, an authorization server, and a resource server. The authorization server authenticates the user and issues tokens. The resource server, which provides the API, validates the token and checks authorization before returning data.</p>
+<p>Service accounts require governance. A service account should have a named owner, a documented purpose, limited permissions, credential rotation procedures, and monitoring. When a team is reorganized or an integration is retired, service accounts should be reviewed and removed if no longer needed. Orphaned service accounts are a common long-term security risk.</p>
+<p>Secrets used by integrations should not be stored in source code, spreadsheets, chat messages, screenshots, or unprotected configuration files. Production systems should use secret-management tools or platform mechanisms that restrict access, support rotation, and reduce accidental exposure. Logs should be checked to ensure tokens and secrets are not recorded.</p>
+<blockquote>
+<p><strong>Operational consideration:</strong> A broken token refresh flow can look like an application outage. If many clients suddenly receive <code dir="auto">401 Unauthorized</code> responses after token expiration, the cause may be identity infrastructure, clock skew, expired signing keys, configuration drift, or a failed authorization server.</p>
+</blockquote>
+<p>Clock synchronization also matters. Tokens often contain issue and expiration times. If servers, clients, or identity systems have incorrect clocks, valid tokens may appear expired or not yet valid. This is one reason Network Time Protocol and reliable timekeeping remain operationally important.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="webhooks-and-event-based-integration">Webhooks and Event-Based Integration</h2><a class="sl-anchor-link" href="#webhooks-and-event-based-integration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Webhooks and Event-Based Integration”</span></a></div>
+<p>Many integrations begin with one system asking another system for data. This is called polling when it happens repeatedly. For example, a ticketing system might ask a monitoring system every minute whether new alerts exist. Polling is simple, but it can be inefficient and slow. The consumer may make many requests when nothing has changed, and important events may be delayed until the next polling interval.</p>
+<p>A <strong>webhook</strong> reverses the direction. Instead of the consumer constantly asking whether something happened, the provider sends an HTTP request to a URL chosen by the consumer when an event occurs. For example, a payment provider may send a webhook when a payment succeeds, fails, or is refunded. A version control platform may send a webhook when code is pushed. A monitoring system may send a webhook when an alert is triggered.</p>
+<p>A typical webhook flow looks like this:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Event occurs in provider system</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Provider creates webhook payload</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Provider sends HTTP request to consumer endpoint</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Consumer validates request and records event</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Consumer returns success or failure status</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#d6deeb;--1:#403f53">   </span></span><span style="--0:#d6deeb;--1:#403f53">↓</span></div></div><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">Provider may retry if delivery fails</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Event occurs in provider system   ↓Provider creates webhook payload   ↓Provider sends HTTP request to consumer endpoint   ↓Consumer validates request and records event   ↓Consumer returns success or failure status   ↓Provider may retry if delivery fails"><div></div></button></div></figure></div>
+<p>Webhooks are useful because they support near-real-time integration without constant polling. They are also operationally tricky because they depend on network reachability, authentication, retries, idempotency, ordering, validation, and error handling.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Webhook Concern</th><th>Why It Matters</th><th>Good Practice</th></tr></thead><tbody><tr><td>Authenticity</td><td>Consumer must know the event came from the real provider</td><td>Verify signatures, shared secrets, or mutual TLS where supported</td></tr><tr><td>Idempotency</td><td>Provider may retry the same event</td><td>Store event IDs and process duplicates safely</td></tr><tr><td>Ordering</td><td>Events may arrive out of order</td><td>Use timestamps, sequence numbers, or resource re-fetching when needed</td></tr><tr><td>Availability</td><td>Consumer endpoint may be down</td><td>Return clear status codes and support retries or dead-letter handling</td></tr><tr><td>Payload validation</td><td>External data may be malformed or malicious</td><td>Validate schemas, sizes, field types, and allowed values</td></tr><tr><td>Logging</td><td>Failures need investigation</td><td>Log event ID, provider, status, and correlation identifiers without secrets</td></tr></tbody></table>
+<p>A webhook request might include a JSON payload and a signature header:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="http"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">POST</span><span style="--0:#D6DEEB;--1:#403F53"> /webhooks/payments </span><span style="--0:#C792EA;--1:#8844AE">HTTP</span><span style="--0:#D6DEEB;--1:#403F53">/</span><span style="--0:#F78C6C;--1:#AA0982">1.1</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Host</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">app.example.internal</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">Content-Type</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">application/json</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">X-Webhook-Event</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">payment.succeeded</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">X-Webhook-Id</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">evt-80291</span></div></div><div class="ec-line"><div class="code"><span style="--1:#8844AE"><span style="--0:#CAECE6">X-Webhook-Signature</span><span style="--0:#C792EA">:</span></span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">t=1779535800,v1=5f6c...</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"eventId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">evt-80291</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"type"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">payment.succeeded</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"createdAt"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">2026-05-23T15:30:00Z</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"paymentId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">pay-44218</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"amount"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#F78C6C;--1:#AA0982">12995</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"currency"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">EUR</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="POST /webhooks/payments HTTP/1.1Host: app.example.internalContent-Type: application/jsonX-Webhook-Event: payment.succeededX-Webhook-Id: evt-80291X-Webhook-Signature: t=1779535800,v1=5f6c...{  &#x22;eventId&#x22;: &#x22;evt-80291&#x22;,  &#x22;type&#x22;: &#x22;payment.succeeded&#x22;,  &#x22;createdAt&#x22;: &#x22;2026-05-23T15:30:00Z&#x22;,  &#x22;paymentId&#x22;: &#x22;pay-44218&#x22;,  &#x22;amount&#x22;: 12995,  &#x22;currency&#x22;: &#x22;EUR&#x22;}"><div></div></button></div></figure></div>
+<p>The consumer should not trust this payload merely because it arrives at the right URL. The endpoint may be discovered, guessed, or abused. The consumer should verify the signature or authentication mechanism, check that the timestamp is within an acceptable window, validate the payload, and ensure the event is processed only once.</p>
+<p>Retries are normal in webhook systems. If the consumer returns a server error or times out, the provider may send the same event again. This means webhook handlers should be idempotent. A payment succeeded event should not ship the same order twice just because the provider retried after a timeout.</p>
+<p>Event delivery is not always immediate or ordered. A payment refund event might arrive before a related metadata update, or two events may be processed concurrently. A robust integration often stores the webhook event, acknowledges receipt quickly, and processes it asynchronously through an internal queue. For critical actions, the consumer may call the provider’s API to retrieve the current state of the resource rather than relying only on the event payload.</p>
+<p>Webhooks are one example of event-based integration. Other event-based patterns use message queues, publish-subscribe topics, event streams, or integration platforms. These systems may provide stronger delivery semantics, buffering, replay, or ordering guarantees, but they also introduce more infrastructure and operational responsibility.</p>
+<p>A practical example is a code-hosting platform integrated with a deployment pipeline. When developers push code, the platform sends a webhook to the build system. The build system verifies the request, records the commit ID, starts tests, and reports the result back. If the webhook endpoint is unavailable, the push still exists in the source repository, but the automated build may be delayed until delivery succeeds or someone manually replays the event.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="versioning-compatibility-and-api-security">Versioning, Compatibility, and API Security</h2><a class="sl-anchor-link" href="#versioning-compatibility-and-api-security"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Versioning, Compatibility, and API Security”</span></a></div>
+<p>APIs change over time. New fields are added, old behaviors are deprecated, business rules evolve, security requirements change, and performance improvements alter implementation details. The challenge is to improve the API without breaking consumers unexpectedly.</p>
+<p><strong>Backward compatibility</strong> means existing consumers continue to work after a change. Many API changes are backward compatible when handled carefully. Adding a new optional field to a response is often safe if clients ignore fields they do not understand. Renaming a field, changing a required field, removing an endpoint, changing data types, or altering the meaning of a status value may break clients.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Change</th><th align="right">Usually Compatible?</th><th>Reason</th></tr></thead><tbody><tr><td>Add an optional response field</td><td align="right">Often yes</td><td>Well-designed clients ignore unknown fields</td></tr><tr><td>Add a new endpoint</td><td align="right">Yes</td><td>Existing clients do not depend on it</td></tr><tr><td>Add a new optional request field</td><td align="right">Often yes</td><td>Existing clients do not need to send it</td></tr><tr><td>Add a new required request field</td><td align="right">Usually no</td><td>Existing clients will send incomplete requests</td></tr><tr><td>Rename a response field</td><td align="right">Usually no</td><td>Existing clients may read the old field name</td></tr><tr><td>Remove an endpoint</td><td align="right">No</td><td>Existing clients may still call it</td></tr><tr><td>Change an identifier type from string to number</td><td align="right">Usually no</td><td>Clients may parse or store it differently</td></tr><tr><td>Add a new enum value</td><td align="right">Sometimes</td><td>Clients must handle unknown values safely</td></tr></tbody></table>
+<p>API versions help manage change. Versions may appear in the path, such as <code dir="auto">/api/v1/orders</code>, in headers, in media types, or in separate endpoints. Path versions are easy to see and route, while header or media-type versions can be more flexible. The versioning strategy should be documented and applied consistently.</p>
+<p>Deprecation is the process of marking an old API behavior as no longer preferred while giving consumers time to migrate. Deprecation should include clear documentation, timelines, migration guidance, and monitoring to identify remaining consumers. Turning off an endpoint without knowing who uses it can cause avoidable outages.</p>
+<p>Compatibility is not only a provider responsibility. Consumers should also be defensive. They should tolerate unknown response fields, handle new status values gracefully, avoid depending on undocumented behavior, implement timeouts, retry safely, and log useful diagnostic information. A consumer that assumes every response will always have exactly the same shape may be fragile even if the provider behaves reasonably.</p>
+<p>API security is part of compatibility and design, not a feature added afterward. An API exposes a system boundary, so every operation should be treated as an entry point. Common API security concerns include broken authorization, weak authentication, excessive data exposure, injection, insecure direct object references, poor rate limiting, inadequate logging, insecure secrets, and unsafe error handling.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Security Concern</th><th>Example</th><th>Safer Design Practice</th></tr></thead><tbody><tr><td>Broken object-level authorization</td><td>User changes <code dir="auto">/users/100</code> to <code dir="auto">/users/101</code> and reads another account</td><td>Check permissions for each requested object</td></tr><tr><td>Excessive data exposure</td><td>API returns internal notes, tokens, or personal data not needed by client</td><td>Return only fields required for the use case</td></tr><tr><td>Injection</td><td>Request value is used unsafely in SQL, shell commands, or templates</td><td>Validate input and use parameterized APIs</td></tr><tr><td>Weak rate limiting</td><td>Attackers brute-force login or scrape data through API calls</td><td>Apply rate limits, abuse detection, and lockout or throttling policies</td></tr><tr><td>Insecure token handling</td><td>Tokens appear in URLs or logs</td><td>Use headers, avoid logging secrets, and enforce TLS</td></tr><tr><td>Unsafe errors</td><td>Stack traces reveal database names or file paths</td><td>Return actionable but controlled error messages</td></tr><tr><td>Missing audit trail</td><td>Sensitive changes cannot be traced</td><td>Log actor, action, target, time, and result</td></tr></tbody></table>
+<p>Rate limiting protects both security and reliability. It can reduce brute-force attempts, scraping, accidental loops, and denial-of-service conditions. Limits should be designed with legitimate use cases in mind. A batch integration may need higher limits than an interactive user interface, but it should still have boundaries.</p>
+<p>Input validation is essential. APIs should validate data types, lengths, required fields, allowed values, formats, and relationships. Validation should happen on the server even if the client also validates. Client validation improves user experience; server validation protects the system.</p>
+<p>Output filtering is just as important. APIs should avoid returning sensitive data unless it is required and authorized. A common mistake is to reuse an internal data model directly as an API response. Internal models may contain fields such as password hashes, administrative flags, internal comments, risk scores, or deleted records that should not be exposed.</p>
+<p>Availability and resilience also belong in API design. APIs should define timeouts, retry guidance, rate limits, pagination limits, and expected error behavior. Consumers should avoid endless retries that make an outage worse. Providers should protect dependencies with timeouts, circuit breakers, queues, or graceful degradation where appropriate.</p>
+<p>A mature API lifecycle includes design review, security review, documentation, automated tests, contract tests, monitoring, logging, versioning policy, deprecation process, and incident review. This lifecycle is not bureaucracy for its own sake. It is how organizations keep integrations reliable as systems and teams change.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="graphql-grpc-and-async-apis">GraphQL, gRPC, and Async APIs</h2><a class="sl-anchor-link" href="#graphql-grpc-and-async-apis"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “GraphQL, gRPC, and Async APIs”</span></a></div>
+<p>REST over HTTP is common, but it is not the only API style. Different integration problems benefit from different interface models. GraphQL, gRPC, and asynchronous APIs each make different tradeoffs around flexibility, performance, coupling, and operational complexity.</p>
+<p>GraphQL lets clients request a specific shape of data from a schema. This can reduce over-fetching and under-fetching when clients need flexible combinations of fields. It also requires careful authorization, query limits, caching strategy, and schema governance because one endpoint can expose many possible queries.</p>
+<p>gRPC uses strongly defined service contracts, commonly based on Protocol Buffers. It is often used for service-to-service communication where performance, type safety, and clear contracts matter. It can be less convenient for simple browser-based use than ordinary HTTP APIs, depending on the environment.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>API style</th><th>Common strength</th><th>Common concern</th></tr></thead><tbody><tr><td>REST</td><td>Simple resource-oriented HTTP interfaces</td><td>Can become inconsistent without design discipline</td></tr><tr><td>GraphQL</td><td>Flexible client-selected data shapes</td><td>Requires query governance and careful authorization</td></tr><tr><td>gRPC</td><td>Efficient typed service-to-service communication</td><td>Requires tooling and contract management</td></tr><tr><td>Async API</td><td>Decouples producers and consumers over time</td><td>Requires message design, retries, and observability</td></tr></tbody></table>
+<p>Asynchronous APIs describe interactions where the requester does not receive the final result immediately. A system may submit a job, publish an event, or place a message on a queue. This design can improve resilience and scalability, but it changes how errors, retries, and user expectations are handled.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="event-streaming-interfaces">Event Streaming Interfaces</h2><a class="sl-anchor-link" href="#event-streaming-interfaces"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Event Streaming Interfaces”</span></a></div>
+<p>Some integrations expose streams of events rather than request-response endpoints. An event streaming interface allows consumers to subscribe to changes such as orders created, devices reporting telemetry, payments settled, tickets updated, or inventory levels changed. These interfaces are common in analytics, microservices, IoT, and enterprise integration.</p>
+<p>Event streaming requires an explicit contract. Producers and consumers must agree on event names, schemas, identifiers, timestamps, versioning, ordering expectations, retention, and replay behavior. A poorly defined event stream can create confusion because consumers may infer meanings that producers did not intend.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Event interface concern</th><th>Example question</th></tr></thead><tbody><tr><td>Event identity</td><td>What uniquely identifies this event?</td></tr><tr><td>Ordering</td><td>Can consumers rely on sequence, and within what scope?</td></tr><tr><td>Replay</td><td>Can old events be read again for recovery or rebuilding state?</td></tr><tr><td>Versioning</td><td>How are schema changes introduced safely?</td></tr><tr><td>Delivery semantics</td><td>Can events be duplicated, delayed, or missed?</td></tr></tbody></table>
+<p>Security also applies to event streams. Producers should not publish sensitive data unnecessarily. Consumers should have only the permissions they need. Monitoring should detect stalled consumers, unusual event volume, and schema failures. Event-driven integration is powerful, but it must be designed as deliberately as a public API.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="common-misunderstandings">Common Misunderstandings</h2><a class="sl-anchor-link" href="#common-misunderstandings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Common Misunderstandings”</span></a></div>
+<p>A common misunderstanding is that an API is simply a URL. A URL may identify an endpoint, but the API includes much more: methods, request formats, response formats, status codes, authentication, authorization, errors, rate limits, version rules, and behavioral expectations.</p>
+<p>Another misunderstanding is that REST means any HTTP endpoint that returns JSON. REST is an architectural style with ideas about resources, representations, uniform interfaces, statelessness, and cacheability. Many practical APIs are only partly REST-like. That may be acceptable, but teams should avoid using the label as a substitute for clear design.</p>
+<p>It is also common to confuse authentication with authorization. A valid token proves something about the caller, but it does not automatically prove the caller may access a specific record or perform a specific action. Every sensitive operation still needs authorization checks.</p>
+<p>Some teams assume internal APIs are safe because they are not public. Internal networks are not perfect trust boundaries. Misconfigured services, compromised accounts, malicious insiders, vulnerable internal applications, and overly broad service accounts can all misuse internal APIs. Internal APIs should still use authentication, authorization, logging, validation, and least privilege.</p>
+<p>A fourth misunderstanding is that webhooks are guaranteed real-time messages. Webhooks are event notifications delivered over networks that can fail, retry, delay, duplicate, or arrive out of order. Consumers should design for these conditions rather than treating each webhook as a perfect single delivery.</p>
+<p>Finally, beginners sometimes assume that versioning solves all compatibility problems. Versioning is useful, but it does not remove the need for careful change management. Multiple API versions increase support burden, documentation complexity, testing requirements, and security patching effort.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="security-and-operational-considerations">Security and Operational Considerations</h2><a class="sl-anchor-link" href="#security-and-operational-considerations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Security and Operational Considerations”</span></a></div>
+<p>API security begins with clear boundaries. Each endpoint should have an owner, purpose, authentication requirement, authorization model, input validation rules, output data classification, and logging expectations. Sensitive APIs should be reviewed like other important system interfaces, not treated as ordinary code paths.</p>
+<p>Transport security is foundational. APIs that carry credentials, personal data, business records, or administrative operations should use HTTPS or another secure transport. Plain HTTP can expose tokens, payloads, and session data to interception or modification. Certificate validation should not be disabled casually in clients, because doing so weakens the protection that TLS is meant to provide.</p>
+<p>Credential management is one of the most common operational risks. API keys, client secrets, signing keys, private certificates, and service-account credentials need secure storage, rotation, revocation, and auditing. A credential that never expires and grants broad access is a long-term liability. When possible, use short-lived credentials, scoped permissions, and managed identity mechanisms provided by the platform.</p>
+<p>Logging must balance investigation value with data protection. API logs should record enough information to troubleshoot failures and investigate abuse: timestamps, endpoint names, caller identity, source context, status codes, latency, correlation IDs, and error categories. Logs should not record full tokens, passwords, payment card data, sensitive personal data, or unnecessary payload bodies.</p>
+<p>Observability matters because integrations fail in distributed ways. A consumer may see timeouts because the provider is slow. The provider may be slow because a database is overloaded. A webhook may fail because a firewall changed. A token may fail because an identity certificate rotated. Correlation IDs, request tracing, structured logs, metrics, and dashboards help teams follow a request across system boundaries.</p>
+<p>API availability depends on dependencies. An API that looks simple may depend on databases, caches, identity providers, queues, file storage, third-party services, and network paths. Timeouts should be explicit. Retries should use backoff and jitter rather than aggressive loops. Consumers should handle <code dir="auto">429</code>, <code dir="auto">500</code>, and <code dir="auto">503</code> responses without overwhelming the provider.</p>
+<p>Change management is part of operations. API providers should publish version policies, deprecation notices, migration guides, and release notes. API consumers should monitor provider announcements and test against changes before production impact. In enterprise environments, important integrations should have named owners on both sides.</p>
+<p>Privacy and data minimization are also relevant. An API should not expose more personal or sensitive data than the consumer needs. Integration copies can multiply risk. Data passed to analytics, support tools, third-party platforms, or development environments may fall under privacy, retention, and contractual requirements.</p>
+<p>A useful operational question is: “What happens when this integration fails?” The answer should identify user impact, retry behavior, data consistency risks, alerting, manual recovery options, and ownership. Integrations are often invisible when they work and highly visible when they fail.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="key-terms">Key Terms</h2><a class="sl-anchor-link" href="#key-terms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Key Terms”</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>API</td><td>A defined interface that allows one piece of software to use capabilities or data provided by another piece of software.</td></tr><tr><td>API consumer</td><td>The system, application, script, or user agent that calls an API.</td></tr><tr><td>API provider</td><td>The system or service that exposes an API.</td></tr><tr><td>API contract</td><td>The documented expectations for API operations, request formats, response formats, errors, authentication, and behavior.</td></tr><tr><td>Endpoint</td><td>A specific network-accessible API location, often represented by an HTTP method and path.</td></tr><tr><td>Resource</td><td>An entity or concept exposed by a REST-style API, such as an order, user, device, or ticket.</td></tr><tr><td>Payload</td><td>The body content sent in an API request or response.</td></tr><tr><td>REST</td><td>An architectural style commonly associated with resource-oriented HTTP APIs.</td></tr><tr><td>HTTP method</td><td>A verb such as <code dir="auto">GET</code>, <code dir="auto">POST</code>, <code dir="auto">PUT</code>, <code dir="auto">PATCH</code>, or <code dir="auto">DELETE</code> that indicates the requested operation.</td></tr><tr><td>Idempotency</td><td>The property that repeating the same operation has the same intended effect as performing it once.</td></tr><tr><td>Authentication</td><td>The process of verifying the identity of a user, application, or service.</td></tr><tr><td>Authorization</td><td>The process of deciding what an authenticated identity is allowed to do.</td></tr><tr><td>Token</td><td>A piece of data used to represent access, identity claims, or authorization information.</td></tr><tr><td>Service account</td><td>A non-human identity used by software, automation, or integrations to access systems.</td></tr><tr><td>Webhook</td><td>An HTTP callback sent by one system to notify another system that an event occurred.</td></tr><tr><td>Rate limiting</td><td>A control that restricts how frequently a caller may use an API.</td></tr><tr><td>Backward compatibility</td><td>The ability for existing consumers to keep working after an API changes.</td></tr><tr><td>Deprecation</td><td>The process of marking an API or behavior as outdated while giving consumers time to migrate.</td></tr></tbody></table>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-diagrams">Suggested Diagrams</h2><a class="sl-anchor-link" href="#suggested-diagrams"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Diagrams”</span></a></div>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show a basic request-response API flow with a client application sending an HTTPS request to an API service, the API validating authentication and authorization, the service reading or writing a database, and the response returning to the client. The purpose is to show where the API boundary sits between consumer and provider.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show the difference between polling and webhooks. In the polling path, the consumer repeatedly asks the provider for changes. In the webhook path, the provider sends an event notification to the consumer when a change occurs. Include retry and duplicate-event handling as small annotations.</p>
+</blockquote>
+<blockquote>
+<p><strong>Suggested diagram</strong></p>
+<p>Show an integration security model with an API gateway or service endpoint, TLS, token validation, object-level authorization, input validation, rate limiting, logging, and backend service access. The purpose is to show that API security is layered rather than a single token check.</p>
+</blockquote>
+<div class="sl-heading-wrapper level-h2"><h2 id="review-questions">Review Questions</h2><a class="sl-anchor-link" href="#review-questions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Review Questions”</span></a></div>
+<ol>
+<li>Why do APIs help reduce coupling between software systems?</li>
+<li>What is the difference between an API provider and an API consumer?</li>
+<li>Why is an API contract more than a list of URLs?</li>
+<li>What is a REST-style resource, and how do HTTP methods relate to resources?</li>
+<li>Why should <code dir="auto">GET</code> requests normally avoid changing server state?</li>
+<li>What does idempotency mean, and why is it useful for retries?</li>
+<li>How do authentication and authorization differ?</li>
+<li>Why is object-level authorization necessary in API design?</li>
+<li>What are the risks of storing API keys or tokens in source code or logs?</li>
+<li>How does a webhook differ from polling?</li>
+<li>Why must webhook consumers handle duplicate or out-of-order events?</li>
+<li>Give three examples of API changes that could break existing consumers.</li>
+<li>Why is rate limiting both a security control and an operational reliability control?</li>
+<li>What information should API logs include, and what information should they avoid storing?</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="suggested-lab-or-exercise">Suggested Lab or Exercise</h2><a class="sl-anchor-link" href="#suggested-lab-or-exercise"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Suggested Lab or Exercise”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="objective">Objective</h3><a class="sl-anchor-link" href="#objective"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Objective”</span></a></div>
+<p>Design a small API contract for an internal service and identify the integration, security, and compatibility concerns that would affect it.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="scenario">Scenario</h3><a class="sl-anchor-link" href="#scenario"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Scenario”</span></a></div>
+<p>A company wants a simple internal asset-tracking API. The API should allow approved systems to retrieve information about laptops assigned to employees and update the support status of a device.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="tasks">Tasks</h3><a class="sl-anchor-link" href="#tasks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Tasks”</span></a></div>
+<ol>
+<li>Define two resources, such as <code dir="auto">devices</code> and <code dir="auto">employees</code>, and choose example paths for them.</li>
+<li>Define at least four operations using HTTP methods, such as retrieving a device, listing devices assigned to an employee, updating a support status, and creating a service note.</li>
+<li>For each operation, identify the expected request fields, response fields, and likely HTTP status codes.</li>
+<li>Write one example JSON request body and one example JSON response body.</li>
+<li>Identify how callers authenticate to the API and what permissions they need.</li>
+<li>Explain how the API prevents a caller from accessing devices outside its authorized scope.</li>
+<li>Identify at least three error cases and describe the response that should be returned.</li>
+<li>Decide how the API will handle versioning if a future field, such as warranty status, is added.</li>
+<li>Identify what should be logged for troubleshooting and what should not be logged for security or privacy reasons.</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="expected-outcome">Expected Outcome</h3><a class="sl-anchor-link" href="#expected-outcome"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Expected Outcome”</span></a></div>
+<p>The learner should be able to describe an API as a contract, not merely an endpoint. The exercise should produce a small but realistic API design that includes resources, methods, payloads, status codes, authentication, authorization, errors, versioning, and operational logging considerations.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="chapter-summary">Chapter Summary</h2><a class="sl-anchor-link" href="#chapter-summary"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentcolor" d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 0 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 1 0-1.42-1.42Zm8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 0 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 1 0 1.42 1.42l3.88-3.89a4.49 4.49 0 0 0 0-6.33ZM8.83 15.17a1 1 0 0 0 1.1.22 1 1 0 0 0 .32-.22l4.92-4.92a1 1 0 0 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42Z"></path></svg></span><span class="sr-only" data-pagefind-ignore="">Section titled “Chapter Summary”</span></a></div>
+<p>APIs allow software systems to interact through defined interfaces. They reduce coupling by letting a provider expose selected capabilities without revealing internal implementation details. APIs appear in many forms, including operating system APIs, library APIs, database APIs, cloud APIs, internal service APIs, and web APIs.</p>
+<p>REST-style HTTP APIs organize interaction around resources, methods, status codes, headers, and payloads. This model is widely used because it works well with existing web infrastructure and is understandable across many programming environments. However, REST-style appearance does not guarantee good design. Stable contracts, clear errors, authorization checks, compatibility planning, and operational monitoring are still necessary.</p>
+<p>Request and response payloads must be designed carefully. Field names, data types, identifiers, dates, monetary values, pagination, and error messages all affect integration reliability. Good APIs make expected behavior explicit and avoid exposing unnecessary internal details.</p>
+<p>Authentication verifies who or what is calling an API. Authorization determines what the caller may do. Tokens, sessions, API keys, and service accounts are common identity mechanisms, but they require careful management. Credentials should be scoped, protected, rotated, monitored, and removed when no longer needed.</p>
+<p>Webhooks and event-based integrations allow systems to react when events occur, but they introduce delivery challenges. Consumers must handle retries, duplicates, out-of-order events, validation, authentication, and temporary failures. For critical workflows, event handling should be idempotent and observable.</p>
+<p>API security and operations are inseparable from API design. APIs need TLS, input validation, object-level authorization, rate limiting, logging, versioning, deprecation plans, monitoring, and ownership. A reliable integration is not only one that works during a demonstration. It is one that continues to work safely as systems, teams, data, and requirements change.</p> </div> <footer class="sl-flex astro-3yyafb3n"> <div class="meta sl-flex astro-3yyafb3n">   </div> <div class="pagination-links print:hidden astro-u2l5gyhi" dir="ltr"> <a href="/modern-computing-fundamentals-site/chapter-22-databases-and-data-systems/" rel="prev" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg> <span class="astro-u2l5gyhi"> Previous <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Databases and Data Systems</span> </span> </a> <a href="/modern-computing-fundamentals-site/chapter-24-web-technologies/" rel="next" class="astro-u2l5gyhi"> <svg aria-hidden="true" class="astro-u2l5gyhi astro-c6vsoqas" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg> <span class="astro-u2l5gyhi"> Next <br class="astro-u2l5gyhi"> <span class="link-title astro-u2l5gyhi">Web Technologies</span> </span> </a> </div>  </footer> </div> </div>  </main> </div> </div> </div> </div> </body></html>
